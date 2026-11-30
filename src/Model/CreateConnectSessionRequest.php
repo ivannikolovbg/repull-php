@@ -692,7 +692,7 @@ class CreateConnectSessionRequest implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets locale
      *
-     * @param string|null $locale Optional UI language for the hosted Connect pages. Accepts any supported locale code (currently `en`, `fr`, `de`, `es`, `it`, `nl`). When set it pins the language for the whole flow, overriding the workspace `default_language`. Unknown codes are ignored and the page falls back to the workspace default, then `Accept-Language`, then `en`. The end user can still override per-visit with a `?locale=` query param on the hosted page.
+     * @param string|null $locale Optional UI language for the hosted Connect pages. Accepts any supported locale code (currently `en`, `fr`, `de`, `es`, `it`, `nl`, `pt`, `pl`, `vi`, `id`, `th`, `zh`, `ja`, `he`; `he` renders right to left). When set it pins the language for the whole flow, overriding the workspace `default_language`. Unknown codes are ignored and the page falls back to the workspace default, then `Accept-Language`, then `en`. The end user can still override per-visit with a `?locale=` query param on the hosted page.
      *
      * @return $this
      */

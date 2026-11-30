@@ -97,6 +97,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'customer_id' => 'string',
         'airbnb_host_id' => 'string',
         'booked_at' => '\DateTime',
+        'created_at' => '\DateTime',
+        'updated_at' => '\DateTime',
         'airbnb' => '\Repull\Model\AirbnbReservation'
     ];
 
@@ -144,6 +146,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'customer_id' => null,
         'airbnb_host_id' => null,
         'booked_at' => 'date-time',
+        'created_at' => 'date-time',
+        'updated_at' => 'date-time',
         'airbnb' => null
     ];
 
@@ -191,6 +195,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'customer_id' => true,
         'airbnb_host_id' => true,
         'booked_at' => true,
+        'created_at' => false,
+        'updated_at' => false,
         'airbnb' => true
     ];
 
@@ -308,6 +314,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'customer_id' => 'customerId',
         'airbnb_host_id' => 'airbnbHostId',
         'booked_at' => 'bookedAt',
+        'created_at' => 'createdAt',
+        'updated_at' => 'updatedAt',
         'airbnb' => 'airbnb'
     ];
 
@@ -355,6 +363,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'customer_id' => 'setCustomerId',
         'airbnb_host_id' => 'setAirbnbHostId',
         'booked_at' => 'setBookedAt',
+        'created_at' => 'setCreatedAt',
+        'updated_at' => 'setUpdatedAt',
         'airbnb' => 'setAirbnb'
     ];
 
@@ -402,6 +412,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'customer_id' => 'getCustomerId',
         'airbnb_host_id' => 'getAirbnbHostId',
         'booked_at' => 'getBookedAt',
+        'created_at' => 'getCreatedAt',
+        'updated_at' => 'getUpdatedAt',
         'airbnb' => 'getAirbnb'
     ];
 
@@ -490,6 +502,8 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('customer_id', $data ?? [], null);
         $this->setIfExists('airbnb_host_id', $data ?? [], null);
         $this->setIfExists('booked_at', $data ?? [], null);
+        $this->setIfExists('created_at', $data ?? [], null);
+        $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('airbnb', $data ?? [], null);
     }
 
@@ -1822,6 +1836,60 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
             }
         }
         $this->container['booked_at'] = $booked_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCreatedAt(): ?\DateTime
+    {
+        return $this->container['created_at'];
+    }
+
+    /**
+     * Sets created_at
+     *
+     * @param \DateTime|null $created_at When Repull first stored this reservation.
+     *
+     * @return $this
+     */
+    public function setCreatedAt(?\DateTime $created_at): static
+    {
+        if (is_null($created_at)) {
+            throw new InvalidArgumentException('non-nullable created_at cannot be null');
+        }
+        $this->container['created_at'] = $created_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets updated_at
+     *
+     * @return \DateTime|null
+     */
+    public function getUpdatedAt(): ?\DateTime
+    {
+        return $this->container['updated_at'];
+    }
+
+    /**
+     * Sets updated_at
+     *
+     * @param \DateTime|null $updated_at When Repull last changed this reservation.
+     *
+     * @return $this
+     */
+    public function setUpdatedAt(?\DateTime $updated_at): static
+    {
+        if (is_null($updated_at)) {
+            throw new InvalidArgumentException('non-nullable updated_at cannot be null');
+        }
+        $this->container['updated_at'] = $updated_at;
 
         return $this;
     }
