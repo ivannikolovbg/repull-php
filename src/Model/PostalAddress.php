@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * PostalAddress Class Doc Comment
  *
- * @description The full postal address, unit included. Returned on every active row of &#x60;GET /v1/properties&#x60;, &#x60;GET /v1/properties/{id}&#x60;, &#x60;GET /v1/listings&#x60; and &#x60;GET /v1/listings/{id}&#x60; (on listings, these fields sit inside &#x60;address&#x60;). Each part is read from the listing first, then from the connected channels (Airbnb, Vrbo, Booking.com), so &#x60;line2&#x60; carries the apartment or unit number that tells units in the same building apart. A part nobody has stored is &#x60;null&#x60;.
+ * @description The full postal address, unit included. Returned on every active row of &#x60;GET /v1/properties&#x60;, &#x60;GET /v1/properties/{id}&#x60;, &#x60;GET /v1/listings&#x60; and &#x60;GET /v1/listings/{id}&#x60; (on listings, these fields sit inside &#x60;address&#x60;). Each part is read from the listing first, then from the connected channels (Airbnb, Vrbo, Booking.com), so &#x60;line2&#x60; carries the apartment or unit number that tells units in the same building apart. A part nobody has stored is &#x60;null&#x60;. Reservations use the same shape for the guest&#39;s own address (&#x60;primaryGuest.address&#x60;).
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

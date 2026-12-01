@@ -66,7 +66,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone' => 'string',
         'phone_type' => '\Repull\Model\GuestPhoneType',
         'phone_expires_at' => '\DateTime',
-        'language' => 'string'
+        'language' => 'string',
+        'country' => 'string',
+        'address' => '\Repull\Model\PostalAddress'
     ];
 
     /**
@@ -82,7 +84,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone' => null,
         'phone_type' => null,
         'phone_expires_at' => 'date-time',
-        'language' => null
+        'language' => null,
+        'country' => null,
+        'address' => null
     ];
 
     /**
@@ -98,7 +102,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone' => true,
         'phone_type' => false,
         'phone_expires_at' => true,
-        'language' => true
+        'language' => true,
+        'country' => true,
+        'address' => true
     ];
 
     /**
@@ -184,7 +190,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone' => 'phone',
         'phone_type' => 'phoneType',
         'phone_expires_at' => 'phoneExpiresAt',
-        'language' => 'language'
+        'language' => 'language',
+        'country' => 'country',
+        'address' => 'address'
     ];
 
     /**
@@ -200,7 +208,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone' => 'setPhone',
         'phone_type' => 'setPhoneType',
         'phone_expires_at' => 'setPhoneExpiresAt',
-        'language' => 'setLanguage'
+        'language' => 'setLanguage',
+        'country' => 'setCountry',
+        'address' => 'setAddress'
     ];
 
     /**
@@ -216,7 +226,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone' => 'getPhone',
         'phone_type' => 'getPhoneType',
         'phone_expires_at' => 'getPhoneExpiresAt',
-        'language' => 'getLanguage'
+        'language' => 'getLanguage',
+        'country' => 'getCountry',
+        'address' => 'getAddress'
     ];
 
     /**
@@ -274,6 +286,8 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('phone_type', $data ?? [], null);
         $this->setIfExists('phone_expires_at', $data ?? [], null);
         $this->setIfExists('language', $data ?? [], null);
+        $this->setIfExists('country', $data ?? [], null);
+        $this->setIfExists('address', $data ?? [], null);
     }
 
     /**
@@ -567,6 +581,74 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
             }
         }
         $this->container['language'] = $language;
+
+        return $this;
+    }
+
+    /**
+     * Gets country
+     *
+     * @return string|null
+     */
+    public function getCountry(): ?string
+    {
+        return $this->container['country'];
+    }
+
+    /**
+     * Sets country
+     *
+     * @param string|null $country The guest's country of residence, ISO 3166-1 alpha-2. Booking.com reports it for the booker on its reservations; Airbnb and Vrbo do not send it, so it is `null` there unless the guest gave an address another way. Always present: `null` means no country is known.
+     *
+     * @return $this
+     */
+    public function setCountry(?string $country): static
+    {
+        if (is_null($country)) {
+            array_push($this->openAPINullablesSetToNull, 'country');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('country', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['country'] = $country;
+
+        return $this;
+    }
+
+    /**
+     * Gets address
+     *
+     * @return \Repull\Model\PostalAddress|null
+     */
+    public function getAddress(): ?\Repull\Model\PostalAddress
+    {
+        return $this->container['address'];
+    }
+
+    /**
+     * Sets address
+     *
+     * @param \Repull\Model\PostalAddress|null $address The guest's postal address, in the same shape listings use. Booking.com often sends the booker's street, city and postal code with the country; a part it left out is `null`. `null` when nothing beyond the country is known (Airbnb, Vrbo, or a Booking.com booker who gave only a country). Always present.
+     *
+     * @return $this
+     */
+    public function setAddress(?\Repull\Model\PostalAddress $address): static
+    {
+        if (is_null($address)) {
+            array_push($this->openAPINullablesSetToNull, 'address');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('address', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['address'] = $address;
 
         return $this;
     }
