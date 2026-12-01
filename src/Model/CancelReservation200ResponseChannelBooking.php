@@ -305,7 +305,7 @@ class CancelReservation200ResponseChannelBooking implements ModelInterface, Arra
     /**
      * Sets channel
      *
-     * @param string|null $channel The booking's own channel, which still holds it: `airbnb`, `booking`, `vrbo` or `tiket`.
+     * @param string|null $channel The booking's own channel, which still holds it: `airbnb`, `booking`, `vrbo`, `tiket`, ….
      *
      * @return $this
      */

@@ -60,7 +60,8 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPITypes = [
         'object' => '\Repull\Model\ReservationWebhookObject',
-        'previous_attributes' => 'array<string,mixed>'
+        'previous_attributes' => 'array<string,mixed>',
+        'confirmed_in' => 'string'
     ];
 
     /**
@@ -70,7 +71,8 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPIFormats = [
         'object' => null,
-        'previous_attributes' => null
+        'previous_attributes' => null,
+        'confirmed_in' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPINullables = [
         'object' => false,
-        'previous_attributes' => false
+        'previous_attributes' => false,
+        'confirmed_in' => false
     ];
 
     /**
@@ -160,7 +163,8 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $attributeMap = [
         'object' => 'object',
-        'previous_attributes' => 'previousAttributes'
+        'previous_attributes' => 'previousAttributes',
+        'confirmed_in' => 'confirmedIn'
     ];
 
     /**
@@ -170,7 +174,8 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $setters = [
         'object' => 'setObject',
-        'previous_attributes' => 'setPreviousAttributes'
+        'previous_attributes' => 'setPreviousAttributes',
+        'confirmed_in' => 'setConfirmedIn'
     ];
 
     /**
@@ -180,7 +185,8 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $getters = [
         'object' => 'getObject',
-        'previous_attributes' => 'getPreviousAttributes'
+        'previous_attributes' => 'getPreviousAttributes',
+        'confirmed_in' => 'getConfirmedIn'
     ];
 
     /**
@@ -215,6 +221,19 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
         return self::$openAPIModelName;
     }
 
+    public const CONFIRMED_IN_REPULL = 'repull';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getConfirmedInAllowableValues()
+    {
+        return [
+            self::CONFIRMED_IN_REPULL,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -232,6 +251,7 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
     {
         $this->setIfExists('object', $data ?? [], null);
         $this->setIfExists('previous_attributes', $data ?? [], null);
+        $this->setIfExists('confirmed_in', $data ?? [], null);
     }
 
     /**
@@ -262,6 +282,15 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
         if ($this->container['object'] === null) {
             $invalidProperties[] = "'object' can't be null";
         }
+        $allowedValues = self::getConfirmedInAllowableValues();
+        if (!is_null($this->container['confirmed_in']) && !in_array($this->container['confirmed_in'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'confirmed_in', must be one of '%s'",
+                $this->container['confirmed_in'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -324,6 +353,34 @@ class ReservationUpdatedPayload implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable previous_attributes cannot be null');
         }
         $this->container['previous_attributes'] = $previous_attributes;
+
+        return $this;
+    }
+
+    /**
+     * Gets confirmed_in
+     *
+     * @return string|null
+     */
+    public function getConfirmedIn(): ?string
+    {
+        return $this->container['confirmed_in'];
+    }
+
+    /**
+     * Sets confirmed_in
+     *
+     * @param string|null $confirmed_in Present when a reservation cancelled in Repull was confirmed again in Repull (`POST /v1/reservations/{id}/confirm`, or Confirm in the dashboard): `previousAttributes.status` is `cancelled` and the nights are closed again.
+     *
+     * @return $this
+     */
+    public function setConfirmedIn(?string $confirmed_in): static
+    {
+        if (is_null($confirmed_in)) {
+            throw new InvalidArgumentException('non-nullable confirmed_in cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['confirmed_in'] = $confirmed_in;
 
         return $this;
     }
