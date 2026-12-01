@@ -62,7 +62,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         'object' => '\Repull\Model\ReservationWebhookObject',
         'cancelled_at' => '\DateTime',
         'cancelled_by' => 'string',
-        'reason' => 'string'
+        'reason' => 'string',
+        'cancelled_in' => 'string'
     ];
 
     /**
@@ -74,7 +75,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         'object' => null,
         'cancelled_at' => 'date-time',
         'cancelled_by' => null,
-        'reason' => null
+        'reason' => null,
+        'cancelled_in' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         'object' => false,
         'cancelled_at' => false,
         'cancelled_by' => false,
-        'reason' => true
+        'reason' => true,
+        'cancelled_in' => false
     ];
 
     /**
@@ -168,7 +171,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         'object' => 'object',
         'cancelled_at' => 'cancelledAt',
         'cancelled_by' => 'cancelledBy',
-        'reason' => 'reason'
+        'reason' => 'reason',
+        'cancelled_in' => 'cancelledIn'
     ];
 
     /**
@@ -180,7 +184,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         'object' => 'setObject',
         'cancelled_at' => 'setCancelledAt',
         'cancelled_by' => 'setCancelledBy',
-        'reason' => 'setReason'
+        'reason' => 'setReason',
+        'cancelled_in' => 'setCancelledIn'
     ];
 
     /**
@@ -192,7 +197,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         'object' => 'getObject',
         'cancelled_at' => 'getCancelledAt',
         'cancelled_by' => 'getCancelledBy',
-        'reason' => 'getReason'
+        'reason' => 'getReason',
+        'cancelled_in' => 'getCancelledIn'
     ];
 
     /**
@@ -230,6 +236,8 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
     public const CANCELLED_BY_GUEST = 'guest';
     public const CANCELLED_BY_HOST = 'host';
     public const CANCELLED_BY_PLATFORM = 'platform';
+    public const CANCELLED_IN_REPULL = 'repull';
+    public const CANCELLED_IN_CHANNEL = 'channel';
 
     /**
      * Gets allowable values of the enum
@@ -242,6 +250,19 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
             self::CANCELLED_BY_GUEST,
             self::CANCELLED_BY_HOST,
             self::CANCELLED_BY_PLATFORM,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getCancelledInAllowableValues()
+    {
+        return [
+            self::CANCELLED_IN_REPULL,
+            self::CANCELLED_IN_CHANNEL,
         ];
     }
 
@@ -263,6 +284,7 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
         $this->setIfExists('cancelled_at', $data ?? [], null);
         $this->setIfExists('cancelled_by', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
+        $this->setIfExists('cancelled_in', $data ?? [], null);
     }
 
     /**
@@ -298,6 +320,15 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'cancelled_by', must be one of '%s'",
                 $this->container['cancelled_by'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getCancelledInAllowableValues();
+        if (!is_null($this->container['cancelled_in']) && !in_array($this->container['cancelled_in'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'cancelled_in', must be one of '%s'",
+                $this->container['cancelled_in'],
                 implode("', '", $allowedValues)
             );
         }
@@ -426,6 +457,34 @@ class ReservationCancelledPayload implements ModelInterface, ArrayAccess, JsonSe
             }
         }
         $this->container['reason'] = $reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets cancelled_in
+     *
+     * @return string|null
+     */
+    public function getCancelledIn(): ?string
+    {
+        return $this->container['cancelled_in'];
+    }
+
+    /**
+     * Sets cancelled_in
+     *
+     * @param string|null $cancelled_in Where it was cancelled. `repull`: in Repull (API or dashboard). For a channel booking cancelled with `scope: \"repull\"` the channel still holds the booking until it processes the cancellation. `channel`: the channel (or PMS) cancelled it and the sync brought it in, including, once, the channel catching up with an earlier `repull` cancellation. Absent on events from before this field existed.
+     *
+     * @return $this
+     */
+    public function setCancelledIn(?string $cancelled_in): static
+    {
+        if (is_null($cancelled_in)) {
+            throw new InvalidArgumentException('non-nullable cancelled_in cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['cancelled_in'] = $cancelled_in;
 
         return $this;
     }

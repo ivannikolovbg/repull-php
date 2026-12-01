@@ -66,6 +66,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'check_out' => '\DateTime',
         'updated_at' => 'string',
         'already_cancelled' => 'bool',
+        'cancelled_in' => 'string',
+        'channel_booking' => '\Repull\Model\CancelReservation200ResponseChannelBooking',
         'pms' => '\Repull\Model\ReservationPmsOutcome'
     ];
 
@@ -83,6 +85,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'check_out' => 'date',
         'updated_at' => null,
         'already_cancelled' => null,
+        'cancelled_in' => null,
+        'channel_booking' => null,
         'pms' => null
     ];
 
@@ -100,6 +104,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'check_out' => true,
         'updated_at' => true,
         'already_cancelled' => false,
+        'cancelled_in' => false,
+        'channel_booking' => false,
         'pms' => false
     ];
 
@@ -187,6 +193,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'check_out' => 'checkOut',
         'updated_at' => 'updatedAt',
         'already_cancelled' => 'alreadyCancelled',
+        'cancelled_in' => 'cancelledIn',
+        'channel_booking' => 'channelBooking',
         'pms' => 'pms'
     ];
 
@@ -204,6 +212,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'check_out' => 'setCheckOut',
         'updated_at' => 'setUpdatedAt',
         'already_cancelled' => 'setAlreadyCancelled',
+        'cancelled_in' => 'setCancelledIn',
+        'channel_booking' => 'setChannelBooking',
         'pms' => 'setPms'
     ];
 
@@ -221,6 +231,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'check_out' => 'getCheckOut',
         'updated_at' => 'getUpdatedAt',
         'already_cancelled' => 'getAlreadyCancelled',
+        'cancelled_in' => 'getCancelledIn',
+        'channel_booking' => 'getChannelBooking',
         'pms' => 'getPms'
     ];
 
@@ -257,6 +269,7 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     }
 
     public const STATUS_CANCELLED = 'cancelled';
+    public const CANCELLED_IN_REPULL = 'repull';
 
     /**
      * Gets allowable values of the enum
@@ -267,6 +280,18 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     {
         return [
             self::STATUS_CANCELLED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getCancelledInAllowableValues()
+    {
+        return [
+            self::CANCELLED_IN_REPULL,
         ];
     }
 
@@ -292,6 +317,8 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('check_out', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('already_cancelled', $data ?? [], null);
+        $this->setIfExists('cancelled_in', $data ?? [], null);
+        $this->setIfExists('channel_booking', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
     }
 
@@ -325,6 +352,15 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getCancelledInAllowableValues();
+        if (!is_null($this->container['cancelled_in']) && !in_array($this->container['cancelled_in'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'cancelled_in', must be one of '%s'",
+                $this->container['cancelled_in'],
                 implode("', '", $allowedValues)
             );
         }
@@ -589,6 +625,61 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable already_cancelled cannot be null');
         }
         $this->container['already_cancelled'] = $already_cancelled;
+
+        return $this;
+    }
+
+    /**
+     * Gets cancelled_in
+     *
+     * @return string|null
+     */
+    public function getCancelledIn(): ?string
+    {
+        return $this->container['cancelled_in'];
+    }
+
+    /**
+     * Sets cancelled_in
+     *
+     * @param string|null $cancelled_in Present when the booking was cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: \"repull\"`). Absent when it was cancelled in a PMS (`pms`).
+     *
+     * @return $this
+     */
+    public function setCancelledIn(?string $cancelled_in): static
+    {
+        if (is_null($cancelled_in)) {
+            throw new InvalidArgumentException('non-nullable cancelled_in cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['cancelled_in'] = $cancelled_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_booking
+     *
+     * @return \Repull\Model\CancelReservation200ResponseChannelBooking|null
+     */
+    public function getChannelBooking(): ?\Repull\Model\CancelReservation200ResponseChannelBooking
+    {
+        return $this->container['channel_booking'];
+    }
+
+    /**
+     * Sets channel_booking
+     *
+     * @param \Repull\Model\CancelReservation200ResponseChannelBooking|null $channel_booking channel_booking
+     *
+     * @return $this
+     */
+    public function setChannelBooking(?\Repull\Model\CancelReservation200ResponseChannelBooking $channel_booking): static
+    {
+        if (is_null($channel_booking)) {
+            throw new InvalidArgumentException('non-nullable channel_booking cannot be null');
+        }
+        $this->container['channel_booking'] = $channel_booking;
 
         return $this;
     }

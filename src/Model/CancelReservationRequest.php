@@ -58,7 +58,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'reason' => 'string'
+        'reason' => 'string',
+        'scope' => 'string'
     ];
 
     /**
@@ -67,7 +68,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'reason' => null
+        'reason' => null,
+        'scope' => null
     ];
 
     /**
@@ -76,7 +78,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'reason' => false
+        'reason' => false,
+        'scope' => false
     ];
 
     /**
@@ -155,7 +158,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'reason' => 'reason'
+        'reason' => 'reason',
+        'scope' => 'scope'
     ];
 
     /**
@@ -164,7 +168,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $setters = [
-        'reason' => 'setReason'
+        'reason' => 'setReason',
+        'scope' => 'setScope'
     ];
 
     /**
@@ -173,7 +178,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $getters = [
-        'reason' => 'getReason'
+        'reason' => 'getReason',
+        'scope' => 'getScope'
     ];
 
     /**
@@ -208,6 +214,19 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
         return self::$openAPIModelName;
     }
 
+    public const SCOPE_REPULL = 'repull';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getScopeAllowableValues()
+    {
+        return [
+            self::SCOPE_REPULL,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -224,6 +243,7 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('reason', $data ?? [], null);
+        $this->setIfExists('scope', $data ?? [], null);
     }
 
     /**
@@ -250,6 +270,15 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getScopeAllowableValues();
+        if (!is_null($this->container['scope']) && !in_array($this->container['scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'scope', must be one of '%s'",
+                $this->container['scope'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -286,6 +315,34 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
             throw new InvalidArgumentException('non-nullable reason cannot be null');
         }
         $this->container['reason'] = $reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets scope
+     *
+     * @return string|null
+     */
+    public function getScope(): ?string
+    {
+        return $this->container['scope'];
+    }
+
+    /**
+     * Sets scope
+     *
+     * @param string|null $scope `repull`: cancel a channel booking (Airbnb, Booking.com, Vrbo, tiket.com) in Repull only, while the channel processes the guest's cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).
+     *
+     * @return $this
+     */
+    public function setScope(?string $scope): static
+    {
+        if (is_null($scope)) {
+            throw new InvalidArgumentException('non-nullable scope cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['scope'] = $scope;
 
         return $this;
     }

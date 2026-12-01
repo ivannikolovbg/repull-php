@@ -639,7 +639,7 @@ class ConnectStatusAccountsInner implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets action
      *
-     * @param object|null $action Booking.com: `{ required, reason: \"needs_mapping\", message }` while a room of this hotel is matched to no listing (nothing syncs for that room). Null when nothing is needed.
+     * @param object|null $action Booking.com: `{ required, reason: \"needs_mapping\", message }` while a room of this hotel is matched to no listing (nothing syncs for that room). Vrbo: set whenever the sign-in is not active — `reconnecting` (`required: false`: Vrbo signed it out and Repull is signing it back in automatically), `reconnect_required` (the host has to sign in again: Vrbo wants a code or a new password, the automatic sign-in kept failing for 30 minutes, or the account was disconnected) or `sign_in_required` (a sign-in that was never finished). Null when nothing is needed.
      *
      * @return $this
      */
@@ -673,7 +673,7 @@ class ConnectStatusAccountsInner implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets fix_url
      *
-     * @param string|null $fix_url Booking.com: a link that opens room mapping for this hotel (no new Connect session needed). Send the host to it when `action` is set.
+     * @param string|null $fix_url Booking.com: a link that opens room mapping for this hotel (no new Connect session needed). Vrbo: a durable link that opens hosted Connect on this account's sign-in form. Send the host to it when `action` is set; present whenever `action` is.
      *
      * @return $this
      */
