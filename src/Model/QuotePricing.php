@@ -325,7 +325,7 @@ class QuotePricing implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets nightly_total
      *
-     * @param float|null $nightly_total nightly_total
+     * @param float|null $nightly_total The nights, after the length-of-stay discount.
      *
      * @return $this
      */

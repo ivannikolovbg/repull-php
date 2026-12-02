@@ -133,9 +133,9 @@ class QuotesApi
      * @param  int $property_id Repull property id — discover via &#x60;GET /v1/properties&#x60;. (required)
      * @param  \DateTime $check_in check_in (required)
      * @param  \DateTime $check_out check_out (required)
-     * @param  int|null $guests guests (optional, default to 1)
+     * @param  int|null $guests Party size. When sent, the listing must sleep at least this many; omit it to price the stay without a capacity check. (optional)
      * @param  int|null $pets pets (optional, default to 0)
-     * @param  int|null $website_id Which booking site to price against. Defaults to the workspace&#39;s only site. (optional)
+     * @param  int|null $website_id Which booking website to price against. Defaults to the workspace&#39;s first website; a workspace with no website gets the listing&#39;s own price (&#x60;pricingSource: listing&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQuote'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -146,7 +146,7 @@ class QuotesApi
         int $property_id,
         \DateTime $check_in,
         \DateTime $check_out,
-        ?int $guests = 1,
+        ?int $guests = null,
         ?int $pets = 0,
         ?int $website_id = null,
         string $contentType = self::contentTypes['getQuote'][0]
@@ -164,9 +164,9 @@ class QuotesApi
      * @param  int $property_id Repull property id — discover via &#x60;GET /v1/properties&#x60;. (required)
      * @param  \DateTime $check_in (required)
      * @param  \DateTime $check_out (required)
-     * @param  int|null $guests (optional, default to 1)
+     * @param  int|null $guests Party size. When sent, the listing must sleep at least this many; omit it to price the stay without a capacity check. (optional)
      * @param  int|null $pets (optional, default to 0)
-     * @param  int|null $website_id Which booking site to price against. Defaults to the workspace&#39;s only site. (optional)
+     * @param  int|null $website_id Which booking website to price against. Defaults to the workspace&#39;s first website; a workspace with no website gets the listing&#39;s own price (&#x60;pricingSource: listing&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQuote'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -177,7 +177,7 @@ class QuotesApi
         int $property_id,
         \DateTime $check_in,
         \DateTime $check_out,
-        ?int $guests = 1,
+        ?int $guests = null,
         ?int $pets = 0,
         ?int $website_id = null,
         string $contentType = self::contentTypes['getQuote'][0]
@@ -315,9 +315,9 @@ class QuotesApi
      * @param  int $property_id Repull property id — discover via &#x60;GET /v1/properties&#x60;. (required)
      * @param  \DateTime $check_in (required)
      * @param  \DateTime $check_out (required)
-     * @param  int|null $guests (optional, default to 1)
+     * @param  int|null $guests Party size. When sent, the listing must sleep at least this many; omit it to price the stay without a capacity check. (optional)
      * @param  int|null $pets (optional, default to 0)
-     * @param  int|null $website_id Which booking site to price against. Defaults to the workspace&#39;s only site. (optional)
+     * @param  int|null $website_id Which booking website to price against. Defaults to the workspace&#39;s first website; a workspace with no website gets the listing&#39;s own price (&#x60;pricingSource: listing&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQuote'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -327,7 +327,7 @@ class QuotesApi
         int $property_id,
         \DateTime $check_in,
         \DateTime $check_out,
-        ?int $guests = 1,
+        ?int $guests = null,
         ?int $pets = 0,
         ?int $website_id = null,
         string $contentType = self::contentTypes['getQuote'][0]
@@ -349,9 +349,9 @@ class QuotesApi
      * @param  int $property_id Repull property id — discover via &#x60;GET /v1/properties&#x60;. (required)
      * @param  \DateTime $check_in (required)
      * @param  \DateTime $check_out (required)
-     * @param  int|null $guests (optional, default to 1)
+     * @param  int|null $guests Party size. When sent, the listing must sleep at least this many; omit it to price the stay without a capacity check. (optional)
      * @param  int|null $pets (optional, default to 0)
-     * @param  int|null $website_id Which booking site to price against. Defaults to the workspace&#39;s only site. (optional)
+     * @param  int|null $website_id Which booking website to price against. Defaults to the workspace&#39;s first website; a workspace with no website gets the listing&#39;s own price (&#x60;pricingSource: listing&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQuote'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -361,7 +361,7 @@ class QuotesApi
         int $property_id,
         \DateTime $check_in,
         \DateTime $check_out,
-        ?int $guests = 1,
+        ?int $guests = null,
         ?int $pets = 0,
         ?int $website_id = null,
         string $contentType = self::contentTypes['getQuote'][0]
@@ -412,9 +412,9 @@ class QuotesApi
      * @param  int $property_id Repull property id — discover via &#x60;GET /v1/properties&#x60;. (required)
      * @param  \DateTime $check_in (required)
      * @param  \DateTime $check_out (required)
-     * @param  int|null $guests (optional, default to 1)
+     * @param  int|null $guests Party size. When sent, the listing must sleep at least this many; omit it to price the stay without a capacity check. (optional)
      * @param  int|null $pets (optional, default to 0)
-     * @param  int|null $website_id Which booking site to price against. Defaults to the workspace&#39;s only site. (optional)
+     * @param  int|null $website_id Which booking website to price against. Defaults to the workspace&#39;s first website; a workspace with no website gets the listing&#39;s own price (&#x60;pricingSource: listing&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getQuote'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -424,7 +424,7 @@ class QuotesApi
         int $property_id,
         \DateTime $check_in,
         \DateTime $check_out,
-        ?int $guests = 1,
+        ?int $guests = null,
         ?int $pets = 0,
         ?int $website_id = null,
         string $contentType = self::contentTypes['getQuote'][0]
