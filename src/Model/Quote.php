@@ -60,6 +60,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'listing_id' => 'string',
         'website_id' => 'string',
+        'pricing_source' => 'string',
         'check_in' => '\DateTime',
         'check_out' => '\DateTime',
         'guests' => 'int',
@@ -79,6 +80,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPIFormats = [
         'listing_id' => null,
         'website_id' => null,
+        'pricing_source' => null,
         'check_in' => 'date',
         'check_out' => 'date',
         'guests' => null,
@@ -97,7 +99,8 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPINullables = [
         'listing_id' => false,
-        'website_id' => false,
+        'website_id' => true,
+        'pricing_source' => false,
         'check_in' => false,
         'check_out' => false,
         'guests' => false,
@@ -187,6 +190,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
         'website_id' => 'websiteId',
+        'pricing_source' => 'pricingSource',
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
         'guests' => 'guests',
@@ -206,6 +210,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $setters = [
         'listing_id' => 'setListingId',
         'website_id' => 'setWebsiteId',
+        'pricing_source' => 'setPricingSource',
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
         'guests' => 'setGuests',
@@ -225,6 +230,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $getters = [
         'listing_id' => 'getListingId',
         'website_id' => 'getWebsiteId',
+        'pricing_source' => 'getPricingSource',
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
         'guests' => 'getGuests',
@@ -268,6 +274,21 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const PRICING_SOURCE_WEBSITE = 'website';
+    public const PRICING_SOURCE_LISTING = 'listing';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingSourceAllowableValues()
+    {
+        return [
+            self::PRICING_SOURCE_WEBSITE,
+            self::PRICING_SOURCE_LISTING,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -285,6 +306,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('website_id', $data ?? [], null);
+        $this->setIfExists('pricing_source', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
         $this->setIfExists('guests', $data ?? [], null);
@@ -320,6 +342,15 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getPricingSourceAllowableValues();
+        if (!is_null($this->container['pricing_source']) && !in_array($this->container['pricing_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_source', must be one of '%s'",
+                $this->container['pricing_source'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -373,16 +404,51 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets website_id
      *
-     * @param string|null $website_id website_id
+     * @param string|null $website_id The booking website the stay was priced against. Null when `pricingSource` is `listing`.
      *
      * @return $this
      */
     public function setWebsiteId(?string $website_id): static
     {
         if (is_null($website_id)) {
-            throw new InvalidArgumentException('non-nullable website_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'website_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('website_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['website_id'] = $website_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_source
+     *
+     * @return string|null
+     */
+    public function getPricingSource(): ?string
+    {
+        return $this->container['pricing_source'];
+    }
+
+    /**
+     * Sets pricing_source
+     *
+     * @param string|null $pricing_source What the price is based on. `website`: the workspace's booking website, with its markup, custom fees and tax overrides. `listing`: the host's own rates, fees and taxes for the listing (the workspace has no booking website). A listing price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.
+     *
+     * @return $this
+     */
+    public function setPricingSource(?string $pricing_source): static
+    {
+        if (is_null($pricing_source)) {
+            throw new InvalidArgumentException('non-nullable pricing_source cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_source'] = $pricing_source;
 
         return $this;
     }
