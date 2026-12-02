@@ -61,6 +61,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         'listing_ids' => 'string[]',
         'dates' => 'int',
         'synced' => '\Repull\Model\AvailabilityWriteResultSynced',
+        'kept_closed' => '\Repull\Model\KeptClosedNight[]',
         'warning' => 'string'
     ];
 
@@ -73,6 +74,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         'listing_ids' => null,
         'dates' => null,
         'synced' => null,
+        'kept_closed' => null,
         'warning' => null
     ];
 
@@ -85,6 +87,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         'listing_ids' => false,
         'dates' => false,
         'synced' => false,
+        'kept_closed' => false,
         'warning' => false
     ];
 
@@ -167,6 +170,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         'listing_ids' => 'listingIds',
         'dates' => 'dates',
         'synced' => 'synced',
+        'kept_closed' => 'keptClosed',
         'warning' => 'warning'
     ];
 
@@ -179,6 +183,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         'listing_ids' => 'setListingIds',
         'dates' => 'setDates',
         'synced' => 'setSynced',
+        'kept_closed' => 'setKeptClosed',
         'warning' => 'setWarning'
     ];
 
@@ -191,6 +196,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         'listing_ids' => 'getListingIds',
         'dates' => 'getDates',
         'synced' => 'getSynced',
+        'kept_closed' => 'getKeptClosed',
         'warning' => 'getWarning'
     ];
 
@@ -244,6 +250,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('listing_ids', $data ?? [], null);
         $this->setIfExists('dates', $data ?? [], null);
         $this->setIfExists('synced', $data ?? [], null);
+        $this->setIfExists('kept_closed', $data ?? [], null);
         $this->setIfExists('warning', $data ?? [], null);
     }
 
@@ -366,6 +373,33 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
     }
 
     /**
+     * Gets kept_closed
+     *
+     * @return \Repull\Model\KeptClosedNight[]|null
+     */
+    public function getKeptClosed(): ?array
+    {
+        return $this->container['kept_closed'];
+    }
+
+    /**
+     * Sets kept_closed
+     *
+     * @param \Repull\Model\KeptClosedNight[]|null $kept_closed Nights this write asked to open but did not apply, because a reservation holds them. Nothing in the write changed those nights; every night not listed was applied as asked. Empty when every night was applied.
+     *
+     * @return $this
+     */
+    public function setKeptClosed(?array $kept_closed): static
+    {
+        if (is_null($kept_closed)) {
+            throw new InvalidArgumentException('non-nullable kept_closed cannot be null');
+        }
+        $this->container['kept_closed'] = $kept_closed;
+
+        return $this;
+    }
+
+    /**
      * Gets warning
      *
      * @return string|null
@@ -378,7 +412,7 @@ class AvailabilityWriteResult implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets warning
      *
-     * @param string|null $warning Present only when one or more channel pushes failed.
+     * @param string|null $warning Present only when something did not go as asked: a night was not applied (see `keptClosed`) or a channel push failed (see `synced.channels`).
      *
      * @return $this
      */

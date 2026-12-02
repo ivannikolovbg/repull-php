@@ -1431,7 +1431,7 @@ class ConnectApi
      * Disconnect provider
      *
      * @param  string $provider PMS provider slug (e.g., hostaway, guesty, ownerrez) (required)
-     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;) or the Booking.com hotel id. Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
+     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;), the Booking.com hotel id, or for &#x60;booking-extranet-login&#x60; and &#x60;vrbo-login&#x60; the platform&#39;s account id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/{provider}&#x60;). Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
      * @param  string|null $id PriceLabs only: the connection to revoke (&#x60;accounts[].id&#x60; on &#x60;GET /v1/connect/pricelabs&#x60;). Required when the workspace has more than one. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
@@ -1456,7 +1456,7 @@ class ConnectApi
      * Disconnect provider
      *
      * @param  string $provider PMS provider slug (e.g., hostaway, guesty, ownerrez) (required)
-     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;) or the Booking.com hotel id. Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
+     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;), the Booking.com hotel id, or for &#x60;booking-extranet-login&#x60; and &#x60;vrbo-login&#x60; the platform&#39;s account id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/{provider}&#x60;). Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
      * @param  string|null $id PriceLabs only: the connection to revoke (&#x60;accounts[].id&#x60; on &#x60;GET /v1/connect/pricelabs&#x60;). Required when the workspace has more than one. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
@@ -1601,7 +1601,7 @@ class ConnectApi
      * Disconnect provider
      *
      * @param  string $provider PMS provider slug (e.g., hostaway, guesty, ownerrez) (required)
-     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;) or the Booking.com hotel id. Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
+     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;), the Booking.com hotel id, or for &#x60;booking-extranet-login&#x60; and &#x60;vrbo-login&#x60; the platform&#39;s account id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/{provider}&#x60;). Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
      * @param  string|null $id PriceLabs only: the connection to revoke (&#x60;accounts[].id&#x60; on &#x60;GET /v1/connect/pricelabs&#x60;). Required when the workspace has more than one. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
@@ -1629,7 +1629,7 @@ class ConnectApi
      * Disconnect provider
      *
      * @param  string $provider PMS provider slug (e.g., hostaway, guesty, ownerrez) (required)
-     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;) or the Booking.com hotel id. Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
+     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;), the Booking.com hotel id, or for &#x60;booking-extranet-login&#x60; and &#x60;vrbo-login&#x60; the platform&#39;s account id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/{provider}&#x60;). Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
      * @param  string|null $id PriceLabs only: the connection to revoke (&#x60;accounts[].id&#x60; on &#x60;GET /v1/connect/pricelabs&#x60;). Required when the workspace has more than one. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
@@ -1686,7 +1686,7 @@ class ConnectApi
      * Create request for operation 'deleteConnection'
      *
      * @param  string $provider PMS provider slug (e.g., hostaway, guesty, ownerrez) (required)
-     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;) or the Booking.com hotel id. Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
+     * @param  string|null $account_id The account to disconnect: the Airbnb host id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/airbnb&#x60;), the Booking.com hotel id, or for &#x60;booking-extranet-login&#x60; and &#x60;vrbo-login&#x60; the platform&#39;s account id (&#x60;accounts[].externalAccountId&#x60; on &#x60;GET /v1/connect/{provider}&#x60;). Required when the workspace has more than one connected account for the provider. Not the same as the &#x60;X-Account-Id&#x60; header. (optional)
      * @param  string|null $id PriceLabs only: the connection to revoke (&#x60;accounts[].id&#x60; on &#x60;GET /v1/connect/pricelabs&#x60;). Required when the workspace has more than one. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
