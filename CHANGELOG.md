@@ -5,6 +5,14 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.74 — 2026-12-02
+
+- New: several units in one booking — `units` (`ReservationUnitLine[]`: `listingId`, optional `unitId`, `quantity`, per-line guests) and `groupHoldId` on `ReservationCreateRequest` (`POST /v1/reservations`); `ReservationCreateResponse::getReservations()` lists every reservation created.
+- New: unit blocks — `HotelsApi::listUnitBlocks()`, `createUnitBlock()`, `getUnitBlock()`, `deleteUnitBlock()` (`/v1/unit-blocks`, `/v1/unit-blocks/{id}`); models `UnitBlock`, `UnitBlockCreateRequest`.
+- New: group holds — `HotelsApi::listGroupHolds()`, `createGroupHold()`, `getGroupHold()`, `deleteGroupHold()` (`/v1/group-holds`, `/v1/group-holds/{id}`); models `GroupHold`, `GroupHoldCreateRequest`, `InventoryDeleted`.
+- New: `inventory` (`InventoryCapabilities`) on `ListingCapabilities`, `ReservationCapabilities` and `ConnectStatusCapabilities`.
+- Regenerated from the live spec.
+
 ## 0.2.73 — 2026-12-02
 
 - New: `pricingSource` (`website` | `listing`) on `Quote` from `QuotesApi::getQuote()` (`Quote::getPricingSource()`, constants `PRICING_SOURCE_WEBSITE` / `PRICING_SOURCE_LISTING`). A workspace with no booking website now gets a quote priced from the listing's own rates, fees and taxes (`pricingSource: listing`) instead of `422 quote_unavailable`. `websiteId` is now nullable (null for a listing-based quote).

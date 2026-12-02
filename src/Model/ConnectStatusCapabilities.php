@@ -60,6 +60,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPITypes = [
         'reservations' => '\Repull\Model\ReservationCapabilities',
+        'inventory' => '\Repull\Model\InventoryCapabilities',
         'pms' => '\Repull\Model\PmsCapabilities'
     ];
 
@@ -70,6 +71,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPIFormats = [
         'reservations' => null,
+        'inventory' => null,
         'pms' => null
     ];
 
@@ -80,6 +82,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPINullables = [
         'reservations' => false,
+        'inventory' => false,
         'pms' => false
     ];
 
@@ -160,6 +163,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $attributeMap = [
         'reservations' => 'reservations',
+        'inventory' => 'inventory',
         'pms' => 'pms'
     ];
 
@@ -170,6 +174,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $setters = [
         'reservations' => 'setReservations',
+        'inventory' => 'setInventory',
         'pms' => 'setPms'
     ];
 
@@ -180,6 +185,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $getters = [
         'reservations' => 'getReservations',
+        'inventory' => 'getInventory',
         'pms' => 'getPms'
     ];
 
@@ -231,6 +237,7 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
     public function __construct(?array $data = null)
     {
         $this->setIfExists('reservations', $data ?? [], null);
+        $this->setIfExists('inventory', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
     }
 
@@ -294,6 +301,33 @@ class ConnectStatusCapabilities implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable reservations cannot be null');
         }
         $this->container['reservations'] = $reservations;
+
+        return $this;
+    }
+
+    /**
+     * Gets inventory
+     *
+     * @return \Repull\Model\InventoryCapabilities|null
+     */
+    public function getInventory(): ?\Repull\Model\InventoryCapabilities
+    {
+        return $this->container['inventory'];
+    }
+
+    /**
+     * Sets inventory
+     *
+     * @param \Repull\Model\InventoryCapabilities|null $inventory inventory
+     *
+     * @return $this
+     */
+    public function setInventory(?\Repull\Model\InventoryCapabilities $inventory): static
+    {
+        if (is_null($inventory)) {
+            throw new InvalidArgumentException('non-nullable inventory cannot be null');
+        }
+        $this->container['inventory'] = $inventory;
 
         return $this;
     }
