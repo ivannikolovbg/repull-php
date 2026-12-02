@@ -59,7 +59,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'workspace_id' => 'string',
         'account_id' => 'string',
         'provider' => 'string',
         'access_type' => 'string',
@@ -72,7 +71,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'workspace_id' => 'uuid',
         'account_id' => null,
         'provider' => null,
         'access_type' => null,
@@ -85,7 +83,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'workspace_id' => false,
         'account_id' => false,
         'provider' => false,
         'access_type' => false,
@@ -168,7 +165,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'workspace_id' => 'workspaceId',
         'account_id' => 'accountId',
         'provider' => 'provider',
         'access_type' => 'accessType',
@@ -181,7 +177,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $setters = [
-        'workspace_id' => 'setWorkspaceId',
         'account_id' => 'setAccountId',
         'provider' => 'setProvider',
         'access_type' => 'setAccessType',
@@ -194,7 +189,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $getters = [
-        'workspace_id' => 'getWorkspaceId',
         'account_id' => 'getAccountId',
         'provider' => 'getProvider',
         'access_type' => 'getAccessType',
@@ -248,7 +242,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('workspace_id', $data ?? [], null);
         $this->setIfExists('account_id', $data ?? [], null);
         $this->setIfExists('provider', $data ?? [], null);
         $this->setIfExists('access_type', $data ?? [], null);
@@ -291,33 +284,6 @@ class AccountCreatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets workspace_id
-     *
-     * @return string|null
-     */
-    public function getWorkspaceId(): ?string
-    {
-        return $this->container['workspace_id'];
-    }
-
-    /**
-     * Sets workspace_id
-     *
-     * @param string|null $workspace_id workspace_id
-     *
-     * @return $this
-     */
-    public function setWorkspaceId(?string $workspace_id): static
-    {
-        if (is_null($workspace_id)) {
-            throw new InvalidArgumentException('non-nullable workspace_id cannot be null');
-        }
-        $this->container['workspace_id'] = $workspace_id;
-
-        return $this;
-    }
 
     /**
      * Gets account_id

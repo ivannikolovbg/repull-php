@@ -59,7 +59,7 @@ class AccountDisconnectedPayload implements ModelInterface, ArrayAccess, JsonSer
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'workspace_id' => 'string',
+        'workspace_id' => 'int',
         'account_id' => 'string',
         'connection_id' => 'string',
         'provider' => 'string',
@@ -74,7 +74,7 @@ class AccountDisconnectedPayload implements ModelInterface, ArrayAccess, JsonSer
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'workspace_id' => 'uuid',
+        'workspace_id' => null,
         'account_id' => null,
         'connection_id' => null,
         'provider' => null,
@@ -337,9 +337,9 @@ class AccountDisconnectedPayload implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets workspace_id
      *
-     * @return string|null
+     * @return int|null
      */
-    public function getWorkspaceId(): ?string
+    public function getWorkspaceId(): ?int
     {
         return $this->container['workspace_id'];
     }
@@ -347,11 +347,11 @@ class AccountDisconnectedPayload implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets workspace_id
      *
-     * @param string|null $workspace_id workspace_id
+     * @param int|null $workspace_id PriceLabs only: the workspace the revoked key belonged to, as a JSON number. Other providers do not send it — read the sub-workspace from the event's top-level `workspaceId`.
      *
      * @return $this
      */
-    public function setWorkspaceId(?string $workspace_id): static
+    public function setWorkspaceId(?int $workspace_id): static
     {
         if (is_null($workspace_id)) {
             throw new InvalidArgumentException('non-nullable workspace_id cannot be null');
