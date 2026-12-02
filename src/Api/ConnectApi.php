@@ -101,6 +101,9 @@ class ConnectApi
         'getConnectWritePolicy' => [
             'application/json',
         ],
+        'getExpediaLoginStatus' => [
+            'application/json',
+        ],
         'getPriceLabsSessionStatus' => [
             'application/json',
         ],
@@ -146,6 +149,9 @@ class ConnectApi
         'startBookingExtranetLogin' => [
             'application/json',
         ],
+        'startExpediaLogin' => [
+            'application/json',
+        ],
         'submitBeds24Credentials' => [
             'application/json',
         ],
@@ -156,6 +162,9 @@ class ConnectApi
             'application/json',
         ],
         'submitCloudbedsCredentials' => [
+            'application/json',
+        ],
+        'submitExpediaLoginCode' => [
             'application/json',
         ],
         'submitGuestyCredentials' => [
@@ -2969,6 +2978,314 @@ class ConnectApi
         // this endpoint requires Bearer (API Key) authentication (access token)
         if (!empty($this->config->getAccessToken())) {
             $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getExpediaLoginStatus
+     *
+     * Expedia sign-in status
+     *
+     * @param  string $session_id The Connect session ID (capability token). (required)
+     * @param  int $account_id account_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExpediaLoginStatus'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\GetExpediaLoginStatus200Response
+     */
+    public function getExpediaLoginStatus(
+        string $session_id,
+        int $account_id,
+        string $contentType = self::contentTypes['getExpediaLoginStatus'][0]
+    ): \Repull\Model\GetExpediaLoginStatus200Response
+    {
+        list($response) = $this->getExpediaLoginStatusWithHttpInfo($session_id, $account_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getExpediaLoginStatusWithHttpInfo
+     *
+     * Expedia sign-in status
+     *
+     * @param  string $session_id The Connect session ID (capability token). (required)
+     * @param  int $account_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExpediaLoginStatus'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\GetExpediaLoginStatus200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getExpediaLoginStatusWithHttpInfo(
+        string $session_id,
+        int $account_id,
+        string $contentType = self::contentTypes['getExpediaLoginStatus'][0]
+    ): array
+    {
+        $request = $this->getExpediaLoginStatusRequest($session_id, $account_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\GetExpediaLoginStatus200Response',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\GetExpediaLoginStatus200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\GetExpediaLoginStatus200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getExpediaLoginStatusAsync
+     *
+     * Expedia sign-in status
+     *
+     * @param  string $session_id The Connect session ID (capability token). (required)
+     * @param  int $account_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExpediaLoginStatus'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getExpediaLoginStatusAsync(
+        string $session_id,
+        int $account_id,
+        string $contentType = self::contentTypes['getExpediaLoginStatus'][0]
+    ): PromiseInterface
+    {
+        return $this->getExpediaLoginStatusAsyncWithHttpInfo($session_id, $account_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getExpediaLoginStatusAsyncWithHttpInfo
+     *
+     * Expedia sign-in status
+     *
+     * @param  string $session_id The Connect session ID (capability token). (required)
+     * @param  int $account_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExpediaLoginStatus'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getExpediaLoginStatusAsyncWithHttpInfo(
+        string $session_id,
+        int $account_id,
+        string $contentType = self::contentTypes['getExpediaLoginStatus'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\GetExpediaLoginStatus200Response';
+        $request = $this->getExpediaLoginStatusRequest($session_id, $account_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getExpediaLoginStatus'
+     *
+     * @param  string $session_id The Connect session ID (capability token). (required)
+     * @param  int $account_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getExpediaLoginStatus'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getExpediaLoginStatusRequest(
+        string $session_id,
+        int $account_id,
+        string $contentType = self::contentTypes['getExpediaLoginStatus'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'session_id' is set
+        if ($session_id === null || (is_array($session_id) && count($session_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $session_id when calling getExpediaLoginStatus'
+            );
+        }
+
+        // verify the required parameter 'account_id' is set
+        if ($account_id === null || (is_array($account_id) && count($account_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $account_id when calling getExpediaLoginStatus'
+            );
+        }
+
+
+        $resourcePath = '/v1/connect/expedia-login/status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $session_id,
+            'sessionId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account_id,
+            'accountId', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
         }
 
         $defaultHeaders = [];
@@ -7630,6 +7947,284 @@ class ConnectApi
     }
 
     /**
+     * Operation startExpediaLogin
+     *
+     * Sign in with an Expedia Partner Central login
+     *
+     * @param  \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request start_expedia_login_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExpediaLogin'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\StartExpediaLogin201Response
+     */
+    public function startExpediaLogin(
+        \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request,
+        string $contentType = self::contentTypes['startExpediaLogin'][0]
+    ): \Repull\Model\StartExpediaLogin201Response
+    {
+        list($response) = $this->startExpediaLoginWithHttpInfo($start_expedia_login_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation startExpediaLoginWithHttpInfo
+     *
+     * Sign in with an Expedia Partner Central login
+     *
+     * @param  \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExpediaLogin'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\StartExpediaLogin201Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function startExpediaLoginWithHttpInfo(
+        \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request,
+        string $contentType = self::contentTypes['startExpediaLogin'][0]
+    ): array
+    {
+        $request = $this->startExpediaLoginRequest($start_expedia_login_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\StartExpediaLogin201Response',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\StartExpediaLogin201Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\StartExpediaLogin201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation startExpediaLoginAsync
+     *
+     * Sign in with an Expedia Partner Central login
+     *
+     * @param  \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExpediaLogin'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function startExpediaLoginAsync(
+        \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request,
+        string $contentType = self::contentTypes['startExpediaLogin'][0]
+    ): PromiseInterface
+    {
+        return $this->startExpediaLoginAsyncWithHttpInfo($start_expedia_login_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation startExpediaLoginAsyncWithHttpInfo
+     *
+     * Sign in with an Expedia Partner Central login
+     *
+     * @param  \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExpediaLogin'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function startExpediaLoginAsyncWithHttpInfo(
+        \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request,
+        string $contentType = self::contentTypes['startExpediaLogin'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\StartExpediaLogin201Response';
+        $request = $this->startExpediaLoginRequest($start_expedia_login_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'startExpediaLogin'
+     *
+     * @param  \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startExpediaLogin'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function startExpediaLoginRequest(
+        \Repull\Model\StartExpediaLoginRequest $start_expedia_login_request,
+        string $contentType = self::contentTypes['startExpediaLogin'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'start_expedia_login_request' is set
+        if ($start_expedia_login_request === null || (is_array($start_expedia_login_request) && count($start_expedia_login_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $start_expedia_login_request when calling startExpediaLogin'
+            );
+        }
+
+
+        $resourcePath = '/v1/connect/expedia-login/session';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($start_expedia_login_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($start_expedia_login_request));
+            } else {
+                $httpBody = $start_expedia_login_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation submitBeds24Credentials
      *
      * Submit Beds24 credentials for a Connect session
@@ -8976,6 +9571,284 @@ class ConnectApi
         // this endpoint requires Bearer (API Key) authentication (access token)
         if (!empty($this->config->getAccessToken())) {
             $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation submitExpediaLoginCode
+     *
+     * Submit the code Expedia sent
+     *
+     * @param  \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request submit_expedia_login_code_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitExpediaLoginCode'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\UpdateListingPricingStrategy200Response
+     */
+    public function submitExpediaLoginCode(
+        \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request,
+        string $contentType = self::contentTypes['submitExpediaLoginCode'][0]
+    ): \Repull\Model\UpdateListingPricingStrategy200Response
+    {
+        list($response) = $this->submitExpediaLoginCodeWithHttpInfo($submit_expedia_login_code_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation submitExpediaLoginCodeWithHttpInfo
+     *
+     * Submit the code Expedia sent
+     *
+     * @param  \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitExpediaLoginCode'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\UpdateListingPricingStrategy200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function submitExpediaLoginCodeWithHttpInfo(
+        \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request,
+        string $contentType = self::contentTypes['submitExpediaLoginCode'][0]
+    ): array
+    {
+        $request = $this->submitExpediaLoginCodeRequest($submit_expedia_login_code_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\UpdateListingPricingStrategy200Response',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\UpdateListingPricingStrategy200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\UpdateListingPricingStrategy200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation submitExpediaLoginCodeAsync
+     *
+     * Submit the code Expedia sent
+     *
+     * @param  \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitExpediaLoginCode'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function submitExpediaLoginCodeAsync(
+        \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request,
+        string $contentType = self::contentTypes['submitExpediaLoginCode'][0]
+    ): PromiseInterface
+    {
+        return $this->submitExpediaLoginCodeAsyncWithHttpInfo($submit_expedia_login_code_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation submitExpediaLoginCodeAsyncWithHttpInfo
+     *
+     * Submit the code Expedia sent
+     *
+     * @param  \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitExpediaLoginCode'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function submitExpediaLoginCodeAsyncWithHttpInfo(
+        \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request,
+        string $contentType = self::contentTypes['submitExpediaLoginCode'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\UpdateListingPricingStrategy200Response';
+        $request = $this->submitExpediaLoginCodeRequest($submit_expedia_login_code_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'submitExpediaLoginCode'
+     *
+     * @param  \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitExpediaLoginCode'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function submitExpediaLoginCodeRequest(
+        \Repull\Model\SubmitExpediaLoginCodeRequest $submit_expedia_login_code_request,
+        string $contentType = self::contentTypes['submitExpediaLoginCode'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'submit_expedia_login_code_request' is set
+        if ($submit_expedia_login_code_request === null || (is_array($submit_expedia_login_code_request) && count($submit_expedia_login_code_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $submit_expedia_login_code_request when calling submitExpediaLoginCode'
+            );
+        }
+
+
+        $resourcePath = '/v1/connect/expedia-login/code';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($submit_expedia_login_code_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($submit_expedia_login_code_request));
+            } else {
+                $httpBody = $submit_expedia_login_code_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
         }
 
         $defaultHeaders = [];

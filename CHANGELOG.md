@@ -5,6 +5,12 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.75 — 2026-12-02
+
+- New: **Expedia (beta)** — `ExpediaApi`: the Partner Central connection and Connect sign-in, properties and room types, listing sections (photos, amenities, policies, fees, rate plans), rates and availability, reservations, guest messages, reviews and payments, and publishing a listing to Expedia.
+- New: listing markups take `expedia` (with `propertyId`).
+- Regenerated from the live spec.
+
 ## 0.2.74 — 2026-12-02
 
 - New: several units in one booking — `units` (`ReservationUnitLine[]`: `listingId`, optional `unitId`, `quantity`, per-line guests) and `groupHoldId` on `ReservationCreateRequest` (`POST /v1/reservations`); `ReservationCreateResponse::getReservations()` lists every reservation created.
