@@ -61,7 +61,8 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         'channel' => 'string',
         'markup_percent' => 'float',
         'hotel_id' => 'string',
-        'account_id' => 'string'
+        'account_id' => 'string',
+        'property_id' => 'string'
     ];
 
     /**
@@ -73,7 +74,8 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         'channel' => null,
         'markup_percent' => null,
         'hotel_id' => null,
-        'account_id' => null
+        'account_id' => null,
+        'property_id' => null
     ];
 
     /**
@@ -85,7 +87,8 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         'channel' => false,
         'markup_percent' => true,
         'hotel_id' => false,
-        'account_id' => false
+        'account_id' => false,
+        'property_id' => false
     ];
 
     /**
@@ -167,7 +170,8 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         'channel' => 'channel',
         'markup_percent' => 'markupPercent',
         'hotel_id' => 'hotelId',
-        'account_id' => 'accountId'
+        'account_id' => 'accountId',
+        'property_id' => 'propertyId'
     ];
 
     /**
@@ -179,7 +183,8 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         'channel' => 'setChannel',
         'markup_percent' => 'setMarkupPercent',
         'hotel_id' => 'setHotelId',
-        'account_id' => 'setAccountId'
+        'account_id' => 'setAccountId',
+        'property_id' => 'setPropertyId'
     ];
 
     /**
@@ -191,7 +196,8 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         'channel' => 'getChannel',
         'markup_percent' => 'getMarkupPercent',
         'hotel_id' => 'getHotelId',
-        'account_id' => 'getAccountId'
+        'account_id' => 'getAccountId',
+        'property_id' => 'getPropertyId'
     ];
 
     /**
@@ -229,6 +235,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     public const CHANNEL_AIRBNB = 'airbnb';
     public const CHANNEL_BOOKING = 'booking';
     public const CHANNEL_VRBO = 'vrbo';
+    public const CHANNEL_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -241,6 +248,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
             self::CHANNEL_AIRBNB,
             self::CHANNEL_BOOKING,
             self::CHANNEL_VRBO,
+            self::CHANNEL_EXPEDIA,
         ];
     }
 
@@ -262,6 +270,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('markup_percent', $data ?? [], null);
         $this->setIfExists('hotel_id', $data ?? [], null);
         $this->setIfExists('account_id', $data ?? [], null);
+        $this->setIfExists('property_id', $data ?? [], null);
     }
 
     /**
@@ -446,6 +455,33 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable account_id cannot be null');
         }
         $this->container['account_id'] = $account_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets property_id
+     *
+     * @return string|null
+     */
+    public function getPropertyId(): ?string
+    {
+        return $this->container['property_id'];
+    }
+
+    /**
+     * Sets property_id
+     *
+     * @param string|null $property_id The Expedia property whose markup to set (or the property on another channel whose markup belongs to a property, other than Booking.com) — required when the listing is on more than one (refused otherwise with `409` listing the candidates).
+     *
+     * @return $this
+     */
+    public function setPropertyId(?string $property_id): static
+    {
+        if (is_null($property_id)) {
+            throw new InvalidArgumentException('non-nullable property_id cannot be null');
+        }
+        $this->container['property_id'] = $property_id;
 
         return $this;
     }

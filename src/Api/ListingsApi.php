@@ -101,6 +101,9 @@ class ListingsApi
         'getListingMarkups' => [
             'application/json',
         ],
+        'getListingPublishExpedia' => [
+            'application/json',
+        ],
         'getListingPublishStatus' => [
             'application/json',
         ],
@@ -114,6 +117,9 @@ class ListingsApi
             'application/json',
         ],
         'listListings' => [
+            'application/json',
+        ],
+        'publishListingExpedia' => [
             'application/json',
         ],
         'publishListingTiket' => [
@@ -3278,6 +3284,380 @@ class ListingsApi
     }
 
     /**
+     * Operation getListingPublishExpedia
+     *
+     * Follow an Expedia publish
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  string $publish_id &#x60;result.publishId&#x60; from the POST. (required)
+     * @param  string|null $refresh_job_id A finished property refresh job, for the read-back. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPublishExpedia'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array<string,mixed>|\Repull\Model\Error
+     */
+    public function getListingPublishExpedia(
+        int $id,
+        string $publish_id,
+        ?string $refresh_job_id = null,
+        string $contentType = self::contentTypes['getListingPublishExpedia'][0]
+    ): array|\Repull\Model\Error
+    {
+        list($response) = $this->getListingPublishExpediaWithHttpInfo($id, $publish_id, $refresh_job_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getListingPublishExpediaWithHttpInfo
+     *
+     * Follow an Expedia publish
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  string $publish_id &#x60;result.publishId&#x60; from the POST. (required)
+     * @param  string|null $refresh_job_id A finished property refresh job, for the read-back. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPublishExpedia'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of array<string,mixed>|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getListingPublishExpediaWithHttpInfo(
+        int $id,
+        string $publish_id,
+        ?string $refresh_job_id = null,
+        string $contentType = self::contentTypes['getListingPublishExpedia'][0]
+    ): array
+    {
+        $request = $this->getListingPublishExpediaRequest($id, $publish_id, $refresh_job_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'array<string,mixed>',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'array<string,mixed>',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getListingPublishExpediaAsync
+     *
+     * Follow an Expedia publish
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  string $publish_id &#x60;result.publishId&#x60; from the POST. (required)
+     * @param  string|null $refresh_job_id A finished property refresh job, for the read-back. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPublishExpedia'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getListingPublishExpediaAsync(
+        int $id,
+        string $publish_id,
+        ?string $refresh_job_id = null,
+        string $contentType = self::contentTypes['getListingPublishExpedia'][0]
+    ): PromiseInterface
+    {
+        return $this->getListingPublishExpediaAsyncWithHttpInfo($id, $publish_id, $refresh_job_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getListingPublishExpediaAsyncWithHttpInfo
+     *
+     * Follow an Expedia publish
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  string $publish_id &#x60;result.publishId&#x60; from the POST. (required)
+     * @param  string|null $refresh_job_id A finished property refresh job, for the read-back. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPublishExpedia'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getListingPublishExpediaAsyncWithHttpInfo(
+        int $id,
+        string $publish_id,
+        ?string $refresh_job_id = null,
+        string $contentType = self::contentTypes['getListingPublishExpedia'][0]
+    ): PromiseInterface
+    {
+        $returnType = 'array<string,mixed>';
+        $request = $this->getListingPublishExpediaRequest($id, $publish_id, $refresh_job_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getListingPublishExpedia'
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  string $publish_id &#x60;result.publishId&#x60; from the POST. (required)
+     * @param  string|null $refresh_job_id A finished property refresh job, for the read-back. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPublishExpedia'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getListingPublishExpediaRequest(
+        int $id,
+        string $publish_id,
+        ?string $refresh_job_id = null,
+        string $contentType = self::contentTypes['getListingPublishExpedia'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getListingPublishExpedia'
+            );
+        }
+
+        // verify the required parameter 'publish_id' is set
+        if ($publish_id === null || (is_array($publish_id) && count($publish_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $publish_id when calling getListingPublishExpedia'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/listings/{id}/publish/expedia';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $publish_id,
+            'publishId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $refresh_job_id,
+            'refreshJobId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getListingPublishStatus
      *
      * Per-channel publish status
@@ -5063,6 +5443,406 @@ class ListingsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation publishListingExpedia
+     *
+     * Publish a listing&#39;s content to Expedia
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  \Repull\Model\PublishListingExpediaRequest|null $publish_listing_expedia_request publish_listing_expedia_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingExpedia'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array<string,mixed>|\Repull\Model\Error
+     */
+    public function publishListingExpedia(
+        int $id,
+        ?\Repull\Model\PublishListingExpediaRequest $publish_listing_expedia_request = null,
+        string $contentType = self::contentTypes['publishListingExpedia'][0]
+    ): array|\Repull\Model\Error
+    {
+        list($response) = $this->publishListingExpediaWithHttpInfo($id, $publish_listing_expedia_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation publishListingExpediaWithHttpInfo
+     *
+     * Publish a listing&#39;s content to Expedia
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  \Repull\Model\PublishListingExpediaRequest|null $publish_listing_expedia_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingExpedia'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of array<string,mixed>|array<string,mixed>|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function publishListingExpediaWithHttpInfo(
+        int $id,
+        ?\Repull\Model\PublishListingExpediaRequest $publish_listing_expedia_request = null,
+        string $contentType = self::contentTypes['publishListingExpedia'][0]
+    ): array
+    {
+        $request = $this->publishListingExpediaRequest($id, $publish_listing_expedia_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'array<string,mixed>',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        'array<string,mixed>',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'array<string,mixed>',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation publishListingExpediaAsync
+     *
+     * Publish a listing&#39;s content to Expedia
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  \Repull\Model\PublishListingExpediaRequest|null $publish_listing_expedia_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingExpedia'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function publishListingExpediaAsync(
+        int $id,
+        ?\Repull\Model\PublishListingExpediaRequest $publish_listing_expedia_request = null,
+        string $contentType = self::contentTypes['publishListingExpedia'][0]
+    ): PromiseInterface
+    {
+        return $this->publishListingExpediaAsyncWithHttpInfo($id, $publish_listing_expedia_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation publishListingExpediaAsyncWithHttpInfo
+     *
+     * Publish a listing&#39;s content to Expedia
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  \Repull\Model\PublishListingExpediaRequest|null $publish_listing_expedia_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingExpedia'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function publishListingExpediaAsyncWithHttpInfo(
+        int $id,
+        ?\Repull\Model\PublishListingExpediaRequest $publish_listing_expedia_request = null,
+        string $contentType = self::contentTypes['publishListingExpedia'][0]
+    ): PromiseInterface
+    {
+        $returnType = 'array<string,mixed>';
+        $request = $this->publishListingExpediaRequest($id, $publish_listing_expedia_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'publishListingExpedia'
+     *
+     * @param  int $id Repull listing id. (required)
+     * @param  \Repull\Model\PublishListingExpediaRequest|null $publish_listing_expedia_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingExpedia'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function publishListingExpediaRequest(
+        int $id,
+        ?\Repull\Model\PublishListingExpediaRequest $publish_listing_expedia_request = null,
+        string $contentType = self::contentTypes['publishListingExpedia'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling publishListingExpedia'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/listings/{id}/publish/expedia';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($publish_listing_expedia_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($publish_listing_expedia_request));
+            } else {
+                $httpBody = $publish_listing_expedia_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

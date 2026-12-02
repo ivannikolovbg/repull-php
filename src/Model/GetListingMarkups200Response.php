@@ -61,7 +61,8 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         'id' => 'string',
         'airbnb' => '\Repull\Model\GetListingMarkups200ResponseAirbnbInner[]',
         'booking' => '\Repull\Model\GetListingMarkups200ResponseBookingInner[]',
-        'vrbo' => '\Repull\Model\GetListingMarkups200ResponseVrboInner[]'
+        'vrbo' => '\Repull\Model\GetListingMarkups200ResponseVrboInner[]',
+        'expedia' => '\Repull\Model\GetListingMarkups200ResponseExpediaInner[]'
     ];
 
     /**
@@ -73,7 +74,8 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         'id' => null,
         'airbnb' => null,
         'booking' => null,
-        'vrbo' => null
+        'vrbo' => null,
+        'expedia' => null
     ];
 
     /**
@@ -85,7 +87,8 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         'id' => false,
         'airbnb' => false,
         'booking' => false,
-        'vrbo' => false
+        'vrbo' => false,
+        'expedia' => false
     ];
 
     /**
@@ -167,7 +170,8 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         'id' => 'id',
         'airbnb' => 'airbnb',
         'booking' => 'booking',
-        'vrbo' => 'vrbo'
+        'vrbo' => 'vrbo',
+        'expedia' => 'expedia'
     ];
 
     /**
@@ -179,7 +183,8 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         'id' => 'setId',
         'airbnb' => 'setAirbnb',
         'booking' => 'setBooking',
-        'vrbo' => 'setVrbo'
+        'vrbo' => 'setVrbo',
+        'expedia' => 'setExpedia'
     ];
 
     /**
@@ -191,7 +196,8 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         'id' => 'getId',
         'airbnb' => 'getAirbnb',
         'booking' => 'getBooking',
-        'vrbo' => 'getVrbo'
+        'vrbo' => 'getVrbo',
+        'expedia' => 'getExpedia'
     ];
 
     /**
@@ -245,6 +251,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('airbnb', $data ?? [], null);
         $this->setIfExists('booking', $data ?? [], null);
         $this->setIfExists('vrbo', $data ?? [], null);
+        $this->setIfExists('expedia', $data ?? [], null);
     }
 
     /**
@@ -388,6 +395,33 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable vrbo cannot be null');
         }
         $this->container['vrbo'] = $vrbo;
+
+        return $this;
+    }
+
+    /**
+     * Gets expedia
+     *
+     * @return \Repull\Model\GetListingMarkups200ResponseExpediaInner[]|null
+     */
+    public function getExpedia(): ?array
+    {
+        return $this->container['expedia'];
+    }
+
+    /**
+     * Sets expedia
+     *
+     * @param \Repull\Model\GetListingMarkups200ResponseExpediaInner[]|null $expedia Expedia markups (Beta) — one per Expedia property, shared by every listing priced through it (like Booking.com).
+     *
+     * @return $this
+     */
+    public function setExpedia(?array $expedia): static
+    {
+        if (is_null($expedia)) {
+            throw new InvalidArgumentException('non-nullable expedia cannot be null');
+        }
+        $this->container['expedia'] = $expedia;
 
         return $this;
     }

@@ -239,6 +239,7 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
     }
 
     public const PROVIDER_VRBO = 'vrbo';
+    public const PROVIDER_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -249,6 +250,7 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
     {
         return [
             self::PROVIDER_VRBO,
+            self::PROVIDER_EXPEDIA,
         ];
     }
 
