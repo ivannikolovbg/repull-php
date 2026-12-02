@@ -69,6 +69,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'total_price' => 'float',
         'currency' => 'string',
         'unit' => '\Repull\Model\ReservationCreateResponseUnit',
+        'reservations' => '\Repull\Model\ReservationCreateResponseReservationsInner[]',
         'pms' => '\Repull\Model\ReservationPmsOutcome'
     ];
 
@@ -89,6 +90,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'total_price' => null,
         'currency' => null,
         'unit' => null,
+        'reservations' => null,
         'pms' => null
     ];
 
@@ -109,6 +111,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'total_price' => true,
         'currency' => true,
         'unit' => true,
+        'reservations' => false,
         'pms' => false
     ];
 
@@ -199,6 +202,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'total_price' => 'totalPrice',
         'currency' => 'currency',
         'unit' => 'unit',
+        'reservations' => 'reservations',
         'pms' => 'pms'
     ];
 
@@ -219,6 +223,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'total_price' => 'setTotalPrice',
         'currency' => 'setCurrency',
         'unit' => 'setUnit',
+        'reservations' => 'setReservations',
         'pms' => 'setPms'
     ];
 
@@ -239,6 +244,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'total_price' => 'getTotalPrice',
         'currency' => 'getCurrency',
         'unit' => 'getUnit',
+        'reservations' => 'getReservations',
         'pms' => 'getPms'
     ];
 
@@ -300,6 +306,7 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('total_price', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('unit', $data ?? [], null);
+        $this->setIfExists('reservations', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
     }
 
@@ -661,6 +668,33 @@ class ReservationCreateResponse implements ModelInterface, ArrayAccess, JsonSeri
             }
         }
         $this->container['unit'] = $unit;
+
+        return $this;
+    }
+
+    /**
+     * Gets reservations
+     *
+     * @return \Repull\Model\ReservationCreateResponseReservationsInner[]|null
+     */
+    public function getReservations(): ?array
+    {
+        return $this->container['reservations'];
+    }
+
+    /**
+     * Sets reservations
+     *
+     * @param \Repull\Model\ReservationCreateResponseReservationsInner[]|null $reservations Multi-unit bookings (`units`): every unit of the booking, each its own reservation — the first is the one described above. `pms.reservationId` is the one booking in the PMS.
+     *
+     * @return $this
+     */
+    public function setReservations(?array $reservations): static
+    {
+        if (is_null($reservations)) {
+            throw new InvalidArgumentException('non-nullable reservations cannot be null');
+        }
+        $this->container['reservations'] = $reservations;
 
         return $this;
     }

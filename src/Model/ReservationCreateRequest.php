@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ReservationCreateRequest Class Doc Comment
  *
- * @description Which fields a listing takes depends on whether it is managed in a PMS — see the operation description and &#x60;GET /v1/listings/{id}&#x60; → &#x60;capabilities.reservations&#x60;. A field the listing cannot take is refused by name (&#x60;422 unsupported_field&#x60;), never dropped.
+ * @description Which fields a listing takes depends on whether it is managed in a PMS — see the operation description and &#x60;GET /v1/listings/{id}&#x60; → &#x60;capabilities.reservations&#x60;. A field the listing cannot take is refused by name (&#x60;422 unsupported_field&#x60;), never dropped. Send &#x60;listingId&#x60; for one unit, or &#x60;units&#x60; for several units in one booking.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $openAPITypes = [
         'listing_id' => 'int',
+        'units' => '\Repull\Model\ReservationUnitLine[]',
+        'group_hold_id' => 'string',
         'check_in' => '\DateTime',
         'check_out' => '\DateTime',
         'guest' => '\Repull\Model\ReservationGuestInput',
@@ -85,6 +87,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $openAPIFormats = [
         'listing_id' => null,
+        'units' => null,
+        'group_hold_id' => null,
         'check_in' => 'date',
         'check_out' => 'date',
         'guest' => null,
@@ -110,6 +114,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $openAPINullables = [
         'listing_id' => false,
+        'units' => false,
+        'group_hold_id' => false,
         'check_in' => false,
         'check_out' => false,
         'guest' => false,
@@ -205,6 +211,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
+        'units' => 'units',
+        'group_hold_id' => 'groupHoldId',
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
         'guest' => 'guest',
@@ -230,6 +238,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $setters = [
         'listing_id' => 'setListingId',
+        'units' => 'setUnits',
+        'group_hold_id' => 'setGroupHoldId',
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
         'guest' => 'setGuest',
@@ -255,6 +265,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $getters = [
         'listing_id' => 'getListingId',
+        'units' => 'getUnits',
+        'group_hold_id' => 'getGroupHoldId',
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
         'guest' => 'getGuest',
@@ -353,6 +365,8 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('listing_id', $data ?? [], null);
+        $this->setIfExists('units', $data ?? [], null);
+        $this->setIfExists('group_hold_id', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
         $this->setIfExists('guest', $data ?? [], null);
@@ -396,9 +410,14 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
-        if ($this->container['listing_id'] === null) {
-            $invalidProperties[] = "'listing_id' can't be null";
+        if (!is_null($this->container['units']) && (count($this->container['units']) > 50)) {
+            $invalidProperties[] = "invalid value for 'units', number of items must be less than or equal to 50.";
         }
+
+        if (!is_null($this->container['units']) && (count($this->container['units']) < 1)) {
+            $invalidProperties[] = "invalid value for 'units', number of items must be greater than or equal to 1.";
+        }
+
         if ($this->container['check_in'] === null) {
             $invalidProperties[] = "'check_in' can't be null";
         }
@@ -477,9 +496,9 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets listing_id
      *
-     * @return int
+     * @return int|null
      */
-    public function getListingId(): int
+    public function getListingId(): ?int
     {
         return $this->container['listing_id'];
     }
@@ -487,16 +506,77 @@ class ReservationCreateRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets listing_id
      *
-     * @param int $listing_id Internal Repull property id — see `GET /v1/properties`.
+     * @param int|null $listing_id Internal Repull property id — see `GET /v1/properties`. Required unless `units` is sent (then optional, and one of its lines).
      *
      * @return $this
      */
-    public function setListingId(int $listing_id): static
+    public function setListingId(?int $listing_id): static
     {
         if (is_null($listing_id)) {
             throw new InvalidArgumentException('non-nullable listing_id cannot be null');
         }
         $this->container['listing_id'] = $listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets units
+     *
+     * @return \Repull\Model\ReservationUnitLine[]|null
+     */
+    public function getUnits(): ?array
+    {
+        return $this->container['units'];
+    }
+
+    /**
+     * Sets units
+     *
+     * @param \Repull\Model\ReservationUnitLine[]|null $units Several units (rooms) in ONE booking, all in one property — where `capabilities.reservations.multiUnit` is true. Each line is a listing (room type), how many units of it, and the guests in EACH of those units; a line with `unitId` books that one unit. Every unit becomes its own reservation (`reservations` in the response). Changing or cancelling one unit of such a booking is done in the PMS (`409 pms_group_booking`).
+     *
+     * @return $this
+     */
+    public function setUnits(?array $units): static
+    {
+        if (is_null($units)) {
+            throw new InvalidArgumentException('non-nullable units cannot be null');
+        }
+
+        if ((count($units) > 50)) {
+            throw new InvalidArgumentException('invalid value for $units when calling ReservationCreateRequest., number of items must be less than or equal to 50.');
+        }
+        if ((count($units) < 1)) {
+            throw new InvalidArgumentException('invalid length for $units when calling ReservationCreateRequest., number of items must be greater than or equal to 1.');
+        }
+        $this->container['units'] = $units;
+
+        return $this;
+    }
+
+    /**
+     * Gets group_hold_id
+     *
+     * @return string|null
+     */
+    public function getGroupHoldId(): ?string
+    {
+        return $this->container['group_hold_id'];
+    }
+
+    /**
+     * Sets group_hold_id
+     *
+     * @param string|null $group_hold_id Book against a group hold (`GET /v1/group-holds` → `id`), where `capabilities.reservations.groupHoldBooking` is true.
+     *
+     * @return $this
+     */
+    public function setGroupHoldId(?string $group_hold_id): static
+    {
+        if (is_null($group_hold_id)) {
+            throw new InvalidArgumentException('non-nullable group_hold_id cannot be null');
+        }
+        $this->container['group_hold_id'] = $group_hold_id;
 
         return $this;
     }

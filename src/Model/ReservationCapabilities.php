@@ -66,6 +66,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         'cancel' => 'bool',
         'quote' => 'bool',
         'custom_price' => 'bool',
+        'multi_unit' => 'bool',
+        'group_hold_booking' => 'bool',
         'notes' => 'string',
         'verified_against' => 'string'
     ];
@@ -83,6 +85,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         'cancel' => null,
         'quote' => null,
         'custom_price' => null,
+        'multi_unit' => null,
+        'group_hold_booking' => null,
         'notes' => null,
         'verified_against' => null
     ];
@@ -100,6 +104,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         'cancel' => false,
         'quote' => false,
         'custom_price' => false,
+        'multi_unit' => false,
+        'group_hold_booking' => false,
         'notes' => false,
         'verified_against' => true
     ];
@@ -187,6 +193,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         'cancel' => 'cancel',
         'quote' => 'quote',
         'custom_price' => 'customPrice',
+        'multi_unit' => 'multiUnit',
+        'group_hold_booking' => 'groupHoldBooking',
         'notes' => 'notes',
         'verified_against' => 'verifiedAgainst'
     ];
@@ -204,6 +212,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         'cancel' => 'setCancel',
         'quote' => 'setQuote',
         'custom_price' => 'setCustomPrice',
+        'multi_unit' => 'setMultiUnit',
+        'group_hold_booking' => 'setGroupHoldBooking',
         'notes' => 'setNotes',
         'verified_against' => 'setVerifiedAgainst'
     ];
@@ -221,6 +231,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         'cancel' => 'getCancel',
         'quote' => 'getQuote',
         'custom_price' => 'getCustomPrice',
+        'multi_unit' => 'getMultiUnit',
+        'group_hold_booking' => 'getGroupHoldBooking',
         'notes' => 'getNotes',
         'verified_against' => 'getVerifiedAgainst'
     ];
@@ -309,6 +321,8 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('cancel', $data ?? [], null);
         $this->setIfExists('quote', $data ?? [], null);
         $this->setIfExists('custom_price', $data ?? [], null);
+        $this->setIfExists('multi_unit', $data ?? [], null);
+        $this->setIfExists('group_hold_booking', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('verified_against', $data ?? [], null);
     }
@@ -561,6 +575,60 @@ class ReservationCapabilities implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable custom_price cannot be null');
         }
         $this->container['custom_price'] = $custom_price;
+
+        return $this;
+    }
+
+    /**
+     * Gets multi_unit
+     *
+     * @return bool|null
+     */
+    public function getMultiUnit(): ?bool
+    {
+        return $this->container['multi_unit'];
+    }
+
+    /**
+     * Sets multi_unit
+     *
+     * @param bool|null $multi_unit `units` on `POST /v1/reservations`: several units (rooms) in one booking. Otherwise `422 pms_write_unsupported`.
+     *
+     * @return $this
+     */
+    public function setMultiUnit(?bool $multi_unit): static
+    {
+        if (is_null($multi_unit)) {
+            throw new InvalidArgumentException('non-nullable multi_unit cannot be null');
+        }
+        $this->container['multi_unit'] = $multi_unit;
+
+        return $this;
+    }
+
+    /**
+     * Gets group_hold_booking
+     *
+     * @return bool|null
+     */
+    public function getGroupHoldBooking(): ?bool
+    {
+        return $this->container['group_hold_booking'];
+    }
+
+    /**
+     * Sets group_hold_booking
+     *
+     * @param bool|null $group_hold_booking `groupHoldId` on `POST /v1/reservations`: book against a group hold (`/v1/group-holds`).
+     *
+     * @return $this
+     */
+    public function setGroupHoldBooking(?bool $group_hold_booking): static
+    {
+        if (is_null($group_hold_booking)) {
+            throw new InvalidArgumentException('non-nullable group_hold_booking cannot be null');
+        }
+        $this->container['group_hold_booking'] = $group_hold_booking;
 
         return $this;
     }

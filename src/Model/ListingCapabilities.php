@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingCapabilities Class Doc Comment
  *
- * @description &#x60;GET /v1/listings/{id}&#x60; only. What the API can do with this listing. &#x60;pms&#x60; is present when a connected PMS manages it.
+ * @description &#x60;GET /v1/listings/{id}&#x60; only. What the API can do with this listing: &#x60;reservations&#x60; (bookings, incl. several units in one booking), &#x60;inventory&#x60; (unit blocks and group holds). &#x60;pms&#x60; is present when a connected PMS manages it.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
      */
     protected static array $openAPITypes = [
         'reservations' => '\Repull\Model\ReservationCapabilities',
+        'inventory' => '\Repull\Model\InventoryCapabilities',
         'pms' => '\Repull\Model\PmsCapabilities'
     ];
 
@@ -70,6 +71,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
      */
     protected static array $openAPIFormats = [
         'reservations' => null,
+        'inventory' => null,
         'pms' => null
     ];
 
@@ -80,6 +82,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
      */
     protected static array $openAPINullables = [
         'reservations' => false,
+        'inventory' => false,
         'pms' => false
     ];
 
@@ -160,6 +163,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
      */
     protected static array $attributeMap = [
         'reservations' => 'reservations',
+        'inventory' => 'inventory',
         'pms' => 'pms'
     ];
 
@@ -170,6 +174,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
      */
     protected static array $setters = [
         'reservations' => 'setReservations',
+        'inventory' => 'setInventory',
         'pms' => 'setPms'
     ];
 
@@ -180,6 +185,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
      */
     protected static array $getters = [
         'reservations' => 'getReservations',
+        'inventory' => 'getInventory',
         'pms' => 'getPms'
     ];
 
@@ -231,6 +237,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('reservations', $data ?? [], null);
+        $this->setIfExists('inventory', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
     }
 
@@ -294,6 +301,33 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable reservations cannot be null');
         }
         $this->container['reservations'] = $reservations;
+
+        return $this;
+    }
+
+    /**
+     * Gets inventory
+     *
+     * @return \Repull\Model\InventoryCapabilities|null
+     */
+    public function getInventory(): ?\Repull\Model\InventoryCapabilities
+    {
+        return $this->container['inventory'];
+    }
+
+    /**
+     * Sets inventory
+     *
+     * @param \Repull\Model\InventoryCapabilities|null $inventory inventory
+     *
+     * @return $this
+     */
+    public function setInventory(?\Repull\Model\InventoryCapabilities $inventory): static
+    {
+        if (is_null($inventory)) {
+            throw new InvalidArgumentException('non-nullable inventory cannot be null');
+        }
+        $this->container['inventory'] = $inventory;
 
         return $this;
     }
