@@ -64,8 +64,8 @@ class ExpediaPropertyDetailRoomTypesInner implements ModelInterface, ArrayAccess
         'max_occupancy' => 'int',
         'rate_plan_id' => 'string',
         'package_rate_plan_id' => 'string',
-        'listing_ids' => 'int[]',
-        'rate_source_listing_id' => 'int'
+        'listing_ids' => 'string[]',
+        'rate_source_listing_id' => 'string'
     ];
 
     /**
@@ -512,7 +512,7 @@ class ExpediaPropertyDetailRoomTypesInner implements ModelInterface, ArrayAccess
     /**
      * Gets listing_ids
      *
-     * @return int[]|null
+     * @return string[]|null
      */
     public function getListingIds(): ?array
     {
@@ -522,7 +522,7 @@ class ExpediaPropertyDetailRoomTypesInner implements ModelInterface, ArrayAccess
     /**
      * Sets listing_ids
      *
-     * @param int[]|null $listing_ids Listings mapped as this room type's units.
+     * @param string[]|null $listing_ids Listings mapped as this room type's units.
      *
      * @return $this
      */
@@ -539,9 +539,9 @@ class ExpediaPropertyDetailRoomTypesInner implements ModelInterface, ArrayAccess
     /**
      * Gets rate_source_listing_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getRateSourceListingId(): ?int
+    public function getRateSourceListingId(): ?string
     {
         return $this->container['rate_source_listing_id'];
     }
@@ -549,11 +549,11 @@ class ExpediaPropertyDetailRoomTypesInner implements ModelInterface, ArrayAccess
     /**
      * Sets rate_source_listing_id
      *
-     * @param int|null $rate_source_listing_id The listing whose price the room type sells at; null = the lowest-priced free unit each night.
+     * @param string|null $rate_source_listing_id The listing whose price the room type sells at; null = the lowest-priced free unit each night.
      *
      * @return $this
      */
-    public function setRateSourceListingId(?int $rate_source_listing_id): static
+    public function setRateSourceListingId(?string $rate_source_listing_id): static
     {
         if (is_null($rate_source_listing_id)) {
             array_push($this->openAPINullablesSetToNull, 'rate_source_listing_id');

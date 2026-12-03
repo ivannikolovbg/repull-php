@@ -59,7 +59,7 @@ class CreateExpediaAlteration201ResponseExpedia implements ModelInterface, Array
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'listing_id' => 'int',
+        'listing_id' => 'string',
         'property_id' => 'string',
         'room_type_id' => 'string',
         'connection_id' => 'string'
@@ -288,9 +288,9 @@ class CreateExpediaAlteration201ResponseExpedia implements ModelInterface, Array
     /**
      * Gets listing_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getListingId(): ?int
+    public function getListingId(): ?string
     {
         return $this->container['listing_id'];
     }
@@ -298,11 +298,11 @@ class CreateExpediaAlteration201ResponseExpedia implements ModelInterface, Array
     /**
      * Sets listing_id
      *
-     * @param int|null $listing_id listing_id
+     * @param string|null $listing_id listing_id
      *
      * @return $this
      */
-    public function setListingId(?int $listing_id): static
+    public function setListingId(?string $listing_id): static
     {
         if (is_null($listing_id)) {
             throw new InvalidArgumentException('non-nullable listing_id cannot be null');
