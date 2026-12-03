@@ -58,7 +58,7 @@ class GetExpediaListingAvailability200Response implements ModelInterface, ArrayA
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'listing_id' => 'int',
+        'listing_id' => 'string',
         'channel' => 'string',
         'expedia' => '\Repull\Model\GetExpediaListingAvailability200ResponseExpedia',
         'currency' => 'string',
@@ -315,9 +315,9 @@ class GetExpediaListingAvailability200Response implements ModelInterface, ArrayA
     /**
      * Gets listing_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getListingId(): ?int
+    public function getListingId(): ?string
     {
         return $this->container['listing_id'];
     }
@@ -325,11 +325,11 @@ class GetExpediaListingAvailability200Response implements ModelInterface, ArrayA
     /**
      * Sets listing_id
      *
-     * @param int|null $listing_id listing_id
+     * @param string|null $listing_id listing_id
      *
      * @return $this
      */
-    public function setListingId(?int $listing_id): static
+    public function setListingId(?string $listing_id): static
     {
         if (is_null($listing_id)) {
             throw new InvalidArgumentException('non-nullable listing_id cannot be null');

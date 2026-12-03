@@ -59,15 +59,15 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'listing_id' => 'int',
+        'listing_id' => 'string',
         'property_id' => 'string',
         'room_type_id' => 'string',
         'room_type_name' => 'string',
         'connection_id' => 'string',
         'currency' => 'string',
         'sync_enabled' => 'bool',
-        'rate_source_listing_id' => 'int',
-        'unit_listing_ids' => 'int[]'
+        'rate_source_listing_id' => 'string',
+        'unit_listing_ids' => 'string[]'
     ];
 
     /**
@@ -323,9 +323,9 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
     /**
      * Gets listing_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getListingId(): ?int
+    public function getListingId(): ?string
     {
         return $this->container['listing_id'];
     }
@@ -333,11 +333,11 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
     /**
      * Sets listing_id
      *
-     * @param int|null $listing_id listing_id
+     * @param string|null $listing_id listing_id
      *
      * @return $this
      */
-    public function setListingId(?int $listing_id): static
+    public function setListingId(?string $listing_id): static
     {
         if (is_null($listing_id)) {
             throw new InvalidArgumentException('non-nullable listing_id cannot be null');
@@ -533,9 +533,9 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
     /**
      * Gets rate_source_listing_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getRateSourceListingId(): ?int
+    public function getRateSourceListingId(): ?string
     {
         return $this->container['rate_source_listing_id'];
     }
@@ -543,11 +543,11 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
     /**
      * Sets rate_source_listing_id
      *
-     * @param int|null $rate_source_listing_id The unit whose price and stay rules the room type uses; null = the lowest price among the free units.
+     * @param string|null $rate_source_listing_id The unit whose price and stay rules the room type uses; null = the lowest price among the free units.
      *
      * @return $this
      */
-    public function setRateSourceListingId(?int $rate_source_listing_id): static
+    public function setRateSourceListingId(?string $rate_source_listing_id): static
     {
         if (is_null($rate_source_listing_id)) {
             array_push($this->openAPINullablesSetToNull, 'rate_source_listing_id');
@@ -567,7 +567,7 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
     /**
      * Gets unit_listing_ids
      *
-     * @return int[]|null
+     * @return string[]|null
      */
     public function getUnitListingIds(): ?array
     {
@@ -577,7 +577,7 @@ class GetExpediaListingAvailability200ResponseExpedia implements ModelInterface,
     /**
      * Sets unit_listing_ids
      *
-     * @param int[]|null $unit_listing_ids unit_listing_ids
+     * @param string[]|null $unit_listing_ids unit_listing_ids
      *
      * @return $this
      */
