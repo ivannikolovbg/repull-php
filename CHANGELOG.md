@@ -5,6 +5,10 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.77 — 2026-12-04
+
+- Regenerated from the live spec (automated spec refresh).
+
 ## 0.2.76 — 2026-12-03
 
 - Fixed: Expedia listing ids are strings, matching the API (`listingId`, `unitListingIds`, `rateSourceListingId` on the Expedia listing routes; `listingIds`, `rateSourceListingId` on Expedia property room types).
