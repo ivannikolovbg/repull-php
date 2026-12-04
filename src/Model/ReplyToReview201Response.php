@@ -61,7 +61,9 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         'id' => 'string',
         'platform' => 'string',
         'pms' => 'string',
-        'response' => 'string'
+        'response' => 'string',
+        'job_id' => 'string',
+        'status' => 'string'
     ];
 
     /**
@@ -73,7 +75,9 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         'id' => null,
         'platform' => null,
         'pms' => null,
-        'response' => null
+        'response' => null,
+        'job_id' => null,
+        'status' => null
     ];
 
     /**
@@ -85,7 +89,9 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         'id' => false,
         'platform' => false,
         'pms' => true,
-        'response' => false
+        'response' => false,
+        'job_id' => true,
+        'status' => false
     ];
 
     /**
@@ -167,7 +173,9 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         'id' => 'id',
         'platform' => 'platform',
         'pms' => 'pms',
-        'response' => 'response'
+        'response' => 'response',
+        'job_id' => 'jobId',
+        'status' => 'status'
     ];
 
     /**
@@ -179,7 +187,9 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         'id' => 'setId',
         'platform' => 'setPlatform',
         'pms' => 'setPms',
-        'response' => 'setResponse'
+        'response' => 'setResponse',
+        'job_id' => 'setJobId',
+        'status' => 'setStatus'
     ];
 
     /**
@@ -191,7 +201,9 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         'id' => 'getId',
         'platform' => 'getPlatform',
         'pms' => 'getPms',
-        'response' => 'getResponse'
+        'response' => 'getResponse',
+        'job_id' => 'getJobId',
+        'status' => 'getStatus'
     ];
 
     /**
@@ -245,6 +257,8 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
         $this->setIfExists('platform', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
         $this->setIfExists('response', $data ?? [], null);
+        $this->setIfExists('job_id', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
     }
 
     /**
@@ -395,6 +409,67 @@ class ReplyToReview201Response implements ModelInterface, ArrayAccess, JsonSeria
             throw new InvalidArgumentException('non-nullable response cannot be null');
         }
         $this->container['response'] = $response;
+
+        return $this;
+    }
+
+    /**
+     * Gets job_id
+     *
+     * @return string|null
+     */
+    public function getJobId(): ?string
+    {
+        return $this->container['job_id'];
+    }
+
+    /**
+     * Sets job_id
+     *
+     * @param string|null $job_id Expedia: the Partner Central job posting the reply.
+     *
+     * @return $this
+     */
+    public function setJobId(?string $job_id): static
+    {
+        if (is_null($job_id)) {
+            array_push($this->openAPINullablesSetToNull, 'job_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('job_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['job_id'] = $job_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return string|null
+     */
+    public function getStatus(): ?string
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param string|null $status Expedia: `queued` — the reply is being posted through Partner Central.
+     *
+     * @return $this
+     */
+    public function setStatus(?string $status): static
+    {
+        if (is_null($status)) {
+            throw new InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
 
         return $this;
     }

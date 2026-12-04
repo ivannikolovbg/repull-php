@@ -321,7 +321,7 @@ class ConnectionAction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets reason
      *
-     * @param string|null $reason Machine-readable reason, stable for programmatic handling.
+     * @param string|null $reason Machine-readable reason, stable for programmatic handling: `needs_permissions`, `needs_mapping`, `reauth_required`, `reconnecting`, `reconnect_required`, `sign_in_required`, `import_incomplete`.
      *
      * @return $this
      */

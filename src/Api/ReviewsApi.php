@@ -1484,13 +1484,13 @@ class ReviewsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\SubmitGuestReview200Response|\Repull\Model\Error
+     * @return \Repull\Model\SubmitGuestReview200Response|\Repull\Model\SubmitGuestReview202Response|\Repull\Model\Error
      */
     public function submitGuestReview(
         int $id,
         \Repull\Model\AirbnbHostReviewSubmit $airbnb_host_review_submit,
         string $contentType = self::contentTypes['submitGuestReview'][0]
-    ): \Repull\Model\SubmitGuestReview200Response|\Repull\Model\Error
+    ): \Repull\Model\SubmitGuestReview200Response|\Repull\Model\SubmitGuestReview202Response|\Repull\Model\Error
     {
         list($response) = $this->submitGuestReviewWithHttpInfo($id, $airbnb_host_review_submit, $contentType);
         return $response;
@@ -1507,7 +1507,7 @@ class ReviewsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\SubmitGuestReview200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\SubmitGuestReview200Response|\Repull\Model\SubmitGuestReview202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function submitGuestReviewWithHttpInfo(
         int $id,
@@ -1543,6 +1543,12 @@ class ReviewsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\SubmitGuestReview200Response',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\SubmitGuestReview202Response',
                         $request,
                         $response,
                     );
@@ -1615,6 +1621,14 @@ class ReviewsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\SubmitGuestReview200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\SubmitGuestReview202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

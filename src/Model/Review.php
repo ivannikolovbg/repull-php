@@ -350,6 +350,7 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
     public const PLATFORM_AIRBNB = 'airbnb';
     public const PLATFORM_BOOKING = 'booking';
     public const PLATFORM_VRBO = 'vrbo';
+    public const PLATFORM_EXPEDIA = 'expedia';
     public const REVIEWER_ROLE_GUEST = 'guest';
     public const REVIEWER_ROLE_HOST = 'host';
 
@@ -364,6 +365,7 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
             self::PLATFORM_AIRBNB,
             self::PLATFORM_BOOKING,
             self::PLATFORM_VRBO,
+            self::PLATFORM_EXPEDIA,
         ];
     }
 

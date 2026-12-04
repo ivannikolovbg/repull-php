@@ -1,6 +1,6 @@
 <?php
 /**
- * StartConnectionImport202ResponseData
+ * StartConnectionImport200Response
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * StartConnectionImport202ResponseData Class Doc Comment
+ * StartConnectionImport200Response Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class StartConnectionImport202ResponseData implements ModelInterface, ArrayAccess, JsonSerializable
+class StartConnectionImport200Response implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'startConnectionImport_202_response_data';
+    protected static string $openAPIModelName = 'startConnectionImport_200_response';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,12 +58,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'connection' => 'string',
-        'scope' => 'string',
-        'status' => 'string',
-        'queued_at' => '\DateTime',
-        'import_id' => 'string',
-        'replaced_import_id' => 'string'
+        'data' => '\Repull\Model\StartConnectionImport200ResponseData'
     ];
 
     /**
@@ -72,12 +67,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'connection' => null,
-        'scope' => null,
-        'status' => null,
-        'queued_at' => 'date-time',
-        'import_id' => null,
-        'replaced_import_id' => null
+        'data' => null
     ];
 
     /**
@@ -86,12 +76,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'connection' => false,
-        'scope' => false,
-        'status' => false,
-        'queued_at' => false,
-        'import_id' => true,
-        'replaced_import_id' => true
+        'data' => false
     ];
 
     /**
@@ -170,12 +155,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'connection' => 'connection',
-        'scope' => 'scope',
-        'status' => 'status',
-        'queued_at' => 'queuedAt',
-        'import_id' => 'importId',
-        'replaced_import_id' => 'replacedImportId'
+        'data' => 'data'
     ];
 
     /**
@@ -184,12 +164,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      * @var array<string, string>
      */
     protected static array $setters = [
-        'connection' => 'setConnection',
-        'scope' => 'setScope',
-        'status' => 'setStatus',
-        'queued_at' => 'setQueuedAt',
-        'import_id' => 'setImportId',
-        'replaced_import_id' => 'setReplacedImportId'
+        'data' => 'setData'
     ];
 
     /**
@@ -198,12 +173,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      * @var array<string, string>
      */
     protected static array $getters = [
-        'connection' => 'getConnection',
-        'scope' => 'getScope',
-        'status' => 'getStatus',
-        'queued_at' => 'getQueuedAt',
-        'import_id' => 'getImportId',
-        'replaced_import_id' => 'getReplacedImportId'
+        'data' => 'getData'
     ];
 
     /**
@@ -238,34 +208,6 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
         return self::$openAPIModelName;
     }
 
-    public const SCOPE_LISTINGS = 'listings';
-    public const SCOPE_FULL = 'full';
-    public const STATUS_QUEUED = 'queued';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getScopeAllowableValues()
-    {
-        return [
-            self::SCOPE_LISTINGS,
-            self::SCOPE_FULL,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getStatusAllowableValues()
-    {
-        return [
-            self::STATUS_QUEUED,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -281,12 +223,7 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('connection', $data ?? [], null);
-        $this->setIfExists('scope', $data ?? [], null);
-        $this->setIfExists('status', $data ?? [], null);
-        $this->setIfExists('queued_at', $data ?? [], null);
-        $this->setIfExists('import_id', $data ?? [], null);
-        $this->setIfExists('replaced_import_id', $data ?? [], null);
+        $this->setIfExists('data', $data ?? [], null);
     }
 
     /**
@@ -314,42 +251,6 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
     {
         $invalidProperties = [];
 
-        if ($this->container['connection'] === null) {
-            $invalidProperties[] = "'connection' can't be null";
-        }
-        if ($this->container['scope'] === null) {
-            $invalidProperties[] = "'scope' can't be null";
-        }
-        $allowedValues = self::getScopeAllowableValues();
-        if (!is_null($this->container['scope']) && !in_array($this->container['scope'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'scope', must be one of '%s'",
-                $this->container['scope'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['status'] === null) {
-            $invalidProperties[] = "'status' can't be null";
-        }
-        $allowedValues = self::getStatusAllowableValues();
-        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'status', must be one of '%s'",
-                $this->container['status'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['queued_at'] === null) {
-            $invalidProperties[] = "'queued_at' can't be null";
-        }
-        if ($this->container['import_id'] === null && !$this->isNullableSetToNull('import_id')) {
-            $invalidProperties[] = "'import_id' is required";
-        }
-        if ($this->container['replaced_import_id'] === null && !$this->isNullableSetToNull('replaced_import_id')) {
-            $invalidProperties[] = "'replaced_import_id' is required";
-        }
         return $invalidProperties;
     }
 
@@ -363,179 +264,28 @@ class StartConnectionImport202ResponseData implements ModelInterface, ArrayAcces
 
 
     /**
-     * Gets connection
+     * Gets data
      *
-     * @return string
+     * @return \Repull\Model\StartConnectionImport200ResponseData|null
      */
-    public function getConnection(): string
+    public function getData(): ?\Repull\Model\StartConnectionImport200ResponseData
     {
-        return $this->container['connection'];
+        return $this->container['data'];
     }
 
     /**
-     * Sets connection
+     * Sets data
      *
-     * @param string $connection The connection handle, e.g. `airbnb:1234567`.
+     * @param \Repull\Model\StartConnectionImport200ResponseData|null $data data
      *
      * @return $this
      */
-    public function setConnection(string $connection): static
+    public function setData(?\Repull\Model\StartConnectionImport200ResponseData $data): static
     {
-        if (is_null($connection)) {
-            throw new InvalidArgumentException('non-nullable connection cannot be null');
+        if (is_null($data)) {
+            throw new InvalidArgumentException('non-nullable data cannot be null');
         }
-        $this->container['connection'] = $connection;
-
-        return $this;
-    }
-
-    /**
-     * Gets scope
-     *
-     * @return string
-     */
-    public function getScope(): string
-    {
-        return $this->container['scope'];
-    }
-
-    /**
-     * Sets scope
-     *
-     * @param string $scope scope
-     *
-     * @return $this
-     */
-    public function setScope(string $scope): static
-    {
-        if (is_null($scope)) {
-            throw new InvalidArgumentException('non-nullable scope cannot be null');
-        }
-        // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['scope'] = $scope;
-
-        return $this;
-    }
-
-    /**
-     * Gets status
-     *
-     * @return string
-     */
-    public function getStatus(): string
-    {
-        return $this->container['status'];
-    }
-
-    /**
-     * Sets status
-     *
-     * @param string $status status
-     *
-     * @return $this
-     */
-    public function setStatus(string $status): static
-    {
-        if (is_null($status)) {
-            throw new InvalidArgumentException('non-nullable status cannot be null');
-        }
-        // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['status'] = $status;
-
-        return $this;
-    }
-
-    /**
-     * Gets queued_at
-     *
-     * @return \DateTime
-     */
-    public function getQueuedAt(): \DateTime
-    {
-        return $this->container['queued_at'];
-    }
-
-    /**
-     * Sets queued_at
-     *
-     * @param \DateTime $queued_at queued_at
-     *
-     * @return $this
-     */
-    public function setQueuedAt(\DateTime $queued_at): static
-    {
-        if (is_null($queued_at)) {
-            throw new InvalidArgumentException('non-nullable queued_at cannot be null');
-        }
-        $this->container['queued_at'] = $queued_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets import_id
-     *
-     * @return string|null
-     */
-    public function getImportId(): ?string
-    {
-        return $this->container['import_id'];
-    }
-
-    /**
-     * Sets import_id
-     *
-     * @param string|null $import_id The import's id on `GET /v1/connections/{id}/imports` and in the `account.import.*` webhooks.
-     *
-     * @return $this
-     */
-    public function setImportId(?string $import_id): static
-    {
-        if (is_null($import_id)) {
-            array_push($this->openAPINullablesSetToNull, 'import_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('import_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['import_id'] = $import_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets replaced_import_id
-     *
-     * @return string|null
-     */
-    public function getReplacedImportId(): ?string
-    {
-        return $this->container['replaced_import_id'];
-    }
-
-    /**
-     * Sets replaced_import_id
-     *
-     * @param string|null $replaced_import_id `full` only: an earlier import of this account that no worker had picked up, closed as `failed` (`did_not_start`) and replaced by this one.
-     *
-     * @return $this
-     */
-    public function setReplacedImportId(?string $replaced_import_id): static
-    {
-        if (is_null($replaced_import_id)) {
-            array_push($this->openAPINullablesSetToNull, 'replaced_import_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('replaced_import_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['replaced_import_id'] = $replaced_import_id;
+        $this->container['data'] = $data;
 
         return $this;
     }

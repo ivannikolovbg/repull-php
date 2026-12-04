@@ -426,7 +426,7 @@ class SubmitGuestReview200Response implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets platform
      *
-     * @param string|null $platform `vrbo` for a Vrbo rating.
+     * @param string|null $platform `vrbo` for a Vrbo rating, `expedia` for an Expedia one.
      *
      * @return $this
      */
@@ -453,7 +453,7 @@ class SubmitGuestReview200Response implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets rating
      *
-     * @param array<string,mixed>|null $rating Vrbo: the rating as sent to Vrbo.
+     * @param array<string,mixed>|null $rating Vrbo and Expedia: the rating as sent to the channel.
      *
      * @return $this
      */
