@@ -63,6 +63,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'string',
         'error' => 'string',
         'destination' => 'string',
+        'phone_options' => '\Repull\Model\VrboLogin200ResponsePhoneOptionsInner[]',
         'notification_email' => 'string',
         'awaiting_mapping' => 'bool'
     ];
@@ -78,6 +79,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => null,
         'error' => null,
         'destination' => null,
+        'phone_options' => null,
         'notification_email' => null,
         'awaiting_mapping' => null
     ];
@@ -93,6 +95,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => false,
         'error' => false,
         'destination' => false,
+        'phone_options' => false,
         'notification_email' => false,
         'awaiting_mapping' => false
     ];
@@ -178,6 +181,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'reason',
         'error' => 'error',
         'destination' => 'destination',
+        'phone_options' => 'phoneOptions',
         'notification_email' => 'notificationEmail',
         'awaiting_mapping' => 'awaitingMapping'
     ];
@@ -193,6 +197,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'setReason',
         'error' => 'setError',
         'destination' => 'setDestination',
+        'phone_options' => 'setPhoneOptions',
         'notification_email' => 'setNotificationEmail',
         'awaiting_mapping' => 'setAwaitingMapping'
     ];
@@ -208,6 +213,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'getReason',
         'error' => 'getError',
         'destination' => 'getDestination',
+        'phone_options' => 'getPhoneOptions',
         'notification_email' => 'getNotificationEmail',
         'awaiting_mapping' => 'getAwaitingMapping'
     ];
@@ -247,6 +253,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
     public const STATUS_CONNECTED = 'connected';
     public const STATUS_OTP_REQUIRED = 'otp_required';
     public const STATUS_PHONE_REQUIRED = 'phone_required';
+    public const STATUS_PHONE_CHOICE_REQUIRED = 'phone_choice_required';
     public const STATUS_PENDING = 'pending';
     public const STATUS_FAILED = 'failed';
 
@@ -261,6 +268,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
             self::STATUS_CONNECTED,
             self::STATUS_OTP_REQUIRED,
             self::STATUS_PHONE_REQUIRED,
+            self::STATUS_PHONE_CHOICE_REQUIRED,
             self::STATUS_PENDING,
             self::STATUS_FAILED,
         ];
@@ -285,6 +293,7 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('destination', $data ?? [], null);
+        $this->setIfExists('phone_options', $data ?? [], null);
         $this->setIfExists('notification_email', $data ?? [], null);
         $this->setIfExists('awaiting_mapping', $data ?? [], null);
     }
@@ -467,6 +476,33 @@ class VrboLogin200Response implements ModelInterface, ArrayAccess, JsonSerializa
             throw new InvalidArgumentException('non-nullable destination cannot be null');
         }
         $this->container['destination'] = $destination;
+
+        return $this;
+    }
+
+    /**
+     * Gets phone_options
+     *
+     * @return \Repull\Model\VrboLogin200ResponsePhoneOptionsInner[]|null
+     */
+    public function getPhoneOptions(): ?array
+    {
+        return $this->container['phone_options'];
+    }
+
+    /**
+     * Sets phone_options
+     *
+     * @param \Repull\Model\VrboLogin200ResponsePhoneOptionsInner[]|null $phone_options `phone_choice_required` — the masked phone numbers Vrbo offers for the code.
+     *
+     * @return $this
+     */
+    public function setPhoneOptions(?array $phone_options): static
+    {
+        if (is_null($phone_options)) {
+            throw new InvalidArgumentException('non-nullable phone_options cannot be null');
+        }
+        $this->container['phone_options'] = $phone_options;
 
         return $this;
     }

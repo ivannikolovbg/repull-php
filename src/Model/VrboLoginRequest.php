@@ -65,6 +65,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => 'int',
         'code' => 'string',
         'phone' => 'string',
+        'option' => 'int',
         'access_type' => 'string'
     ];
 
@@ -81,6 +82,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => null,
         'code' => null,
         'phone' => null,
+        'option' => null,
         'access_type' => null
     ];
 
@@ -97,6 +99,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => false,
         'code' => false,
         'phone' => false,
+        'option' => false,
         'access_type' => false
     ];
 
@@ -183,6 +186,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => 'accountId',
         'code' => 'code',
         'phone' => 'phone',
+        'option' => 'option',
         'access_type' => 'accessType'
     ];
 
@@ -199,6 +203,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => 'setAccountId',
         'code' => 'setCode',
         'phone' => 'setPhone',
+        'option' => 'setOption',
         'access_type' => 'setAccessType'
     ];
 
@@ -215,6 +220,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => 'getAccountId',
         'code' => 'getCode',
         'phone' => 'getPhone',
+        'option' => 'getOption',
         'access_type' => 'getAccessType'
     ];
 
@@ -254,6 +260,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
     public const ACTION_OTP = 'otp';
     public const ACTION_RESEND = 'resend';
     public const ACTION_PHONE = 'phone';
+    public const ACTION_PHONE_CHOICE = 'phone_choice';
     public const ACCESS_TYPE_FULL_ACCESS = 'full_access';
     public const ACCESS_TYPE_MESSAGING = 'messaging';
 
@@ -269,6 +276,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
             self::ACTION_OTP,
             self::ACTION_RESEND,
             self::ACTION_PHONE,
+            self::ACTION_PHONE_CHOICE,
         ];
     }
 
@@ -306,6 +314,7 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('account_id', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('phone', $data ?? [], null);
+        $this->setIfExists('option', $data ?? [], null);
         $this->setIfExists('access_type', $data ?? [], null);
     }
 
@@ -556,6 +565,33 @@ class VrboLoginRequest implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable phone cannot be null');
         }
         $this->container['phone'] = $phone;
+
+        return $this;
+    }
+
+    /**
+     * Gets option
+     *
+     * @return int|null
+     */
+    public function getOption(): ?int
+    {
+        return $this->container['option'];
+    }
+
+    /**
+     * Sets option
+     *
+     * @param int|null $option `action: phone_choice` — the `index` of the phone number the host picked from `phoneOptions`.
+     *
+     * @return $this
+     */
+    public function setOption(?int $option): static
+    {
+        if (is_null($option)) {
+            throw new InvalidArgumentException('non-nullable option cannot be null');
+        }
+        $this->container['option'] = $option;
 
         return $this;
     }
