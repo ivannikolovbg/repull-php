@@ -73,6 +73,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'confirmation_code' => 'string',
         'reservation_id' => 'int',
         'listing_id' => 'int',
+        'on_inactive_listing' => 'bool',
+        'collapsed_line_count' => 'int',
         'synced_at' => '\DateTime',
         'booking_payments_api' => '\Repull\Model\TransactionBookingPaymentsApi'
     ];
@@ -97,6 +99,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'confirmation_code' => null,
         'reservation_id' => null,
         'listing_id' => null,
+        'on_inactive_listing' => null,
+        'collapsed_line_count' => null,
         'synced_at' => 'date-time',
         'booking_payments_api' => null
     ];
@@ -121,6 +125,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'confirmation_code' => true,
         'reservation_id' => true,
         'listing_id' => true,
+        'on_inactive_listing' => false,
+        'collapsed_line_count' => true,
         'synced_at' => true,
         'booking_payments_api' => true
     ];
@@ -215,6 +221,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'confirmation_code' => 'confirmationCode',
         'reservation_id' => 'reservationId',
         'listing_id' => 'listingId',
+        'on_inactive_listing' => 'onInactiveListing',
+        'collapsed_line_count' => 'collapsedLineCount',
         'synced_at' => 'syncedAt',
         'booking_payments_api' => 'bookingPaymentsApi'
     ];
@@ -239,6 +247,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'confirmation_code' => 'setConfirmationCode',
         'reservation_id' => 'setReservationId',
         'listing_id' => 'setListingId',
+        'on_inactive_listing' => 'setOnInactiveListing',
+        'collapsed_line_count' => 'setCollapsedLineCount',
         'synced_at' => 'setSyncedAt',
         'booking_payments_api' => 'setBookingPaymentsApi'
     ];
@@ -263,6 +273,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'confirmation_code' => 'getConfirmationCode',
         'reservation_id' => 'getReservationId',
         'listing_id' => 'getListingId',
+        'on_inactive_listing' => 'getOnInactiveListing',
+        'collapsed_line_count' => 'getCollapsedLineCount',
         'synced_at' => 'getSyncedAt',
         'booking_payments_api' => 'getBookingPaymentsApi'
     ];
@@ -328,6 +340,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('confirmation_code', $data ?? [], null);
         $this->setIfExists('reservation_id', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
+        $this->setIfExists('on_inactive_listing', $data ?? [], null);
+        $this->setIfExists('collapsed_line_count', $data ?? [], null);
         $this->setIfExists('synced_at', $data ?? [], null);
         $this->setIfExists('booking_payments_api', $data ?? [], null);
     }
@@ -465,7 +479,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type Transaction type: `Payout`, `Reservation`, `Refund`, …
+     * @param string|null $type Transaction type: `Payout`, `Reservation`, `Refund`, … — or `inactive_listings`: the one row that stands for a payout's rows on listings inactive in Repull (see `onInactiveListing`).
      *
      * @return $this
      */
@@ -835,6 +849,67 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['listing_id'] = $listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets on_inactive_listing
+     *
+     * @return bool|null
+     */
+    public function getOnInactiveListing(): ?bool
+    {
+        return $this->container['on_inactive_listing'];
+    }
+
+    /**
+     * Sets on_inactive_listing
+     *
+     * @param bool|null $on_inactive_listing `true` only on a `type: \"inactive_listings\"` row. Rows on listings inactive in Repull (not billed) are not served: a payout's rows on them collapse into ONE `inactive_listings` row with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation, listing or Booking.com breakdown, so a payout's rows still sum to it. Rows on inactive listings that belong to no payout are left out. Activate the listings to see each row.
+     *
+     * @return $this
+     */
+    public function setOnInactiveListing(?bool $on_inactive_listing): static
+    {
+        if (is_null($on_inactive_listing)) {
+            throw new InvalidArgumentException('non-nullable on_inactive_listing cannot be null');
+        }
+        $this->container['on_inactive_listing'] = $on_inactive_listing;
+
+        return $this;
+    }
+
+    /**
+     * Gets collapsed_line_count
+     *
+     * @return int|null
+     */
+    public function getCollapsedLineCount(): ?int
+    {
+        return $this->container['collapsed_line_count'];
+    }
+
+    /**
+     * Sets collapsed_line_count
+     *
+     * @param int|null $collapsed_line_count On a `type: \"inactive_listings\"` row: how many rows on inactive listings it stands for. `null` on every other row.
+     *
+     * @return $this
+     */
+    public function setCollapsedLineCount(?int $collapsed_line_count): static
+    {
+        if (is_null($collapsed_line_count)) {
+            array_push($this->openAPINullablesSetToNull, 'collapsed_line_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collapsed_line_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['collapsed_line_count'] = $collapsed_line_count;
 
         return $this;
     }

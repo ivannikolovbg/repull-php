@@ -73,6 +73,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         'listing_id' => 'int',
         'vrbo_listing_number' => 'string',
         'on_inactive_listing' => 'bool',
+        'collapsed_line_count' => 'int',
         'guest_name' => 'string',
         'upcoming_status' => 'string',
         'unavailable_fields' => 'string[]',
@@ -100,6 +101,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         'listing_id' => null,
         'vrbo_listing_number' => null,
         'on_inactive_listing' => null,
+        'collapsed_line_count' => null,
         'guest_name' => null,
         'upcoming_status' => null,
         'unavailable_fields' => null,
@@ -127,6 +129,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         'listing_id' => true,
         'vrbo_listing_number' => true,
         'on_inactive_listing' => false,
+        'collapsed_line_count' => true,
         'guest_name' => true,
         'upcoming_status' => true,
         'unavailable_fields' => false,
@@ -224,6 +227,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         'listing_id' => 'listingId',
         'vrbo_listing_number' => 'vrboListingNumber',
         'on_inactive_listing' => 'onInactiveListing',
+        'collapsed_line_count' => 'collapsedLineCount',
         'guest_name' => 'guestName',
         'upcoming_status' => 'upcomingStatus',
         'unavailable_fields' => 'unavailableFields',
@@ -251,6 +255,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         'listing_id' => 'setListingId',
         'vrbo_listing_number' => 'setVrboListingNumber',
         'on_inactive_listing' => 'setOnInactiveListing',
+        'collapsed_line_count' => 'setCollapsedLineCount',
         'guest_name' => 'setGuestName',
         'upcoming_status' => 'setUpcomingStatus',
         'unavailable_fields' => 'setUnavailableFields',
@@ -278,6 +283,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         'listing_id' => 'getListingId',
         'vrbo_listing_number' => 'getVrboListingNumber',
         'on_inactive_listing' => 'getOnInactiveListing',
+        'collapsed_line_count' => 'getCollapsedLineCount',
         'guest_name' => 'getGuestName',
         'upcoming_status' => 'getUpcomingStatus',
         'unavailable_fields' => 'getUnavailableFields',
@@ -361,6 +367,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('vrbo_listing_number', $data ?? [], null);
         $this->setIfExists('on_inactive_listing', $data ?? [], null);
+        $this->setIfExists('collapsed_line_count', $data ?? [], null);
         $this->setIfExists('guest_name', $data ?? [], null);
         $this->setIfExists('upcoming_status', $data ?? [], null);
         $this->setIfExists('unavailable_fields', $data ?? [], null);
@@ -549,7 +556,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
     /**
      * Sets type
      *
-     * @param string|null $type `Payout` (the bank deposit), `Reservation` (a booking it paid), `Adjustment` (money taken back from it).
+     * @param string|null $type `Payout` (the bank deposit), `Reservation` (a booking it paid), `Adjustment` (money taken back from it), or `inactive_listings` (its bookings on inactive listings, summed — see `onInactiveListing`).
      *
      * @return $this
      */
@@ -868,7 +875,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
     /**
      * Sets on_inactive_listing
      *
-     * @param bool|null $on_inactive_listing on_inactive_listing
+     * @param bool|null $on_inactive_listing `true` only on a `type: \"inactive_listings\"` line: the one line that stands for a deposit's bookings on listings inactive in Repull (count in `collapsedLineCount`, amounts summed, no booking, guest or listing). `false` on every other line.
      *
      * @return $this
      */
@@ -878,6 +885,40 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
             throw new InvalidArgumentException('non-nullable on_inactive_listing cannot be null');
         }
         $this->container['on_inactive_listing'] = $on_inactive_listing;
+
+        return $this;
+    }
+
+    /**
+     * Gets collapsed_line_count
+     *
+     * @return int|null
+     */
+    public function getCollapsedLineCount(): ?int
+    {
+        return $this->container['collapsed_line_count'];
+    }
+
+    /**
+     * Sets collapsed_line_count
+     *
+     * @param int|null $collapsed_line_count On a `type: \"inactive_listings\"` line: how many lines it stands for. `null` on every other line.
+     *
+     * @return $this
+     */
+    public function setCollapsedLineCount(?int $collapsed_line_count): static
+    {
+        if (is_null($collapsed_line_count)) {
+            array_push($this->openAPINullablesSetToNull, 'collapsed_line_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collapsed_line_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['collapsed_line_count'] = $collapsed_line_count;
 
         return $this;
     }

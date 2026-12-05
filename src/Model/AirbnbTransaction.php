@@ -76,6 +76,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'string',
         'listing_name' => 'string',
         'on_inactive_listing' => 'bool',
+        'collapsed_line_count' => 'int',
         'guest_name' => 'string',
         'nights' => 'int',
         'reservation_start_date' => '\DateTime',
@@ -108,6 +109,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => null,
         'listing_name' => null,
         'on_inactive_listing' => null,
+        'collapsed_line_count' => null,
         'guest_name' => null,
         'nights' => null,
         'reservation_start_date' => 'date',
@@ -140,6 +142,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => true,
         'listing_name' => true,
         'on_inactive_listing' => false,
+        'collapsed_line_count' => true,
         'guest_name' => true,
         'nights' => true,
         'reservation_start_date' => true,
@@ -242,6 +245,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'listingId',
         'listing_name' => 'listingName',
         'on_inactive_listing' => 'onInactiveListing',
+        'collapsed_line_count' => 'collapsedLineCount',
         'guest_name' => 'guestName',
         'nights' => 'nights',
         'reservation_start_date' => 'reservationStartDate',
@@ -274,6 +278,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'setListingId',
         'listing_name' => 'setListingName',
         'on_inactive_listing' => 'setOnInactiveListing',
+        'collapsed_line_count' => 'setCollapsedLineCount',
         'guest_name' => 'setGuestName',
         'nights' => 'setNights',
         'reservation_start_date' => 'setReservationStartDate',
@@ -306,6 +311,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'getListingId',
         'listing_name' => 'getListingName',
         'on_inactive_listing' => 'getOnInactiveListing',
+        'collapsed_line_count' => 'getCollapsedLineCount',
         'guest_name' => 'getGuestName',
         'nights' => 'getNights',
         'reservation_start_date' => 'getReservationStartDate',
@@ -396,6 +402,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('listing_name', $data ?? [], null);
         $this->setIfExists('on_inactive_listing', $data ?? [], null);
+        $this->setIfExists('collapsed_line_count', $data ?? [], null);
         $this->setIfExists('guest_name', $data ?? [], null);
         $this->setIfExists('nights', $data ?? [], null);
         $this->setIfExists('reservation_start_date', $data ?? [], null);
@@ -611,7 +618,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param string $type Airbnb's line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, …
+     * @param string $type Airbnb's line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … — or `inactive_listings`: the one line that stands for a payout's lines on listings inactive in Repull (see `onInactiveListing`).
      *
      * @return $this
      */
@@ -991,7 +998,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets on_inactive_listing
      *
-     * @param bool $on_inactive_listing `true` when the line is on a listing that is inactive in Repull. Still returned, so the payout reconciles.
+     * @param bool $on_inactive_listing `true` only on a `type: \"inactive_listings\"` line. Lines on listings that are inactive in Repull (not billed) are not served: each payout's lines on them collapse into ONE `inactive_listings` line carrying their count (`collapsedLineCount`) and summed `amount`, with no confirmation code, reservation, guest or listing. The payout keeps its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out. Activate the listings to see each line. `false` on every other line.
      *
      * @return $this
      */
@@ -1001,6 +1008,40 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable on_inactive_listing cannot be null');
         }
         $this->container['on_inactive_listing'] = $on_inactive_listing;
+
+        return $this;
+    }
+
+    /**
+     * Gets collapsed_line_count
+     *
+     * @return int|null
+     */
+    public function getCollapsedLineCount(): ?int
+    {
+        return $this->container['collapsed_line_count'];
+    }
+
+    /**
+     * Sets collapsed_line_count
+     *
+     * @param int|null $collapsed_line_count On a `type: \"inactive_listings\"` line: how many lines on inactive listings it stands for. `null` on every other line.
+     *
+     * @return $this
+     */
+    public function setCollapsedLineCount(?int $collapsed_line_count): static
+    {
+        if (is_null($collapsed_line_count)) {
+            array_push($this->openAPINullablesSetToNull, 'collapsed_line_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('collapsed_line_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['collapsed_line_count'] = $collapsed_line_count;
 
         return $this;
     }

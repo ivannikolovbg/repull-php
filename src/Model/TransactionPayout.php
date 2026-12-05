@@ -63,7 +63,8 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         'paid_out_amount' => 'float',
         'bank_destination' => 'string',
         'statement_url' => 'string',
-        'statement_id' => 'string'
+        'statement_id' => 'string',
+        'statement_unavailable_reason' => 'string'
     ];
 
     /**
@@ -77,7 +78,8 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         'paid_out_amount' => null,
         'bank_destination' => null,
         'statement_url' => null,
-        'statement_id' => null
+        'statement_id' => null,
+        'statement_unavailable_reason' => null
     ];
 
     /**
@@ -91,7 +93,8 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         'paid_out_amount' => true,
         'bank_destination' => true,
         'statement_url' => true,
-        'statement_id' => true
+        'statement_id' => true,
+        'statement_unavailable_reason' => true
     ];
 
     /**
@@ -175,7 +178,8 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         'paid_out_amount' => 'paidOutAmount',
         'bank_destination' => 'bankDestination',
         'statement_url' => 'statementUrl',
-        'statement_id' => 'statementId'
+        'statement_id' => 'statementId',
+        'statement_unavailable_reason' => 'statementUnavailableReason'
     ];
 
     /**
@@ -189,7 +193,8 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         'paid_out_amount' => 'setPaidOutAmount',
         'bank_destination' => 'setBankDestination',
         'statement_url' => 'setStatementUrl',
-        'statement_id' => 'setStatementId'
+        'statement_id' => 'setStatementId',
+        'statement_unavailable_reason' => 'setStatementUnavailableReason'
     ];
 
     /**
@@ -203,7 +208,8 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         'paid_out_amount' => 'getPaidOutAmount',
         'bank_destination' => 'getBankDestination',
         'statement_url' => 'getStatementUrl',
-        'statement_id' => 'getStatementId'
+        'statement_id' => 'getStatementId',
+        'statement_unavailable_reason' => 'getStatementUnavailableReason'
     ];
 
     /**
@@ -238,6 +244,19 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const STATEMENT_UNAVAILABLE_REASON_COVERS_INACTIVE_LISTINGS = 'covers_inactive_listings';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getStatementUnavailableReasonAllowableValues()
+    {
+        return [
+            self::STATEMENT_UNAVAILABLE_REASON_COVERS_INACTIVE_LISTINGS,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -259,6 +278,7 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('bank_destination', $data ?? [], null);
         $this->setIfExists('statement_url', $data ?? [], null);
         $this->setIfExists('statement_id', $data ?? [], null);
+        $this->setIfExists('statement_unavailable_reason', $data ?? [], null);
     }
 
     /**
@@ -295,6 +315,15 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['paid_out_amount'] === null && !$this->isNullableSetToNull('paid_out_amount')) {
             $invalidProperties[] = "'paid_out_amount' is required";
         }
+        $allowedValues = self::getStatementUnavailableReasonAllowableValues();
+        if (!is_null($this->container['statement_unavailable_reason']) && !in_array($this->container['statement_unavailable_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'statement_unavailable_reason', must be one of '%s'",
+                $this->container['statement_unavailable_reason'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -507,6 +536,41 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['statement_id'] = $statement_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets statement_unavailable_reason
+     *
+     * @return string|null
+     */
+    public function getStatementUnavailableReason(): ?string
+    {
+        return $this->container['statement_unavailable_reason'];
+    }
+
+    /**
+     * Sets statement_unavailable_reason
+     *
+     * @param string|null $statement_unavailable_reason Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null otherwise.
+     *
+     * @return $this
+     */
+    public function setStatementUnavailableReason(?string $statement_unavailable_reason): static
+    {
+        if (is_null($statement_unavailable_reason)) {
+            array_push($this->openAPINullablesSetToNull, 'statement_unavailable_reason');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('statement_unavailable_reason', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['statement_unavailable_reason'] = $statement_unavailable_reason;
 
         return $this;
     }
