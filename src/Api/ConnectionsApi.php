@@ -1871,19 +1871,19 @@ class ConnectionsApi
      *
      * Start or resume an import of a connection
      *
-     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60; or &#x60;expedia:{accountId}&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. (required)
+     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60;, &#x60;expedia:{accountId}&#x60; or a PMS one such as &#x60;hostaway:27434&#x60; or &#x60;tokeet:1795597184.1653&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. A PMS connection with no &#x60;externalAccountId&#x60; is addressed by its connection &#x60;id&#x60;: &#x60;{provider}:{id}&#x60;, e.g. &#x60;smoobu:928&#x60;. (required)
      * @param  \Repull\Model\StartConnectionImportRequest|null $start_connection_import_request start_connection_import_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startConnectionImport'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\StartConnectionImport200Response|\Repull\Model\Error
+     * @return \Repull\Model\StartConnectionImport200Response|\Repull\Model\StartConnectionImport202Response|\Repull\Model\Error
      */
     public function startConnectionImport(
         string $id,
         ?\Repull\Model\StartConnectionImportRequest $start_connection_import_request = null,
         string $contentType = self::contentTypes['startConnectionImport'][0]
-    ): \Repull\Model\StartConnectionImport200Response|\Repull\Model\Error
+    ): \Repull\Model\StartConnectionImport200Response|\Repull\Model\StartConnectionImport202Response|\Repull\Model\Error
     {
         list($response) = $this->startConnectionImportWithHttpInfo($id, $start_connection_import_request, $contentType);
         return $response;
@@ -1894,13 +1894,13 @@ class ConnectionsApi
      *
      * Start or resume an import of a connection
      *
-     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60; or &#x60;expedia:{accountId}&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. (required)
+     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60;, &#x60;expedia:{accountId}&#x60; or a PMS one such as &#x60;hostaway:27434&#x60; or &#x60;tokeet:1795597184.1653&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. A PMS connection with no &#x60;externalAccountId&#x60; is addressed by its connection &#x60;id&#x60;: &#x60;{provider}:{id}&#x60;, e.g. &#x60;smoobu:928&#x60;. (required)
      * @param  \Repull\Model\StartConnectionImportRequest|null $start_connection_import_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startConnectionImport'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\StartConnectionImport200Response|\Repull\Model\StartConnectionImport200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\StartConnectionImport200Response|\Repull\Model\StartConnectionImport202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function startConnectionImportWithHttpInfo(
         string $id,
@@ -1941,7 +1941,7 @@ class ConnectionsApi
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\StartConnectionImport200Response',
+                        '\Repull\Model\StartConnectionImport202Response',
                         $request,
                         $response,
                     );
@@ -2009,7 +2009,7 @@ class ConnectionsApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\StartConnectionImport200Response',
+                        '\Repull\Model\StartConnectionImport202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2065,7 +2065,7 @@ class ConnectionsApi
      *
      * Start or resume an import of a connection
      *
-     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60; or &#x60;expedia:{accountId}&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. (required)
+     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60;, &#x60;expedia:{accountId}&#x60; or a PMS one such as &#x60;hostaway:27434&#x60; or &#x60;tokeet:1795597184.1653&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. A PMS connection with no &#x60;externalAccountId&#x60; is addressed by its connection &#x60;id&#x60;: &#x60;{provider}:{id}&#x60;, e.g. &#x60;smoobu:928&#x60;. (required)
      * @param  \Repull\Model\StartConnectionImportRequest|null $start_connection_import_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startConnectionImport'] to see the possible values for this operation
      *
@@ -2091,7 +2091,7 @@ class ConnectionsApi
      *
      * Start or resume an import of a connection
      *
-     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60; or &#x60;expedia:{accountId}&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. (required)
+     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60;, &#x60;expedia:{accountId}&#x60; or a PMS one such as &#x60;hostaway:27434&#x60; or &#x60;tokeet:1795597184.1653&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. A PMS connection with no &#x60;externalAccountId&#x60; is addressed by its connection &#x60;id&#x60;: &#x60;{provider}:{id}&#x60;, e.g. &#x60;smoobu:928&#x60;. (required)
      * @param  \Repull\Model\StartConnectionImportRequest|null $start_connection_import_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startConnectionImport'] to see the possible values for this operation
      *
@@ -2146,7 +2146,7 @@ class ConnectionsApi
     /**
      * Create request for operation 'startConnectionImport'
      *
-     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60; or &#x60;expedia:{accountId}&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. (required)
+     * @param  string $id Connection handle &#x60;{provider}:{externalAccountId}&#x60;: &#x60;airbnb:{hostId}&#x60;, &#x60;booking_extranet:{accountId}&#x60;, &#x60;vrbo:{accountId}&#x60;, &#x60;expedia:{accountId}&#x60; or a PMS one such as &#x60;hostaway:27434&#x60; or &#x60;tokeet:1795597184.1653&#x60;. Use the &#x60;provider&#x60; and &#x60;externalAccountId&#x60; of a connection on &#x60;GET /v1/connect&#x60;, or the account of an &#x60;account.*&#x60; webhook. A PMS connection with no &#x60;externalAccountId&#x60; is addressed by its connection &#x60;id&#x60;: &#x60;{provider}:{id}&#x60;, e.g. &#x60;smoobu:928&#x60;. (required)
      * @param  \Repull\Model\StartConnectionImportRequest|null $start_connection_import_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startConnectionImport'] to see the possible values for this operation
      *
