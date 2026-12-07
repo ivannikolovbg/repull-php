@@ -88,6 +88,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'cancellation_policy' => 'string',
         'cancellation_reason' => 'string',
         'cancellation_date' => '\DateTime',
+        'free_cancellation_until' => '\DateTime',
+        'rate_plan_id' => 'string',
+        'rate_plan_name' => 'string',
         'host_notes' => 'string',
         'guest_notes' => 'string',
         'internal_notes' => 'string',
@@ -137,6 +140,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'cancellation_policy' => null,
         'cancellation_reason' => null,
         'cancellation_date' => 'date-time',
+        'free_cancellation_until' => 'date-time',
+        'rate_plan_id' => null,
+        'rate_plan_name' => null,
         'host_notes' => null,
         'guest_notes' => null,
         'internal_notes' => null,
@@ -186,6 +192,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'cancellation_policy' => true,
         'cancellation_reason' => true,
         'cancellation_date' => true,
+        'free_cancellation_until' => true,
+        'rate_plan_id' => true,
+        'rate_plan_name' => true,
         'host_notes' => true,
         'guest_notes' => true,
         'internal_notes' => true,
@@ -305,6 +314,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'cancellation_policy' => 'cancellationPolicy',
         'cancellation_reason' => 'cancellationReason',
         'cancellation_date' => 'cancellationDate',
+        'free_cancellation_until' => 'freeCancellationUntil',
+        'rate_plan_id' => 'ratePlanId',
+        'rate_plan_name' => 'ratePlanName',
         'host_notes' => 'hostNotes',
         'guest_notes' => 'guestNotes',
         'internal_notes' => 'internalNotes',
@@ -354,6 +366,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'cancellation_policy' => 'setCancellationPolicy',
         'cancellation_reason' => 'setCancellationReason',
         'cancellation_date' => 'setCancellationDate',
+        'free_cancellation_until' => 'setFreeCancellationUntil',
+        'rate_plan_id' => 'setRatePlanId',
+        'rate_plan_name' => 'setRatePlanName',
         'host_notes' => 'setHostNotes',
         'guest_notes' => 'setGuestNotes',
         'internal_notes' => 'setInternalNotes',
@@ -403,6 +418,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'cancellation_policy' => 'getCancellationPolicy',
         'cancellation_reason' => 'getCancellationReason',
         'cancellation_date' => 'getCancellationDate',
+        'free_cancellation_until' => 'getFreeCancellationUntil',
+        'rate_plan_id' => 'getRatePlanId',
+        'rate_plan_name' => 'getRatePlanName',
         'host_notes' => 'getHostNotes',
         'guest_notes' => 'getGuestNotes',
         'internal_notes' => 'getInternalNotes',
@@ -493,6 +511,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('cancellation_policy', $data ?? [], null);
         $this->setIfExists('cancellation_reason', $data ?? [], null);
         $this->setIfExists('cancellation_date', $data ?? [], null);
+        $this->setIfExists('free_cancellation_until', $data ?? [], null);
+        $this->setIfExists('rate_plan_id', $data ?? [], null);
+        $this->setIfExists('rate_plan_name', $data ?? [], null);
         $this->setIfExists('host_notes', $data ?? [], null);
         $this->setIfExists('guest_notes', $data ?? [], null);
         $this->setIfExists('internal_notes', $data ?? [], null);
@@ -1528,6 +1549,108 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
             }
         }
         $this->container['cancellation_date'] = $cancellation_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets free_cancellation_until
+     *
+     * @return \DateTime|null
+     */
+    public function getFreeCancellationUntil(): ?\DateTime
+    {
+        return $this->container['free_cancellation_until'];
+    }
+
+    /**
+     * Sets free_cancellation_until
+     *
+     * @param \DateTime|null $free_cancellation_until The last moment the guest can cancel free of charge; null when not stated. Same value as `financials.freeCancellationUntil` on `GET /v1/reservations/{id}`.
+     *
+     * @return $this
+     */
+    public function setFreeCancellationUntil(?\DateTime $free_cancellation_until): static
+    {
+        if (is_null($free_cancellation_until)) {
+            array_push($this->openAPINullablesSetToNull, 'free_cancellation_until');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('free_cancellation_until', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['free_cancellation_until'] = $free_cancellation_until;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan_id
+     *
+     * @return string|null
+     */
+    public function getRatePlanId(): ?string
+    {
+        return $this->container['rate_plan_id'];
+    }
+
+    /**
+     * Sets rate_plan_id
+     *
+     * @param string|null $rate_plan_id The channel rate plan id the booking was sold on; null when not stated. Same as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.
+     *
+     * @return $this
+     */
+    public function setRatePlanId(?string $rate_plan_id): static
+    {
+        if (is_null($rate_plan_id)) {
+            array_push($this->openAPINullablesSetToNull, 'rate_plan_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rate_plan_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rate_plan_id'] = $rate_plan_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan_name
+     *
+     * @return string|null
+     */
+    public function getRatePlanName(): ?string
+    {
+        return $this->container['rate_plan_name'];
+    }
+
+    /**
+     * Sets rate_plan_name
+     *
+     * @param string|null $rate_plan_name The rate plan's name; null when not stated. Same as `financials.ratePlan.name` on `GET /v1/reservations/{id}`.
+     *
+     * @return $this
+     */
+    public function setRatePlanName(?string $rate_plan_name): static
+    {
+        if (is_null($rate_plan_name)) {
+            array_push($this->openAPINullablesSetToNull, 'rate_plan_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rate_plan_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rate_plan_name'] = $rate_plan_name;
 
         return $this;
     }

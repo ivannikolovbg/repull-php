@@ -63,6 +63,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'currency' => 'string',
         'payment_status' => 'string',
         'cancellation_policy' => 'string',
+        'free_cancellation_until' => '\DateTime',
+        'rate_plan' => '\Repull\Model\ReservationFinancialsRatePlan',
         'host' => '\Repull\Model\ReservationHostFinancials',
         'guest' => '\Repull\Model\ReservationGuestFinancials'
     ];
@@ -77,6 +79,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'currency' => null,
         'payment_status' => null,
         'cancellation_policy' => null,
+        'free_cancellation_until' => 'date-time',
+        'rate_plan' => null,
         'host' => null,
         'guest' => null
     ];
@@ -91,6 +95,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'currency' => true,
         'payment_status' => true,
         'cancellation_policy' => false,
+        'free_cancellation_until' => true,
+        'rate_plan' => true,
         'host' => false,
         'guest' => false
     ];
@@ -175,6 +181,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'currency' => 'currency',
         'payment_status' => 'paymentStatus',
         'cancellation_policy' => 'cancellationPolicy',
+        'free_cancellation_until' => 'freeCancellationUntil',
+        'rate_plan' => 'ratePlan',
         'host' => 'host',
         'guest' => 'guest'
     ];
@@ -189,6 +197,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'currency' => 'setCurrency',
         'payment_status' => 'setPaymentStatus',
         'cancellation_policy' => 'setCancellationPolicy',
+        'free_cancellation_until' => 'setFreeCancellationUntil',
+        'rate_plan' => 'setRatePlan',
         'host' => 'setHost',
         'guest' => 'setGuest'
     ];
@@ -203,6 +213,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'currency' => 'getCurrency',
         'payment_status' => 'getPaymentStatus',
         'cancellation_policy' => 'getCancellationPolicy',
+        'free_cancellation_until' => 'getFreeCancellationUntil',
+        'rate_plan' => 'getRatePlan',
         'host' => 'getHost',
         'guest' => 'getGuest'
     ];
@@ -258,6 +270,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('payment_status', $data ?? [], null);
         $this->setIfExists('cancellation_policy', $data ?? [], null);
+        $this->setIfExists('free_cancellation_until', $data ?? [], null);
+        $this->setIfExists('rate_plan', $data ?? [], null);
         $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('guest', $data ?? [], null);
     }
@@ -414,7 +428,7 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets cancellation_policy
      *
-     * @param string|null $cancellation_policy Channel cancellation policy code, verbatim from the reservation. Airbnb codes look like `strict_14_with_grace_period`, `moderate`, `flexible`, `tiered_pricing_non_refundable`; Booking.com reports a numeric policy id. Omitted when the channel did not supply one.
+     * @param string|null $cancellation_policy The cancellation policy the booking was made under, verbatim from the channel. Airbnb codes look like `strict_14_with_grace_period`, `moderate`, `flexible`, `tiered_pricing_non_refundable`. Booking.com reports a numeric policy id on an official connection, and on an Extranet connection the policy exactly as Booking.com shows it on the reservation (e.g. `The guest can cancel free of charge until 7 days before arrival. The guest will be charged 50% of the total price if they cancel in the 7 days before arrival.`). Omitted when the channel did not supply one.
      *
      * @return $this
      */
@@ -424,6 +438,74 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable cancellation_policy cannot be null');
         }
         $this->container['cancellation_policy'] = $cancellation_policy;
+
+        return $this;
+    }
+
+    /**
+     * Gets free_cancellation_until
+     *
+     * @return \DateTime|null
+     */
+    public function getFreeCancellationUntil(): ?\DateTime
+    {
+        return $this->container['free_cancellation_until'];
+    }
+
+    /**
+     * Sets free_cancellation_until
+     *
+     * @param \DateTime|null $free_cancellation_until The last moment the guest can cancel free of charge (ISO 8601, UTC), worked out from the policy against the check-in date in the property's own time zone. `null` when cancelling is never free (non-refundable, or charged from the moment of booking) or the channel did not state the policy. Filled for Booking.com Extranet reservations.
+     *
+     * @return $this
+     */
+    public function setFreeCancellationUntil(?\DateTime $free_cancellation_until): static
+    {
+        if (is_null($free_cancellation_until)) {
+            array_push($this->openAPINullablesSetToNull, 'free_cancellation_until');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('free_cancellation_until', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['free_cancellation_until'] = $free_cancellation_until;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan
+     *
+     * @return \Repull\Model\ReservationFinancialsRatePlan|null
+     */
+    public function getRatePlan(): ?\Repull\Model\ReservationFinancialsRatePlan
+    {
+        return $this->container['rate_plan'];
+    }
+
+    /**
+     * Sets rate_plan
+     *
+     * @param \Repull\Model\ReservationFinancialsRatePlan|null $rate_plan rate_plan
+     *
+     * @return $this
+     */
+    public function setRatePlan(?\Repull\Model\ReservationFinancialsRatePlan $rate_plan): static
+    {
+        if (is_null($rate_plan)) {
+            array_push($this->openAPINullablesSetToNull, 'rate_plan');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rate_plan', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rate_plan'] = $rate_plan;
 
         return $this;
     }

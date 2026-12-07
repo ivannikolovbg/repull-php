@@ -64,6 +64,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         'other_hotel_ids' => 'string[]',
         'source' => 'string',
         'mirror_reason' => 'string',
+        'read_at' => '\DateTime',
         'rooms' => '\Repull\Model\BookingRoomsRatesResponseRoomsInner[]'
     ];
 
@@ -78,6 +79,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         'other_hotel_ids' => null,
         'source' => null,
         'mirror_reason' => null,
+        'read_at' => 'date-time',
         'rooms' => null
     ];
 
@@ -92,6 +94,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         'other_hotel_ids' => false,
         'source' => false,
         'mirror_reason' => true,
+        'read_at' => true,
         'rooms' => false
     ];
 
@@ -176,6 +179,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         'other_hotel_ids' => 'otherHotelIds',
         'source' => 'source',
         'mirror_reason' => 'mirrorReason',
+        'read_at' => 'readAt',
         'rooms' => 'rooms'
     ];
 
@@ -190,6 +194,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         'other_hotel_ids' => 'setOtherHotelIds',
         'source' => 'setSource',
         'mirror_reason' => 'setMirrorReason',
+        'read_at' => 'setReadAt',
         'rooms' => 'setRooms'
     ];
 
@@ -204,6 +209,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         'other_hotel_ids' => 'getOtherHotelIds',
         'source' => 'getSource',
         'mirror_reason' => 'getMirrorReason',
+        'read_at' => 'getReadAt',
         'rooms' => 'getRooms'
     ];
 
@@ -241,6 +247,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
 
     public const SOURCE_BOOKING = 'booking';
     public const SOURCE_MIRROR = 'mirror';
+    public const SOURCE_EXTRANET = 'extranet';
 
     /**
      * Gets allowable values of the enum
@@ -252,6 +259,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         return [
             self::SOURCE_BOOKING,
             self::SOURCE_MIRROR,
+            self::SOURCE_EXTRANET,
         ];
     }
 
@@ -274,6 +282,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('other_hotel_ids', $data ?? [], null);
         $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('mirror_reason', $data ?? [], null);
+        $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
     }
 
@@ -417,7 +426,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets source
      *
-     * @param string|null $source Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com's own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them.
+     * @param string|null $source Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com's own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate plans, with each rate plan's `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`); `maxPersons` and `pricingType` are `null`.
      *
      * @return $this
      */
@@ -445,7 +454,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mirror_reason
      *
-     * @param string|null $mirror_reason Why the live read was not used. Null when `source` is `booking`.
+     * @param string|null $mirror_reason Why the live read was not used. Null when `source` is `booking`. With `source: extranet`, set only while the rate plans have not been read yet.
      *
      * @return $this
      */
@@ -462,6 +471,40 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
             }
         }
         $this->container['mirror_reason'] = $mirror_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets read_at
+     *
+     * @return \DateTime|null
+     */
+    public function getReadAt(): ?\DateTime
+    {
+        return $this->container['read_at'];
+    }
+
+    /**
+     * Sets read_at
+     *
+     * @param \DateTime|null $read_at When the rooms and rate plans were read off the Extranet. Present only with `source: extranet`.
+     *
+     * @return $this
+     */
+    public function setReadAt(?\DateTime $read_at): static
+    {
+        if (is_null($read_at)) {
+            array_push($this->openAPINullablesSetToNull, 'read_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('read_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['read_at'] = $read_at;
 
         return $this;
     }
