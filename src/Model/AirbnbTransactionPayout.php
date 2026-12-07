@@ -448,7 +448,7 @@ class AirbnbTransactionPayout implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets paid_out_amount
      *
-     * @param float|null $paid_out_amount On the Payout row only: the amount paid out. Its lines sum to it.
+     * @param float|null $paid_out_amount On the Payout row only: the amount paid out. Its lines sum to it. When the payout also paid lines on listings inactive in Repull (not served), the sum of the lines served, not the bank transfer.
      *
      * @return $this
      */

@@ -417,7 +417,7 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets paid_out_amount
      *
-     * @param float|null $paid_out_amount On a payout row: the net paid out to the host.
+     * @param float|null $paid_out_amount On a payout row: the net paid out to the host. When an Airbnb payout also paid lines on listings inactive in Repull (not served), the sum of the lines served, not the bank transfer.
      *
      * @return $this
      */
@@ -553,7 +553,7 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets statement_unavailable_reason
      *
-     * @param string|null $statement_unavailable_reason Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null otherwise.
+     * @param string|null $statement_unavailable_reason Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement also lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null otherwise.
      *
      * @return $this
      */

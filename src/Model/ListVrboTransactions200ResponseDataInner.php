@@ -866,6 +866,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
      * Gets on_inactive_listing
      *
      * @return bool|null
+     * @deprecated
      */
     public function getOnInactiveListing(): ?bool
     {
@@ -875,9 +876,10 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
     /**
      * Sets on_inactive_listing
      *
-     * @param bool|null $on_inactive_listing `true` only on a `type: \"inactive_listings\"` line: the one line that stands for a deposit's bookings on listings inactive in Repull (count in `collapsedLineCount`, amounts summed, no booking, guest or listing). `false` on every other line.
+     * @param bool|null $on_inactive_listing Deprecated: always `false`. Lines on listings inactive in Repull are never served, so no line is on one.
      *
      * @return $this
+     * @deprecated
      */
     public function setOnInactiveListing(?bool $on_inactive_listing): static
     {
@@ -893,6 +895,7 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
      * Gets collapsed_line_count
      *
      * @return int|null
+     * @deprecated
      */
     public function getCollapsedLineCount(): ?int
     {
@@ -902,9 +905,10 @@ class ListVrboTransactions200ResponseDataInner implements ModelInterface, ArrayA
     /**
      * Sets collapsed_line_count
      *
-     * @param int|null $collapsed_line_count On a `type: \"inactive_listings\"` line: how many lines it stands for. `null` on every other line.
+     * @param int|null $collapsed_line_count Deprecated: always `null`. Lines on inactive listings are no longer summed into one line.
      *
      * @return $this
+     * @deprecated
      */
     public function setCollapsedLineCount(?int $collapsed_line_count): static
     {

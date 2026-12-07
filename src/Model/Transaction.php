@@ -479,7 +479,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type Transaction type: `Payout`, `Reservation`, `Refund`, … — or `inactive_listings`: the one row that stands for a payout's rows on listings inactive in Repull (see `onInactiveListing`).
+     * @param string|null $type Transaction type: `Payout`, `Reservation`, `Refund`, ….
      *
      * @return $this
      */
@@ -857,6 +857,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets on_inactive_listing
      *
      * @return bool|null
+     * @deprecated
      */
     public function getOnInactiveListing(): ?bool
     {
@@ -866,9 +867,10 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets on_inactive_listing
      *
-     * @param bool|null $on_inactive_listing `true` only on a `type: \"inactive_listings\"` row. Rows on listings inactive in Repull (not billed) are not served: a payout's rows on them collapse into ONE `inactive_listings` row with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation, listing or Booking.com breakdown, so a payout's rows still sum to it. Rows on inactive listings that belong to no payout are left out. Activate the listings to see each row.
+     * @param bool|null $on_inactive_listing Deprecated: always `false`. Rows on listings inactive in Repull (not billed) are never served, so no row is on one. Activate the listings to see their rows.
      *
      * @return $this
+     * @deprecated
      */
     public function setOnInactiveListing(?bool $on_inactive_listing): static
     {
@@ -884,6 +886,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets collapsed_line_count
      *
      * @return int|null
+     * @deprecated
      */
     public function getCollapsedLineCount(): ?int
     {
@@ -893,9 +896,10 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets collapsed_line_count
      *
-     * @param int|null $collapsed_line_count On a `type: \"inactive_listings\"` row: how many rows on inactive listings it stands for. `null` on every other row.
+     * @param int|null $collapsed_line_count Deprecated: always `null`. Rows on inactive listings are no longer summed into one row.
      *
      * @return $this
+     * @deprecated
      */
     public function setCollapsedLineCount(?int $collapsed_line_count): static
     {

@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AirbnbTransaction Class Doc Comment
  *
- * @description One line of the Airbnb settlement ledger: a Payout row (&#x60;isPayout: true&#x60;) or a line it paid. Money is in the payout currency; &#x60;amount&#x60; is signed (negative &#x3D; taken back, e.g. an adjustment offset against this payout). A payout&#39;s lines sum to its &#x60;payout.paidOutAmount&#x60;.
+ * @description One line of the Airbnb settlement ledger: a Payout row (&#x60;isPayout: true&#x60;) or a line it paid. Money is in the payout currency; &#x60;amount&#x60; is signed (negative &#x3D; taken back, e.g. an adjustment offset against this payout). A payout&#39;s lines sum to its &#x60;payout.paidOutAmount&#x60;. Nothing about a listing inactive in Repull is served: its lines are left out, a payout that paid only such lines is left out, and a payout that also paid active listings carries the sum of its active lines as its &#x60;amount&#x60; / &#x60;paidOutAmount&#x60;.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -618,7 +618,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param string $type Airbnb's line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … — or `inactive_listings`: the one line that stands for a payout's lines on listings inactive in Repull (see `onInactiveListing`).
+     * @param string $type Airbnb's line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, ….
      *
      * @return $this
      */
@@ -989,6 +989,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets on_inactive_listing
      *
      * @return bool
+     * @deprecated
      */
     public function getOnInactiveListing(): bool
     {
@@ -998,9 +999,10 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets on_inactive_listing
      *
-     * @param bool $on_inactive_listing `true` only on a `type: \"inactive_listings\"` line. Lines on listings that are inactive in Repull (not billed) are not served: each payout's lines on them collapse into ONE `inactive_listings` line carrying their count (`collapsedLineCount`) and summed `amount`, with no confirmation code, reservation, guest or listing. The payout keeps its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out. Activate the listings to see each line. `false` on every other line.
+     * @param bool $on_inactive_listing Deprecated: always `false`. Lines on listings inactive in Repull (not billed) are never served, so no line is on one. Activate the listings to see their lines.
      *
      * @return $this
+     * @deprecated
      */
     public function setOnInactiveListing(bool $on_inactive_listing): static
     {
@@ -1016,6 +1018,7 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
      * Gets collapsed_line_count
      *
      * @return int|null
+     * @deprecated
      */
     public function getCollapsedLineCount(): ?int
     {
@@ -1025,9 +1028,10 @@ class AirbnbTransaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets collapsed_line_count
      *
-     * @param int|null $collapsed_line_count On a `type: \"inactive_listings\"` line: how many lines on inactive listings it stands for. `null` on every other line.
+     * @param int|null $collapsed_line_count Deprecated: always `null`. Lines on inactive listings are no longer summed into one line.
      *
      * @return $this
+     * @deprecated
      */
     public function setCollapsedLineCount(?int $collapsed_line_count): static
     {
