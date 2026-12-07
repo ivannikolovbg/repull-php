@@ -473,13 +473,13 @@ class ConnectionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\AutoMapConnectionUnits200Response
+     * @return \Repull\Model\AutoMapConnectionUnits200Response|\Repull\Model\Error
      */
     public function autoMapConnectionUnits(
         string $id,
         ?\Repull\Model\AutoMapConnectionUnitsRequest $auto_map_connection_units_request = null,
         string $contentType = self::contentTypes['autoMapConnectionUnits'][0]
-    ): \Repull\Model\AutoMapConnectionUnits200Response
+    ): \Repull\Model\AutoMapConnectionUnits200Response|\Repull\Model\Error
     {
         list($response) = $this->autoMapConnectionUnitsWithHttpInfo($id, $auto_map_connection_units_request, $contentType);
         return $response;
@@ -496,7 +496,7 @@ class ConnectionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\AutoMapConnectionUnits200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\AutoMapConnectionUnits200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function autoMapConnectionUnitsWithHttpInfo(
         string $id,
@@ -535,6 +535,24 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
             
 
@@ -562,6 +580,30 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\AutoMapConnectionUnits200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1135,13 +1177,13 @@ class ConnectionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListConnectionUnits200Response
+     * @return \Repull\Model\ListConnectionUnits200Response|\Repull\Model\Error
      */
     public function listConnectionUnits(
         string $id,
         ?string $session_id = null,
         string $contentType = self::contentTypes['listConnectionUnits'][0]
-    ): \Repull\Model\ListConnectionUnits200Response
+    ): \Repull\Model\ListConnectionUnits200Response|\Repull\Model\Error
     {
         list($response) = $this->listConnectionUnitsWithHttpInfo($id, $session_id, $contentType);
         return $response;
@@ -1158,7 +1200,7 @@ class ConnectionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListConnectionUnits200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListConnectionUnits200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectionUnitsWithHttpInfo(
         string $id,
@@ -1197,6 +1239,24 @@ class ConnectionsApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
             }
             
 
@@ -1224,6 +1284,30 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\ListConnectionUnits200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
