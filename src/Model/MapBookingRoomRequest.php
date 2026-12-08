@@ -61,8 +61,7 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPITypes = [
         'room_booking_id' => 'string',
         'listing_id' => 'int',
-        'hotel_id' => 'string',
-        'sync_enabled' => 'bool'
+        'hotel_id' => 'string'
     ];
 
     /**
@@ -73,8 +72,7 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPIFormats = [
         'room_booking_id' => null,
         'listing_id' => null,
-        'hotel_id' => null,
-        'sync_enabled' => null
+        'hotel_id' => null
     ];
 
     /**
@@ -85,8 +83,7 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPINullables = [
         'room_booking_id' => false,
         'listing_id' => true,
-        'hotel_id' => false,
-        'sync_enabled' => false
+        'hotel_id' => false
     ];
 
     /**
@@ -167,8 +164,7 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $attributeMap = [
         'room_booking_id' => 'roomBookingId',
         'listing_id' => 'listingId',
-        'hotel_id' => 'hotelId',
-        'sync_enabled' => 'syncEnabled'
+        'hotel_id' => 'hotelId'
     ];
 
     /**
@@ -179,8 +175,7 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $setters = [
         'room_booking_id' => 'setRoomBookingId',
         'listing_id' => 'setListingId',
-        'hotel_id' => 'setHotelId',
-        'sync_enabled' => 'setSyncEnabled'
+        'hotel_id' => 'setHotelId'
     ];
 
     /**
@@ -191,8 +186,7 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $getters = [
         'room_booking_id' => 'getRoomBookingId',
         'listing_id' => 'getListingId',
-        'hotel_id' => 'getHotelId',
-        'sync_enabled' => 'getSyncEnabled'
+        'hotel_id' => 'getHotelId'
     ];
 
     /**
@@ -245,7 +239,6 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('room_booking_id', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('hotel_id', $data ?? [], null);
-        $this->setIfExists('sync_enabled', $data ?? [], true);
     }
 
     /**
@@ -375,33 +368,6 @@ class MapBookingRoomRequest implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable hotel_id cannot be null');
         }
         $this->container['hotel_id'] = $hotel_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets sync_enabled
-     *
-     * @return bool|null
-     */
-    public function getSyncEnabled(): ?bool
-    {
-        return $this->container['sync_enabled'];
-    }
-
-    /**
-     * Sets sync_enabled
-     *
-     * @param bool|null $sync_enabled Whether the resulting channel link has sync enabled.
-     *
-     * @return $this
-     */
-    public function setSyncEnabled(?bool $sync_enabled): static
-    {
-        if (is_null($sync_enabled)) {
-            throw new InvalidArgumentException('non-nullable sync_enabled cannot be null');
-        }
-        $this->container['sync_enabled'] = $sync_enabled;
 
         return $this;
     }

@@ -61,8 +61,7 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $openAPITypes = [
         'airbnb_id' => 'string',
         'listing_id' => 'int',
-        'host_id' => 'string',
-        'sync_enabled' => 'bool'
+        'host_id' => 'string'
     ];
 
     /**
@@ -73,8 +72,7 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $openAPIFormats = [
         'airbnb_id' => null,
         'listing_id' => null,
-        'host_id' => null,
-        'sync_enabled' => null
+        'host_id' => null
     ];
 
     /**
@@ -85,8 +83,7 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $openAPINullables = [
         'airbnb_id' => false,
         'listing_id' => false,
-        'host_id' => false,
-        'sync_enabled' => false
+        'host_id' => false
     ];
 
     /**
@@ -167,8 +164,7 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $attributeMap = [
         'airbnb_id' => 'airbnbId',
         'listing_id' => 'listingId',
-        'host_id' => 'hostId',
-        'sync_enabled' => 'syncEnabled'
+        'host_id' => 'hostId'
     ];
 
     /**
@@ -179,8 +175,7 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $setters = [
         'airbnb_id' => 'setAirbnbId',
         'listing_id' => 'setListingId',
-        'host_id' => 'setHostId',
-        'sync_enabled' => 'setSyncEnabled'
+        'host_id' => 'setHostId'
     ];
 
     /**
@@ -191,8 +186,7 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $getters = [
         'airbnb_id' => 'getAirbnbId',
         'listing_id' => 'getListingId',
-        'host_id' => 'getHostId',
-        'sync_enabled' => 'getSyncEnabled'
+        'host_id' => 'getHostId'
     ];
 
     /**
@@ -245,7 +239,6 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('airbnb_id', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('host_id', $data ?? [], null);
-        $this->setIfExists('sync_enabled', $data ?? [], true);
     }
 
     /**
@@ -368,33 +361,6 @@ class MapAirbnbListingRequest implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable host_id cannot be null');
         }
         $this->container['host_id'] = $host_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets sync_enabled
-     *
-     * @return bool|null
-     */
-    public function getSyncEnabled(): ?bool
-    {
-        return $this->container['sync_enabled'];
-    }
-
-    /**
-     * Sets sync_enabled
-     *
-     * @param bool|null $sync_enabled Whether the resulting platform link has sync enabled.
-     *
-     * @return $this
-     */
-    public function setSyncEnabled(?bool $sync_enabled): static
-    {
-        if (is_null($sync_enabled)) {
-            throw new InvalidArgumentException('non-nullable sync_enabled cannot be null');
-        }
-        $this->container['sync_enabled'] = $sync_enabled;
 
         return $this;
     }
