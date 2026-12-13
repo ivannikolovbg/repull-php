@@ -61,6 +61,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         'reservation_id' => 'string',
         'confirmation_code' => 'string',
         'channel' => 'string',
+        'pms' => 'string',
         'action' => 'string',
         'status' => 'string',
         'decline_reason' => 'string'
@@ -75,6 +76,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         'reservation_id' => null,
         'confirmation_code' => null,
         'channel' => null,
+        'pms' => null,
         'action' => null,
         'status' => null,
         'decline_reason' => null
@@ -89,6 +91,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         'reservation_id' => false,
         'confirmation_code' => false,
         'channel' => false,
+        'pms' => false,
         'action' => false,
         'status' => false,
         'decline_reason' => true
@@ -173,6 +176,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         'reservation_id' => 'reservationId',
         'confirmation_code' => 'confirmationCode',
         'channel' => 'channel',
+        'pms' => 'pms',
         'action' => 'action',
         'status' => 'status',
         'decline_reason' => 'declineReason'
@@ -187,6 +191,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         'reservation_id' => 'setReservationId',
         'confirmation_code' => 'setConfirmationCode',
         'channel' => 'setChannel',
+        'pms' => 'setPms',
         'action' => 'setAction',
         'status' => 'setStatus',
         'decline_reason' => 'setDeclineReason'
@@ -201,6 +206,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         'reservation_id' => 'getReservationId',
         'confirmation_code' => 'getConfirmationCode',
         'channel' => 'getChannel',
+        'pms' => 'getPms',
         'action' => 'getAction',
         'status' => 'getStatus',
         'decline_reason' => 'getDeclineReason'
@@ -238,7 +244,6 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
-    public const CHANNEL_AIRBNB = 'airbnb';
     public const ACTION_ACCEPT = 'accept';
     public const ACTION_DECLINE = 'decline';
     public const STATUS_ACCEPTED = 'accepted';
@@ -249,18 +254,6 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
     public const DECLINE_REASON_DIFFERENT_DATES_NEEDED = 'different_dates_needed';
     public const DECLINE_REASON_SPAM = 'spam';
     public const DECLINE_REASON_OTHER = 'other';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getChannelAllowableValues()
-    {
-        return [
-            self::CHANNEL_AIRBNB,
-        ];
-    }
 
     /**
      * Gets allowable values of the enum
@@ -322,6 +315,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         $this->setIfExists('reservation_id', $data ?? [], null);
         $this->setIfExists('confirmation_code', $data ?? [], null);
         $this->setIfExists('channel', $data ?? [], null);
+        $this->setIfExists('pms', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('decline_reason', $data ?? [], null);
@@ -361,15 +355,6 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         if ($this->container['channel'] === null) {
             $invalidProperties[] = "'channel' can't be null";
         }
-        $allowedValues = self::getChannelAllowableValues();
-        if (!is_null($this->container['channel']) && !in_array($this->container['channel'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'channel', must be one of '%s'",
-                $this->container['channel'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['action'] === null) {
             $invalidProperties[] = "'action' can't be null";
         }
@@ -485,7 +470,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
     /**
      * Sets channel
      *
-     * @param string $channel channel
+     * @param string $channel The channel the request came from: `airbnb`, `vrbo` or `booking` (Booking.com) when it was answered on the channel. A request relayed by a PMS (`pms` is set) carries the channel that PMS reported for it, which can be any reservation `platform` value.
      *
      * @return $this
      */
@@ -494,8 +479,34 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
         if (is_null($channel)) {
             throw new InvalidArgumentException('non-nullable channel cannot be null');
         }
-        // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['channel'] = $channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets pms
+     *
+     * @return string|null
+     */
+    public function getPms(): ?string
+    {
+        return $this->container['pms'];
+    }
+
+    /**
+     * Sets pms
+     *
+     * @param string|null $pms Present only when the request came through a PMS and was answered in it: the PMS (e.g. `guesty`).
+     *
+     * @return $this
+     */
+    public function setPms(?string $pms): static
+    {
+        if (is_null($pms)) {
+            throw new InvalidArgumentException('non-nullable pms cannot be null');
+        }
+        $this->container['pms'] = $pms;
 
         return $this;
     }
@@ -541,7 +552,7 @@ class AcceptReservationRequest200Response implements ModelInterface, ArrayAccess
     /**
      * Sets status
      *
-     * @param string $status What Airbnb was asked to do and did not refuse. The reservation itself moves when Airbnb’s own notification lands, usually within seconds — that is when `reservation.request.updated` fires (`requestStatus` `accepted` or `declined`), plus `reservation.created` for an accepted request.
+     * @param string $status What the channel was asked to do and did not refuse. The reservation itself moves when the channel’s own update lands, usually within seconds — that is when `reservation.request.updated` fires (`requestStatus` `accepted` or `declined`), plus `reservation.created` for an accepted request.
      *
      * @return $this
      */

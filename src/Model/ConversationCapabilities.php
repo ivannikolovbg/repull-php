@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ConversationCapabilities Class Doc Comment
  *
- * @description What the inquiry actions can do on this conversation right now — one set of endpoints for every channel, so an app shows the right actions instead of learning from a &#x60;422&#x60;. All &#x60;false&#x60; / &#x60;null&#x60; when nothing applies (a booked or closed inquiry, Booking.com, direct, an Airbnb inquiry relayed by a PMS).
+ * @description What the inquiry actions can do on this conversation right now — one set of endpoints for every channel, so an app shows the right actions instead of learning from a &#x60;422&#x60;. All &#x60;false&#x60; / &#x60;null&#x60; when nothing applies (a booked or closed inquiry, Booking.com, direct, an Airbnb inquiry relayed by a PMS). These are the inquiry actions only: replying works on every conversation that takes messages, Booking.com included, and a Booking.com booking request is answered on its reservation with &#x60;POST /v1/reservations/{id}/accept&#x60; / &#x60;/decline&#x60; — Booking.com has no pre-approvals or special offers.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

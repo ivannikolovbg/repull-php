@@ -388,7 +388,7 @@ class ReservationRequestCreatedPayload implements ModelInterface, ArrayAccess, J
     /**
      * Sets respond_by
      *
-     * @param \DateTime|null $respond_by When the request lapses if nobody answers — Airbnb gives the host 24 hours from the request. `null` on channels without a request clock.
+     * @param \DateTime|null $respond_by When the request lapses if nobody answers — Airbnb, Vrbo and Booking.com give the host 24 hours from the request. `null` on channels without a request clock.
      *
      * @return $this
      */
