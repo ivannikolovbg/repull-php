@@ -60,6 +60,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPITypes = [
         'id' => 'string',
         'active' => 'bool',
+        'unit_count' => 'int',
+        'kind' => 'string',
+        'multi_unit' => '\Repull\Model\ListingActiveResponseMultiUnit',
         'booking_properties' => '\Repull\Model\BookingPropertyOpenResult[]'
     ];
 
@@ -71,6 +74,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPIFormats = [
         'id' => null,
         'active' => null,
+        'unit_count' => null,
+        'kind' => null,
+        'multi_unit' => null,
         'booking_properties' => null
     ];
 
@@ -82,6 +88,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $openAPINullables = [
         'id' => false,
         'active' => false,
+        'unit_count' => false,
+        'kind' => false,
+        'multi_unit' => false,
         'booking_properties' => false
     ];
 
@@ -163,6 +172,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $attributeMap = [
         'id' => 'id',
         'active' => 'active',
+        'unit_count' => 'unitCount',
+        'kind' => 'kind',
+        'multi_unit' => 'multiUnit',
         'booking_properties' => 'bookingProperties'
     ];
 
@@ -174,6 +186,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $setters = [
         'id' => 'setId',
         'active' => 'setActive',
+        'unit_count' => 'setUnitCount',
+        'kind' => 'setKind',
+        'multi_unit' => 'setMultiUnit',
         'booking_properties' => 'setBookingProperties'
     ];
 
@@ -185,6 +200,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     protected static array $getters = [
         'id' => 'getId',
         'active' => 'getActive',
+        'unit_count' => 'getUnitCount',
+        'kind' => 'getKind',
+        'multi_unit' => 'getMultiUnit',
         'booking_properties' => 'getBookingProperties'
     ];
 
@@ -220,6 +238,19 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
         return self::$openAPIModelName;
     }
 
+    public const KIND_ROOM_TYPE = 'room_type';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getKindAllowableValues()
+    {
+        return [
+            self::KIND_ROOM_TYPE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -237,6 +268,9 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('active', $data ?? [], null);
+        $this->setIfExists('unit_count', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('multi_unit', $data ?? [], null);
         $this->setIfExists('booking_properties', $data ?? [], null);
     }
 
@@ -264,6 +298,15 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -327,6 +370,88 @@ class ListingActiveResponse implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable active cannot be null');
         }
         $this->container['active'] = $active;
+
+        return $this;
+    }
+
+    /**
+     * Gets unit_count
+     *
+     * @return int|null
+     */
+    public function getUnitCount(): ?int
+    {
+        return $this->container['unit_count'];
+    }
+
+    /**
+     * Sets unit_count
+     *
+     * @param int|null $unit_count Only with `unitCount` in the request: the units the listing now sells.
+     *
+     * @return $this
+     */
+    public function setUnitCount(?int $unit_count): static
+    {
+        if (is_null($unit_count)) {
+            throw new InvalidArgumentException('non-nullable unit_count cannot be null');
+        }
+        $this->container['unit_count'] = $unit_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string|null
+     */
+    public function getKind(): ?string
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string|null $kind Only with `unitCount`: the listing is now a multi-unit listing.
+     *
+     * @return $this
+     */
+    public function setKind(?string $kind): static
+    {
+        if (is_null($kind)) {
+            throw new InvalidArgumentException('non-nullable kind cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets multi_unit
+     *
+     * @return \Repull\Model\ListingActiveResponseMultiUnit|null
+     */
+    public function getMultiUnit(): ?\Repull\Model\ListingActiveResponseMultiUnit
+    {
+        return $this->container['multi_unit'];
+    }
+
+    /**
+     * Sets multi_unit
+     *
+     * @param \Repull\Model\ListingActiveResponseMultiUnit|null $multi_unit multi_unit
+     *
+     * @return $this
+     */
+    public function setMultiUnit(?\Repull\Model\ListingActiveResponseMultiUnit $multi_unit): static
+    {
+        if (is_null($multi_unit)) {
+            throw new InvalidArgumentException('non-nullable multi_unit cannot be null');
+        }
+        $this->container['multi_unit'] = $multi_unit;
 
         return $this;
     }

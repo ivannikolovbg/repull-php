@@ -68,7 +68,8 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'status' => 'string',
         'updated_at' => '\DateTime',
         'changed' => 'string[]',
-        'pms' => '\Repull\Model\ReservationPmsOutcome'
+        'pms' => '\Repull\Model\ReservationPmsOutcome',
+        'stay_change' => '\Repull\Model\ReservationUpdateResponseStayChange'
     ];
 
     /**
@@ -87,7 +88,8 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'status' => null,
         'updated_at' => 'date-time',
         'changed' => null,
-        'pms' => null
+        'pms' => null,
+        'stay_change' => null
     ];
 
     /**
@@ -106,7 +108,8 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'status' => true,
         'updated_at' => true,
         'changed' => false,
-        'pms' => false
+        'pms' => false,
+        'stay_change' => false
     ];
 
     /**
@@ -195,7 +198,8 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'status' => 'status',
         'updated_at' => 'updatedAt',
         'changed' => 'changed',
-        'pms' => 'pms'
+        'pms' => 'pms',
+        'stay_change' => 'stayChange'
     ];
 
     /**
@@ -214,7 +218,8 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'status' => 'setStatus',
         'updated_at' => 'setUpdatedAt',
         'changed' => 'setChanged',
-        'pms' => 'setPms'
+        'pms' => 'setPms',
+        'stay_change' => 'setStayChange'
     ];
 
     /**
@@ -233,7 +238,8 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         'status' => 'getStatus',
         'updated_at' => 'getUpdatedAt',
         'changed' => 'getChanged',
-        'pms' => 'getPms'
+        'pms' => 'getPms',
+        'stay_change' => 'getStayChange'
     ];
 
     /**
@@ -294,6 +300,7 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('changed', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
+        $this->setIfExists('stay_change', $data ?? [], null);
     }
 
     /**
@@ -682,6 +689,33 @@ class ReservationUpdateResponse implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable pms cannot be null');
         }
         $this->container['pms'] = $pms;
+
+        return $this;
+    }
+
+    /**
+     * Gets stay_change
+     *
+     * @return \Repull\Model\ReservationUpdateResponseStayChange|null
+     */
+    public function getStayChange(): ?\Repull\Model\ReservationUpdateResponseStayChange
+    {
+        return $this->container['stay_change'];
+    }
+
+    /**
+     * Sets stay_change
+     *
+     * @param \Repull\Model\ReservationUpdateResponseStayChange|null $stay_change stay_change
+     *
+     * @return $this
+     */
+    public function setStayChange(?\Repull\Model\ReservationUpdateResponseStayChange $stay_change): static
+    {
+        if (is_null($stay_change)) {
+            throw new InvalidArgumentException('non-nullable stay_change cannot be null');
+        }
+        $this->container['stay_change'] = $stay_change;
 
         return $this;
     }

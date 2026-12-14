@@ -59,7 +59,9 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
      */
     protected static array $openAPITypes = [
         'applied' => 'string[]',
-        'settings' => '\Repull\Model\GetAirbnbBookingSettings200ResponseData'
+        'applied_to' => '\Repull\Model\UpdateAirbnbBookingSettings200ResponseDataAppliedTo',
+        'airbnb_property_id' => 'string',
+        'settings' => '\Repull\Model\UpdateAirbnbBookingSettings200ResponseDataSettings'
     ];
 
     /**
@@ -69,6 +71,8 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
      */
     protected static array $openAPIFormats = [
         'applied' => null,
+        'applied_to' => null,
+        'airbnb_property_id' => null,
         'settings' => null
     ];
 
@@ -79,6 +83,8 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
      */
     protected static array $openAPINullables = [
         'applied' => false,
+        'applied_to' => false,
+        'airbnb_property_id' => true,
         'settings' => false
     ];
 
@@ -159,6 +165,8 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
      */
     protected static array $attributeMap = [
         'applied' => 'applied',
+        'applied_to' => 'appliedTo',
+        'airbnb_property_id' => 'airbnbPropertyId',
         'settings' => 'settings'
     ];
 
@@ -169,6 +177,8 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
      */
     protected static array $setters = [
         'applied' => 'setApplied',
+        'applied_to' => 'setAppliedTo',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
         'settings' => 'setSettings'
     ];
 
@@ -179,6 +189,8 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
      */
     protected static array $getters = [
         'applied' => 'getApplied',
+        'applied_to' => 'getAppliedTo',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
         'settings' => 'getSettings'
     ];
 
@@ -214,6 +226,7 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
         return self::$openAPIModelName;
     }
 
+    public const APPLIED_PROPERTY_ATTRIBUTES = 'propertyAttributes';
     public const APPLIED_BOOKING_SETTINGS = 'bookingSettings';
     public const APPLIED_AVAILABILITY_RULES = 'availabilityRules';
 
@@ -225,6 +238,7 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
     public static function getAppliedAllowableValues()
     {
         return [
+            self::APPLIED_PROPERTY_ATTRIBUTES,
             self::APPLIED_BOOKING_SETTINGS,
             self::APPLIED_AVAILABILITY_RULES,
         ];
@@ -245,6 +259,8 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
     public function __construct(?array $data = null)
     {
         $this->setIfExists('applied', $data ?? [], null);
+        $this->setIfExists('applied_to', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('settings', $data ?? [], null);
     }
 
@@ -304,7 +320,7 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
     /**
      * Sets applied
      *
-     * @param string[] $applied Which upstream groups this request wrote.
+     * @param string[] $applied Which upstream groups this request wrote. `propertyAttributes` is the Airbnb property of a grouped listing.
      *
      * @return $this
      */
@@ -328,11 +344,72 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
     }
 
     /**
+     * Gets applied_to
+     *
+     * @return \Repull\Model\UpdateAirbnbBookingSettings200ResponseDataAppliedTo|null
+     */
+    public function getAppliedTo(): ?\Repull\Model\UpdateAirbnbBookingSettings200ResponseDataAppliedTo
+    {
+        return $this->container['applied_to'];
+    }
+
+    /**
+     * Sets applied_to
+     *
+     * @param \Repull\Model\UpdateAirbnbBookingSettings200ResponseDataAppliedTo|null $applied_to applied_to
+     *
+     * @return $this
+     */
+    public function setAppliedTo(?\Repull\Model\UpdateAirbnbBookingSettings200ResponseDataAppliedTo $applied_to): static
+    {
+        if (is_null($applied_to)) {
+            throw new InvalidArgumentException('non-nullable applied_to cannot be null');
+        }
+        $this->container['applied_to'] = $applied_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property this listing is grouped into (B&B and serviced-apartment listings sharing a host and an address), else `null`. For a grouped listing the property owns check-in/out, Instant Book and the cancellation policy, and they are the same for every room.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
+
+        return $this;
+    }
+
+    /**
      * Gets settings
      *
-     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseData
+     * @return \Repull\Model\UpdateAirbnbBookingSettings200ResponseDataSettings
      */
-    public function getSettings(): \Repull\Model\GetAirbnbBookingSettings200ResponseData
+    public function getSettings(): \Repull\Model\UpdateAirbnbBookingSettings200ResponseDataSettings
     {
         return $this->container['settings'];
     }
@@ -340,11 +417,11 @@ class UpdateAirbnbBookingSettings200ResponseData implements ModelInterface, Arra
     /**
      * Sets settings
      *
-     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseData $settings settings
+     * @param \Repull\Model\UpdateAirbnbBookingSettings200ResponseDataSettings $settings settings
      *
      * @return $this
      */
-    public function setSettings(\Repull\Model\GetAirbnbBookingSettings200ResponseData $settings): static
+    public function setSettings(\Repull\Model\UpdateAirbnbBookingSettings200ResponseDataSettings $settings): static
     {
         if (is_null($settings)) {
             throw new InvalidArgumentException('non-nullable settings cannot be null');

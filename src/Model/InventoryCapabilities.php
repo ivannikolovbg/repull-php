@@ -63,6 +63,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         'unit_blocks' => 'bool',
         'unit_block_holds' => 'bool',
         'group_holds' => 'bool',
+        'units_to_sell' => 'bool',
         'notes' => 'string'
     ];
 
@@ -76,6 +77,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         'unit_blocks' => null,
         'unit_block_holds' => null,
         'group_holds' => null,
+        'units_to_sell' => null,
         'notes' => null
     ];
 
@@ -89,6 +91,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         'unit_blocks' => false,
         'unit_block_holds' => false,
         'group_holds' => false,
+        'units_to_sell' => false,
         'notes' => false
     ];
 
@@ -172,6 +175,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         'unit_blocks' => 'unitBlocks',
         'unit_block_holds' => 'unitBlockHolds',
         'group_holds' => 'groupHolds',
+        'units_to_sell' => 'unitsToSell',
         'notes' => 'notes'
     ];
 
@@ -185,6 +189,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         'unit_blocks' => 'setUnitBlocks',
         'unit_block_holds' => 'setUnitBlockHolds',
         'group_holds' => 'setGroupHolds',
+        'units_to_sell' => 'setUnitsToSell',
         'notes' => 'setNotes'
     ];
 
@@ -198,6 +203,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         'unit_blocks' => 'getUnitBlocks',
         'unit_block_holds' => 'getUnitBlockHolds',
         'group_holds' => 'getGroupHolds',
+        'units_to_sell' => 'getUnitsToSell',
         'notes' => 'getNotes'
     ];
 
@@ -252,6 +258,7 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('unit_blocks', $data ?? [], null);
         $this->setIfExists('unit_block_holds', $data ?? [], null);
         $this->setIfExists('group_holds', $data ?? [], null);
+        $this->setIfExists('units_to_sell', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
     }
 
@@ -403,6 +410,33 @@ class InventoryCapabilities implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable group_holds cannot be null');
         }
         $this->container['group_holds'] = $group_holds;
+
+        return $this;
+    }
+
+    /**
+     * Gets units_to_sell
+     *
+     * @return bool|null
+     */
+    public function getUnitsToSell(): ?bool
+    {
+        return $this->container['units_to_sell'];
+    }
+
+    /**
+     * Sets units_to_sell
+     *
+     * @param bool|null $units_to_sell On `GET /v1/listings/{id}`: Repull writes units to sell for this listing — `PUT /v1/availability/{propertyId}` `availableUnits` above 1. True for a multi-unit listing no PMS owns (a Booking.com room with several rooms, a room type created through Repull, an Airbnb multi-unit listing turned on with `PATCH /v1/listings/{id}` `unitCount`). False for a hotel PMS room type (`409 managed_by_pms`) and for a listing whose units only Airbnb counts.
+     *
+     * @return $this
+     */
+    public function setUnitsToSell(?bool $units_to_sell): static
+    {
+        if (is_null($units_to_sell)) {
+            throw new InvalidArgumentException('non-nullable units_to_sell cannot be null');
+        }
+        $this->container['units_to_sell'] = $units_to_sell;
 
         return $this;
     }

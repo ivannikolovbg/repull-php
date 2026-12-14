@@ -246,6 +246,7 @@ class ListHotels200ResponseDataInner implements ModelInterface, ArrayAccess, Jso
 
     public const SOURCE_PMS = 'pms';
     public const SOURCE_BOOKING = 'booking';
+    public const SOURCE_AIRBNB = 'airbnb';
 
     /**
      * Gets allowable values of the enum
@@ -257,6 +258,7 @@ class ListHotels200ResponseDataInner implements ModelInterface, ArrayAccess, Jso
         return [
             self::SOURCE_PMS,
             self::SOURCE_BOOKING,
+            self::SOURCE_AIRBNB,
         ];
     }
 
@@ -342,7 +344,7 @@ class ListHotels200ResponseDataInner implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id
      *
-     * @param string|null $id A Repull hotel id, or `booking:<hotelId>` for a Booking.com property.
+     * @param string|null $id A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>` for an Airbnb property.
      *
      * @return $this
      */
@@ -403,7 +405,7 @@ class ListHotels200ResponseDataInner implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets source
      *
-     * @param string|null $source `pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts. `booking`: a Booking.com property; room counts are the room count on Booking.com.
+     * @param string|null $source `pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts. `booking`: a Booking.com property; room counts are the room count on Booking.com. `airbnb`: listings Airbnb grouped into one property (B&B and serviced apartments sharing a host and an address); the property's shared settings (check-in/out, house rules, Instant Book, cancellation, location) are the same for every room.
      *
      * @return $this
      */

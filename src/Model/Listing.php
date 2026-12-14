@@ -547,7 +547,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets kind
      *
-     * @param string|null $kind `room_type` when the listing sells several units (a hotel room type or a Guesty multi-unit listing: `unitCount` > 1) or is a hotel PMS room type; `home` otherwise. See the Hotels & multi-unit guide.
+     * @param string|null $kind `room_type` when the listing is a multi-unit listing — it sells several identical units (a hotel room type, a Guesty multi-unit listing, a Booking.com room with several rooms, an Airbnb multi-unit listing: `unitCount` > 1) — or is a hotel PMS room type; `home` otherwise. See the Hotels & multi-unit guide.
      *
      * @return $this
      */
@@ -643,7 +643,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets unit_count
      *
-     * @param int|null $unit_count How many units (rooms) this listing sells: the hotel PMS rooms of the room type, the units of a Guesty multi-unit listing, the room count on Booking.com, or 1 for a home. Units left per night are `availableUnits` on `GET /v1/availability/{propertyId}`, and which unit is free is `units` there.
+     * @param int|null $unit_count How many units (rooms) this listing sells: the hotel PMS rooms of the room type, the units of a Guesty multi-unit listing, the room count on Booking.com, the units Airbnb sells on this listing, or 1 for a home. Set it on an Airbnb listing with `PATCH /v1/listings/{id}` `{ \"unitCount\": N }` to turn on multi-unit writes. Units left per night are `availableUnits` on `GET /v1/availability/{propertyId}`, and which unit is free is `units` there.
      *
      * @return $this
      */

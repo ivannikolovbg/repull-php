@@ -63,7 +63,9 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         'lat' => 'float',
         'lng' => 'float',
         'show_exact_location' => 'bool',
-        'directions' => 'string'
+        'directions' => 'string',
+        'airbnb_property_id' => 'string',
+        'property_fields' => 'string[]'
     ];
 
     /**
@@ -77,7 +79,9 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         'lat' => null,
         'lng' => null,
         'show_exact_location' => null,
-        'directions' => null
+        'directions' => null,
+        'airbnb_property_id' => null,
+        'property_fields' => null
     ];
 
     /**
@@ -91,7 +95,9 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         'lat' => true,
         'lng' => true,
         'show_exact_location' => true,
-        'directions' => true
+        'directions' => true,
+        'airbnb_property_id' => true,
+        'property_fields' => false
     ];
 
     /**
@@ -175,7 +181,9 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         'lat' => 'lat',
         'lng' => 'lng',
         'show_exact_location' => 'showExactLocation',
-        'directions' => 'directions'
+        'directions' => 'directions',
+        'airbnb_property_id' => 'airbnbPropertyId',
+        'property_fields' => 'propertyFields'
     ];
 
     /**
@@ -189,7 +197,9 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         'lat' => 'setLat',
         'lng' => 'setLng',
         'show_exact_location' => 'setShowExactLocation',
-        'directions' => 'setDirections'
+        'directions' => 'setDirections',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
+        'property_fields' => 'setPropertyFields'
     ];
 
     /**
@@ -203,7 +213,9 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         'lat' => 'getLat',
         'lng' => 'getLng',
         'show_exact_location' => 'getShowExactLocation',
-        'directions' => 'getDirections'
+        'directions' => 'getDirections',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
+        'property_fields' => 'getPropertyFields'
     ];
 
     /**
@@ -259,6 +271,8 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
         $this->setIfExists('lng', $data ?? [], null);
         $this->setIfExists('show_exact_location', $data ?? [], null);
         $this->setIfExists('directions', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
+        $this->setIfExists('property_fields', $data ?? [], null);
     }
 
     /**
@@ -491,6 +505,67 @@ class GetAirbnbLocation200ResponseData implements ModelInterface, ArrayAccess, J
             }
         }
         $this->container['directions'] = $directions;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property this listing is grouped into (B&B and serviced-apartment listings sharing a host and an address), else `null`.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets property_fields
+     *
+     * @return string[]|null
+     */
+    public function getPropertyFields(): ?array
+    {
+        return $this->container['property_fields'];
+    }
+
+    /**
+     * Sets property_fields
+     *
+     * @param string[]|null $property_fields The fields read live from the Airbnb property (grouped listings only). Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.
+     *
+     * @return $this
+     */
+    public function setPropertyFields(?array $property_fields): static
+    {
+        if (is_null($property_fields)) {
+            throw new InvalidArgumentException('non-nullable property_fields cannot be null');
+        }
+        $this->container['property_fields'] = $property_fields;
 
         return $this;
     }

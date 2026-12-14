@@ -66,7 +66,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'free_cancellation_until' => '\DateTime',
         'rate_plan' => '\Repull\Model\ReservationFinancialsRatePlan',
         'host' => '\Repull\Model\ReservationHostFinancials',
-        'guest' => '\Repull\Model\ReservationGuestFinancials'
+        'guest' => '\Repull\Model\ReservationGuestFinancials',
+        'card_status' => 'string'
     ];
 
     /**
@@ -82,7 +83,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'free_cancellation_until' => 'date-time',
         'rate_plan' => null,
         'host' => null,
-        'guest' => null
+        'guest' => null,
+        'card_status' => null
     ];
 
     /**
@@ -98,7 +100,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'free_cancellation_until' => true,
         'rate_plan' => true,
         'host' => false,
-        'guest' => false
+        'guest' => false,
+        'card_status' => true
     ];
 
     /**
@@ -184,7 +187,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'free_cancellation_until' => 'freeCancellationUntil',
         'rate_plan' => 'ratePlan',
         'host' => 'host',
-        'guest' => 'guest'
+        'guest' => 'guest',
+        'card_status' => 'cardStatus'
     ];
 
     /**
@@ -200,7 +204,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'free_cancellation_until' => 'setFreeCancellationUntil',
         'rate_plan' => 'setRatePlan',
         'host' => 'setHost',
-        'guest' => 'setGuest'
+        'guest' => 'setGuest',
+        'card_status' => 'setCardStatus'
     ];
 
     /**
@@ -216,7 +221,8 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         'free_cancellation_until' => 'getFreeCancellationUntil',
         'rate_plan' => 'getRatePlan',
         'host' => 'getHost',
-        'guest' => 'getGuest'
+        'guest' => 'getGuest',
+        'card_status' => 'getCardStatus'
     ];
 
     /**
@@ -251,6 +257,27 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         return self::$openAPIModelName;
     }
 
+    public const CARD_STATUS_VERIFIED = 'verified';
+    public const CARD_STATUS_CHECK_FAILED = 'check_failed';
+    public const CARD_STATUS_INVALID = 'invalid';
+    public const CARD_STATUS_PENDING_UPDATE = 'pending_update';
+    public const CARD_STATUS_UNKNOWN = 'unknown';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getCardStatusAllowableValues()
+    {
+        return [
+            self::CARD_STATUS_VERIFIED,
+            self::CARD_STATUS_CHECK_FAILED,
+            self::CARD_STATUS_INVALID,
+            self::CARD_STATUS_PENDING_UPDATE,
+            self::CARD_STATUS_UNKNOWN,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -274,6 +301,7 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('rate_plan', $data ?? [], null);
         $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('guest', $data ?? [], null);
+        $this->setIfExists('card_status', $data ?? [], null);
     }
 
     /**
@@ -300,6 +328,15 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getCardStatusAllowableValues();
+        if (!is_null($this->container['card_status']) && !in_array($this->container['card_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'card_status', must be one of '%s'",
+                $this->container['card_status'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -560,6 +597,41 @@ class ReservationFinancials implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable guest cannot be null');
         }
         $this->container['guest'] = $guest;
+
+        return $this;
+    }
+
+    /**
+     * Gets card_status
+     *
+     * @return string|null
+     */
+    public function getCardStatus(): ?string
+    {
+        return $this->container['card_status'];
+    }
+
+    /**
+     * Sets card_status
+     *
+     * @param string|null $card_status Booking.com bookings (Smart Pay at Property): Booking.com's view of the guest's card. `verified` — the card checked out; `check_failed` — Booking.com's first card check failed; `invalid` — the card was reported or found invalid; `pending_update` — the guest was asked for a new card and has not given one; `unknown` — Booking.com could not tell. `null` on every other channel, and on a Booking.com booking until Booking.com reports one. When it changes, `reservation.card.status_changed` fires.
+     *
+     * @return $this
+     */
+    public function setCardStatus(?string $card_status): static
+    {
+        if (is_null($card_status)) {
+            array_push($this->openAPINullablesSetToNull, 'card_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('card_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['card_status'] = $card_status;
 
         return $this;
     }

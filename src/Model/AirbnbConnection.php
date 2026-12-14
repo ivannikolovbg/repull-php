@@ -71,6 +71,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'markup' => 'string',
         'sync_category' => 'string',
         'writable' => 'bool',
+        'airbnb_property_id' => 'string',
         'created_at' => '\DateTime',
         'locked_fields' => 'string[]',
         'amenities' => '\Repull\Model\AirbnbConnectionAmenitiesInner[]',
@@ -95,6 +96,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'markup' => null,
         'sync_category' => null,
         'writable' => null,
+        'airbnb_property_id' => null,
         'created_at' => 'date-time',
         'locked_fields' => null,
         'amenities' => null,
@@ -119,6 +121,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'markup' => true,
         'sync_category' => true,
         'writable' => false,
+        'airbnb_property_id' => true,
         'created_at' => false,
         'locked_fields' => false,
         'amenities' => true,
@@ -213,6 +216,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'markup' => 'markup',
         'sync_category' => 'syncCategory',
         'writable' => 'writable',
+        'airbnb_property_id' => 'airbnbPropertyId',
         'created_at' => 'createdAt',
         'locked_fields' => 'lockedFields',
         'amenities' => 'amenities',
@@ -237,6 +241,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'markup' => 'setMarkup',
         'sync_category' => 'setSyncCategory',
         'writable' => 'setWritable',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
         'created_at' => 'setCreatedAt',
         'locked_fields' => 'setLockedFields',
         'amenities' => 'setAmenities',
@@ -261,6 +266,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'markup' => 'getMarkup',
         'sync_category' => 'getSyncCategory',
         'writable' => 'getWritable',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
         'created_at' => 'getCreatedAt',
         'locked_fields' => 'getLockedFields',
         'amenities' => 'getAmenities',
@@ -343,6 +349,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('markup', $data ?? [], null);
         $this->setIfExists('sync_category', $data ?? [], null);
         $this->setIfExists('writable', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('locked_fields', $data ?? [], null);
         $this->setIfExists('amenities', $data ?? [], null);
@@ -758,6 +765,40 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable writable cannot be null');
         }
         $this->container['writable'] = $writable;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id `GET /v1/channels/airbnb/listings/{id}`. The Airbnb property this listing is grouped into, else `null`. Airbnb groups B&B and serviced-apartment listings that share a host and an address into a property; the property then owns check-in/out, pets and events, Instant Book, the cancellation policy (non-refundable option included), the location, directions and the house manual, and a change to those reaches every room. Repull routes such writes to the property and reports it in `appliedTo`. Also the hotel id `airbnb:<propertyId>` in `GET /v1/hotels`. Refreshed daily.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
 
         return $this;
     }

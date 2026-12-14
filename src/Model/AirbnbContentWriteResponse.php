@@ -64,6 +64,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         'locale' => 'string',
         'written' => 'string[]',
         'blocked_fields' => 'string[]',
+        'applied_to' => '\Repull\Model\AirbnbContentWriteResponseAppliedTo',
+        'airbnb_property_id' => 'string',
         'message' => 'string',
         'fix' => 'string',
         'result' => 'array<string,mixed>'
@@ -80,6 +82,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         'locale' => null,
         'written' => null,
         'blocked_fields' => null,
+        'applied_to' => null,
+        'airbnb_property_id' => null,
         'message' => null,
         'fix' => null,
         'result' => null
@@ -96,6 +100,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         'locale' => false,
         'written' => false,
         'blocked_fields' => false,
+        'applied_to' => false,
+        'airbnb_property_id' => true,
         'message' => false,
         'fix' => false,
         'result' => false
@@ -182,6 +188,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         'locale' => 'locale',
         'written' => 'written',
         'blocked_fields' => 'blockedFields',
+        'applied_to' => 'appliedTo',
+        'airbnb_property_id' => 'airbnbPropertyId',
         'message' => 'message',
         'fix' => 'fix',
         'result' => 'result'
@@ -198,6 +206,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         'locale' => 'setLocale',
         'written' => 'setWritten',
         'blocked_fields' => 'setBlockedFields',
+        'applied_to' => 'setAppliedTo',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
         'message' => 'setMessage',
         'fix' => 'setFix',
         'result' => 'setResult'
@@ -214,6 +224,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         'locale' => 'getLocale',
         'written' => 'getWritten',
         'blocked_fields' => 'getBlockedFields',
+        'applied_to' => 'getAppliedTo',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
         'message' => 'getMessage',
         'fix' => 'getFix',
         'result' => 'getResult'
@@ -271,6 +283,8 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
         $this->setIfExists('locale', $data ?? [], null);
         $this->setIfExists('written', $data ?? [], null);
         $this->setIfExists('blocked_fields', $data ?? [], null);
+        $this->setIfExists('applied_to', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('fix', $data ?? [], null);
         $this->setIfExists('result', $data ?? [], null);
@@ -416,7 +430,7 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets written
      *
-     * @param string[] $written Fields that were applied.
+     * @param string[] $written Fields that were applied — on the listing or, for a grouped listing, on its property (see `appliedTo`).
      *
      * @return $this
      */
@@ -453,6 +467,67 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
             throw new InvalidArgumentException('non-nullable blocked_fields cannot be null');
         }
         $this->container['blocked_fields'] = $blocked_fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets applied_to
+     *
+     * @return \Repull\Model\AirbnbContentWriteResponseAppliedTo|null
+     */
+    public function getAppliedTo(): ?\Repull\Model\AirbnbContentWriteResponseAppliedTo
+    {
+        return $this->container['applied_to'];
+    }
+
+    /**
+     * Sets applied_to
+     *
+     * @param \Repull\Model\AirbnbContentWriteResponseAppliedTo|null $applied_to applied_to
+     *
+     * @return $this
+     */
+    public function setAppliedTo(?\Repull\Model\AirbnbContentWriteResponseAppliedTo $applied_to): static
+    {
+        if (is_null($applied_to)) {
+            throw new InvalidArgumentException('non-nullable applied_to cannot be null');
+        }
+        $this->container['applied_to'] = $applied_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property the listing is grouped into, else `null`.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
 
         return $this;
     }

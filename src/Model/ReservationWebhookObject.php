@@ -67,6 +67,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'checkin_date' => '\DateTime',
         'checkout_date' => '\DateTime',
         'status' => 'string',
+        'status_detail' => 'string',
         'cancellation_policy' => 'string',
         'check_in_time' => 'string',
         'check_out_time' => 'string',
@@ -96,6 +97,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'checkin_date' => 'date',
         'checkout_date' => 'date',
         'status' => null,
+        'status_detail' => null,
         'cancellation_policy' => null,
         'check_in_time' => null,
         'check_out_time' => null,
@@ -125,6 +127,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'checkin_date' => false,
         'checkout_date' => false,
         'status' => false,
+        'status_detail' => false,
         'cancellation_policy' => true,
         'check_in_time' => true,
         'check_out_time' => true,
@@ -224,6 +227,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'checkin_date' => 'checkinDate',
         'checkout_date' => 'checkoutDate',
         'status' => 'status',
+        'status_detail' => 'statusDetail',
         'cancellation_policy' => 'cancellationPolicy',
         'check_in_time' => 'checkInTime',
         'check_out_time' => 'checkOutTime',
@@ -253,6 +257,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'checkin_date' => 'setCheckinDate',
         'checkout_date' => 'setCheckoutDate',
         'status' => 'setStatus',
+        'status_detail' => 'setStatusDetail',
         'cancellation_policy' => 'setCancellationPolicy',
         'check_in_time' => 'setCheckInTime',
         'check_out_time' => 'setCheckOutTime',
@@ -282,6 +287,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'checkin_date' => 'getCheckinDate',
         'checkout_date' => 'getCheckoutDate',
         'status' => 'getStatus',
+        'status_detail' => 'getStatusDetail',
         'cancellation_policy' => 'getCancellationPolicy',
         'check_in_time' => 'getCheckInTime',
         'check_out_time' => 'getCheckOutTime',
@@ -352,6 +358,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         $this->setIfExists('checkin_date', $data ?? [], null);
         $this->setIfExists('checkout_date', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('status_detail', $data ?? [], null);
         $this->setIfExists('cancellation_policy', $data ?? [], null);
         $this->setIfExists('check_in_time', $data ?? [], null);
         $this->setIfExists('check_out_time', $data ?? [], null);
@@ -640,6 +647,33 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets status_detail
+     *
+     * @return string|null
+     */
+    public function getStatusDetail(): ?string
+    {
+        return $this->container['status_detail'];
+    }
+
+    /**
+     * Sets status_detail
+     *
+     * @param string|null $status_detail On a `cancelled` reservation: how it ended, as `Reservation.statusDetail` — including `no_show` (a reported no-show) and `cancelled_invalid_card` (cancelled because the card was invalid). Absent otherwise.
+     *
+     * @return $this
+     */
+    public function setStatusDetail(?string $status_detail): static
+    {
+        if (is_null($status_detail)) {
+            throw new InvalidArgumentException('non-nullable status_detail cannot be null');
+        }
+        $this->container['status_detail'] = $status_detail;
 
         return $this;
     }

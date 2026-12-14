@@ -439,7 +439,7 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets available_units
      *
-     * @param int $available_units Units still sellable that night. 1 or 0 for a single home. For a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing) the units left, e.g. 3 of 5 — see `GET /v1/listings/{id}/units`. `available` is false whenever this is 0.
+     * @param int $available_units Units still sellable that night. 1 or 0 for a single home. For a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing, a Booking.com or Airbnb multi-unit listing) the units left, e.g. 3 of 5 — see `GET /v1/listings/{id}/units`. `available` is false whenever this is 0.
      *
      * @return $this
      */

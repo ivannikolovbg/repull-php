@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ReservationCancelledPayload Class Doc Comment
  *
- * @description Payload for &#x60;reservation.cancelled&#x60;. A reservation was cancelled by the guest, host, or platform. &#x60;data.object&#x60; reflects the post-cancel snapshot (status will be &#x60;cancelled&#x60;); top-level fields capture cancellation metadata.
+ * @description Payload for &#x60;reservation.cancelled&#x60;. A reservation was cancelled by the guest, host, or platform. &#x60;data.object&#x60; reflects the post-cancel snapshot (status will be &#x60;cancelled&#x60;, &#x60;statusDetail&#x60; how it ended); top-level fields capture cancellation metadata. A reported no-show or a cancel for an invalid card arrives with &#x60;cancelledIn: \&quot;channel\&quot;&#x60; and &#x60;object.statusDetail&#x60; &#x60;no_show&#x60; / &#x60;cancelled_invalid_card&#x60;.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

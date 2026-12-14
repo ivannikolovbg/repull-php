@@ -63,6 +63,8 @@ enum WebhookEventType: string
 
     case RESERVATION_REQUEST_UPDATED = 'reservation.request.updated';
 
+    case RESERVATION_CARD_STATUS_CHANGED = 'reservation.card.status_changed';
+
     case BOOKING_UNACKNOWLEDGED = 'booking.unacknowledged';
 
     case CHANNEL_SYNC_FAILED = 'channel.sync.failed';

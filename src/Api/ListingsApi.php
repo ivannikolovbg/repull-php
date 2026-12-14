@@ -9731,7 +9731,7 @@ class ListingsApi
     /**
      * Operation updateListingActive
      *
-     * Deactivate or reactivate a listing
+     * Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
      *
      * @param  int $id Repull listing id (required)
      * @param  \Repull\Model\ListingActiveRequest $listing_active_request listing_active_request (required)
@@ -9739,13 +9739,13 @@ class ListingsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListingActiveResponse|\Repull\Model\Error
+     * @return \Repull\Model\ListingActiveResponse|\Repull\Model\Error|null
      */
     public function updateListingActive(
         int $id,
         \Repull\Model\ListingActiveRequest $listing_active_request,
         string $contentType = self::contentTypes['updateListingActive'][0]
-    ): \Repull\Model\ListingActiveResponse|\Repull\Model\Error
+    ): \Repull\Model\ListingActiveResponse|\Repull\Model\Error|null
     {
         list($response) = $this->updateListingActiveWithHttpInfo($id, $listing_active_request, $contentType);
         return $response;
@@ -9754,7 +9754,7 @@ class ListingsApi
     /**
      * Operation updateListingActiveWithHttpInfo
      *
-     * Deactivate or reactivate a listing
+     * Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
      *
      * @param  int $id Repull listing id (required)
      * @param  \Repull\Model\ListingActiveRequest $listing_active_request (required)
@@ -9762,7 +9762,7 @@ class ListingsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListingActiveResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListingActiveResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateListingActiveWithHttpInfo(
         int $id,
@@ -9813,7 +9813,19 @@ class ListingsApi
                         $request,
                         $response,
                     );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
                 case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\Error',
                         $request,
@@ -9872,7 +9884,23 @@ class ListingsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\Error',
@@ -9897,7 +9925,7 @@ class ListingsApi
     /**
      * Operation updateListingActiveAsync
      *
-     * Deactivate or reactivate a listing
+     * Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
      *
      * @param  int $id Repull listing id (required)
      * @param  \Repull\Model\ListingActiveRequest $listing_active_request (required)
@@ -9923,7 +9951,7 @@ class ListingsApi
     /**
      * Operation updateListingActiveAsyncWithHttpInfo
      *
-     * Deactivate or reactivate a listing
+     * Deactivate or reactivate a listing, or set its units (Airbnb multi-unit)
      *
      * @param  int $id Repull listing id (required)
      * @param  \Repull\Model\ListingActiveRequest $listing_active_request (required)

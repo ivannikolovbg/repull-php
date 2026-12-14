@@ -68,7 +68,9 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'smoking' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataChildren',
         'events' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataChildren',
         'expectations' => 'array<string,mixed>[]',
-        'house_rules' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataHouseRulesInner[]'
+        'house_rules' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataHouseRulesInner[]',
+        'airbnb_property_id' => 'string',
+        'property_fields' => 'string[]'
     ];
 
     /**
@@ -87,7 +89,9 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'smoking' => null,
         'events' => null,
         'expectations' => null,
-        'house_rules' => null
+        'house_rules' => null,
+        'airbnb_property_id' => null,
+        'property_fields' => null
     ];
 
     /**
@@ -106,7 +110,9 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'smoking' => false,
         'events' => false,
         'expectations' => false,
-        'house_rules' => false
+        'house_rules' => false,
+        'airbnb_property_id' => true,
+        'property_fields' => false
     ];
 
     /**
@@ -195,7 +201,9 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'smoking' => 'smoking',
         'events' => 'events',
         'expectations' => 'expectations',
-        'house_rules' => 'houseRules'
+        'house_rules' => 'houseRules',
+        'airbnb_property_id' => 'airbnbPropertyId',
+        'property_fields' => 'propertyFields'
     ];
 
     /**
@@ -214,7 +222,9 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'smoking' => 'setSmoking',
         'events' => 'setEvents',
         'expectations' => 'setExpectations',
-        'house_rules' => 'setHouseRules'
+        'house_rules' => 'setHouseRules',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
+        'property_fields' => 'setPropertyFields'
     ];
 
     /**
@@ -233,7 +243,9 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'smoking' => 'getSmoking',
         'events' => 'getEvents',
         'expectations' => 'getExpectations',
-        'house_rules' => 'getHouseRules'
+        'house_rules' => 'getHouseRules',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
+        'property_fields' => 'getPropertyFields'
     ];
 
     /**
@@ -294,6 +306,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('expectations', $data ?? [], null);
         $this->setIfExists('house_rules', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
+        $this->setIfExists('property_fields', $data ?? [], null);
     }
 
     /**
@@ -654,6 +668,67 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
             throw new InvalidArgumentException('non-nullable house_rules cannot be null');
         }
         $this->container['house_rules'] = $house_rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property this listing is grouped into (B&B and serviced-apartment listings sharing a host and an address), else `null`.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets property_fields
+     *
+     * @return string[]|null
+     */
+    public function getPropertyFields(): ?array
+    {
+        return $this->container['property_fields'];
+    }
+
+    /**
+     * Sets property_fields
+     *
+     * @param string[]|null $property_fields The fields read live from the Airbnb property (grouped listings only). Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.
+     *
+     * @return $this
+     */
+    public function setPropertyFields(?array $property_fields): static
+    {
+        if (is_null($property_fields)) {
+            throw new InvalidArgumentException('non-nullable property_fields cannot be null');
+        }
+        $this->container['property_fields'] = $property_fields;
 
         return $this;
     }

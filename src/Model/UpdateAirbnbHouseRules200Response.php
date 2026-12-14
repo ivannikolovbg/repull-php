@@ -62,7 +62,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         'airbnb_listing_id' => 'string',
         'locale' => 'string',
         'written' => 'string[]',
-        'blocked_fields' => 'string[]'
+        'blocked_fields' => 'string[]',
+        'applied_to' => '\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo',
+        'airbnb_property_id' => 'string'
     ];
 
     /**
@@ -75,7 +77,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         'airbnb_listing_id' => null,
         'locale' => null,
         'written' => null,
-        'blocked_fields' => null
+        'blocked_fields' => null,
+        'applied_to' => null,
+        'airbnb_property_id' => null
     ];
 
     /**
@@ -88,7 +92,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         'airbnb_listing_id' => false,
         'locale' => false,
         'written' => false,
-        'blocked_fields' => false
+        'blocked_fields' => false,
+        'applied_to' => false,
+        'airbnb_property_id' => true
     ];
 
     /**
@@ -171,7 +177,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         'airbnb_listing_id' => 'airbnbListingId',
         'locale' => 'locale',
         'written' => 'written',
-        'blocked_fields' => 'blockedFields'
+        'blocked_fields' => 'blockedFields',
+        'applied_to' => 'appliedTo',
+        'airbnb_property_id' => 'airbnbPropertyId'
     ];
 
     /**
@@ -184,7 +192,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         'airbnb_listing_id' => 'setAirbnbListingId',
         'locale' => 'setLocale',
         'written' => 'setWritten',
-        'blocked_fields' => 'setBlockedFields'
+        'blocked_fields' => 'setBlockedFields',
+        'applied_to' => 'setAppliedTo',
+        'airbnb_property_id' => 'setAirbnbPropertyId'
     ];
 
     /**
@@ -197,7 +207,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         'airbnb_listing_id' => 'getAirbnbListingId',
         'locale' => 'getLocale',
         'written' => 'getWritten',
-        'blocked_fields' => 'getBlockedFields'
+        'blocked_fields' => 'getBlockedFields',
+        'applied_to' => 'getAppliedTo',
+        'airbnb_property_id' => 'getAirbnbPropertyId'
     ];
 
     /**
@@ -252,6 +264,8 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         $this->setIfExists('locale', $data ?? [], null);
         $this->setIfExists('written', $data ?? [], null);
         $this->setIfExists('blocked_fields', $data ?? [], null);
+        $this->setIfExists('applied_to', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
     }
 
     /**
@@ -422,6 +436,67 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
             throw new InvalidArgumentException('non-nullable blocked_fields cannot be null');
         }
         $this->container['blocked_fields'] = $blocked_fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets applied_to
+     *
+     * @return \Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo|null
+     */
+    public function getAppliedTo(): ?\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo
+    {
+        return $this->container['applied_to'];
+    }
+
+    /**
+     * Sets applied_to
+     *
+     * @param \Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo|null $applied_to applied_to
+     *
+     * @return $this
+     */
+    public function setAppliedTo(?\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo $applied_to): static
+    {
+        if (is_null($applied_to)) {
+            throw new InvalidArgumentException('non-nullable applied_to cannot be null');
+        }
+        $this->container['applied_to'] = $applied_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property this listing is grouped into (B&B and serviced-apartment listings sharing a host and an address), else `null`.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
 
         return $this;
     }

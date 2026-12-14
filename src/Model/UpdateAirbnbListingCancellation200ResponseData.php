@@ -59,6 +59,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
      */
     protected static array $openAPITypes = [
         'applied' => 'string[]',
+        'applied_to' => '\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo',
+        'airbnb_property_id' => 'string',
         'cancellation' => '\Repull\Model\GetAirbnbListingCancellation200ResponseData'
     ];
 
@@ -69,6 +71,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
      */
     protected static array $openAPIFormats = [
         'applied' => null,
+        'applied_to' => null,
+        'airbnb_property_id' => null,
         'cancellation' => null
     ];
 
@@ -79,6 +83,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
      */
     protected static array $openAPINullables = [
         'applied' => false,
+        'applied_to' => false,
+        'airbnb_property_id' => true,
         'cancellation' => false
     ];
 
@@ -159,6 +165,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
      */
     protected static array $attributeMap = [
         'applied' => 'applied',
+        'applied_to' => 'appliedTo',
+        'airbnb_property_id' => 'airbnbPropertyId',
         'cancellation' => 'cancellation'
     ];
 
@@ -169,6 +177,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
      */
     protected static array $setters = [
         'applied' => 'setApplied',
+        'applied_to' => 'setAppliedTo',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
         'cancellation' => 'setCancellation'
     ];
 
@@ -179,6 +189,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
      */
     protected static array $getters = [
         'applied' => 'getApplied',
+        'applied_to' => 'getAppliedTo',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
         'cancellation' => 'getCancellation'
     ];
 
@@ -230,6 +242,8 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
     public function __construct(?array $data = null)
     {
         $this->setIfExists('applied', $data ?? [], null);
+        $this->setIfExists('applied_to', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('cancellation', $data ?? [], null);
     }
 
@@ -293,6 +307,67 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
             throw new InvalidArgumentException('non-nullable applied cannot be null');
         }
         $this->container['applied'] = $applied;
+
+        return $this;
+    }
+
+    /**
+     * Gets applied_to
+     *
+     * @return \Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo|null
+     */
+    public function getAppliedTo(): ?\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo
+    {
+        return $this->container['applied_to'];
+    }
+
+    /**
+     * Sets applied_to
+     *
+     * @param \Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo|null $applied_to applied_to
+     *
+     * @return $this
+     */
+    public function setAppliedTo(?\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo $applied_to): static
+    {
+        if (is_null($applied_to)) {
+            throw new InvalidArgumentException('non-nullable applied_to cannot be null');
+        }
+        $this->container['applied_to'] = $applied_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property this listing is grouped into (B&B and serviced-apartment listings sharing a host and an address), else `null`.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
 
         return $this;
     }

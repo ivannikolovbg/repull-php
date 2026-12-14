@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingHotel Class Doc Comment
  *
- * @description The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews) or a Booking.com property with several room types or rooms. &#x60;null&#x60; for a standalone home. &#x60;GET /v1/hotels/{id}&#x60; lists its room types.
+ * @description The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews), a Booking.com property with several room types or rooms, or an Airbnb property the listing is grouped into. &#x60;null&#x60; for a standalone home. &#x60;GET /v1/hotels/{id}&#x60; lists its room types.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -223,6 +223,7 @@ class ListingHotel implements ModelInterface, ArrayAccess, JsonSerializable
 
     public const SOURCE_PMS = 'pms';
     public const SOURCE_BOOKING = 'booking';
+    public const SOURCE_AIRBNB = 'airbnb';
 
     /**
      * Gets allowable values of the enum
@@ -234,6 +235,7 @@ class ListingHotel implements ModelInterface, ArrayAccess, JsonSerializable
         return [
             self::SOURCE_PMS,
             self::SOURCE_BOOKING,
+            self::SOURCE_AIRBNB,
         ];
     }
 
@@ -315,7 +317,7 @@ class ListingHotel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param string|null $id A Repull hotel id, or `booking:<hotelId>` for a Booking.com property.
+     * @param string|null $id A Repull hotel id, `booking:<hotelId>` for a Booking.com property, or `airbnb:<propertyId>` for an Airbnb property (listings Airbnb grouped by host and address).
      *
      * @return $this
      */

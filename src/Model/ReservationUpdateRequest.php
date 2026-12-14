@@ -64,7 +64,8 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         'check_in_time' => 'string',
         'check_out_time' => 'string',
         'guest_count' => 'int',
-        'listing_id' => 'int'
+        'listing_id' => 'int',
+        'total' => 'float'
     ];
 
     /**
@@ -78,7 +79,8 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         'check_in_time' => null,
         'check_out_time' => null,
         'guest_count' => null,
-        'listing_id' => null
+        'listing_id' => null,
+        'total' => null
     ];
 
     /**
@@ -92,7 +94,8 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         'check_in_time' => false,
         'check_out_time' => false,
         'guest_count' => false,
-        'listing_id' => false
+        'listing_id' => false,
+        'total' => false
     ];
 
     /**
@@ -176,7 +179,8 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         'check_in_time' => 'checkInTime',
         'check_out_time' => 'checkOutTime',
         'guest_count' => 'guestCount',
-        'listing_id' => 'listingId'
+        'listing_id' => 'listingId',
+        'total' => 'total'
     ];
 
     /**
@@ -190,7 +194,8 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         'check_in_time' => 'setCheckInTime',
         'check_out_time' => 'setCheckOutTime',
         'guest_count' => 'setGuestCount',
-        'listing_id' => 'setListingId'
+        'listing_id' => 'setListingId',
+        'total' => 'setTotal'
     ];
 
     /**
@@ -204,7 +209,8 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         'check_in_time' => 'getCheckInTime',
         'check_out_time' => 'getCheckOutTime',
         'guest_count' => 'getGuestCount',
-        'listing_id' => 'getListingId'
+        'listing_id' => 'getListingId',
+        'total' => 'getTotal'
     ];
 
     /**
@@ -260,6 +266,7 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
         $this->setIfExists('check_out_time', $data ?? [], null);
         $this->setIfExists('guest_count', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
     }
 
     /**
@@ -297,6 +304,10 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
 
         if (!is_null($this->container['guest_count']) && ($this->container['guest_count'] < 1)) {
             $invalidProperties[] = "invalid value for 'guest_count', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['total']) && ($this->container['total'] < 0)) {
+            $invalidProperties[] = "invalid value for 'total', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -484,6 +495,38 @@ class ReservationUpdateRequest implements ModelInterface, ArrayAccess, JsonSeria
             throw new InvalidArgumentException('non-nullable listing_id cannot be null');
         }
         $this->container['listing_id'] = $listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets total
+     *
+     * @return float|null
+     */
+    public function getTotal(): ?float
+    {
+        return $this->container['total'];
+    }
+
+    /**
+     * Sets total
+     *
+     * @param float|null $total Booking.com stay change only: the new total for the whole stay, in the booking's currency, on a Booking.com booking that has checked in (with or without `checkOut`, and nothing else). Refused by name (`422 unsupported_field`) on any other reservation.
+     *
+     * @return $this
+     */
+    public function setTotal(?float $total): static
+    {
+        if (is_null($total)) {
+            throw new InvalidArgumentException('non-nullable total cannot be null');
+        }
+
+        if (($total < 0)) {
+            throw new InvalidArgumentException('invalid value for $total when calling ReservationUpdateRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['total'] = $total;
 
         return $this;
     }

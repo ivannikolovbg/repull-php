@@ -278,6 +278,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, JsonSerializable
     public const EVENT_RESERVATION_ALTERATION_CREATED = 'reservation.alteration.created';
     public const EVENT_RESERVATION_ALTERATION_RESPONDED = 'reservation.alteration.responded';
     public const EVENT_RESERVATION_CANCELLED = 'reservation.cancelled';
+    public const EVENT_RESERVATION_CARD_STATUS_CHANGED = 'reservation.card.status_changed';
     public const EVENT_RESERVATION_CREATED = 'reservation.created';
     public const EVENT_RESERVATION_MESSAGE_REACTION = 'reservation.message.reaction';
     public const EVENT_RESERVATION_MESSAGE_READ = 'reservation.message.read';
@@ -333,6 +334,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, JsonSerializable
             self::EVENT_RESERVATION_ALTERATION_CREATED,
             self::EVENT_RESERVATION_ALTERATION_RESPONDED,
             self::EVENT_RESERVATION_CANCELLED,
+            self::EVENT_RESERVATION_CARD_STATUS_CHANGED,
             self::EVENT_RESERVATION_CREATED,
             self::EVENT_RESERVATION_MESSAGE_REACTION,
             self::EVENT_RESERVATION_MESSAGE_READ,

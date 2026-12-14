@@ -69,7 +69,8 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'int',
         'closed_to_arrival' => 'bool',
         'closed_to_departure' => 'bool',
-        'notes' => 'string'
+        'notes' => 'string',
+        'available_count' => 'int'
     ];
 
     /**
@@ -88,7 +89,8 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => null,
         'closed_to_arrival' => null,
         'closed_to_departure' => null,
-        'notes' => null
+        'notes' => null,
+        'available_count' => null
     ];
 
     /**
@@ -107,7 +109,8 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => true,
         'closed_to_arrival' => true,
         'closed_to_departure' => true,
-        'notes' => true
+        'notes' => true,
+        'available_count' => true
     ];
 
     /**
@@ -196,7 +199,8 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'max_nights',
         'closed_to_arrival' => 'closed_to_arrival',
         'closed_to_departure' => 'closed_to_departure',
-        'notes' => 'notes'
+        'notes' => 'notes',
+        'available_count' => 'available_count'
     ];
 
     /**
@@ -215,7 +219,8 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'setMaxNights',
         'closed_to_arrival' => 'setClosedToArrival',
         'closed_to_departure' => 'setClosedToDeparture',
-        'notes' => 'setNotes'
+        'notes' => 'setNotes',
+        'available_count' => 'setAvailableCount'
     ];
 
     /**
@@ -234,7 +239,8 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'getMaxNights',
         'closed_to_arrival' => 'getClosedToArrival',
         'closed_to_departure' => 'getClosedToDeparture',
-        'notes' => 'getNotes'
+        'notes' => 'getNotes',
+        'available_count' => 'getAvailableCount'
     ];
 
     /**
@@ -327,6 +333,7 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('closed_to_arrival', $data ?? [], null);
         $this->setIfExists('closed_to_departure', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
+        $this->setIfExists('available_count', $data ?? [], null);
     }
 
     /**
@@ -394,6 +401,10 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
 
         if (!is_null($this->container['max_nights']) && ($this->container['max_nights'] < -1)) {
             $invalidProperties[] = "invalid value for 'max_nights', must be bigger than or equal to -1.";
+        }
+
+        if (!is_null($this->container['available_count']) && ($this->container['available_count'] < 0)) {
+            $invalidProperties[] = "invalid value for 'available_count', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -806,6 +817,45 @@ class AirbnbCalendarOperation implements ModelInterface, ArrayAccess, JsonSerial
             }
         }
         $this->container['notes'] = $notes;
+
+        return $this;
+    }
+
+    /**
+     * Gets available_count
+     *
+     * @return int|null
+     */
+    public function getAvailableCount(): ?int
+    {
+        return $this->container['available_count'];
+    }
+
+    /**
+     * Sets available_count
+     *
+     * @param int|null $available_count Airbnb multi-unit listings only: units left to sell on the date(s) (0 closes them). Airbnb never lowers it on a booking. Refused with `409 invalid_state` on a listing that is not multi-unit in Repull (turn it on with `PATCH /v1/listings/{id}` `unitCount`), `422 invalid_params` above its units, `403 forbidden` while multi-unit writes are not open to the workspace.
+     *
+     * @return $this
+     */
+    public function setAvailableCount(?int $available_count): static
+    {
+        if (is_null($available_count)) {
+            array_push($this->openAPINullablesSetToNull, 'available_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('available_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($available_count) && ($available_count < 0)) {
+            throw new InvalidArgumentException('invalid value for $available_count when calling AirbnbCalendarOperation., must be bigger than or equal to 0.');
+        }
+
+        $this->container['available_count'] = $available_count;
 
         return $this;
     }

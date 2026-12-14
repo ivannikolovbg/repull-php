@@ -61,6 +61,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         'id' => 'string',
         'changed' => 'string[]',
         'deferred' => 'string[]',
+        'applied_to' => '\Repull\Model\ListingContentUpdateResponseAppliedTo',
+        'airbnb_property_id' => 'string',
         'pms' => '\Repull\Model\ListingContentUpdateResponsePms'
     ];
 
@@ -73,6 +75,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         'id' => null,
         'changed' => null,
         'deferred' => null,
+        'applied_to' => null,
+        'airbnb_property_id' => null,
         'pms' => null
     ];
 
@@ -85,6 +89,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         'id' => false,
         'changed' => false,
         'deferred' => false,
+        'applied_to' => false,
+        'airbnb_property_id' => true,
         'pms' => true
     ];
 
@@ -167,6 +173,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         'id' => 'id',
         'changed' => 'changed',
         'deferred' => 'deferred',
+        'applied_to' => 'appliedTo',
+        'airbnb_property_id' => 'airbnbPropertyId',
         'pms' => 'pms'
     ];
 
@@ -179,6 +187,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         'id' => 'setId',
         'changed' => 'setChanged',
         'deferred' => 'setDeferred',
+        'applied_to' => 'setAppliedTo',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
         'pms' => 'setPms'
     ];
 
@@ -191,6 +201,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         'id' => 'getId',
         'changed' => 'getChanged',
         'deferred' => 'getDeferred',
+        'applied_to' => 'getAppliedTo',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
         'pms' => 'getPms'
     ];
 
@@ -244,6 +256,8 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('changed', $data ?? [], null);
         $this->setIfExists('deferred', $data ?? [], null);
+        $this->setIfExists('applied_to', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
     }
 
@@ -361,6 +375,67 @@ class ListingContentUpdateResponse implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable deferred cannot be null');
         }
         $this->container['deferred'] = $deferred;
+
+        return $this;
+    }
+
+    /**
+     * Gets applied_to
+     *
+     * @return \Repull\Model\ListingContentUpdateResponseAppliedTo|null
+     */
+    public function getAppliedTo(): ?\Repull\Model\ListingContentUpdateResponseAppliedTo
+    {
+        return $this->container['applied_to'];
+    }
+
+    /**
+     * Sets applied_to
+     *
+     * @param \Repull\Model\ListingContentUpdateResponseAppliedTo|null $applied_to applied_to
+     *
+     * @return $this
+     */
+    public function setAppliedTo(?\Repull\Model\ListingContentUpdateResponseAppliedTo $applied_to): static
+    {
+        if (is_null($applied_to)) {
+            throw new InvalidArgumentException('non-nullable applied_to cannot be null');
+        }
+        $this->container['applied_to'] = $applied_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id The Airbnb property the listing is grouped into, else `null`.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_property_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_property_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
 
         return $this;
     }

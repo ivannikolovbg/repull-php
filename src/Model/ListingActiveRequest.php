@@ -36,6 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingActiveRequest Class Doc Comment
  *
+ * @description Send &#x60;active&#x60;, &#x60;unitCount&#x60;, or both.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +59,8 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'active' => 'bool'
+        'active' => 'bool',
+        'unit_count' => 'int'
     ];
 
     /**
@@ -67,7 +69,8 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'active' => null
+        'active' => null,
+        'unit_count' => null
     ];
 
     /**
@@ -76,7 +79,8 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'active' => false
+        'active' => false,
+        'unit_count' => false
     ];
 
     /**
@@ -155,7 +159,8 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'active' => 'active'
+        'active' => 'active',
+        'unit_count' => 'unitCount'
     ];
 
     /**
@@ -164,7 +169,8 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string>
      */
     protected static array $setters = [
-        'active' => 'setActive'
+        'active' => 'setActive',
+        'unit_count' => 'setUnitCount'
     ];
 
     /**
@@ -173,7 +179,8 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string>
      */
     protected static array $getters = [
-        'active' => 'getActive'
+        'active' => 'getActive',
+        'unit_count' => 'getUnitCount'
     ];
 
     /**
@@ -224,6 +231,7 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
     public function __construct(?array $data = null)
     {
         $this->setIfExists('active', $data ?? [], null);
+        $this->setIfExists('unit_count', $data ?? [], null);
     }
 
     /**
@@ -251,9 +259,10 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['active'] === null) {
-            $invalidProperties[] = "'active' can't be null";
+        if (!is_null($this->container['unit_count']) && ($this->container['unit_count'] < 2)) {
+            $invalidProperties[] = "invalid value for 'unit_count', must be bigger than or equal to 2.";
         }
+
         return $invalidProperties;
     }
 
@@ -269,9 +278,9 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets active
      *
-     * @return bool
+     * @return bool|null
      */
-    public function getActive(): bool
+    public function getActive(): ?bool
     {
         return $this->container['active'];
     }
@@ -279,16 +288,48 @@ class ListingActiveRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets active
      *
-     * @param bool $active Target active state. `false` deactivates the listing and removes it from your billable listing count; `true` reactivates it. Free-tier workspaces are still subject to their listing cap.
+     * @param bool|null $active Target active state. `false` deactivates the listing and removes it from your billable listing count; `true` reactivates it. Free-tier workspaces are still subject to their listing cap.
      *
      * @return $this
      */
-    public function setActive(bool $active): static
+    public function setActive(?bool $active): static
     {
         if (is_null($active)) {
             throw new InvalidArgumentException('non-nullable active cannot be null');
         }
         $this->container['active'] = $active;
+
+        return $this;
+    }
+
+    /**
+     * Gets unit_count
+     *
+     * @return int|null
+     */
+    public function getUnitCount(): ?int
+    {
+        return $this->container['unit_count'];
+    }
+
+    /**
+     * Sets unit_count
+     *
+     * @param int|null $unit_count Airbnb multi-unit: the identical units this listing sells. On a listing linked to Airbnb through a Full access connection, Repull sets the total on Airbnb, tags it with the Repull hotel id, and in the same step pushes the recount of the whole calendar window (units − bookings − units out of service; closed nights stay closed) to every channel in one batch, so nights holding reservations never reopen. After that every booking, change or cancellation sends the units left to Airbnb and Booking.com. Never turned on by Airbnb's or Booking.com's own counts. Refused with `422 airbnb_rejected` for an Airbnb `house` property type, `409 managed_by_pms` when a PMS owns the count, `403 listing_not_api_connected` without Full access.
+     *
+     * @return $this
+     */
+    public function setUnitCount(?int $unit_count): static
+    {
+        if (is_null($unit_count)) {
+            throw new InvalidArgumentException('non-nullable unit_count cannot be null');
+        }
+
+        if (($unit_count < 2)) {
+            throw new InvalidArgumentException('invalid value for $unit_count when calling ListingActiveRequest., must be bigger than or equal to 2.');
+        }
+
+        $this->container['unit_count'] = $unit_count;
 
         return $this;
     }

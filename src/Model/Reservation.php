@@ -98,7 +98,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'promotions' => '\Repull\Model\ReservationPromotion[]',
         'extra_beds' => '\Repull\Model\ReservationExtraBeds',
         'special_requests' => 'string[]',
-        'payment_collection' => '\Repull\Model\ReservationPaymentCollection'
+        'payment_collection' => '\Repull\Model\ReservationPaymentCollection',
+        'capabilities' => '\Repull\Model\ReservationActionCapabilities'
     ];
 
     /**
@@ -146,7 +147,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'promotions' => null,
         'extra_beds' => null,
         'special_requests' => null,
-        'payment_collection' => null
+        'payment_collection' => null,
+        'capabilities' => null
     ];
 
     /**
@@ -194,7 +196,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'promotions' => false,
         'extra_beds' => true,
         'special_requests' => false,
-        'payment_collection' => true
+        'payment_collection' => true,
+        'capabilities' => false
     ];
 
     /**
@@ -312,7 +315,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'promotions' => 'promotions',
         'extra_beds' => 'extraBeds',
         'special_requests' => 'specialRequests',
-        'payment_collection' => 'paymentCollection'
+        'payment_collection' => 'paymentCollection',
+        'capabilities' => 'capabilities'
     ];
 
     /**
@@ -360,7 +364,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'promotions' => 'setPromotions',
         'extra_beds' => 'setExtraBeds',
         'special_requests' => 'setSpecialRequests',
-        'payment_collection' => 'setPaymentCollection'
+        'payment_collection' => 'setPaymentCollection',
+        'capabilities' => 'setCapabilities'
     ];
 
     /**
@@ -408,7 +413,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'promotions' => 'getPromotions',
         'extra_beds' => 'getExtraBeds',
         'special_requests' => 'getSpecialRequests',
-        'payment_collection' => 'getPaymentCollection'
+        'payment_collection' => 'getPaymentCollection',
+        'capabilities' => 'getCapabilities'
     ];
 
     /**
@@ -455,6 +461,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
     public const STATUS_DETAIL_CANCELLED_BY_GUEST = 'cancelled_by_guest';
     public const STATUS_DETAIL_CANCELLED_BY_HOST = 'cancelled_by_host';
     public const STATUS_DETAIL_CANCELLED_BY_PLATFORM = 'cancelled_by_platform';
+    public const STATUS_DETAIL_NO_SHOW = 'no_show';
+    public const STATUS_DETAIL_CANCELLED_INVALID_CARD = 'cancelled_invalid_card';
     public const PENDING_REASON_HOST_APPROVAL = 'host_approval';
     public const PENDING_REASON_GUEST_PAYMENT = 'guest_payment';
     public const PENDING_REASON_GUEST_VERIFICATION = 'guest_verification';
@@ -506,6 +514,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
             self::STATUS_DETAIL_CANCELLED_BY_GUEST,
             self::STATUS_DETAIL_CANCELLED_BY_HOST,
             self::STATUS_DETAIL_CANCELLED_BY_PLATFORM,
+            self::STATUS_DETAIL_NO_SHOW,
+            self::STATUS_DETAIL_CANCELLED_INVALID_CARD,
         ];
     }
 
@@ -615,6 +625,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('extra_beds', $data ?? [], null);
         $this->setIfExists('special_requests', $data ?? [], null);
         $this->setIfExists('payment_collection', $data ?? [], null);
+        $this->setIfExists('capabilities', $data ?? [], null);
     }
 
     /**
@@ -1173,7 +1184,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status_detail
      *
-     * @param string|null $status_detail On a `cancelled` reservation: how it ended. `request_expired` — a booking request nobody answered in time (the channel's 24-hour window passed — Airbnb, Vrbo, Booking.com — or the check-in did), whether the channel reported it or we derived it. `declined` — the host declined the request. `request_voided` — the request was withdrawn or voided before anyone answered it. `verification_failed` — the guest failed Airbnb's identity verification. `hold_voided` — Airbnb voided a booking it was holding for the guest's payment or verification. `cancelled_by_guest` / `cancelled_by_host` / `cancelled_by_platform` — a booking cancelled by that party (`platform` is the channel itself, e.g. Airbnb support). Matches what the webhooks report for the same change. Absent on every other status, and on a cancellation whose channel gives no reason.
+     * @param string|null $status_detail On a `cancelled` reservation: how it ended. `no_show` — the host reported a no-show (`POST /v1/reservations/{id}/no-show`); Booking.com released the room and the booking cannot change any more. `cancelled_invalid_card` — the booking was cancelled because the guest's card was invalid (`POST /v1/reservations/{id}/invalid-card` with `cancel: true`). `request_expired` — a booking request nobody answered in time (the channel's 24-hour window passed — Airbnb, Vrbo, Booking.com — or the check-in did), whether the channel reported it or we derived it. `declined` — the host declined the request. `request_voided` — the request was withdrawn or voided before anyone answered it. `verification_failed` — the guest failed Airbnb's identity verification. `hold_voided` — Airbnb voided a booking it was holding for the guest's payment or verification. `cancelled_by_guest` / `cancelled_by_host` / `cancelled_by_platform` — a booking cancelled by that party (`platform` is the channel itself, e.g. Airbnb support). Matches what the webhooks report for the same change. Absent on every other status, and on a cancellation whose channel gives no reason.
      *
      * @return $this
      */
@@ -1947,6 +1958,33 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['payment_collection'] = $payment_collection;
+
+        return $this;
+    }
+
+    /**
+     * Gets capabilities
+     *
+     * @return \Repull\Model\ReservationActionCapabilities|null
+     */
+    public function getCapabilities(): ?\Repull\Model\ReservationActionCapabilities
+    {
+        return $this->container['capabilities'];
+    }
+
+    /**
+     * Sets capabilities
+     *
+     * @param \Repull\Model\ReservationActionCapabilities|null $capabilities Only on `GET /v1/reservations/{id}` (absent on list rows and webhooks): which reservation actions work on it right now, and when the window-bound ones open and close.
+     *
+     * @return $this
+     */
+    public function setCapabilities(?\Repull\Model\ReservationActionCapabilities $capabilities): static
+    {
+        if (is_null($capabilities)) {
+            throw new InvalidArgumentException('non-nullable capabilities cannot be null');
+        }
+        $this->container['capabilities'] = $capabilities;
 
         return $this;
     }
