@@ -92,7 +92,13 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'booked_at' => '\DateTime',
-        'guest_name' => 'string'
+        'guest_name' => 'string',
+        'rate_plan' => '\Repull\Model\ReservationBookingRatePlan',
+        'sales_channel' => '\Repull\Model\ReservationSalesChannel',
+        'promotions' => '\Repull\Model\ReservationPromotion[]',
+        'extra_beds' => '\Repull\Model\ReservationExtraBeds',
+        'special_requests' => 'string[]',
+        'payment_collection' => '\Repull\Model\ReservationPaymentCollection'
     ];
 
     /**
@@ -134,7 +140,13 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'booked_at' => 'date-time',
-        'guest_name' => null
+        'guest_name' => null,
+        'rate_plan' => null,
+        'sales_channel' => null,
+        'promotions' => null,
+        'extra_beds' => null,
+        'special_requests' => null,
+        'payment_collection' => null
     ];
 
     /**
@@ -176,7 +188,13 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'created_at' => false,
         'updated_at' => false,
         'booked_at' => true,
-        'guest_name' => true
+        'guest_name' => true,
+        'rate_plan' => true,
+        'sales_channel' => true,
+        'promotions' => false,
+        'extra_beds' => true,
+        'special_requests' => false,
+        'payment_collection' => true
     ];
 
     /**
@@ -288,7 +306,13 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'booked_at' => 'bookedAt',
-        'guest_name' => 'guestName'
+        'guest_name' => 'guestName',
+        'rate_plan' => 'ratePlan',
+        'sales_channel' => 'salesChannel',
+        'promotions' => 'promotions',
+        'extra_beds' => 'extraBeds',
+        'special_requests' => 'specialRequests',
+        'payment_collection' => 'paymentCollection'
     ];
 
     /**
@@ -330,7 +354,13 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'booked_at' => 'setBookedAt',
-        'guest_name' => 'setGuestName'
+        'guest_name' => 'setGuestName',
+        'rate_plan' => 'setRatePlan',
+        'sales_channel' => 'setSalesChannel',
+        'promotions' => 'setPromotions',
+        'extra_beds' => 'setExtraBeds',
+        'special_requests' => 'setSpecialRequests',
+        'payment_collection' => 'setPaymentCollection'
     ];
 
     /**
@@ -372,7 +402,13 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'booked_at' => 'getBookedAt',
-        'guest_name' => 'getGuestName'
+        'guest_name' => 'getGuestName',
+        'rate_plan' => 'getRatePlan',
+        'sales_channel' => 'getSalesChannel',
+        'promotions' => 'getPromotions',
+        'extra_beds' => 'getExtraBeds',
+        'special_requests' => 'getSpecialRequests',
+        'payment_collection' => 'getPaymentCollection'
     ];
 
     /**
@@ -573,6 +609,12 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('booked_at', $data ?? [], null);
         $this->setIfExists('guest_name', $data ?? [], null);
+        $this->setIfExists('rate_plan', $data ?? [], null);
+        $this->setIfExists('sales_channel', $data ?? [], null);
+        $this->setIfExists('promotions', $data ?? [], null);
+        $this->setIfExists('extra_beds', $data ?? [], null);
+        $this->setIfExists('special_requests', $data ?? [], null);
+        $this->setIfExists('payment_collection', $data ?? [], null);
     }
 
     /**
@@ -1715,6 +1757,196 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['guest_name'] = $guest_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan
+     *
+     * @return \Repull\Model\ReservationBookingRatePlan|null
+     */
+    public function getRatePlan(): ?\Repull\Model\ReservationBookingRatePlan
+    {
+        return $this->container['rate_plan'];
+    }
+
+    /**
+     * Sets rate_plan
+     *
+     * @param \Repull\Model\ReservationBookingRatePlan|null $rate_plan The rate plan the booking was sold on, with what it includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate plan (`benefits` is then `[]`). `financials.ratePlan` keeps serving the id and name.
+     *
+     * @return $this
+     */
+    public function setRatePlan(?\Repull\Model\ReservationBookingRatePlan $rate_plan): static
+    {
+        if (is_null($rate_plan)) {
+            array_push($this->openAPINullablesSetToNull, 'rate_plan');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rate_plan', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rate_plan'] = $rate_plan;
+
+        return $this;
+    }
+
+    /**
+     * Gets sales_channel
+     *
+     * @return \Repull\Model\ReservationSalesChannel|null
+     */
+    public function getSalesChannel(): ?\Repull\Model\ReservationSalesChannel
+    {
+        return $this->container['sales_channel'];
+    }
+
+    /**
+     * Sets sales_channel
+     *
+     * @param \Repull\Model\ReservationSalesChannel|null $sales_channel The channel's own sales sub-channel the booking came through (e.g. its mobile app). Not the platform — that is `source`. `null` when the channel does not report one.
+     *
+     * @return $this
+     */
+    public function setSalesChannel(?\Repull\Model\ReservationSalesChannel $sales_channel): static
+    {
+        if (is_null($sales_channel)) {
+            array_push($this->openAPINullablesSetToNull, 'sales_channel');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sales_channel', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sales_channel'] = $sales_channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotions
+     *
+     * @return \Repull\Model\ReservationPromotion[]|null
+     */
+    public function getPromotions(): ?array
+    {
+        return $this->container['promotions'];
+    }
+
+    /**
+     * Sets promotions
+     *
+     * @param \Repull\Model\ReservationPromotion[]|null $promotions Promotions the channel applied to the booking. `[]` when none were applied or the channel does not report them. For the discount amounts see `financials.host.discounts`.
+     *
+     * @return $this
+     */
+    public function setPromotions(?array $promotions): static
+    {
+        if (is_null($promotions)) {
+            throw new InvalidArgumentException('non-nullable promotions cannot be null');
+        }
+        $this->container['promotions'] = $promotions;
+
+        return $this;
+    }
+
+    /**
+     * Gets extra_beds
+     *
+     * @return \Repull\Model\ReservationExtraBeds|null
+     */
+    public function getExtraBeds(): ?\Repull\Model\ReservationExtraBeds
+    {
+        return $this->container['extra_beds'];
+    }
+
+    /**
+     * Sets extra_beds
+     *
+     * @param \Repull\Model\ReservationExtraBeds|null $extra_beds Extra beds booked with the stay, and their charge. `null` when none were booked or the channel does not report them.
+     *
+     * @return $this
+     */
+    public function setExtraBeds(?\Repull\Model\ReservationExtraBeds $extra_beds): static
+    {
+        if (is_null($extra_beds)) {
+            array_push($this->openAPINullablesSetToNull, 'extra_beds');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('extra_beds', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['extra_beds'] = $extra_beds;
+
+        return $this;
+    }
+
+    /**
+     * Gets special_requests
+     *
+     * @return string[]|null
+     */
+    public function getSpecialRequests(): ?array
+    {
+        return $this->container['special_requests'];
+    }
+
+    /**
+     * Sets special_requests
+     *
+     * @param string[]|null $special_requests The guest's special requests as separate items (e.g. `Non-smoking room`, `Late check-in`), when the channel sends them as a list. `[]` otherwise. Free-text remarks stay in `guestNotes`.
+     *
+     * @return $this
+     */
+    public function setSpecialRequests(?array $special_requests): static
+    {
+        if (is_null($special_requests)) {
+            throw new InvalidArgumentException('non-nullable special_requests cannot be null');
+        }
+        $this->container['special_requests'] = $special_requests;
+
+        return $this;
+    }
+
+    /**
+     * Gets payment_collection
+     *
+     * @return \Repull\Model\ReservationPaymentCollection|null
+     */
+    public function getPaymentCollection(): ?\Repull\Model\ReservationPaymentCollection
+    {
+        return $this->container['payment_collection'];
+    }
+
+    /**
+     * Sets payment_collection
+     *
+     * @param \Repull\Model\ReservationPaymentCollection|null $payment_collection Who collects the guest's payment, and the virtual card the channel pays with. Filled for Booking.com reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; Booking.com does not share the card's details, so a virtual card's fields are `null`). `null` when the channel did not state it.
+     *
+     * @return $this
+     */
+    public function setPaymentCollection(?\Repull\Model\ReservationPaymentCollection $payment_collection): static
+    {
+        if (is_null($payment_collection)) {
+            array_push($this->openAPINullablesSetToNull, 'payment_collection');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('payment_collection', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['payment_collection'] = $payment_collection;
 
         return $this;
     }
