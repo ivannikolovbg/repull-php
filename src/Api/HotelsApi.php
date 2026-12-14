@@ -1897,7 +1897,7 @@ class HotelsApi
      *
      * Get a hotel
      *
-     * @param  string $id id (required)
+     * @param  string $id A hotel id from &#x60;GET /v1/hotels&#x60;, or a listing&#39;s &#x60;hotel.id&#x60;: a Repull hotel id (&#x60;30910&#x60;), &#x60;booking:&lt;hotelId&gt;&#x60; for a Booking.com property, or &#x60;airbnb:&lt;propertyId&gt;&#x60; for an Airbnb property. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getHotel'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1918,7 +1918,7 @@ class HotelsApi
      *
      * Get a hotel
      *
-     * @param  string $id (required)
+     * @param  string $id A hotel id from &#x60;GET /v1/hotels&#x60;, or a listing&#39;s &#x60;hotel.id&#x60;: a Repull hotel id (&#x60;30910&#x60;), &#x60;booking:&lt;hotelId&gt;&#x60; for a Booking.com property, or &#x60;airbnb:&lt;propertyId&gt;&#x60; for an Airbnb property. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getHotel'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2045,7 +2045,7 @@ class HotelsApi
      *
      * Get a hotel
      *
-     * @param  string $id (required)
+     * @param  string $id A hotel id from &#x60;GET /v1/hotels&#x60;, or a listing&#39;s &#x60;hotel.id&#x60;: a Repull hotel id (&#x60;30910&#x60;), &#x60;booking:&lt;hotelId&gt;&#x60; for a Booking.com property, or &#x60;airbnb:&lt;propertyId&gt;&#x60; for an Airbnb property. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getHotel'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2069,7 +2069,7 @@ class HotelsApi
      *
      * Get a hotel
      *
-     * @param  string $id (required)
+     * @param  string $id A hotel id from &#x60;GET /v1/hotels&#x60;, or a listing&#39;s &#x60;hotel.id&#x60;: a Repull hotel id (&#x60;30910&#x60;), &#x60;booking:&lt;hotelId&gt;&#x60; for a Booking.com property, or &#x60;airbnb:&lt;propertyId&gt;&#x60; for an Airbnb property. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getHotel'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2122,7 +2122,7 @@ class HotelsApi
     /**
      * Create request for operation 'getHotel'
      *
-     * @param  string $id (required)
+     * @param  string $id A hotel id from &#x60;GET /v1/hotels&#x60;, or a listing&#39;s &#x60;hotel.id&#x60;: a Repull hotel id (&#x60;30910&#x60;), &#x60;booking:&lt;hotelId&gt;&#x60; for a Booking.com property, or &#x60;airbnb:&lt;propertyId&gt;&#x60; for an Airbnb property. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getHotel'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2140,7 +2140,10 @@ class HotelsApi
                 'Missing the required parameter $id when calling getHotel'
             );
         }
-
+        if (!preg_match("/^(booking:|airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling HotelsApi.getHotel, must conform to the pattern /^(booking:|airbnb:)?\\d+$/.");
+        }
+        
 
         $resourcePath = '/v1/hotels/{id}';
         $formParams = [];

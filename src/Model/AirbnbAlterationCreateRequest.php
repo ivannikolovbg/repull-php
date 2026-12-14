@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AirbnbAlterationCreateRequest Class Doc Comment
  *
- * @description A proposed change to an existing Airbnb reservation. &#x60;confirmation_code&#x60; names the reservation; at least one of &#x60;check_in&#x60;, &#x60;check_out&#x60;, &#x60;number_of_guests&#x60;, &#x60;total_price&#x60; or &#x60;listing_id&#x60; must be sent with it, because an alteration that changes nothing is not something Airbnb can act on (it is refused with &#x60;422 invalid_params&#x60;).  Unknown fields are refused rather than silently dropped. The older connector-native spellings (&#x60;start_date&#x60;, &#x60;end_date&#x60;, &#x60;total_price_override&#x60;, and an Airbnb guest-details object in place of &#x60;number_of_guests&#x60;) are still accepted for existing integrations; send the canonical names above in new code, and never a canonical field and its older spelling with different values.
+ * @description A proposed change to an existing Airbnb reservation. &#x60;confirmation_code&#x60; names the reservation; at least one of &#x60;check_in&#x60;, &#x60;check_out&#x60;, &#x60;number_of_guests&#x60;, &#x60;total_price&#x60; or &#x60;listing_id&#x60; must be sent with it, because an alteration that changes nothing is not something Airbnb can act on (it is refused with &#x60;422 invalid_params&#x60;).  Unknown fields are refused rather than silently dropped. The older connector-native spellings (&#x60;start_date&#x60;, &#x60;end_date&#x60;, &#x60;total_price_override&#x60;) are still accepted for existing integrations; send the canonical names above in new code, and never a canonical field and its older spelling with different values.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -65,7 +65,8 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         'number_of_guests' => 'int',
         'total_price' => 'float',
         'listing_id' => 'int',
-        'airbnb_listing_id' => 'string'
+        'airbnb_listing_id' => 'string',
+        'guest_details' => '\Repull\Model\AirbnbAlterationCreateRequestGuestDetails'
     ];
 
     /**
@@ -80,7 +81,8 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         'number_of_guests' => null,
         'total_price' => null,
         'listing_id' => null,
-        'airbnb_listing_id' => null
+        'airbnb_listing_id' => null,
+        'guest_details' => null
     ];
 
     /**
@@ -95,7 +97,8 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         'number_of_guests' => false,
         'total_price' => false,
         'listing_id' => false,
-        'airbnb_listing_id' => false
+        'airbnb_listing_id' => false,
+        'guest_details' => false
     ];
 
     /**
@@ -180,7 +183,8 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         'number_of_guests' => 'number_of_guests',
         'total_price' => 'total_price',
         'listing_id' => 'listing_id',
-        'airbnb_listing_id' => 'airbnb_listing_id'
+        'airbnb_listing_id' => 'airbnb_listing_id',
+        'guest_details' => 'guest_details'
     ];
 
     /**
@@ -195,7 +199,8 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         'number_of_guests' => 'setNumberOfGuests',
         'total_price' => 'setTotalPrice',
         'listing_id' => 'setListingId',
-        'airbnb_listing_id' => 'setAirbnbListingId'
+        'airbnb_listing_id' => 'setAirbnbListingId',
+        'guest_details' => 'setGuestDetails'
     ];
 
     /**
@@ -210,7 +215,8 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         'number_of_guests' => 'getNumberOfGuests',
         'total_price' => 'getTotalPrice',
         'listing_id' => 'getListingId',
-        'airbnb_listing_id' => 'getAirbnbListingId'
+        'airbnb_listing_id' => 'getAirbnbListingId',
+        'guest_details' => 'getGuestDetails'
     ];
 
     /**
@@ -267,6 +273,7 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('total_price', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('airbnb_listing_id', $data ?? [], null);
+        $this->setIfExists('guest_details', $data ?? [], null);
     }
 
     /**
@@ -512,6 +519,33 @@ class AirbnbAlterationCreateRequest implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('non-nullable airbnb_listing_id cannot be null');
         }
         $this->container['airbnb_listing_id'] = $airbnb_listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets guest_details
+     *
+     * @return \Repull\Model\AirbnbAlterationCreateRequestGuestDetails|null
+     */
+    public function getGuestDetails(): ?\Repull\Model\AirbnbAlterationCreateRequestGuestDetails
+    {
+        return $this->container['guest_details'];
+    }
+
+    /**
+     * Sets guest_details
+     *
+     * @param \Repull\Model\AirbnbAlterationCreateRequestGuestDetails|null $guest_details guest_details
+     *
+     * @return $this
+     */
+    public function setGuestDetails(?\Repull\Model\AirbnbAlterationCreateRequestGuestDetails $guest_details): static
+    {
+        if (is_null($guest_details)) {
+            throw new InvalidArgumentException('non-nullable guest_details cannot be null');
+        }
+        $this->container['guest_details'] = $guest_details;
 
         return $this;
     }
