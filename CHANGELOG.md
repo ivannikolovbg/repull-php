@@ -5,6 +5,14 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.85 — 2026-12-14
+
+- New: `GET /v1/reservations/guest-misconduct-categories`
+- New: `POST /v1/reservations/{id}/guest-misconduct`
+- New: `POST /v1/reservations/{id}/invalid-card`
+- New: `POST /v1/reservations/{id}/no-show`
+- Regenerated from the live spec (automated spec refresh).
+
 ## 0.2.84 — 2026-12-14
 
 - Regenerated from the live spec (automated spec refresh).
