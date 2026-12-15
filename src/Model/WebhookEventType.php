@@ -91,6 +91,8 @@ enum WebhookEventType: string
 
     case LISTING_CONTENT_REVIEW_STATUS_CHANGED = 'listing.content_review.status_changed';
 
+    case LISTING_CONTRACT_STATUS_CHANGED = 'listing.contract.status_changed';
+
     case ACCOUNT_CREATED = 'account.created';
 
     case CONNECT_SESSION_COMPLETED = 'connect.session.completed';
