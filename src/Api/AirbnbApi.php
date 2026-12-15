@@ -77,10 +77,16 @@ class AirbnbApi
         'acceptAirbnbAlteration' => [
             'application/json',
         ],
+        'addAirbnbPropertyPhotos' => [
+            'application/json',
+        ],
         'airbnbListingAction' => [
             'application/json',
         ],
         'airbnbReservationAction' => [
+            'application/json',
+        ],
+        'airbnbSetup' => [
             'application/json',
         ],
         'cancelAirbnbAlteration' => [
@@ -102,6 +108,9 @@ class AirbnbApi
             'application/json',
         ],
         'deleteAirbnbListingRoom' => [
+            'application/json',
+        ],
+        'deleteAirbnbPropertyPhoto' => [
             'application/json',
         ],
         'editAirbnbReview' => [
@@ -158,6 +167,9 @@ class AirbnbApi
         'getAirbnbOffer' => [
             'application/json',
         ],
+        'getAirbnbProperty' => [
+            'application/json',
+        ],
         'getAirbnbReservation' => [
             'application/json',
         ],
@@ -186,6 +198,9 @@ class AirbnbApi
             'application/json',
         ],
         'listAirbnbListings' => [
+            'application/json',
+        ],
+        'listAirbnbPropertyPhotos' => [
             'application/json',
         ],
         'listAirbnbReservations' => [
@@ -267,6 +282,12 @@ class AirbnbApi
             'application/json',
         ],
         'updateAirbnbMessage' => [
+            'application/json',
+        ],
+        'updateAirbnbProperty' => [
+            'application/json',
+        ],
+        'updateAirbnbPropertyPhoto' => [
             'application/json',
         ],
         'uploadAirbnbListingPhotos' => [
@@ -583,6 +604,401 @@ class AirbnbApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($body));
             } else {
                 $httpBody = $body;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation addAirbnbPropertyPhotos
+     *
+     * Add photos to an Airbnb property
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request add_airbnb_property_photos_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+     */
+    public function addAirbnbPropertyPhotos(
+        string $id,
+        \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request,
+        string $contentType = self::contentTypes['addAirbnbPropertyPhotos'][0]
+    ): \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+    {
+        list($response) = $this->addAirbnbPropertyPhotosWithHttpInfo($id, $add_airbnb_property_photos_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation addAirbnbPropertyPhotosWithHttpInfo
+     *
+     * Add photos to an Airbnb property
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function addAirbnbPropertyPhotosWithHttpInfo(
+        string $id,
+        \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request,
+        string $contentType = self::contentTypes['addAirbnbPropertyPhotos'][0]
+    ): array
+    {
+        $request = $this->addAirbnbPropertyPhotosRequest($id, $add_airbnb_property_photos_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation addAirbnbPropertyPhotosAsync
+     *
+     * Add photos to an Airbnb property
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function addAirbnbPropertyPhotosAsync(
+        string $id,
+        \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request,
+        string $contentType = self::contentTypes['addAirbnbPropertyPhotos'][0]
+    ): PromiseInterface
+    {
+        return $this->addAirbnbPropertyPhotosAsyncWithHttpInfo($id, $add_airbnb_property_photos_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation addAirbnbPropertyPhotosAsyncWithHttpInfo
+     *
+     * Add photos to an Airbnb property
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function addAirbnbPropertyPhotosAsyncWithHttpInfo(
+        string $id,
+        \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request,
+        string $contentType = self::contentTypes['addAirbnbPropertyPhotos'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListAirbnbPropertyPhotos200Response';
+        $request = $this->addAirbnbPropertyPhotosRequest($id, $add_airbnb_property_photos_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'addAirbnbPropertyPhotos'
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function addAirbnbPropertyPhotosRequest(
+        string $id,
+        \Repull\Model\AddAirbnbPropertyPhotosRequest $add_airbnb_property_photos_request,
+        string $contentType = self::contentTypes['addAirbnbPropertyPhotos'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling addAirbnbPropertyPhotos'
+            );
+        }
+        if (!preg_match("/^(airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling AirbnbApi.addAirbnbPropertyPhotos, must conform to the pattern /^(airbnb:)?\\d+$/.");
+        }
+        
+        // verify the required parameter 'add_airbnb_property_photos_request' is set
+        if ($add_airbnb_property_photos_request === null || (is_array($add_airbnb_property_photos_request) && count($add_airbnb_property_photos_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $add_airbnb_property_photos_request when calling addAirbnbPropertyPhotos'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/properties/{id}/photos';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($add_airbnb_property_photos_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($add_airbnb_property_photos_request));
+            } else {
+                $httpBody = $add_airbnb_property_photos_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1411,6 +1827,433 @@ class AirbnbApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($airbnb_reservation_action_request));
             } else {
                 $httpBody = $airbnb_reservation_action_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation airbnbSetup
+     *
+     * Airbnb multi-unit property setup actions
+     *
+     * @param  \Repull\Model\AirbnbSetupRequest $airbnb_setup_request airbnb_setup_request (required)
+     * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbSetup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array<string,mixed>|\Repull\Model\Error
+     */
+    public function airbnbSetup(
+        \Repull\Model\AirbnbSetupRequest $airbnb_setup_request,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['airbnbSetup'][0]
+    ): array|\Repull\Model\Error
+    {
+        list($response) = $this->airbnbSetupWithHttpInfo($airbnb_setup_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation airbnbSetupWithHttpInfo
+     *
+     * Airbnb multi-unit property setup actions
+     *
+     * @param  \Repull\Model\AirbnbSetupRequest $airbnb_setup_request (required)
+     * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbSetup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of array<string,mixed>|array<string,mixed>|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function airbnbSetupWithHttpInfo(
+        \Repull\Model\AirbnbSetupRequest $airbnb_setup_request,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['airbnbSetup'][0]
+    ): array
+    {
+        $request = $this->airbnbSetupRequest($airbnb_setup_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'array<string,mixed>',
+                        $request,
+                        $response,
+                    );
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        'array<string,mixed>',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'array<string,mixed>',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'array<string,mixed>',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation airbnbSetupAsync
+     *
+     * Airbnb multi-unit property setup actions
+     *
+     * @param  \Repull\Model\AirbnbSetupRequest $airbnb_setup_request (required)
+     * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbSetup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function airbnbSetupAsync(
+        \Repull\Model\AirbnbSetupRequest $airbnb_setup_request,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['airbnbSetup'][0]
+    ): PromiseInterface
+    {
+        return $this->airbnbSetupAsyncWithHttpInfo($airbnb_setup_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation airbnbSetupAsyncWithHttpInfo
+     *
+     * Airbnb multi-unit property setup actions
+     *
+     * @param  \Repull\Model\AirbnbSetupRequest $airbnb_setup_request (required)
+     * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbSetup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function airbnbSetupAsyncWithHttpInfo(
+        \Repull\Model\AirbnbSetupRequest $airbnb_setup_request,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['airbnbSetup'][0]
+    ): PromiseInterface
+    {
+        $returnType = 'array<string,mixed>';
+        $request = $this->airbnbSetupRequest($airbnb_setup_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'airbnbSetup'
+     *
+     * @param  \Repull\Model\AirbnbSetupRequest $airbnb_setup_request (required)
+     * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbSetup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function airbnbSetupRequest(
+        \Repull\Model\AirbnbSetupRequest $airbnb_setup_request,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['airbnbSetup'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'airbnb_setup_request' is set
+        if ($airbnb_setup_request === null || (is_array($airbnb_setup_request) && count($airbnb_setup_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $airbnb_setup_request when calling airbnbSetup'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling AirbnbApi.airbnbSetup, must be smaller than or equal to 255.');
+        }
+        
+
+        $resourcePath = '/v1/channels/airbnb/setup';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($airbnb_setup_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($airbnb_setup_request));
+            } else {
+                $httpBody = $airbnb_setup_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -3834,6 +4677,398 @@ class AirbnbApi
             'form', // style
             true, // explode
             true, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteAirbnbPropertyPhoto
+     *
+     * Delete an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string|null $photo_id &#x60;photoId&#x60; from &#x60;GET /photos&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+     */
+    public function deleteAirbnbPropertyPhoto(
+        string $id,
+        ?string $photo_id = null,
+        string $contentType = self::contentTypes['deleteAirbnbPropertyPhoto'][0]
+    ): \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+    {
+        list($response) = $this->deleteAirbnbPropertyPhotoWithHttpInfo($id, $photo_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation deleteAirbnbPropertyPhotoWithHttpInfo
+     *
+     * Delete an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string|null $photo_id &#x60;photoId&#x60; from &#x60;GET /photos&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteAirbnbPropertyPhotoWithHttpInfo(
+        string $id,
+        ?string $photo_id = null,
+        string $contentType = self::contentTypes['deleteAirbnbPropertyPhoto'][0]
+    ): array
+    {
+        $request = $this->deleteAirbnbPropertyPhotoRequest($id, $photo_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteAirbnbPropertyPhotoAsync
+     *
+     * Delete an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string|null $photo_id &#x60;photoId&#x60; from &#x60;GET /photos&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function deleteAirbnbPropertyPhotoAsync(
+        string $id,
+        ?string $photo_id = null,
+        string $contentType = self::contentTypes['deleteAirbnbPropertyPhoto'][0]
+    ): PromiseInterface
+    {
+        return $this->deleteAirbnbPropertyPhotoAsyncWithHttpInfo($id, $photo_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteAirbnbPropertyPhotoAsyncWithHttpInfo
+     *
+     * Delete an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string|null $photo_id &#x60;photoId&#x60; from &#x60;GET /photos&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function deleteAirbnbPropertyPhotoAsyncWithHttpInfo(
+        string $id,
+        ?string $photo_id = null,
+        string $contentType = self::contentTypes['deleteAirbnbPropertyPhoto'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListAirbnbPropertyPhotos200Response';
+        $request = $this->deleteAirbnbPropertyPhotoRequest($id, $photo_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteAirbnbPropertyPhoto'
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string|null $photo_id &#x60;photoId&#x60; from &#x60;GET /photos&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteAirbnbPropertyPhotoRequest(
+        string $id,
+        ?string $photo_id = null,
+        string $contentType = self::contentTypes['deleteAirbnbPropertyPhoto'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling deleteAirbnbPropertyPhoto'
+            );
+        }
+        if (!preg_match("/^(airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling AirbnbApi.deleteAirbnbPropertyPhoto, must conform to the pattern /^(airbnb:)?\\d+$/.");
+        }
+        
+
+
+        $resourcePath = '/v1/channels/airbnb/properties/{id}/photos';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $photo_id,
+            'photo_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
             null // openApiFormat
         ) ?? []);
 
@@ -10005,6 +11240,363 @@ class AirbnbApi
     }
 
     /**
+     * Operation getAirbnbProperty
+     *
+     * Get an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\GetAirbnbProperty200Response|\Repull\Model\Error
+     */
+    public function getAirbnbProperty(
+        string $id,
+        string $contentType = self::contentTypes['getAirbnbProperty'][0]
+    ): \Repull\Model\GetAirbnbProperty200Response|\Repull\Model\Error
+    {
+        list($response) = $this->getAirbnbPropertyWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getAirbnbPropertyWithHttpInfo
+     *
+     * Get an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\GetAirbnbProperty200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAirbnbPropertyWithHttpInfo(
+        string $id,
+        string $contentType = self::contentTypes['getAirbnbProperty'][0]
+    ): array
+    {
+        $request = $this->getAirbnbPropertyRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\GetAirbnbProperty200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\GetAirbnbProperty200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\GetAirbnbProperty200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAirbnbPropertyAsync
+     *
+     * Get an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAirbnbPropertyAsync(
+        string $id,
+        string $contentType = self::contentTypes['getAirbnbProperty'][0]
+    ): PromiseInterface
+    {
+        return $this->getAirbnbPropertyAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAirbnbPropertyAsyncWithHttpInfo
+     *
+     * Get an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAirbnbPropertyAsyncWithHttpInfo(
+        string $id,
+        string $contentType = self::contentTypes['getAirbnbProperty'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\GetAirbnbProperty200Response';
+        $request = $this->getAirbnbPropertyRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAirbnbProperty'
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAirbnbPropertyRequest(
+        string $id,
+        string $contentType = self::contentTypes['getAirbnbProperty'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getAirbnbProperty'
+            );
+        }
+        if (!preg_match("/^(airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling AirbnbApi.getAirbnbProperty, must conform to the pattern /^(airbnb:)?\\d+$/.");
+        }
+        
+
+        $resourcePath = '/v1/channels/airbnb/properties/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getAirbnbReservation
      *
      * Get Airbnb reservation
@@ -13403,6 +14995,363 @@ class AirbnbApi
         ) ?? []);
 
 
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listAirbnbPropertyPhotos
+     *
+     * List an Airbnb property&#39;s photos
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+     */
+    public function listAirbnbPropertyPhotos(
+        string $id,
+        string $contentType = self::contentTypes['listAirbnbPropertyPhotos'][0]
+    ): \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+    {
+        list($response) = $this->listAirbnbPropertyPhotosWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listAirbnbPropertyPhotosWithHttpInfo
+     *
+     * List an Airbnb property&#39;s photos
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listAirbnbPropertyPhotosWithHttpInfo(
+        string $id,
+        string $contentType = self::contentTypes['listAirbnbPropertyPhotos'][0]
+    ): array
+    {
+        $request = $this->listAirbnbPropertyPhotosRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listAirbnbPropertyPhotosAsync
+     *
+     * List an Airbnb property&#39;s photos
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listAirbnbPropertyPhotosAsync(
+        string $id,
+        string $contentType = self::contentTypes['listAirbnbPropertyPhotos'][0]
+    ): PromiseInterface
+    {
+        return $this->listAirbnbPropertyPhotosAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listAirbnbPropertyPhotosAsyncWithHttpInfo
+     *
+     * List an Airbnb property&#39;s photos
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listAirbnbPropertyPhotosAsyncWithHttpInfo(
+        string $id,
+        string $contentType = self::contentTypes['listAirbnbPropertyPhotos'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListAirbnbPropertyPhotos200Response';
+        $request = $this->listAirbnbPropertyPhotosRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listAirbnbPropertyPhotos'
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbPropertyPhotos'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listAirbnbPropertyPhotosRequest(
+        string $id,
+        string $contentType = self::contentTypes['listAirbnbPropertyPhotos'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling listAirbnbPropertyPhotos'
+            );
+        }
+        if (!preg_match("/^(airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling AirbnbApi.listAirbnbPropertyPhotos, must conform to the pattern /^(airbnb:)?\\d+$/.");
+        }
+        
+
+        $resourcePath = '/v1/channels/airbnb/properties/{id}/photos';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
 
 
         $headers = $this->headerSelector->selectHeaders(
@@ -24042,6 +25991,810 @@ class AirbnbApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_airbnb_message_request));
             } else {
                 $httpBody = $update_airbnb_message_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAirbnbProperty
+     *
+     * Update an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request update_airbnb_property_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\UpdateAirbnbProperty200Response|\Repull\Model\Error
+     */
+    public function updateAirbnbProperty(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request,
+        string $contentType = self::contentTypes['updateAirbnbProperty'][0]
+    ): \Repull\Model\UpdateAirbnbProperty200Response|\Repull\Model\Error
+    {
+        list($response) = $this->updateAirbnbPropertyWithHttpInfo($id, $update_airbnb_property_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAirbnbPropertyWithHttpInfo
+     *
+     * Update an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\UpdateAirbnbProperty200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAirbnbPropertyWithHttpInfo(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request,
+        string $contentType = self::contentTypes['updateAirbnbProperty'][0]
+    ): array
+    {
+        $request = $this->updateAirbnbPropertyRequest($id, $update_airbnb_property_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\UpdateAirbnbProperty200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\UpdateAirbnbProperty200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\UpdateAirbnbProperty200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAirbnbPropertyAsync
+     *
+     * Update an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateAirbnbPropertyAsync(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request,
+        string $contentType = self::contentTypes['updateAirbnbProperty'][0]
+    ): PromiseInterface
+    {
+        return $this->updateAirbnbPropertyAsyncWithHttpInfo($id, $update_airbnb_property_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAirbnbPropertyAsyncWithHttpInfo
+     *
+     * Update an Airbnb multi-unit property
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateAirbnbPropertyAsyncWithHttpInfo(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request,
+        string $contentType = self::contentTypes['updateAirbnbProperty'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\UpdateAirbnbProperty200Response';
+        $request = $this->updateAirbnbPropertyRequest($id, $update_airbnb_property_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAirbnbProperty'
+     *
+     * @param  string $id The Airbnb property id (&#x60;propertyId&#x60; from &#x60;create-property&#x60;), or the hotel id &#x60;airbnb:&lt;propertyId&gt;&#x60; from &#x60;GET /v1/hotels&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbProperty'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAirbnbPropertyRequest(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyRequest $update_airbnb_property_request,
+        string $contentType = self::contentTypes['updateAirbnbProperty'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateAirbnbProperty'
+            );
+        }
+        if (!preg_match("/^(airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling AirbnbApi.updateAirbnbProperty, must conform to the pattern /^(airbnb:)?\\d+$/.");
+        }
+        
+        // verify the required parameter 'update_airbnb_property_request' is set
+        if ($update_airbnb_property_request === null || (is_array($update_airbnb_property_request) && count($update_airbnb_property_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $update_airbnb_property_request when calling updateAirbnbProperty'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/properties/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_airbnb_property_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_airbnb_property_request));
+            } else {
+                $httpBody = $update_airbnb_property_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAirbnbPropertyPhoto
+     *
+     * Update an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request update_airbnb_property_photo_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+     */
+    public function updateAirbnbPropertyPhoto(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request,
+        string $contentType = self::contentTypes['updateAirbnbPropertyPhoto'][0]
+    ): \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error
+    {
+        list($response) = $this->updateAirbnbPropertyPhotoWithHttpInfo($id, $update_airbnb_property_photo_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAirbnbPropertyPhotoWithHttpInfo
+     *
+     * Update an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListAirbnbPropertyPhotos200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAirbnbPropertyPhotoWithHttpInfo(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request,
+        string $contentType = self::contentTypes['updateAirbnbPropertyPhoto'][0]
+    ): array
+    {
+        $request = $this->updateAirbnbPropertyPhotoRequest($id, $update_airbnb_property_photo_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListAirbnbPropertyPhotos200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAirbnbPropertyPhotoAsync
+     *
+     * Update an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateAirbnbPropertyPhotoAsync(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request,
+        string $contentType = self::contentTypes['updateAirbnbPropertyPhoto'][0]
+    ): PromiseInterface
+    {
+        return $this->updateAirbnbPropertyPhotoAsyncWithHttpInfo($id, $update_airbnb_property_photo_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAirbnbPropertyPhotoAsyncWithHttpInfo
+     *
+     * Update an Airbnb property photo
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateAirbnbPropertyPhotoAsyncWithHttpInfo(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request,
+        string $contentType = self::contentTypes['updateAirbnbPropertyPhoto'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListAirbnbPropertyPhotos200Response';
+        $request = $this->updateAirbnbPropertyPhotoRequest($id, $update_airbnb_property_photo_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAirbnbPropertyPhoto'
+     *
+     * @param  string $id The Airbnb property id, or &#x60;airbnb:&lt;propertyId&gt;&#x60;. (required)
+     * @param  \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbPropertyPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAirbnbPropertyPhotoRequest(
+        string $id,
+        \Repull\Model\UpdateAirbnbPropertyPhotoRequest $update_airbnb_property_photo_request,
+        string $contentType = self::contentTypes['updateAirbnbPropertyPhoto'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateAirbnbPropertyPhoto'
+            );
+        }
+        if (!preg_match("/^(airbnb:)?\\d+$/", $id)) {
+            throw new InvalidArgumentException("invalid value for \"id\" when calling AirbnbApi.updateAirbnbPropertyPhoto, must conform to the pattern /^(airbnb:)?\\d+$/.");
+        }
+        
+        // verify the required parameter 'update_airbnb_property_photo_request' is set
+        if ($update_airbnb_property_photo_request === null || (is_array($update_airbnb_property_photo_request) && count($update_airbnb_property_photo_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $update_airbnb_property_photo_request when calling updateAirbnbPropertyPhoto'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/properties/{id}/photos';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_airbnb_property_photo_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_airbnb_property_photo_request));
+            } else {
+                $httpBody = $update_airbnb_property_photo_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

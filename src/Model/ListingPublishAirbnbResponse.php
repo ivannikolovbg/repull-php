@@ -60,7 +60,10 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
     protected static array $openAPITypes = [
         'listing_id' => 'string',
         'channel' => 'string',
-        'result' => '\Repull\Model\AirbnbPublishResult'
+        'result' => '\Repull\Model\AirbnbPublishResult',
+        'airbnb_property_id' => 'string',
+        'pricing_ready_after' => '\DateTime',
+        'property_owned_left_out' => 'string[]'
     ];
 
     /**
@@ -71,7 +74,10 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
     protected static array $openAPIFormats = [
         'listing_id' => null,
         'channel' => null,
-        'result' => null
+        'result' => null,
+        'airbnb_property_id' => null,
+        'pricing_ready_after' => 'date-time',
+        'property_owned_left_out' => null
     ];
 
     /**
@@ -82,7 +88,10 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
     protected static array $openAPINullables = [
         'listing_id' => false,
         'channel' => false,
-        'result' => false
+        'result' => false,
+        'airbnb_property_id' => false,
+        'pricing_ready_after' => true,
+        'property_owned_left_out' => false
     ];
 
     /**
@@ -163,7 +172,10 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
         'channel' => 'channel',
-        'result' => 'result'
+        'result' => 'result',
+        'airbnb_property_id' => 'airbnbPropertyId',
+        'pricing_ready_after' => 'pricingReadyAfter',
+        'property_owned_left_out' => 'propertyOwnedLeftOut'
     ];
 
     /**
@@ -174,7 +186,10 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
     protected static array $setters = [
         'listing_id' => 'setListingId',
         'channel' => 'setChannel',
-        'result' => 'setResult'
+        'result' => 'setResult',
+        'airbnb_property_id' => 'setAirbnbPropertyId',
+        'pricing_ready_after' => 'setPricingReadyAfter',
+        'property_owned_left_out' => 'setPropertyOwnedLeftOut'
     ];
 
     /**
@@ -185,7 +200,10 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
     protected static array $getters = [
         'listing_id' => 'getListingId',
         'channel' => 'getChannel',
-        'result' => 'getResult'
+        'result' => 'getResult',
+        'airbnb_property_id' => 'getAirbnbPropertyId',
+        'pricing_ready_after' => 'getPricingReadyAfter',
+        'property_owned_left_out' => 'getPropertyOwnedLeftOut'
     ];
 
     /**
@@ -251,6 +269,9 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('channel', $data ?? [], null);
         $this->setIfExists('result', $data ?? [], null);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
+        $this->setIfExists('pricing_ready_after', $data ?? [], null);
+        $this->setIfExists('property_owned_left_out', $data ?? [], null);
     }
 
     /**
@@ -377,6 +398,94 @@ class ListingPublishAirbnbResponse implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable result cannot be null');
         }
         $this->container['result'] = $result;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id Only when the request sent `airbnbPropertyId`: the Airbnb multi-unit property the new room was created in.
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            throw new InvalidArgumentException('non-nullable airbnb_property_id cannot be null');
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_ready_after
+     *
+     * @return \DateTime|null
+     */
+    public function getPricingReadyAfter(): ?\DateTime
+    {
+        return $this->container['pricing_ready_after'];
+    }
+
+    /**
+     * Sets pricing_ready_after
+     *
+     * @param \DateTime|null $pricing_ready_after Only for a room created in a property: from when Airbnb takes prices for it (24 hours after creation). Prices it refused before then are sent again automatically; `result.warnings` carries `pricing_deferred` when that happened.
+     *
+     * @return $this
+     */
+    public function setPricingReadyAfter(?\DateTime $pricing_ready_after): static
+    {
+        if (is_null($pricing_ready_after)) {
+            array_push($this->openAPINullablesSetToNull, 'pricing_ready_after');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pricing_ready_after', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['pricing_ready_after'] = $pricing_ready_after;
+
+        return $this;
+    }
+
+    /**
+     * Gets property_owned_left_out
+     *
+     * @return string[]|null
+     */
+    public function getPropertyOwnedLeftOut(): ?array
+    {
+        return $this->container['property_owned_left_out'];
+    }
+
+    /**
+     * Sets property_owned_left_out
+     *
+     * @param string[]|null $property_owned_left_out Only for a room created in a property: settings the listing had that belong to the property (e.g. `checkIn`, `cancellation`, `houseManual`) and were not pushed. Set them with `PUT /v1/channels/airbnb/properties/{id}`.
+     *
+     * @return $this
+     */
+    public function setPropertyOwnedLeftOut(?array $property_owned_left_out): static
+    {
+        if (is_null($property_owned_left_out)) {
+            throw new InvalidArgumentException('non-nullable property_owned_left_out cannot be null');
+        }
+        $this->container['property_owned_left_out'] = $property_owned_left_out;
 
         return $this;
     }

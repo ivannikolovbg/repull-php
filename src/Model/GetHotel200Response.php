@@ -65,6 +65,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         'city' => 'string',
         'room_type_count' => 'int',
         'unit_count' => 'int',
+        'status' => 'string',
+        'host_id' => 'string',
         'room_types' => '\Repull\Model\GetHotel200ResponseRoomTypesInner[]'
     ];
 
@@ -81,6 +83,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         'city' => null,
         'room_type_count' => null,
         'unit_count' => null,
+        'status' => null,
+        'host_id' => null,
         'room_types' => null
     ];
 
@@ -97,6 +101,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         'city' => true,
         'room_type_count' => false,
         'unit_count' => false,
+        'status' => true,
+        'host_id' => true,
         'room_types' => false
     ];
 
@@ -183,6 +189,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         'city' => 'city',
         'room_type_count' => 'roomTypeCount',
         'unit_count' => 'unitCount',
+        'status' => 'status',
+        'host_id' => 'hostId',
         'room_types' => 'roomTypes'
     ];
 
@@ -199,6 +207,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         'city' => 'setCity',
         'room_type_count' => 'setRoomTypeCount',
         'unit_count' => 'setUnitCount',
+        'status' => 'setStatus',
+        'host_id' => 'setHostId',
         'room_types' => 'setRoomTypes'
     ];
 
@@ -215,6 +225,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         'city' => 'getCity',
         'room_type_count' => 'getRoomTypeCount',
         'unit_count' => 'getUnitCount',
+        'status' => 'getStatus',
+        'host_id' => 'getHostId',
         'room_types' => 'getRoomTypes'
     ];
 
@@ -289,6 +301,8 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('city', $data ?? [], null);
         $this->setIfExists('room_type_count', $data ?? [], null);
         $this->setIfExists('unit_count', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('host_id', $data ?? [], null);
         $this->setIfExists('room_types', $data ?? [], null);
     }
 
@@ -545,6 +559,74 @@ class GetHotel200Response implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable unit_count cannot be null');
         }
         $this->container['unit_count'] = $unit_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return string|null
+     */
+    public function getStatus(): ?string
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param string|null $status Airbnb properties: `in_progress`, `activated` or `published`. Null for PMS and Booking.com hotels.
+     *
+     * @return $this
+     */
+    public function setStatus(?string $status): static
+    {
+        if (is_null($status)) {
+            array_push($this->openAPINullablesSetToNull, 'status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets host_id
+     *
+     * @return string|null
+     */
+    public function getHostId(): ?string
+    {
+        return $this->container['host_id'];
+    }
+
+    /**
+     * Sets host_id
+     *
+     * @param string|null $host_id Airbnb properties: the Airbnb account that owns it. Null otherwise. Full detail (rooms, limit, shared settings): `GET /v1/channels/airbnb/properties/{id}`.
+     *
+     * @return $this
+     */
+    public function setHostId(?string $host_id): static
+    {
+        if (is_null($host_id)) {
+            array_push($this->openAPINullablesSetToNull, 'host_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('host_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['host_id'] = $host_id;
 
         return $this;
     }

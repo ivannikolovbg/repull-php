@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingPublishAirbnbRequest Class Doc Comment
  *
- * @description Pass either &#x60;airbnbConnectionId&#x60; (update an already-mapped listing) or &#x60;hostId&#x60; (create a brand-new Airbnb listing under that host).
+ * @description Pass either &#x60;airbnbConnectionId&#x60; (update an already-mapped listing) or &#x60;hostId&#x60; (create a brand-new Airbnb listing under that host). Add &#x60;airbnbPropertyId&#x60; to create it as a room inside an Airbnb multi-unit property.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,7 +61,8 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
     protected static array $openAPITypes = [
         'airbnb_connection_id' => 'string',
         'host_id' => 'string',
-        'force' => 'bool'
+        'force' => 'bool',
+        'airbnb_property_id' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
     protected static array $openAPIFormats = [
         'airbnb_connection_id' => null,
         'host_id' => null,
-        'force' => null
+        'force' => null,
+        'airbnb_property_id' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
     protected static array $openAPINullables = [
         'airbnb_connection_id' => false,
         'host_id' => false,
-        'force' => false
+        'force' => false,
+        'airbnb_property_id' => false
     ];
 
     /**
@@ -164,7 +167,8 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
     protected static array $attributeMap = [
         'airbnb_connection_id' => 'airbnbConnectionId',
         'host_id' => 'hostId',
-        'force' => 'force'
+        'force' => 'force',
+        'airbnb_property_id' => 'airbnbPropertyId'
     ];
 
     /**
@@ -175,7 +179,8 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
     protected static array $setters = [
         'airbnb_connection_id' => 'setAirbnbConnectionId',
         'host_id' => 'setHostId',
-        'force' => 'setForce'
+        'force' => 'setForce',
+        'airbnb_property_id' => 'setAirbnbPropertyId'
     ];
 
     /**
@@ -186,7 +191,8 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
     protected static array $getters = [
         'airbnb_connection_id' => 'getAirbnbConnectionId',
         'host_id' => 'getHostId',
-        'force' => 'getForce'
+        'force' => 'getForce',
+        'airbnb_property_id' => 'getAirbnbPropertyId'
     ];
 
     /**
@@ -239,6 +245,7 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
         $this->setIfExists('airbnb_connection_id', $data ?? [], null);
         $this->setIfExists('host_id', $data ?? [], null);
         $this->setIfExists('force', $data ?? [], false);
+        $this->setIfExists('airbnb_property_id', $data ?? [], null);
     }
 
     /**
@@ -355,6 +362,33 @@ class ListingPublishAirbnbRequest implements ModelInterface, ArrayAccess, JsonSe
             throw new InvalidArgumentException('non-nullable force cannot be null');
         }
         $this->container['force'] = $force;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_property_id
+     *
+     * @return string|null
+     */
+    public function getAirbnbPropertyId(): ?string
+    {
+        return $this->container['airbnb_property_id'];
+    }
+
+    /**
+     * Sets airbnb_property_id
+     *
+     * @param string|null $airbnb_property_id Create the listing as a ROOM inside this Airbnb multi-unit property (a string: property ids are 19 digits). The property's account is used, so `hostId` may be left out. The room takes the property's address, check-in/out, house rules, Instant Book and cancellation: they are not pushed, and `propertyOwnedLeftOut` names any the listing had. A new room can refuse prices for up to 24 hours (`pricingReadyAfter`); Repull sends them again after that. Cannot be combined with `airbnbConnectionId`. Errors: `409 airbnb_property_full`, `422 airbnb_host_mismatch`. See https://repull.dev/docs/channels/airbnb/properties
+     *
+     * @return $this
+     */
+    public function setAirbnbPropertyId(?string $airbnb_property_id): static
+    {
+        if (is_null($airbnb_property_id)) {
+            throw new InvalidArgumentException('non-nullable airbnb_property_id cannot be null');
+        }
+        $this->container['airbnb_property_id'] = $airbnb_property_id;
 
         return $this;
     }
