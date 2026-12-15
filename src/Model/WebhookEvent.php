@@ -263,6 +263,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, JsonSerializable
     public const EVENT_CONVERSATION_MESSAGE_STATUS_CHANGED = 'conversation.message.status_changed';
     public const EVENT_INQUIRY_CREATED = 'inquiry.created';
     public const EVENT_INQUIRY_UPDATED = 'inquiry.updated';
+    public const EVENT_LISTING_CONTENT_REVIEW_STATUS_CHANGED = 'listing.content_review.status_changed';
     public const EVENT_LISTING_CREATED = 'listing.created';
     public const EVENT_LISTING_DELETED = 'listing.deleted';
     public const EVENT_LISTING_ICAL_FEED_CHANGED = 'listing.ical_feed_changed';
@@ -319,6 +320,7 @@ class WebhookEvent implements ModelInterface, ArrayAccess, JsonSerializable
             self::EVENT_CONVERSATION_MESSAGE_STATUS_CHANGED,
             self::EVENT_INQUIRY_CREATED,
             self::EVENT_INQUIRY_UPDATED,
+            self::EVENT_LISTING_CONTENT_REVIEW_STATUS_CHANGED,
             self::EVENT_LISTING_CREATED,
             self::EVENT_LISTING_DELETED,
             self::EVENT_LISTING_ICAL_FEED_CHANGED,

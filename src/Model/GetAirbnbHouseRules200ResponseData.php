@@ -70,7 +70,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'expectations' => 'array<string,mixed>[]',
         'house_rules' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataHouseRulesInner[]',
         'airbnb_property_id' => 'string',
-        'property_fields' => 'string[]'
+        'property_fields' => 'string[]',
+        'content_review' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview'
     ];
 
     /**
@@ -91,7 +92,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'expectations' => null,
         'house_rules' => null,
         'airbnb_property_id' => null,
-        'property_fields' => null
+        'property_fields' => null,
+        'content_review' => null
     ];
 
     /**
@@ -112,7 +114,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'expectations' => false,
         'house_rules' => false,
         'airbnb_property_id' => true,
-        'property_fields' => false
+        'property_fields' => false,
+        'content_review' => true
     ];
 
     /**
@@ -203,7 +206,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'expectations' => 'expectations',
         'house_rules' => 'houseRules',
         'airbnb_property_id' => 'airbnbPropertyId',
-        'property_fields' => 'propertyFields'
+        'property_fields' => 'propertyFields',
+        'content_review' => 'contentReview'
     ];
 
     /**
@@ -224,7 +228,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'expectations' => 'setExpectations',
         'house_rules' => 'setHouseRules',
         'airbnb_property_id' => 'setAirbnbPropertyId',
-        'property_fields' => 'setPropertyFields'
+        'property_fields' => 'setPropertyFields',
+        'content_review' => 'setContentReview'
     ];
 
     /**
@@ -245,7 +250,8 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'expectations' => 'getExpectations',
         'house_rules' => 'getHouseRules',
         'airbnb_property_id' => 'getAirbnbPropertyId',
-        'property_fields' => 'getPropertyFields'
+        'property_fields' => 'getPropertyFields',
+        'content_review' => 'getContentReview'
     ];
 
     /**
@@ -308,6 +314,7 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         $this->setIfExists('house_rules', $data ?? [], null);
         $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('property_fields', $data ?? [], null);
+        $this->setIfExists('content_review', $data ?? [], null);
     }
 
     /**
@@ -729,6 +736,40 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
             throw new InvalidArgumentException('non-nullable property_fields cannot be null');
         }
         $this->container['property_fields'] = $property_fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_review
+     *
+     * @return \Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview|null
+     */
+    public function getContentReview(): ?\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview
+    {
+        return $this->container['content_review'];
+    }
+
+    /**
+     * Sets content_review
+     *
+     * @param \Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview|null $content_review content_review
+     *
+     * @return $this
+     */
+    public function setContentReview(?\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview $content_review): static
+    {
+        if (is_null($content_review)) {
+            array_push($this->openAPINullablesSetToNull, 'content_review');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('content_review', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['content_review'] = $content_review;
 
         return $this;
     }
