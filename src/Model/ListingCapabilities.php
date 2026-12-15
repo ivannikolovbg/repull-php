@@ -61,7 +61,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     protected static array $openAPITypes = [
         'reservations' => '\Repull\Model\ReservationCapabilities',
         'inventory' => '\Repull\Model\InventoryCapabilities',
-        'pms' => '\Repull\Model\PmsCapabilities'
+        'pms' => '\Repull\Model\PmsCapabilities',
+        'pricing' => '\Repull\Model\ListingCapabilitiesPricing'
     ];
 
     /**
@@ -72,7 +73,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     protected static array $openAPIFormats = [
         'reservations' => null,
         'inventory' => null,
-        'pms' => null
+        'pms' => null,
+        'pricing' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     protected static array $openAPINullables = [
         'reservations' => false,
         'inventory' => false,
-        'pms' => false
+        'pms' => false,
+        'pricing' => false
     ];
 
     /**
@@ -164,7 +167,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     protected static array $attributeMap = [
         'reservations' => 'reservations',
         'inventory' => 'inventory',
-        'pms' => 'pms'
+        'pms' => 'pms',
+        'pricing' => 'pricing'
     ];
 
     /**
@@ -175,7 +179,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     protected static array $setters = [
         'reservations' => 'setReservations',
         'inventory' => 'setInventory',
-        'pms' => 'setPms'
+        'pms' => 'setPms',
+        'pricing' => 'setPricing'
     ];
 
     /**
@@ -186,7 +191,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
     protected static array $getters = [
         'reservations' => 'getReservations',
         'inventory' => 'getInventory',
-        'pms' => 'getPms'
+        'pms' => 'getPms',
+        'pricing' => 'getPricing'
     ];
 
     /**
@@ -239,6 +245,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('reservations', $data ?? [], null);
         $this->setIfExists('inventory', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
+        $this->setIfExists('pricing', $data ?? [], null);
     }
 
     /**
@@ -355,6 +362,33 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable pms cannot be null');
         }
         $this->container['pms'] = $pms;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing
+     *
+     * @return \Repull\Model\ListingCapabilitiesPricing|null
+     */
+    public function getPricing(): ?\Repull\Model\ListingCapabilitiesPricing
+    {
+        return $this->container['pricing'];
+    }
+
+    /**
+     * Sets pricing
+     *
+     * @param \Repull\Model\ListingCapabilitiesPricing|null $pricing pricing
+     *
+     * @return $this
+     */
+    public function setPricing(?\Repull\Model\ListingCapabilitiesPricing $pricing): static
+    {
+        if (is_null($pricing)) {
+            throw new InvalidArgumentException('non-nullable pricing cannot be null');
+        }
+        $this->container['pricing'] = $pricing;
 
         return $this;
     }
