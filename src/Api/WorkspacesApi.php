@@ -1114,7 +1114,8 @@ class WorkspacesApi
      *
      * @param  int|null $limit limit (optional, default to 25)
      * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
-     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). (optional)
+     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). Without &#x60;active&#x60;, this finds the workspace even when it is deactivated; pass &#x60;active&#x60; to filter the lookup too. (optional)
+     * @param  string|null $active &#x60;true&#x60; (default) lists active workspaces only, &#x60;false&#x60; only deactivated ones, &#x60;all&#x60; both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 &#x60;invalid_params&#x60; with &#x60;field: active&#x60;. (optional, default to 'true')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaces'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1125,10 +1126,11 @@ class WorkspacesApi
         ?int $limit = 25,
         ?string $cursor = null,
         ?string $external_ref = null,
+        ?string $active = 'true',
         string $contentType = self::contentTypes['listWorkspaces'][0]
     ): \Repull\Model\ListWorkspaces200Response|\Repull\Model\Error
     {
-        list($response) = $this->listWorkspacesWithHttpInfo($limit, $cursor, $external_ref, $contentType);
+        list($response) = $this->listWorkspacesWithHttpInfo($limit, $cursor, $external_ref, $active, $contentType);
         return $response;
     }
 
@@ -1139,7 +1141,8 @@ class WorkspacesApi
      *
      * @param  int|null $limit (optional, default to 25)
      * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
-     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). (optional)
+     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). Without &#x60;active&#x60;, this finds the workspace even when it is deactivated; pass &#x60;active&#x60; to filter the lookup too. (optional)
+     * @param  string|null $active &#x60;true&#x60; (default) lists active workspaces only, &#x60;false&#x60; only deactivated ones, &#x60;all&#x60; both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 &#x60;invalid_params&#x60; with &#x60;field: active&#x60;. (optional, default to 'true')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaces'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1150,10 +1153,11 @@ class WorkspacesApi
         ?int $limit = 25,
         ?string $cursor = null,
         ?string $external_ref = null,
+        ?string $active = 'true',
         string $contentType = self::contentTypes['listWorkspaces'][0]
     ): array
     {
-        $request = $this->listWorkspacesRequest($limit, $cursor, $external_ref, $contentType);
+        $request = $this->listWorkspacesRequest($limit, $cursor, $external_ref, $active, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1270,7 +1274,8 @@ class WorkspacesApi
      *
      * @param  int|null $limit (optional, default to 25)
      * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
-     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). (optional)
+     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). Without &#x60;active&#x60;, this finds the workspace even when it is deactivated; pass &#x60;active&#x60; to filter the lookup too. (optional)
+     * @param  string|null $active &#x60;true&#x60; (default) lists active workspaces only, &#x60;false&#x60; only deactivated ones, &#x60;all&#x60; both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 &#x60;invalid_params&#x60; with &#x60;field: active&#x60;. (optional, default to 'true')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaces'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1280,10 +1285,11 @@ class WorkspacesApi
         ?int $limit = 25,
         ?string $cursor = null,
         ?string $external_ref = null,
+        ?string $active = 'true',
         string $contentType = self::contentTypes['listWorkspaces'][0]
     ): PromiseInterface
     {
-        return $this->listWorkspacesAsyncWithHttpInfo($limit, $cursor, $external_ref, $contentType)
+        return $this->listWorkspacesAsyncWithHttpInfo($limit, $cursor, $external_ref, $active, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1298,7 +1304,8 @@ class WorkspacesApi
      *
      * @param  int|null $limit (optional, default to 25)
      * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
-     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). (optional)
+     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). Without &#x60;active&#x60;, this finds the workspace even when it is deactivated; pass &#x60;active&#x60; to filter the lookup too. (optional)
+     * @param  string|null $active &#x60;true&#x60; (default) lists active workspaces only, &#x60;false&#x60; only deactivated ones, &#x60;all&#x60; both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 &#x60;invalid_params&#x60; with &#x60;field: active&#x60;. (optional, default to 'true')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaces'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1308,11 +1315,12 @@ class WorkspacesApi
         ?int $limit = 25,
         ?string $cursor = null,
         ?string $external_ref = null,
+        ?string $active = 'true',
         string $contentType = self::contentTypes['listWorkspaces'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\ListWorkspaces200Response';
-        $request = $this->listWorkspacesRequest($limit, $cursor, $external_ref, $contentType);
+        $request = $this->listWorkspacesRequest($limit, $cursor, $external_ref, $active, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1355,7 +1363,8 @@ class WorkspacesApi
      *
      * @param  int|null $limit (optional, default to 25)
      * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
-     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). (optional)
+     * @param  string|null $external_ref Only the workspace you tagged with this &#x60;externalRef&#x60; (your own id for the customer). Without &#x60;active&#x60;, this finds the workspace even when it is deactivated; pass &#x60;active&#x60; to filter the lookup too. (optional)
+     * @param  string|null $active &#x60;true&#x60; (default) lists active workspaces only, &#x60;false&#x60; only deactivated ones, &#x60;all&#x60; both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 &#x60;invalid_params&#x60; with &#x60;field: active&#x60;. (optional, default to 'true')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listWorkspaces'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1365,6 +1374,7 @@ class WorkspacesApi
         ?int $limit = 25,
         ?string $cursor = null,
         ?string $external_ref = null,
+        ?string $active = 'true',
         string $contentType = self::contentTypes['listWorkspaces'][0]
     ): Request
     {
@@ -1376,6 +1386,7 @@ class WorkspacesApi
             throw new InvalidArgumentException('invalid value for "$limit" when calling WorkspacesApi.listWorkspaces, must be bigger than or equal to 1.');
         }
         
+
 
 
 
@@ -1410,6 +1421,16 @@ class WorkspacesApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $external_ref,
             'externalRef', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $active,
+            'active', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
