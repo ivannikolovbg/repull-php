@@ -60,6 +60,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPITypes = [
         'url' => 'string',
         'description' => 'string',
+        'workspace_ids' => 'string[]',
         'events' => '\Repull\Model\WebhookEventType[]',
         'status' => 'string'
     ];
@@ -72,6 +73,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPIFormats = [
         'url' => 'uri',
         'description' => null,
+        'workspace_ids' => null,
         'events' => null,
         'status' => null
     ];
@@ -84,6 +86,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPINullables = [
         'url' => false,
         'description' => true,
+        'workspace_ids' => true,
         'events' => false,
         'status' => false
     ];
@@ -166,6 +169,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $attributeMap = [
         'url' => 'url',
         'description' => 'description',
+        'workspace_ids' => 'workspaceIds',
         'events' => 'events',
         'status' => 'status'
     ];
@@ -178,6 +182,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $setters = [
         'url' => 'setUrl',
         'description' => 'setDescription',
+        'workspace_ids' => 'setWorkspaceIds',
         'events' => 'setEvents',
         'status' => 'setStatus'
     ];
@@ -190,6 +195,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $getters = [
         'url' => 'getUrl',
         'description' => 'getDescription',
+        'workspace_ids' => 'getWorkspaceIds',
         'events' => 'getEvents',
         'status' => 'getStatus'
     ];
@@ -258,6 +264,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('workspace_ids', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
     }
@@ -286,6 +293,10 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['workspace_ids']) && (count($this->container['workspace_ids']) < 1)) {
+            $invalidProperties[] = "invalid value for 'workspace_ids', number of items must be greater than or equal to 1.";
+        }
 
         $allowedValues = self::getStatusAllowableValues();
         if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
@@ -365,6 +376,45 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
             }
         }
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace_ids
+     *
+     * @return string[]|null
+     */
+    public function getWorkspaceIds(): ?array
+    {
+        return $this->container['workspace_ids'];
+    }
+
+    /**
+     * Sets workspace_ids
+     *
+     * @param string[]|null $workspace_ids Only receive events from these workspaces (omit to leave unchanged). Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). Send `null` to go back to receiving every workspace's events (your own and every sub-workspace's). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your own workspace's key, not with `X-Workspace-Id`.
+     *
+     * @return $this
+     */
+    public function setWorkspaceIds(?array $workspace_ids): static
+    {
+        if (is_null($workspace_ids)) {
+            array_push($this->openAPINullablesSetToNull, 'workspace_ids');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('workspace_ids', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+
+        if (!is_null($workspace_ids) && (count($workspace_ids) < 1)) {
+            throw new InvalidArgumentException('invalid length for $workspace_ids when calling UpdateWebhookRequest., number of items must be greater than or equal to 1.');
+        }
+        $this->container['workspace_ids'] = $workspace_ids;
 
         return $this;
     }
