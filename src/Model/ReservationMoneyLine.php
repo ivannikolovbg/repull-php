@@ -65,7 +65,8 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         'description' => 'string',
         'quantity' => 'float',
         'vat' => 'float',
-        'promotion_type' => 'string'
+        'promotion_type' => 'string',
+        'promotion_id' => 'string'
     ];
 
     /**
@@ -80,7 +81,8 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         'description' => null,
         'quantity' => null,
         'vat' => null,
-        'promotion_type' => null
+        'promotion_type' => null,
+        'promotion_id' => null
     ];
 
     /**
@@ -95,7 +97,8 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         'description' => false,
         'quantity' => false,
         'vat' => false,
-        'promotion_type' => false
+        'promotion_type' => false,
+        'promotion_id' => false
     ];
 
     /**
@@ -180,7 +183,8 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         'description' => 'description',
         'quantity' => 'quantity',
         'vat' => 'vat',
-        'promotion_type' => 'promotionType'
+        'promotion_type' => 'promotionType',
+        'promotion_id' => 'promotionId'
     ];
 
     /**
@@ -195,7 +199,8 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         'description' => 'setDescription',
         'quantity' => 'setQuantity',
         'vat' => 'setVat',
-        'promotion_type' => 'setPromotionType'
+        'promotion_type' => 'setPromotionType',
+        'promotion_id' => 'setPromotionId'
     ];
 
     /**
@@ -210,7 +215,8 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         'description' => 'getDescription',
         'quantity' => 'getQuantity',
         'vat' => 'getVat',
-        'promotion_type' => 'getPromotionType'
+        'promotion_type' => 'getPromotionType',
+        'promotion_id' => 'getPromotionId'
     ];
 
     /**
@@ -286,6 +292,7 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('quantity', $data ?? [], null);
         $this->setIfExists('vat', $data ?? [], null);
         $this->setIfExists('promotion_type', $data ?? [], null);
+        $this->setIfExists('promotion_id', $data ?? [], null);
     }
 
     /**
@@ -523,6 +530,33 @@ class ReservationMoneyLine implements ModelInterface, ArrayAccess, JsonSerializa
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['promotion_type'] = $promotion_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotion_id
+     *
+     * @return string|null
+     */
+    public function getPromotionId(): ?string
+    {
+        return $this->container['promotion_id'];
+    }
+
+    /**
+     * Sets promotion_id
+     *
+     * @param string|null $promotion_id Discount lines only: the channel’s id of the promotion behind it, when the channel names it (Airbnb) — the promotion’s `externalId` in `GET /v1/listings/{id}/promotions`.
+     *
+     * @return $this
+     */
+    public function setPromotionId(?string $promotion_id): static
+    {
+        if (is_null($promotion_id)) {
+            throw new InvalidArgumentException('non-nullable promotion_id cannot be null');
+        }
+        $this->container['promotion_id'] = $promotion_id;
 
         return $this;
     }

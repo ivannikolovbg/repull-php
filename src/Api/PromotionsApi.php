@@ -1968,6 +1968,7 @@ class PromotionsApi
      *
      * @param  int $id Listing ID (required)
      * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1977,10 +1978,11 @@ class PromotionsApi
     public function listListingPromotions(
         int $id,
         ?bool $refresh = null,
+        ?string $status = null,
         string $contentType = self::contentTypes['listListingPromotions'][0]
     ): \Repull\Model\PromotionListResponse|\Repull\Model\Error
     {
-        list($response) = $this->listListingPromotionsWithHttpInfo($id, $refresh, $contentType);
+        list($response) = $this->listListingPromotionsWithHttpInfo($id, $refresh, $status, $contentType);
         return $response;
     }
 
@@ -1991,6 +1993,7 @@ class PromotionsApi
      *
      * @param  int $id Listing ID (required)
      * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2000,10 +2003,11 @@ class PromotionsApi
     public function listListingPromotionsWithHttpInfo(
         int $id,
         ?bool $refresh = null,
+        ?string $status = null,
         string $contentType = self::contentTypes['listListingPromotions'][0]
     ): array
     {
-        $request = $this->listListingPromotionsRequest($id, $refresh, $contentType);
+        $request = $this->listListingPromotionsRequest($id, $refresh, $status, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2134,6 +2138,7 @@ class PromotionsApi
      *
      * @param  int $id Listing ID (required)
      * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2142,10 +2147,11 @@ class PromotionsApi
     public function listListingPromotionsAsync(
         int $id,
         ?bool $refresh = null,
+        ?string $status = null,
         string $contentType = self::contentTypes['listListingPromotions'][0]
     ): PromiseInterface
     {
-        return $this->listListingPromotionsAsyncWithHttpInfo($id, $refresh, $contentType)
+        return $this->listListingPromotionsAsyncWithHttpInfo($id, $refresh, $status, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2160,6 +2166,7 @@ class PromotionsApi
      *
      * @param  int $id Listing ID (required)
      * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2168,11 +2175,12 @@ class PromotionsApi
     public function listListingPromotionsAsyncWithHttpInfo(
         int $id,
         ?bool $refresh = null,
+        ?string $status = null,
         string $contentType = self::contentTypes['listListingPromotions'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\PromotionListResponse';
-        $request = $this->listListingPromotionsRequest($id, $refresh, $contentType);
+        $request = $this->listListingPromotionsRequest($id, $refresh, $status, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2215,6 +2223,7 @@ class PromotionsApi
      *
      * @param  int $id Listing ID (required)
      * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2223,6 +2232,7 @@ class PromotionsApi
     public function listListingPromotionsRequest(
         int $id,
         ?bool $refresh = null,
+        ?string $status = null,
         string $contentType = self::contentTypes['listListingPromotions'][0]
     ): Request
     {
@@ -2233,6 +2243,7 @@ class PromotionsApi
                 'Missing the required parameter $id when calling listListingPromotions'
             );
         }
+
 
 
 
@@ -2248,6 +2259,16 @@ class PromotionsApi
             $refresh,
             'refresh', // param base name
             'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false, // required
