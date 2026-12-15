@@ -63,6 +63,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'string',
         'description' => 'string',
         'events' => '\Repull\Model\WebhookEventType[]',
+        'workspace_ids' => 'string[]',
         'api_version' => 'string',
         'status' => 'string',
         'consecutive_failures' => 'int',
@@ -87,6 +88,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'uri',
         'description' => null,
         'events' => null,
+        'workspace_ids' => null,
         'api_version' => null,
         'status' => null,
         'consecutive_failures' => null,
@@ -111,6 +113,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => false,
         'description' => true,
         'events' => false,
+        'workspace_ids' => true,
         'api_version' => false,
         'status' => false,
         'consecutive_failures' => false,
@@ -205,6 +208,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'url',
         'description' => 'description',
         'events' => 'events',
+        'workspace_ids' => 'workspaceIds',
         'api_version' => 'apiVersion',
         'status' => 'status',
         'consecutive_failures' => 'consecutiveFailures',
@@ -229,6 +233,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'setUrl',
         'description' => 'setDescription',
         'events' => 'setEvents',
+        'workspace_ids' => 'setWorkspaceIds',
         'api_version' => 'setApiVersion',
         'status' => 'setStatus',
         'consecutive_failures' => 'setConsecutiveFailures',
@@ -253,6 +258,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'getUrl',
         'description' => 'getDescription',
         'events' => 'getEvents',
+        'workspace_ids' => 'getWorkspaceIds',
         'api_version' => 'getApiVersion',
         'status' => 'getStatus',
         'consecutive_failures' => 'getConsecutiveFailures',
@@ -335,6 +341,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
+        $this->setIfExists('workspace_ids', $data ?? [], null);
         $this->setIfExists('api_version', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('consecutive_failures', $data ?? [], null);
@@ -506,6 +513,40 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable events cannot be null');
         }
         $this->container['events'] = $events;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspace_ids
+     *
+     * @return string[]|null
+     */
+    public function getWorkspaceIds(): ?array
+    {
+        return $this->container['workspace_ids'];
+    }
+
+    /**
+     * Sets workspace_ids
+     *
+     * @param string[]|null $workspace_ids The workspaces whose events this endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`. `null` = every workspace (your own and every sub-workspace).
+     *
+     * @return $this
+     */
+    public function setWorkspaceIds(?array $workspace_ids): static
+    {
+        if (is_null($workspace_ids)) {
+            array_push($this->openAPINullablesSetToNull, 'workspace_ids');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('workspace_ids', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['workspace_ids'] = $workspace_ids;
 
         return $this;
     }
