@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingCapabilities Class Doc Comment
  *
- * @description &#x60;GET /v1/listings/{id}&#x60; only. What the API can do with this listing: &#x60;reservations&#x60; (bookings, incl. several units in one booking), &#x60;inventory&#x60; (unit blocks and group holds). &#x60;pms&#x60; is present when a connected PMS manages it.
+ * @description &#x60;GET /v1/listings/{id}&#x60; only. What the API can do with this listing: &#x60;reservations&#x60; (bookings, incl. several units in one booking), &#x60;inventory&#x60; (unit blocks and group holds), &#x60;ratePlans&#x60; (rate plans on its Booking.com / Expedia property). &#x60;pms&#x60; is present when a connected PMS manages it.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,7 +62,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         'reservations' => '\Repull\Model\ReservationCapabilities',
         'inventory' => '\Repull\Model\InventoryCapabilities',
         'pms' => '\Repull\Model\PmsCapabilities',
-        'pricing' => '\Repull\Model\ListingCapabilitiesPricing'
+        'pricing' => '\Repull\Model\ListingCapabilitiesPricing',
+        'rate_plans' => '\Repull\Model\ListingCapabilitiesRatePlans'
     ];
 
     /**
@@ -74,7 +75,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         'reservations' => null,
         'inventory' => null,
         'pms' => null,
-        'pricing' => null
+        'pricing' => null,
+        'rate_plans' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         'reservations' => false,
         'inventory' => false,
         'pms' => false,
-        'pricing' => false
+        'pricing' => false,
+        'rate_plans' => false
     ];
 
     /**
@@ -168,7 +171,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         'reservations' => 'reservations',
         'inventory' => 'inventory',
         'pms' => 'pms',
-        'pricing' => 'pricing'
+        'pricing' => 'pricing',
+        'rate_plans' => 'ratePlans'
     ];
 
     /**
@@ -180,7 +184,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         'reservations' => 'setReservations',
         'inventory' => 'setInventory',
         'pms' => 'setPms',
-        'pricing' => 'setPricing'
+        'pricing' => 'setPricing',
+        'rate_plans' => 'setRatePlans'
     ];
 
     /**
@@ -192,7 +197,8 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         'reservations' => 'getReservations',
         'inventory' => 'getInventory',
         'pms' => 'getPms',
-        'pricing' => 'getPricing'
+        'pricing' => 'getPricing',
+        'rate_plans' => 'getRatePlans'
     ];
 
     /**
@@ -246,6 +252,7 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('inventory', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
         $this->setIfExists('pricing', $data ?? [], null);
+        $this->setIfExists('rate_plans', $data ?? [], null);
     }
 
     /**
@@ -389,6 +396,33 @@ class ListingCapabilities implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable pricing cannot be null');
         }
         $this->container['pricing'] = $pricing;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plans
+     *
+     * @return \Repull\Model\ListingCapabilitiesRatePlans|null
+     */
+    public function getRatePlans(): ?\Repull\Model\ListingCapabilitiesRatePlans
+    {
+        return $this->container['rate_plans'];
+    }
+
+    /**
+     * Sets rate_plans
+     *
+     * @param \Repull\Model\ListingCapabilitiesRatePlans|null $rate_plans rate_plans
+     *
+     * @return $this
+     */
+    public function setRatePlans(?\Repull\Model\ListingCapabilitiesRatePlans $rate_plans): static
+    {
+        if (is_null($rate_plans)) {
+            throw new InvalidArgumentException('non-nullable rate_plans cannot be null');
+        }
+        $this->container['rate_plans'] = $rate_plans;
 
         return $this;
     }
