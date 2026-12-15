@@ -59,7 +59,7 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $openAPITypes = [
         'content_review' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview',
-        'data' => 'array<string,mixed>[]',
+        'data' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseDataInner[]',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness'
     ];
 
@@ -320,7 +320,7 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
     /**
      * Gets data
      *
-     * @return array<string,mixed>[]
+     * @return \Repull\Model\GetAirbnbCheckoutGuide200ResponseDataInner[]
      */
     public function getData(): array
     {
@@ -330,7 +330,7 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets data
      *
-     * @param array<string,mixed>[] $data data
+     * @param \Repull\Model\GetAirbnbCheckoutGuide200ResponseDataInner[] $data data
      *
      * @return $this
      */
