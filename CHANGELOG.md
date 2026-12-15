@@ -5,6 +5,14 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.86 — 2026-12-15
+
+- New: `POST /v1/channels/airbnb/setup` (`airbnb_setup`) — create, add or link rooms, unlink, activate and delete Airbnb multi-unit properties
+- New: `GET` / `PUT /v1/channels/airbnb/properties/{id}`
+- New: `GET` / `POST` / `PATCH` / `DELETE /v1/channels/airbnb/properties/{id}/photos`
+- `POST /v1/listings/{id}/publish/airbnb` accepts `airbnbPropertyId`; hotels carry `status` and `hostId`
+- Regenerated from the live spec (automated spec refresh).
+
 ## 0.2.85 — 2026-12-14
 
 - New: `GET /v1/reservations/guest-misconduct-categories`
