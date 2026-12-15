@@ -426,7 +426,7 @@ class BookingRoomsRatesResponse implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets source
      *
-     * @param string|null $source Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com's own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate plans, with each rate plan's `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`); `maxPersons` and `pricingType` are `null`.
+     * @param string|null $source Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com's own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `policyCode`, `pricingType` and `isChildRate` come back `null` because only the live feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate plans, with each rate plan's `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`); `maxPersons`, `policyCode` and `pricingType` are `null`.
      *
      * @return $this
      */

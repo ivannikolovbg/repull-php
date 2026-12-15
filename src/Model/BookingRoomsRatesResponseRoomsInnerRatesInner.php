@@ -62,6 +62,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         'rate_name' => 'string',
         'policy' => 'string',
         'policy_id' => 'string',
+        'policy_code' => 'int',
         'max_persons' => 'int',
         'pricing_type' => 'string',
         'is_child_rate' => 'bool',
@@ -78,6 +79,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         'rate_name' => null,
         'policy' => null,
         'policy_id' => null,
+        'policy_code' => null,
         'max_persons' => null,
         'pricing_type' => null,
         'is_child_rate' => null,
@@ -94,6 +96,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         'rate_name' => true,
         'policy' => true,
         'policy_id' => true,
+        'policy_code' => true,
         'max_persons' => true,
         'pricing_type' => true,
         'is_child_rate' => true,
@@ -180,6 +183,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         'rate_name' => 'rateName',
         'policy' => 'policy',
         'policy_id' => 'policyId',
+        'policy_code' => 'policyCode',
         'max_persons' => 'maxPersons',
         'pricing_type' => 'pricingType',
         'is_child_rate' => 'isChildRate',
@@ -196,6 +200,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         'rate_name' => 'setRateName',
         'policy' => 'setPolicy',
         'policy_id' => 'setPolicyId',
+        'policy_code' => 'setPolicyCode',
         'max_persons' => 'setMaxPersons',
         'pricing_type' => 'setPricingType',
         'is_child_rate' => 'setIsChildRate',
@@ -212,6 +217,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         'rate_name' => 'getRateName',
         'policy' => 'getPolicy',
         'policy_id' => 'getPolicyId',
+        'policy_code' => 'getPolicyCode',
         'max_persons' => 'getMaxPersons',
         'pricing_type' => 'getPricingType',
         'is_child_rate' => 'getIsChildRate',
@@ -269,6 +275,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
         $this->setIfExists('rate_name', $data ?? [], null);
         $this->setIfExists('policy', $data ?? [], null);
         $this->setIfExists('policy_id', $data ?? [], null);
+        $this->setIfExists('policy_code', $data ?? [], null);
         $this->setIfExists('max_persons', $data ?? [], null);
         $this->setIfExists('pricing_type', $data ?? [], null);
         $this->setIfExists('is_child_rate', $data ?? [], null);
@@ -393,7 +400,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
     /**
      * Sets policy
      *
-     * @param string|null $policy Cancellation policy name.
+     * @param string|null $policy The cancellation policy. Read live (`source: booking`): its name from Booking.com's cancellation code, the same names `GET /v1/listings/{id}/rate-plans` uses — `free_cancellation`, `flexible`, `moderate`, `strict`, `super_strict_30`, `super_strict_60`, `non_refundable` — or `null` for a code outside those (see `policyCode`). Booking.com's own label for the policy is not used: it does not follow the policy (a flexible policy can be labelled \"Non Refundable\"). From the Extranet (`source: extranet`): the policy name as the Extranet shows it.
      *
      * @return $this
      */
@@ -427,7 +434,7 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
     /**
      * Sets policy_id
      *
-     * @param string|null $policy_id policy_id
+     * @param string|null $policy_id Booking.com policy id — the `cancellationPolicy.bookingPolicyId` on rate plans.
      *
      * @return $this
      */
@@ -444,6 +451,40 @@ class BookingRoomsRatesResponseRoomsInnerRatesInner implements ModelInterface, A
             }
         }
         $this->container['policy_id'] = $policy_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets policy_code
+     *
+     * @return int|null
+     */
+    public function getPolicyCode(): ?int
+    {
+        return $this->container['policy_code'];
+    }
+
+    /**
+     * Sets policy_code
+     *
+     * @param int|null $policy_code Booking.com cancellation-policy code (36 = free until 1 day before arrival, 1 = non-refundable, …) — the `cancellationPolicy.bookingPolicyCode` on rate plans. Null when `source` is `mirror` or `extranet`.
+     *
+     * @return $this
+     */
+    public function setPolicyCode(?int $policy_code): static
+    {
+        if (is_null($policy_code)) {
+            array_push($this->openAPINullablesSetToNull, 'policy_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('policy_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['policy_code'] = $policy_code;
 
         return $this;
     }
