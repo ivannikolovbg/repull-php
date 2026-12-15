@@ -61,6 +61,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     protected static array $openAPITypes = [
         'accommodation' => 'float',
         'discounts' => '\Repull\Model\ReservationMoneyLine[]',
+        'promotions' => '\Repull\Model\ReservationPromotionLine[]',
         'guest_fees' => '\Repull\Model\ReservationMoneyLine[]',
         'host_fees' => '\Repull\Model\ReservationMoneyLine[]',
         'taxes' => '\Repull\Model\ReservationMoneyLine[]',
@@ -75,6 +76,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     protected static array $openAPIFormats = [
         'accommodation' => null,
         'discounts' => null,
+        'promotions' => null,
         'guest_fees' => null,
         'host_fees' => null,
         'taxes' => null,
@@ -89,6 +91,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     protected static array $openAPINullables = [
         'accommodation' => false,
         'discounts' => false,
+        'promotions' => false,
         'guest_fees' => false,
         'host_fees' => false,
         'taxes' => false,
@@ -173,6 +176,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     protected static array $attributeMap = [
         'accommodation' => 'accommodation',
         'discounts' => 'discounts',
+        'promotions' => 'promotions',
         'guest_fees' => 'guestFees',
         'host_fees' => 'hostFees',
         'taxes' => 'taxes',
@@ -187,6 +191,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     protected static array $setters = [
         'accommodation' => 'setAccommodation',
         'discounts' => 'setDiscounts',
+        'promotions' => 'setPromotions',
         'guest_fees' => 'setGuestFees',
         'host_fees' => 'setHostFees',
         'taxes' => 'setTaxes',
@@ -201,6 +206,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     protected static array $getters = [
         'accommodation' => 'getAccommodation',
         'discounts' => 'getDiscounts',
+        'promotions' => 'getPromotions',
         'guest_fees' => 'getGuestFees',
         'host_fees' => 'getHostFees',
         'taxes' => 'getTaxes',
@@ -256,6 +262,7 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
     {
         $this->setIfExists('accommodation', $data ?? [], null);
         $this->setIfExists('discounts', $data ?? [], null);
+        $this->setIfExists('promotions', $data ?? [], null);
         $this->setIfExists('guest_fees', $data ?? [], null);
         $this->setIfExists('host_fees', $data ?? [], null);
         $this->setIfExists('taxes', $data ?? [], null);
@@ -349,6 +356,33 @@ class ReservationHostFinancials implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable discounts cannot be null');
         }
         $this->container['discounts'] = $discounts;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotions
+     *
+     * @return \Repull\Model\ReservationPromotionLine[]|null
+     */
+    public function getPromotions(): ?array
+    {
+        return $this->container['promotions'];
+    }
+
+    /**
+     * Sets promotions
+     *
+     * @param \Repull\Model\ReservationPromotionLine[]|null $promotions Each channel promotion applied to the stay, by its id (Airbnb bookings made since December 2026). Informational: the same money is already in `discounts`.
+     *
+     * @return $this
+     */
+    public function setPromotions(?array $promotions): static
+    {
+        if (is_null($promotions)) {
+            throw new InvalidArgumentException('non-nullable promotions cannot be null');
+        }
+        $this->container['promotions'] = $promotions;
 
         return $this;
     }

@@ -36,6 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * PromotionRulesBlackoutDatesQuota Class Doc Comment
  *
+ * @description Airbnb’s own quota answer. Prefer the promotion’s &#x60;blackoutQuota&#x60;, per year.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

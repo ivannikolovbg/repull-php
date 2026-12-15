@@ -61,7 +61,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'string',
         'discount_percent' => 'int',
         'rules' => '\Repull\Model\PromotionRules',
-        'confirm_shared' => 'bool'
+        'confirm_shared' => 'bool',
+        'blackout_dates' => '\Repull\Model\PromotionBlackoutDatesChange'
     ];
 
     /**
@@ -73,7 +74,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => null,
         'discount_percent' => null,
         'rules' => null,
-        'confirm_shared' => null
+        'confirm_shared' => null,
+        'blackout_dates' => null
     ];
 
     /**
@@ -85,7 +87,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => false,
         'discount_percent' => false,
         'rules' => false,
-        'confirm_shared' => false
+        'confirm_shared' => false,
+        'blackout_dates' => false
     ];
 
     /**
@@ -167,7 +170,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'name',
         'discount_percent' => 'discountPercent',
         'rules' => 'rules',
-        'confirm_shared' => 'confirmShared'
+        'confirm_shared' => 'confirmShared',
+        'blackout_dates' => 'blackoutDates'
     ];
 
     /**
@@ -179,7 +183,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'setName',
         'discount_percent' => 'setDiscountPercent',
         'rules' => 'setRules',
-        'confirm_shared' => 'setConfirmShared'
+        'confirm_shared' => 'setConfirmShared',
+        'blackout_dates' => 'setBlackoutDates'
     ];
 
     /**
@@ -191,7 +196,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'getName',
         'discount_percent' => 'getDiscountPercent',
         'rules' => 'getRules',
-        'confirm_shared' => 'getConfirmShared'
+        'confirm_shared' => 'getConfirmShared',
+        'blackout_dates' => 'getBlackoutDates'
     ];
 
     /**
@@ -245,6 +251,7 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('discount_percent', $data ?? [], null);
         $this->setIfExists('rules', $data ?? [], null);
         $this->setIfExists('confirm_shared', $data ?? [], null);
+        $this->setIfExists('blackout_dates', $data ?? [], null);
     }
 
     /**
@@ -388,6 +395,33 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
             throw new InvalidArgumentException('non-nullable confirm_shared cannot be null');
         }
         $this->container['confirm_shared'] = $confirm_shared;
+
+        return $this;
+    }
+
+    /**
+     * Gets blackout_dates
+     *
+     * @return \Repull\Model\PromotionBlackoutDatesChange|null
+     */
+    public function getBlackoutDates(): ?\Repull\Model\PromotionBlackoutDatesChange
+    {
+        return $this->container['blackout_dates'];
+    }
+
+    /**
+     * Sets blackout_dates
+     *
+     * @param \Repull\Model\PromotionBlackoutDatesChange|null $blackout_dates blackout_dates
+     *
+     * @return $this
+     */
+    public function setBlackoutDates(?\Repull\Model\PromotionBlackoutDatesChange $blackout_dates): static
+    {
+        if (is_null($blackout_dates)) {
+            throw new InvalidArgumentException('non-nullable blackout_dates cannot be null');
+        }
+        $this->container['blackout_dates'] = $blackout_dates;
 
         return $this;
     }

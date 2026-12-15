@@ -588,7 +588,7 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets blackout_dates
      *
-     * @param \DateTime[]|null $blackout_dates Airbnb — not yet available.
+     * @param \DateTime[]|null $blackout_dates Airbnb top-rated guests and mobile-only discounts, as read (prefer the promotion’s top-level `blackoutDates`). Not taken on create — set them with `PATCH` and `blackoutDates: { add, remove }`.
      *
      * @return $this
      */

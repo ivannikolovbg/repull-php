@@ -419,7 +419,7 @@ class PromotionUsage implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets last_applied_at
      *
-     * @param \DateTime|null $last_applied_at Airbnb Custom promotion: when it was last applied to a booking.
+     * @param \DateTime|null $last_applied_at Airbnb: when the latest booking (last 180 days) that names this promotion was made.
      *
      * @return $this
      */

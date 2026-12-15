@@ -77,7 +77,9 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         'applies_to' => '\Repull\Model\PromotionAppliesTo',
         'usage' => '\Repull\Model\PromotionUsage',
         'expires_at' => '\DateTime',
-        'synced_at' => '\DateTime'
+        'synced_at' => '\DateTime',
+        'blackout_dates' => '\DateTime[]',
+        'blackout_quota' => '\Repull\Model\PromotionBlackoutQuotaInner[]'
     ];
 
     /**
@@ -104,7 +106,9 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         'applies_to' => null,
         'usage' => null,
         'expires_at' => 'date-time',
-        'synced_at' => 'date-time'
+        'synced_at' => 'date-time',
+        'blackout_dates' => 'date',
+        'blackout_quota' => null
     ];
 
     /**
@@ -131,7 +135,9 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         'applies_to' => true,
         'usage' => true,
         'expires_at' => true,
-        'synced_at' => false
+        'synced_at' => false,
+        'blackout_dates' => false,
+        'blackout_quota' => false
     ];
 
     /**
@@ -228,7 +234,9 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         'applies_to' => 'appliesTo',
         'usage' => 'usage',
         'expires_at' => 'expiresAt',
-        'synced_at' => 'syncedAt'
+        'synced_at' => 'syncedAt',
+        'blackout_dates' => 'blackoutDates',
+        'blackout_quota' => 'blackoutQuota'
     ];
 
     /**
@@ -255,7 +263,9 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         'applies_to' => 'setAppliesTo',
         'usage' => 'setUsage',
         'expires_at' => 'setExpiresAt',
-        'synced_at' => 'setSyncedAt'
+        'synced_at' => 'setSyncedAt',
+        'blackout_dates' => 'setBlackoutDates',
+        'blackout_quota' => 'setBlackoutQuota'
     ];
 
     /**
@@ -282,7 +292,9 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         'applies_to' => 'getAppliesTo',
         'usage' => 'getUsage',
         'expires_at' => 'getExpiresAt',
-        'synced_at' => 'getSyncedAt'
+        'synced_at' => 'getSyncedAt',
+        'blackout_dates' => 'getBlackoutDates',
+        'blackout_quota' => 'getBlackoutQuota'
     ];
 
     /**
@@ -417,6 +429,8 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('usage', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
         $this->setIfExists('synced_at', $data ?? [], null);
+        $this->setIfExists('blackout_dates', $data ?? [], null);
+        $this->setIfExists('blackout_quota', $data ?? [], null);
     }
 
     /**
@@ -1040,6 +1054,60 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable synced_at cannot be null');
         }
         $this->container['synced_at'] = $synced_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets blackout_dates
+     *
+     * @return \DateTime[]|null
+     */
+    public function getBlackoutDates(): ?array
+    {
+        return $this->container['blackout_dates'];
+    }
+
+    /**
+     * Sets blackout_dates
+     *
+     * @param \DateTime[]|null $blackout_dates Airbnb top-rated guests and mobile-only discounts only: the dates the discount skips, sorted. Change them with `PATCH` and `blackoutDates: { add, remove }`.
+     *
+     * @return $this
+     */
+    public function setBlackoutDates(?array $blackout_dates): static
+    {
+        if (is_null($blackout_dates)) {
+            throw new InvalidArgumentException('non-nullable blackout_dates cannot be null');
+        }
+        $this->container['blackout_dates'] = $blackout_dates;
+
+        return $this;
+    }
+
+    /**
+     * Gets blackout_quota
+     *
+     * @return \Repull\Model\PromotionBlackoutQuotaInner[]|null
+     */
+    public function getBlackoutQuota(): ?array
+    {
+        return $this->container['blackout_quota'];
+    }
+
+    /**
+     * Sets blackout_quota
+     *
+     * @param \Repull\Model\PromotionBlackoutQuotaInner[]|null $blackout_quota With `blackoutDates`: Airbnb’s quota of 30 dates per calendar year, for this year and the next two.
+     *
+     * @return $this
+     */
+    public function setBlackoutQuota(?array $blackout_quota): static
+    {
+        if (is_null($blackout_quota)) {
+            throw new InvalidArgumentException('non-nullable blackout_quota cannot be null');
+        }
+        $this->container['blackout_quota'] = $blackout_quota;
 
         return $this;
     }

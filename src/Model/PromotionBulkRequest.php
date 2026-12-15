@@ -60,7 +60,8 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPITypes = [
         'listing_ids' => 'int[]',
         'action' => 'string',
-        'promotion' => '\Repull\Model\PromotionInput'
+        'promotion' => '\Repull\Model\PromotionInput',
+        'blackout_dates' => '\Repull\Model\PromotionBlackoutDatesChange'
     ];
 
     /**
@@ -71,7 +72,8 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPIFormats = [
         'listing_ids' => null,
         'action' => null,
-        'promotion' => null
+        'promotion' => null,
+        'blackout_dates' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPINullables = [
         'listing_ids' => false,
         'action' => false,
-        'promotion' => false
+        'promotion' => false,
+        'blackout_dates' => false
     ];
 
     /**
@@ -163,7 +166,8 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $attributeMap = [
         'listing_ids' => 'listingIds',
         'action' => 'action',
-        'promotion' => 'promotion'
+        'promotion' => 'promotion',
+        'blackout_dates' => 'blackoutDates'
     ];
 
     /**
@@ -174,7 +178,8 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $setters = [
         'listing_ids' => 'setListingIds',
         'action' => 'setAction',
-        'promotion' => 'setPromotion'
+        'promotion' => 'setPromotion',
+        'blackout_dates' => 'setBlackoutDates'
     ];
 
     /**
@@ -185,7 +190,8 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $getters = [
         'listing_ids' => 'getListingIds',
         'action' => 'getAction',
-        'promotion' => 'getPromotion'
+        'promotion' => 'getPromotion',
+        'blackout_dates' => 'getBlackoutDates'
     ];
 
     /**
@@ -222,6 +228,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
 
     public const ACTION_ADD = 'add';
     public const ACTION_REMOVE = 'remove';
+    public const ACTION_UPDATE = 'update';
 
     /**
      * Gets allowable values of the enum
@@ -233,6 +240,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         return [
             self::ACTION_ADD,
             self::ACTION_REMOVE,
+            self::ACTION_UPDATE,
         ];
     }
 
@@ -253,6 +261,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('listing_ids', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('promotion', $data ?? [], null);
+        $this->setIfExists('blackout_dates', $data ?? [], null);
     }
 
     /**
@@ -365,7 +374,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets action
      *
-     * @param string $action action
+     * @param string $action `update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only).
      *
      * @return $this
      */
@@ -403,6 +412,33 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
             throw new InvalidArgumentException('non-nullable promotion cannot be null');
         }
         $this->container['promotion'] = $promotion;
+
+        return $this;
+    }
+
+    /**
+     * Gets blackout_dates
+     *
+     * @return \Repull\Model\PromotionBlackoutDatesChange|null
+     */
+    public function getBlackoutDates(): ?\Repull\Model\PromotionBlackoutDatesChange
+    {
+        return $this->container['blackout_dates'];
+    }
+
+    /**
+     * Sets blackout_dates
+     *
+     * @param \Repull\Model\PromotionBlackoutDatesChange|null $blackout_dates blackout_dates
+     *
+     * @return $this
+     */
+    public function setBlackoutDates(?\Repull\Model\PromotionBlackoutDatesChange $blackout_dates): static
+    {
+        if (is_null($blackout_dates)) {
+            throw new InvalidArgumentException('non-nullable blackout_dates cannot be null');
+        }
+        $this->container['blackout_dates'] = $blackout_dates;
 
         return $this;
     }
