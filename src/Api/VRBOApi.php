@@ -17744,6 +17744,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\VrboReservationListResponse
+     * @deprecated
      */
     public function listVrboReservations(
         ?string $cursor = null,
@@ -17771,6 +17772,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\VrboReservationListResponse, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listVrboReservationsWithHttpInfo(
         ?string $cursor = null,
@@ -17861,6 +17863,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listVrboReservationsAsync(
         ?string $cursor = null,
@@ -17891,6 +17894,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listVrboReservationsAsyncWithHttpInfo(
         ?string $cursor = null,
@@ -17950,6 +17954,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listVrboReservationsRequest(
         ?string $cursor = null,

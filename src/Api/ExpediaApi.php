@@ -3537,6 +3537,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function createExpediaListingRatePlan(
         int $id,
@@ -3562,6 +3563,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function createExpediaListingRatePlanWithHttpInfo(
         int $id,
@@ -3734,6 +3736,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function createExpediaListingRatePlanAsync(
         int $id,
@@ -3762,6 +3765,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function createExpediaListingRatePlanAsyncWithHttpInfo(
         int $id,
@@ -3819,6 +3823,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function createExpediaListingRatePlanRequest(
         int $id,
@@ -6874,6 +6879,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\GetExpediaListingAvailability200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function getExpediaListingAvailability(
         int $id,
@@ -6899,6 +6905,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\GetExpediaListingAvailability200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getExpediaListingAvailabilityWithHttpInfo(
         int $id,
@@ -7043,6 +7050,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getExpediaListingAvailabilityAsync(
         int $id,
@@ -7071,6 +7079,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getExpediaListingAvailabilityAsyncWithHttpInfo(
         int $id,
@@ -7128,6 +7137,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getExpediaListingAvailabilityRequest(
         int $id,
@@ -13862,6 +13872,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function getExpediaListingRatePlan(
         int $id,
@@ -13887,6 +13898,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getExpediaListingRatePlanWithHttpInfo(
         int $id,
@@ -14059,6 +14071,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getExpediaListingRatePlanAsync(
         int $id,
@@ -14087,6 +14100,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getExpediaListingRatePlanAsyncWithHttpInfo(
         int $id,
@@ -14144,6 +14158,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getExpediaListingRatePlanRequest(
         int $id,
@@ -16543,6 +16558,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function listExpediaListingRatePlans(
         int $id,
@@ -16568,6 +16584,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listExpediaListingRatePlansWithHttpInfo(
         int $id,
@@ -16740,6 +16757,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listExpediaListingRatePlansAsync(
         int $id,
@@ -16768,6 +16786,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listExpediaListingRatePlansAsyncWithHttpInfo(
         int $id,
@@ -16825,6 +16844,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listExpediaListingRatePlansRequest(
         int $id,
@@ -21053,6 +21073,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function setExpediaListingRatePlanStatus(
         int $id,
@@ -21080,6 +21101,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function setExpediaListingRatePlanStatusWithHttpInfo(
         int $id,
@@ -21254,6 +21276,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function setExpediaListingRatePlanStatusAsync(
         int $id,
@@ -21284,6 +21307,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function setExpediaListingRatePlanStatusAsyncWithHttpInfo(
         int $id,
@@ -21343,6 +21367,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function setExpediaListingRatePlanStatusRequest(
         int $id,
@@ -23452,6 +23477,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array<string,mixed>|\Repull\Model\Error
+     * @deprecated
      */
     public function updateExpediaListingAvailability(
         int $id,
@@ -23475,6 +23501,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of array<string,mixed>|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateExpediaListingAvailabilityWithHttpInfo(
         int $id,
@@ -23617,6 +23644,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateExpediaListingAvailabilityAsync(
         int $id,
@@ -23643,6 +23671,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateExpediaListingAvailabilityAsyncWithHttpInfo(
         int $id,
@@ -23698,6 +23727,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateExpediaListingAvailabilityRequest(
         int $id,
@@ -28267,6 +28297,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function updateExpediaListingRatePlan(
         int $id,
@@ -28294,6 +28325,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateExpediaListingRatePlanWithHttpInfo(
         int $id,
@@ -28468,6 +28500,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateExpediaListingRatePlanAsync(
         int $id,
@@ -28498,6 +28531,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateExpediaListingRatePlanAsyncWithHttpInfo(
         int $id,
@@ -28557,6 +28591,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateExpediaListingRatePlanRequest(
         int $id,

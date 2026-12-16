@@ -490,8 +490,9 @@ class AvailabilityApi
      * Get property availability
      *
      * @param  int $property_id Repull property id (equal to &#x60;listings.id&#x60;; the same integer used as &#x60;propertyId&#x60; on availability and &#x60;listingId&#x60; on reservations). (required)
-     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; is accepted as an alias. (required)
-     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; is accepted as an alias. (required)
+     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; and &#x60;start_date&#x60; are accepted as aliases. (required)
+     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; and &#x60;end_date&#x60; are accepted as aliases, or give &#x60;number_of_days&#x60; instead. (required)
+     * @param  int|null $number_of_days Window length in days counted from &#x60;from&#x60;, instead of &#x60;to&#x60; — the parameter &#x60;GET /v1/channels/booking/availability&#x60; takes. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -502,10 +503,11 @@ class AvailabilityApi
         int $property_id,
         \DateTime $from,
         \DateTime $to,
+        ?int $number_of_days = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): \Repull\Model\PropertyAvailability|\Repull\Model\Error
     {
-        list($response) = $this->getAvailabilityWithHttpInfo($property_id, $from, $to, $contentType);
+        list($response) = $this->getAvailabilityWithHttpInfo($property_id, $from, $to, $number_of_days, $contentType);
         return $response;
     }
 
@@ -515,8 +517,9 @@ class AvailabilityApi
      * Get property availability
      *
      * @param  int $property_id Repull property id (equal to &#x60;listings.id&#x60;; the same integer used as &#x60;propertyId&#x60; on availability and &#x60;listingId&#x60; on reservations). (required)
-     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; is accepted as an alias. (required)
-     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; is accepted as an alias. (required)
+     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; and &#x60;start_date&#x60; are accepted as aliases. (required)
+     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; and &#x60;end_date&#x60; are accepted as aliases, or give &#x60;number_of_days&#x60; instead. (required)
+     * @param  int|null $number_of_days Window length in days counted from &#x60;from&#x60;, instead of &#x60;to&#x60; — the parameter &#x60;GET /v1/channels/booking/availability&#x60; takes. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -527,10 +530,11 @@ class AvailabilityApi
         int $property_id,
         \DateTime $from,
         \DateTime $to,
+        ?int $number_of_days = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): array
     {
-        $request = $this->getAvailabilityRequest($property_id, $from, $to, $contentType);
+        $request = $this->getAvailabilityRequest($property_id, $from, $to, $number_of_days, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -646,8 +650,9 @@ class AvailabilityApi
      * Get property availability
      *
      * @param  int $property_id Repull property id (equal to &#x60;listings.id&#x60;; the same integer used as &#x60;propertyId&#x60; on availability and &#x60;listingId&#x60; on reservations). (required)
-     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; is accepted as an alias. (required)
-     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; is accepted as an alias. (required)
+     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; and &#x60;start_date&#x60; are accepted as aliases. (required)
+     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; and &#x60;end_date&#x60; are accepted as aliases, or give &#x60;number_of_days&#x60; instead. (required)
+     * @param  int|null $number_of_days Window length in days counted from &#x60;from&#x60;, instead of &#x60;to&#x60; — the parameter &#x60;GET /v1/channels/booking/availability&#x60; takes. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -657,10 +662,11 @@ class AvailabilityApi
         int $property_id,
         \DateTime $from,
         \DateTime $to,
+        ?int $number_of_days = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): PromiseInterface
     {
-        return $this->getAvailabilityAsyncWithHttpInfo($property_id, $from, $to, $contentType)
+        return $this->getAvailabilityAsyncWithHttpInfo($property_id, $from, $to, $number_of_days, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -674,8 +680,9 @@ class AvailabilityApi
      * Get property availability
      *
      * @param  int $property_id Repull property id (equal to &#x60;listings.id&#x60;; the same integer used as &#x60;propertyId&#x60; on availability and &#x60;listingId&#x60; on reservations). (required)
-     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; is accepted as an alias. (required)
-     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; is accepted as an alias. (required)
+     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; and &#x60;start_date&#x60; are accepted as aliases. (required)
+     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; and &#x60;end_date&#x60; are accepted as aliases, or give &#x60;number_of_days&#x60; instead. (required)
+     * @param  int|null $number_of_days Window length in days counted from &#x60;from&#x60;, instead of &#x60;to&#x60; — the parameter &#x60;GET /v1/channels/booking/availability&#x60; takes. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -685,11 +692,12 @@ class AvailabilityApi
         int $property_id,
         \DateTime $from,
         \DateTime $to,
+        ?int $number_of_days = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\PropertyAvailability';
-        $request = $this->getAvailabilityRequest($property_id, $from, $to, $contentType);
+        $request = $this->getAvailabilityRequest($property_id, $from, $to, $number_of_days, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -731,8 +739,9 @@ class AvailabilityApi
      * Create request for operation 'getAvailability'
      *
      * @param  int $property_id Repull property id (equal to &#x60;listings.id&#x60;; the same integer used as &#x60;propertyId&#x60; on availability and &#x60;listingId&#x60; on reservations). (required)
-     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; is accepted as an alias. (required)
-     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; is accepted as an alias. (required)
+     * @param  \DateTime $from Start of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;startDate&#x60; and &#x60;start_date&#x60; are accepted as aliases. (required)
+     * @param  \DateTime $to End of the window (inclusive), ISO &#x60;YYYY-MM-DD&#x60;. Required — missing/malformed returns 422. &#x60;endDate&#x60; and &#x60;end_date&#x60; are accepted as aliases, or give &#x60;number_of_days&#x60; instead. (required)
+     * @param  int|null $number_of_days Window length in days counted from &#x60;from&#x60;, instead of &#x60;to&#x60; — the parameter &#x60;GET /v1/channels/booking/availability&#x60; takes. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -742,6 +751,7 @@ class AvailabilityApi
         int $property_id,
         \DateTime $from,
         \DateTime $to,
+        ?int $number_of_days = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): Request
     {
@@ -767,6 +777,13 @@ class AvailabilityApi
             );
         }
 
+        if ($number_of_days !== null && $number_of_days > 366) {
+            throw new InvalidArgumentException('invalid value for "$number_of_days" when calling AvailabilityApi.getAvailability, must be smaller than or equal to 366.');
+        }
+        if ($number_of_days !== null && $number_of_days < 1) {
+            throw new InvalidArgumentException('invalid value for "$number_of_days" when calling AvailabilityApi.getAvailability, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/v1/availability/{propertyId}';
         $formParams = [];
@@ -794,6 +811,16 @@ class AvailabilityApi
             true, // explode
             true, // required
             'date' // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $number_of_days,
+            'number_of_days', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
         ) ?? []);
 
 
