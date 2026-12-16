@@ -59,7 +59,7 @@ class UpdateBookingChargesRequest implements ModelInterface, ArrayAccess, JsonSe
      */
     protected static array $openAPITypes = [
         'property_id' => 'string',
-        'charges' => 'array<string,mixed>[]'
+        'charges' => '\Repull\Model\UpdateBookingChargesRequestCharges'
     ];
 
     /**
@@ -306,9 +306,9 @@ class UpdateBookingChargesRequest implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets charges
      *
-     * @return array<string,mixed>[]
+     * @return \Repull\Model\UpdateBookingChargesRequestCharges
      */
-    public function getCharges(): array
+    public function getCharges(): \Repull\Model\UpdateBookingChargesRequestCharges
     {
         return $this->container['charges'];
     }
@@ -316,11 +316,11 @@ class UpdateBookingChargesRequest implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets charges
      *
-     * @param array<string,mixed>[] $charges Full charge set to apply.
+     * @param \Repull\Model\UpdateBookingChargesRequestCharges $charges charges
      *
      * @return $this
      */
-    public function setCharges(array $charges): static
+    public function setCharges(\Repull\Model\UpdateBookingChargesRequestCharges $charges): static
     {
         if (is_null($charges)) {
             throw new InvalidArgumentException('non-nullable charges cannot be null');

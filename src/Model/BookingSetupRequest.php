@@ -64,6 +64,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'int',
         'legal_entity_id' => 'int',
         'legal_entity' => '\Repull\Model\BookingSetupRequestLegalEntity',
+        'copy_fees' => 'bool',
         'leid' => 'int',
         'contacts' => 'array<string,mixed>[]'
     ];
@@ -80,6 +81,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => null,
         'legal_entity_id' => null,
         'legal_entity' => null,
+        'copy_fees' => null,
         'leid' => null,
         'contacts' => null
     ];
@@ -96,6 +98,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => false,
         'legal_entity_id' => false,
         'legal_entity' => false,
+        'copy_fees' => false,
         'leid' => false,
         'contacts' => false
     ];
@@ -182,6 +185,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'room_id',
         'legal_entity_id' => 'legal_entity_id',
         'legal_entity' => 'legal_entity',
+        'copy_fees' => 'copy_fees',
         'leid' => 'leid',
         'contacts' => 'contacts'
     ];
@@ -198,6 +202,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'setRoomId',
         'legal_entity_id' => 'setLegalEntityId',
         'legal_entity' => 'setLegalEntity',
+        'copy_fees' => 'setCopyFees',
         'leid' => 'setLeid',
         'contacts' => 'setContacts'
     ];
@@ -214,6 +219,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'getRoomId',
         'legal_entity_id' => 'getLegalEntityId',
         'legal_entity' => 'getLegalEntity',
+        'copy_fees' => 'getCopyFees',
         'leid' => 'getLeid',
         'contacts' => 'getContacts'
     ];
@@ -302,6 +308,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('room_id', $data ?? [], null);
         $this->setIfExists('legal_entity_id', $data ?? [], null);
         $this->setIfExists('legal_entity', $data ?? [], null);
+        $this->setIfExists('copy_fees', $data ?? [], null);
         $this->setIfExists('leid', $data ?? [], null);
         $this->setIfExists('contacts', $data ?? [], null);
     }
@@ -514,6 +521,33 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable legal_entity cannot be null');
         }
         $this->container['legal_entity'] = $legal_entity;
+
+        return $this;
+    }
+
+    /**
+     * Gets copy_fees
+     *
+     * @return bool|null
+     */
+    public function getCopyFees(): ?bool
+    {
+        return $this->container['copy_fees'];
+    }
+
+    /**
+     * Sets copy_fees
+     *
+     * @param bool|null $copy_fees `create-property` only. `false` creates the property without copying the listing's fees (cleaning fee, pet fee) as Booking.com charges, now or on later publishes; set them with `PUT /v1/channels/booking/charges`. Default `true`. `copyFees` is accepted as an alias.
+     *
+     * @return $this
+     */
+    public function setCopyFees(?bool $copy_fees): static
+    {
+        if (is_null($copy_fees)) {
+            throw new InvalidArgumentException('non-nullable copy_fees cannot be null');
+        }
+        $this->container['copy_fees'] = $copy_fees;
 
         return $this;
     }
