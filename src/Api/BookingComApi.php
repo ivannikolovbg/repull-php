@@ -119,6 +119,9 @@ class BookingComApi
         'listBookingReviews' => [
             'application/json',
         ],
+        'listBookingRoomNames' => [
+            'application/json',
+        ],
         'listBookingTransactions' => [
             'application/json',
         ],
@@ -126,6 +129,9 @@ class BookingComApi
             'application/json',
         ],
         'mapBookingRoom' => [
+            'application/json',
+        ],
+        'renameBookingRoom' => [
             'application/json',
         ],
         'replyBookingReview' => [
@@ -5289,6 +5295,427 @@ class BookingComApi
     }
 
     /**
+     * Operation listBookingRoomNames
+     *
+     * List the names a Booking.com room can take
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  int|null $unit_type_id List the names of this unit type instead of the room&#39;s own (one of &#x60;unitTypes[].unitTypeId&#x60;). (optional)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Omit it and the oldest mapping is used. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBookingRoomNames'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingRoomNamesResponse|\Repull\Model\Error
+     */
+    public function listBookingRoomNames(
+        int $id,
+        string $room_id,
+        ?int $unit_type_id = null,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['listBookingRoomNames'][0]
+    ): \Repull\Model\BookingRoomNamesResponse|\Repull\Model\Error
+    {
+        list($response) = $this->listBookingRoomNamesWithHttpInfo($id, $room_id, $unit_type_id, $hotel_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listBookingRoomNamesWithHttpInfo
+     *
+     * List the names a Booking.com room can take
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  int|null $unit_type_id List the names of this unit type instead of the room&#39;s own (one of &#x60;unitTypes[].unitTypeId&#x60;). (optional)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Omit it and the oldest mapping is used. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBookingRoomNames'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingRoomNamesResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBookingRoomNamesWithHttpInfo(
+        int $id,
+        string $room_id,
+        ?int $unit_type_id = null,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['listBookingRoomNames'][0]
+    ): array
+    {
+        $request = $this->listBookingRoomNamesRequest($id, $room_id, $unit_type_id, $hotel_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingRoomNamesResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingRoomNamesResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingRoomNamesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBookingRoomNamesAsync
+     *
+     * List the names a Booking.com room can take
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  int|null $unit_type_id List the names of this unit type instead of the room&#39;s own (one of &#x60;unitTypes[].unitTypeId&#x60;). (optional)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Omit it and the oldest mapping is used. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBookingRoomNames'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listBookingRoomNamesAsync(
+        int $id,
+        string $room_id,
+        ?int $unit_type_id = null,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['listBookingRoomNames'][0]
+    ): PromiseInterface
+    {
+        return $this->listBookingRoomNamesAsyncWithHttpInfo($id, $room_id, $unit_type_id, $hotel_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBookingRoomNamesAsyncWithHttpInfo
+     *
+     * List the names a Booking.com room can take
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  int|null $unit_type_id List the names of this unit type instead of the room&#39;s own (one of &#x60;unitTypes[].unitTypeId&#x60;). (optional)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Omit it and the oldest mapping is used. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBookingRoomNames'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listBookingRoomNamesAsyncWithHttpInfo(
+        int $id,
+        string $room_id,
+        ?int $unit_type_id = null,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['listBookingRoomNames'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingRoomNamesResponse';
+        $request = $this->listBookingRoomNamesRequest($id, $room_id, $unit_type_id, $hotel_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBookingRoomNames'
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  int|null $unit_type_id List the names of this unit type instead of the room&#39;s own (one of &#x60;unitTypes[].unitTypeId&#x60;). (optional)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Omit it and the oldest mapping is used. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBookingRoomNames'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBookingRoomNamesRequest(
+        int $id,
+        string $room_id,
+        ?int $unit_type_id = null,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['listBookingRoomNames'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling listBookingRoomNames'
+            );
+        }
+
+        // verify the required parameter 'room_id' is set
+        if ($room_id === null || (is_array($room_id) && count($room_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $room_id when calling listBookingRoomNames'
+            );
+        }
+
+
+
+
+        $resourcePath = '/v1/channels/booking/properties/{id}/rooms/{roomId}/names';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $unit_type_id,
+            'unitTypeId', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_id,
+            'hotel_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($room_id !== null) {
+            $resourcePath = str_replace(
+                '{roomId}',
+                ObjectSerializer::toPathValue($room_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listBookingTransactions
      *
      * List Booking.com transactions (settlement ledger)
@@ -6224,6 +6651,444 @@ class BookingComApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation renameBookingRoom
+     *
+     * Rename a Booking.com room
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request booking_room_rename_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Without it such a listing is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['renameBookingRoom'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingRoomRenameResponse|\Repull\Model\Error|null
+     */
+    public function renameBookingRoom(
+        int $id,
+        string $room_id,
+        \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['renameBookingRoom'][0]
+    ): \Repull\Model\BookingRoomRenameResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->renameBookingRoomWithHttpInfo($id, $room_id, $booking_room_rename_request, $hotel_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation renameBookingRoomWithHttpInfo
+     *
+     * Rename a Booking.com room
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Without it such a listing is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['renameBookingRoom'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingRoomRenameResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function renameBookingRoomWithHttpInfo(
+        int $id,
+        string $room_id,
+        \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['renameBookingRoom'][0]
+    ): array
+    {
+        $request = $this->renameBookingRoomRequest($id, $room_id, $booking_room_rename_request, $hotel_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingRoomRenameResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingRoomRenameResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingRoomRenameResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation renameBookingRoomAsync
+     *
+     * Rename a Booking.com room
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Without it such a listing is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['renameBookingRoom'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function renameBookingRoomAsync(
+        int $id,
+        string $room_id,
+        \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['renameBookingRoom'][0]
+    ): PromiseInterface
+    {
+        return $this->renameBookingRoomAsyncWithHttpInfo($id, $room_id, $booking_room_rename_request, $hotel_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation renameBookingRoomAsyncWithHttpInfo
+     *
+     * Rename a Booking.com room
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Without it such a listing is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['renameBookingRoom'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function renameBookingRoomAsyncWithHttpInfo(
+        int $id,
+        string $room_id,
+        \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['renameBookingRoom'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingRoomRenameResponse';
+        $request = $this->renameBookingRoomRequest($id, $room_id, $booking_room_rename_request, $hotel_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'renameBookingRoom'
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string $room_id Booking.com room id (&#x60;roomId&#x60; from &#x60;GET /v1/channels/booking/properties/{id}/rooms&#x60;). (required)
+     * @param  \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. Without it such a listing is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['renameBookingRoom'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function renameBookingRoomRequest(
+        int $id,
+        string $room_id,
+        \Repull\Model\BookingRoomRenameRequest $booking_room_rename_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['renameBookingRoom'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling renameBookingRoom'
+            );
+        }
+
+        // verify the required parameter 'room_id' is set
+        if ($room_id === null || (is_array($room_id) && count($room_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $room_id when calling renameBookingRoom'
+            );
+        }
+
+        // verify the required parameter 'booking_room_rename_request' is set
+        if ($booking_room_rename_request === null || (is_array($booking_room_rename_request) && count($booking_room_rename_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $booking_room_rename_request when calling renameBookingRoom'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/booking/properties/{id}/rooms/{roomId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_id,
+            'hotel_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($room_id !== null) {
+            $resourcePath = str_replace(
+                '{roomId}',
+                ObjectSerializer::toPathValue($room_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($booking_room_rename_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($booking_room_rename_request));
+            } else {
+                $httpBody = $booking_room_rename_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
