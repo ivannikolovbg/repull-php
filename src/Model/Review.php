@@ -70,7 +70,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         'reservation_confirmation_code' => 'string',
         'guest_id' => 'string',
         'guest_name' => 'string',
-        'guest_avatar' => 'string',
         'reviewer_role' => 'string',
         'rating' => 'float',
         'categories' => '\Repull\Model\ReviewCategory[]',
@@ -102,7 +101,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         'reservation_confirmation_code' => null,
         'guest_id' => null,
         'guest_name' => null,
-        'guest_avatar' => 'uri',
         'reviewer_role' => null,
         'rating' => null,
         'categories' => null,
@@ -134,7 +132,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         'reservation_confirmation_code' => true,
         'guest_id' => true,
         'guest_name' => true,
-        'guest_avatar' => true,
         'reviewer_role' => false,
         'rating' => true,
         'categories' => false,
@@ -236,7 +233,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         'reservation_confirmation_code' => 'reservationConfirmationCode',
         'guest_id' => 'guestId',
         'guest_name' => 'guestName',
-        'guest_avatar' => 'guestAvatar',
         'reviewer_role' => 'reviewerRole',
         'rating' => 'rating',
         'categories' => 'categories',
@@ -268,7 +264,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         'reservation_confirmation_code' => 'setReservationConfirmationCode',
         'guest_id' => 'setGuestId',
         'guest_name' => 'setGuestName',
-        'guest_avatar' => 'setGuestAvatar',
         'reviewer_role' => 'setReviewerRole',
         'rating' => 'setRating',
         'categories' => 'setCategories',
@@ -300,7 +295,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         'reservation_confirmation_code' => 'getReservationConfirmationCode',
         'guest_id' => 'getGuestId',
         'guest_name' => 'getGuestName',
-        'guest_avatar' => 'getGuestAvatar',
         'reviewer_role' => 'getReviewerRole',
         'rating' => 'getRating',
         'categories' => 'getCategories',
@@ -407,7 +401,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('reservation_confirmation_code', $data ?? [], null);
         $this->setIfExists('guest_id', $data ?? [], null);
         $this->setIfExists('guest_name', $data ?? [], null);
-        $this->setIfExists('guest_avatar', $data ?? [], null);
         $this->setIfExists('reviewer_role', $data ?? [], null);
         $this->setIfExists('rating', $data ?? [], null);
         $this->setIfExists('categories', $data ?? [], null);
@@ -834,40 +827,6 @@ class Review implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['guest_name'] = $guest_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets guest_avatar
-     *
-     * @return string|null
-     */
-    public function getGuestAvatar(): ?string
-    {
-        return $this->container['guest_avatar'];
-    }
-
-    /**
-     * Sets guest_avatar
-     *
-     * @param string|null $guest_avatar guest_avatar
-     *
-     * @return $this
-     */
-    public function setGuestAvatar(?string $guest_avatar): static
-    {
-        if (is_null($guest_avatar)) {
-            array_push($this->openAPINullablesSetToNull, 'guest_avatar');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('guest_avatar', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['guest_avatar'] = $guest_avatar;
 
         return $this;
     }

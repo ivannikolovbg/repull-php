@@ -67,6 +67,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'account_id' => 'string',
         'account_name' => 'string',
         'guest_id' => 'string',
+        'guest_airbnb_id' => 'string',
         'platform' => 'string',
         'pms_source' => 'string',
         'booking_reservation_number' => 'string',
@@ -119,6 +120,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'account_id' => null,
         'account_name' => null,
         'guest_id' => null,
+        'guest_airbnb_id' => null,
         'platform' => null,
         'pms_source' => null,
         'booking_reservation_number' => null,
@@ -171,6 +173,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'account_id' => true,
         'account_name' => true,
         'guest_id' => true,
+        'guest_airbnb_id' => true,
         'platform' => true,
         'pms_source' => true,
         'booking_reservation_number' => true,
@@ -293,6 +296,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'account_id' => 'accountId',
         'account_name' => 'accountName',
         'guest_id' => 'guestId',
+        'guest_airbnb_id' => 'guestAirbnbId',
         'platform' => 'platform',
         'pms_source' => 'pmsSource',
         'booking_reservation_number' => 'bookingReservationNumber',
@@ -345,6 +349,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'account_id' => 'setAccountId',
         'account_name' => 'setAccountName',
         'guest_id' => 'setGuestId',
+        'guest_airbnb_id' => 'setGuestAirbnbId',
         'platform' => 'setPlatform',
         'pms_source' => 'setPmsSource',
         'booking_reservation_number' => 'setBookingReservationNumber',
@@ -397,6 +402,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         'account_id' => 'getAccountId',
         'account_name' => 'getAccountName',
         'guest_id' => 'getGuestId',
+        'guest_airbnb_id' => 'getGuestAirbnbId',
         'platform' => 'getPlatform',
         'pms_source' => 'getPmsSource',
         'booking_reservation_number' => 'getBookingReservationNumber',
@@ -490,6 +496,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('account_id', $data ?? [], null);
         $this->setIfExists('account_name', $data ?? [], null);
         $this->setIfExists('guest_id', $data ?? [], null);
+        $this->setIfExists('guest_airbnb_id', $data ?? [], null);
         $this->setIfExists('platform', $data ?? [], null);
         $this->setIfExists('pms_source', $data ?? [], null);
         $this->setIfExists('booking_reservation_number', $data ?? [], null);
@@ -573,6 +580,9 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
         }
         if ($this->container['account_name'] === null && !$this->isNullableSetToNull('account_name')) {
             $invalidProperties[] = "'account_name' is required";
+        }
+        if ($this->container['guest_airbnb_id'] === null && !$this->isNullableSetToNull('guest_airbnb_id')) {
+            $invalidProperties[] = "'guest_airbnb_id' is required";
         }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
@@ -839,7 +849,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets guest_id
      *
-     * @param string|null $guest_id guest_id
+     * @param string|null $guest_id The guest in Repull: `GET /v1/guests/{id}`.
      *
      * @return $this
      */
@@ -856,6 +866,40 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
             }
         }
         $this->container['guest_id'] = $guest_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets guest_airbnb_id
+     *
+     * @return string|null
+     */
+    public function getGuestAirbnbId(): ?string
+    {
+        return $this->container['guest_airbnb_id'];
+    }
+
+    /**
+     * Sets guest_airbnb_id
+     *
+     * @param string|null $guest_airbnb_id The guest's Airbnb user id, as a string — the number in the guest's airbnb.com profile URL. Same as `airbnb.guestAirbnbId`. `null` when Airbnb has not given it.
+     *
+     * @return $this
+     */
+    public function setGuestAirbnbId(?string $guest_airbnb_id): static
+    {
+        if (is_null($guest_airbnb_id)) {
+            array_push($this->openAPINullablesSetToNull, 'guest_airbnb_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('guest_airbnb_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['guest_airbnb_id'] = $guest_airbnb_id;
 
         return $this;
     }

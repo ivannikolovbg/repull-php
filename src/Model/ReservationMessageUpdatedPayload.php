@@ -978,7 +978,7 @@ class ReservationMessageUpdatedPayload implements ModelInterface, ArrayAccess, J
     /**
      * Sets sender_avatar
      *
-     * @param string|null $sender_avatar sender_avatar
+     * @param string|null $sender_avatar Photo of the teammate who wrote the message, when one is on file. Always `null` for a guest's message: Airbnb, Booking.com and Vrbo do not share guest photos.
      *
      * @return $this
      */
