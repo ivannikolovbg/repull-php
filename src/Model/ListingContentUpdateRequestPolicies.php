@@ -73,7 +73,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'quiet_hours_end' => 'string',
         'check_in_method' => 'string',
         'check_in_instruction' => 'string',
-        'guest_safety_disclosures' => '\Repull\Model\AirbnbSafetyDisclosure[]'
+        'guest_safety_disclosures' => '\Repull\Model\AirbnbSafetyDisclosure[]',
+        'booking' => '\Repull\Model\ListingContentUpdateRequestPoliciesBooking'
     ];
 
     /**
@@ -97,7 +98,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'quiet_hours_end' => null,
         'check_in_method' => null,
         'check_in_instruction' => null,
-        'guest_safety_disclosures' => null
+        'guest_safety_disclosures' => null,
+        'booking' => null
     ];
 
     /**
@@ -121,7 +123,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'quiet_hours_end' => true,
         'check_in_method' => true,
         'check_in_instruction' => true,
-        'guest_safety_disclosures' => true
+        'guest_safety_disclosures' => true,
+        'booking' => true
     ];
 
     /**
@@ -215,7 +218,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'quiet_hours_end' => 'quietHoursEnd',
         'check_in_method' => 'checkInMethod',
         'check_in_instruction' => 'checkInInstruction',
-        'guest_safety_disclosures' => 'guestSafetyDisclosures'
+        'guest_safety_disclosures' => 'guestSafetyDisclosures',
+        'booking' => 'booking'
     ];
 
     /**
@@ -239,7 +243,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'quiet_hours_end' => 'setQuietHoursEnd',
         'check_in_method' => 'setCheckInMethod',
         'check_in_instruction' => 'setCheckInInstruction',
-        'guest_safety_disclosures' => 'setGuestSafetyDisclosures'
+        'guest_safety_disclosures' => 'setGuestSafetyDisclosures',
+        'booking' => 'setBooking'
     ];
 
     /**
@@ -263,7 +268,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'quiet_hours_end' => 'getQuietHoursEnd',
         'check_in_method' => 'getCheckInMethod',
         'check_in_instruction' => 'getCheckInInstruction',
-        'guest_safety_disclosures' => 'getGuestSafetyDisclosures'
+        'guest_safety_disclosures' => 'getGuestSafetyDisclosures',
+        'booking' => 'getBooking'
     ];
 
     /**
@@ -352,6 +358,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         $this->setIfExists('check_in_method', $data ?? [], null);
         $this->setIfExists('check_in_instruction', $data ?? [], null);
         $this->setIfExists('guest_safety_disclosures', $data ?? [], null);
+        $this->setIfExists('booking', $data ?? [], null);
     }
 
     /**
@@ -941,6 +948,40 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
             }
         }
         $this->container['guest_safety_disclosures'] = $guest_safety_disclosures;
+
+        return $this;
+    }
+
+    /**
+     * Gets booking
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestPoliciesBooking|null
+     */
+    public function getBooking(): ?\Repull\Model\ListingContentUpdateRequestPoliciesBooking
+    {
+        return $this->container['booking'];
+    }
+
+    /**
+     * Sets booking
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestPoliciesBooking|null $booking booking
+     *
+     * @return $this
+     */
+    public function setBooking(?\Repull\Model\ListingContentUpdateRequestPoliciesBooking $booking): static
+    {
+        if (is_null($booking)) {
+            array_push($this->openAPINullablesSetToNull, 'booking');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('booking', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['booking'] = $booking;
 
         return $this;
     }
