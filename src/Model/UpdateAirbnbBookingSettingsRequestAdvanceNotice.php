@@ -371,7 +371,7 @@ class UpdateAirbnbBookingSettingsRequestAdvanceNotice implements ModelInterface,
     /**
      * Sets hours
      *
-     * @param int|null $hours Counted back from 11:59 PM on the check-in day (listing time): `0` = same-day bookings until midnight, `1` = until 11 PM, `24` = no same-day bookings.
+     * @param int|null $hours Counted back from 11:59 PM on the check-in day (listing time): `0` = no advance notice (same-day bookings until midnight), `1` = until 11 PM, `24` = no same-day bookings. No advance notice: `{\"advanceNotice\": {\"hours\": 0}}`.
      *
      * @return $this
      */

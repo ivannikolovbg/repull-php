@@ -66,7 +66,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         'status_reason' => 'string',
         'sender_type' => 'string',
         'sender_name' => 'string',
-        'sender_avatar' => 'string',
         'channel' => 'string',
         'body' => 'string',
         'translated_body' => 'string',
@@ -93,7 +92,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         'status_reason' => null,
         'sender_type' => null,
         'sender_name' => null,
-        'sender_avatar' => 'uri',
         'channel' => null,
         'body' => null,
         'translated_body' => null,
@@ -120,7 +118,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         'status_reason' => true,
         'sender_type' => true,
         'sender_name' => false,
-        'sender_avatar' => true,
         'channel' => true,
         'body' => false,
         'translated_body' => true,
@@ -217,7 +214,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         'status_reason' => 'statusReason',
         'sender_type' => 'senderType',
         'sender_name' => 'senderName',
-        'sender_avatar' => 'senderAvatar',
         'channel' => 'channel',
         'body' => 'body',
         'translated_body' => 'translatedBody',
@@ -244,7 +240,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         'status_reason' => 'setStatusReason',
         'sender_type' => 'setSenderType',
         'sender_name' => 'setSenderName',
-        'sender_avatar' => 'setSenderAvatar',
         'channel' => 'setChannel',
         'body' => 'setBody',
         'translated_body' => 'setTranslatedBody',
@@ -271,7 +266,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         'status_reason' => 'getStatusReason',
         'sender_type' => 'getSenderType',
         'sender_name' => 'getSenderName',
-        'sender_avatar' => 'getSenderAvatar',
         'channel' => 'getChannel',
         'body' => 'getBody',
         'translated_body' => 'getTranslatedBody',
@@ -375,7 +369,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('status_reason', $data ?? [], null);
         $this->setIfExists('sender_type', $data ?? [], null);
         $this->setIfExists('sender_name', $data ?? [], null);
-        $this->setIfExists('sender_avatar', $data ?? [], null);
         $this->setIfExists('channel', $data ?? [], null);
         $this->setIfExists('body', $data ?? [], null);
         $this->setIfExists('translated_body', $data ?? [], null);
@@ -652,40 +645,6 @@ class Message implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable sender_name cannot be null');
         }
         $this->container['sender_name'] = $sender_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets sender_avatar
-     *
-     * @return string|null
-     */
-    public function getSenderAvatar(): ?string
-    {
-        return $this->container['sender_avatar'];
-    }
-
-    /**
-     * Sets sender_avatar
-     *
-     * @param string|null $sender_avatar sender_avatar
-     *
-     * @return $this
-     */
-    public function setSenderAvatar(?string $sender_avatar): static
-    {
-        if (is_null($sender_avatar)) {
-            array_push($this->openAPINullablesSetToNull, 'sender_avatar');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('sender_avatar', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['sender_avatar'] = $sender_avatar;
 
         return $this;
     }

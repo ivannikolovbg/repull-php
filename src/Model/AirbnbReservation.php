@@ -1266,7 +1266,7 @@ class AirbnbReservation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets guest_airbnb_id
      *
-     * @param string|null $guest_airbnb_id The guest's Airbnb user id.
+     * @param string|null $guest_airbnb_id The guest's Airbnb user id, as a string — the number in the guest's airbnb.com profile URL. Not the same as `guestId`, which is the guest in Repull (`GET /v1/guests/{id}`). `null` when Airbnb has not given it.
      *
      * @return $this
      */
@@ -1368,7 +1368,7 @@ class AirbnbReservation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets guest_profile_picture
      *
-     * @param string|null $guest_profile_picture guest_profile_picture
+     * @param string|null $guest_profile_picture Always `null`: Airbnb does not share guest photos with connected software (its reservation, message and review data carry none). Kept for existing integrations.
      *
      * @return $this
      */
