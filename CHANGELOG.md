@@ -5,6 +5,15 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.99 — 2026-12-16
+
+- Find reservations by confirmation code: `listReservations(..., confirmation_code: ...)` (exact match on the channel's code). `confirmation_code2` (`confirmationCode`), `start_date` and `end_date` are deprecated aliases; they sit before `updated_since`, so pass `updated_since` / `include_total` by name.
+- `getAvailability(..., number_of_days: ...)` — how many days to return from the start date.
+- `PropertyAvailabilityDay`: `maxNights`, `closedToArrival`, `closedToDeparture`.
+- `listBookingReservations`: documents 422 and 429 answers.
+- Deprecated (`@deprecated`, still working): `listVrboReservations` (use `listReservations` with `platform=vrbo`) and the Expedia listing availability and rate-plan methods.
+- Regenerated from the live spec.
+
 ## 0.2.98 — 2026-12-16
 
 - Booking.com charges: remove a charge with configuration null; copy_fees on create-property; Booking.com-only pets (policies.booking.allowsPets).
