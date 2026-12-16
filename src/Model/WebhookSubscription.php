@@ -63,6 +63,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'string',
         'description' => 'string',
         'events' => '\Repull\Model\WebhookEventType[]',
+        'workspace_scope' => 'string',
         'workspace_ids' => 'string[]',
         'api_version' => 'string',
         'status' => 'string',
@@ -88,6 +89,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'uri',
         'description' => null,
         'events' => null,
+        'workspace_scope' => null,
         'workspace_ids' => null,
         'api_version' => null,
         'status' => null,
@@ -113,6 +115,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => false,
         'description' => true,
         'events' => false,
+        'workspace_scope' => false,
         'workspace_ids' => true,
         'api_version' => false,
         'status' => false,
@@ -208,6 +211,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'url',
         'description' => 'description',
         'events' => 'events',
+        'workspace_scope' => 'workspaceScope',
         'workspace_ids' => 'workspaceIds',
         'api_version' => 'apiVersion',
         'status' => 'status',
@@ -233,6 +237,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'setUrl',
         'description' => 'setDescription',
         'events' => 'setEvents',
+        'workspace_scope' => 'setWorkspaceScope',
         'workspace_ids' => 'setWorkspaceIds',
         'api_version' => 'setApiVersion',
         'status' => 'setStatus',
@@ -258,6 +263,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         'url' => 'getUrl',
         'description' => 'getDescription',
         'events' => 'getEvents',
+        'workspace_scope' => 'getWorkspaceScope',
         'workspace_ids' => 'getWorkspaceIds',
         'api_version' => 'getApiVersion',
         'status' => 'getStatus',
@@ -305,9 +311,24 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         return self::$openAPIModelName;
     }
 
+    public const WORKSPACE_SCOPE_ALL = 'all';
+    public const WORKSPACE_SCOPE_ATTACHED = 'attached';
     public const STATUS_ACTIVE = 'active';
     public const STATUS_PAUSED = 'paused';
     public const STATUS_DISABLED = 'disabled';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getWorkspaceScopeAllowableValues()
+    {
+        return [
+            self::WORKSPACE_SCOPE_ALL,
+            self::WORKSPACE_SCOPE_ATTACHED,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -341,6 +362,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
+        $this->setIfExists('workspace_scope', $data ?? [], null);
         $this->setIfExists('workspace_ids', $data ?? [], null);
         $this->setIfExists('api_version', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
@@ -380,6 +402,15 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getWorkspaceScopeAllowableValues();
+        if (!is_null($this->container['workspace_scope']) && !in_array($this->container['workspace_scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'workspace_scope', must be one of '%s'",
+                $this->container['workspace_scope'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         $allowedValues = self::getStatusAllowableValues();
         if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
@@ -518,6 +549,34 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
     }
 
     /**
+     * Gets workspace_scope
+     *
+     * @return string|null
+     */
+    public function getWorkspaceScope(): ?string
+    {
+        return $this->container['workspace_scope'];
+    }
+
+    /**
+     * Sets workspace_scope
+     *
+     * @param string|null $workspace_scope `all`: every workspace's events (your own and every sub-workspace's); `workspaceIds` is `null`. `attached`: only the workspaces in `workspaceIds`, which may be empty — the endpoint then receives nothing.
+     *
+     * @return $this
+     */
+    public function setWorkspaceScope(?string $workspace_scope): static
+    {
+        if (is_null($workspace_scope)) {
+            throw new InvalidArgumentException('non-nullable workspace_scope cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['workspace_scope'] = $workspace_scope;
+
+        return $this;
+    }
+
+    /**
      * Gets workspace_ids
      *
      * @return string[]|null
@@ -530,7 +589,7 @@ class WebhookSubscription implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets workspace_ids
      *
-     * @param string[]|null $workspace_ids The workspaces whose events this endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`. `null` = every workspace (your own and every sub-workspace).
+     * @param string[]|null $workspace_ids With `workspaceScope: \"attached\"`, the workspaces whose events this endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`; `[]` = none (receives nothing). `null` with `workspaceScope: \"all\"` (every workspace).
      *
      * @return $this
      */

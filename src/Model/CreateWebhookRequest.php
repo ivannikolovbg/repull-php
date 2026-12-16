@@ -61,6 +61,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'url' => 'string',
         'events' => '\Repull\Model\WebhookEventType[]',
         'description' => 'string',
+        'workspace_scope' => 'string',
         'workspace_ids' => 'string[]',
         'api_version' => 'string'
     ];
@@ -74,6 +75,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'url' => 'uri',
         'events' => null,
         'description' => null,
+        'workspace_scope' => null,
         'workspace_ids' => null,
         'api_version' => null
     ];
@@ -87,6 +89,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'url' => false,
         'events' => false,
         'description' => true,
+        'workspace_scope' => false,
         'workspace_ids' => true,
         'api_version' => false
     ];
@@ -170,6 +173,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'url' => 'url',
         'events' => 'events',
         'description' => 'description',
+        'workspace_scope' => 'workspaceScope',
         'workspace_ids' => 'workspaceIds',
         'api_version' => 'apiVersion'
     ];
@@ -183,6 +187,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'url' => 'setUrl',
         'events' => 'setEvents',
         'description' => 'setDescription',
+        'workspace_scope' => 'setWorkspaceScope',
         'workspace_ids' => 'setWorkspaceIds',
         'api_version' => 'setApiVersion'
     ];
@@ -196,6 +201,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'url' => 'getUrl',
         'events' => 'getEvents',
         'description' => 'getDescription',
+        'workspace_scope' => 'getWorkspaceScope',
         'workspace_ids' => 'getWorkspaceIds',
         'api_version' => 'getApiVersion'
     ];
@@ -232,6 +238,21 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         return self::$openAPIModelName;
     }
 
+    public const WORKSPACE_SCOPE_ALL = 'all';
+    public const WORKSPACE_SCOPE_ATTACHED = 'attached';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getWorkspaceScopeAllowableValues()
+    {
+        return [
+            self::WORKSPACE_SCOPE_ALL,
+            self::WORKSPACE_SCOPE_ATTACHED,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -250,6 +271,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('workspace_scope', $data ?? [], null);
         $this->setIfExists('workspace_ids', $data ?? [], null);
         $this->setIfExists('api_version', $data ?? [], null);
     }
@@ -285,8 +307,13 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         if ($this->container['events'] === null) {
             $invalidProperties[] = "'events' can't be null";
         }
-        if (!is_null($this->container['workspace_ids']) && (count($this->container['workspace_ids']) < 1)) {
-            $invalidProperties[] = "invalid value for 'workspace_ids', number of items must be greater than or equal to 1.";
+        $allowedValues = self::getWorkspaceScopeAllowableValues();
+        if (!is_null($this->container['workspace_scope']) && !in_array($this->container['workspace_scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'workspace_scope', must be one of '%s'",
+                $this->container['workspace_scope'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -390,6 +417,34 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     }
 
     /**
+     * Gets workspace_scope
+     *
+     * @return string|null
+     */
+    public function getWorkspaceScope(): ?string
+    {
+        return $this->container['workspace_scope'];
+    }
+
+    /**
+     * Sets workspace_scope
+     *
+     * @param string|null $workspace_scope Which workspaces' events this endpoint receives. `all` (the default): every workspace — your own and every sub-workspace's. `attached`: only the workspaces in `workspaceIds`; an empty list (or no list) is allowed and the endpoint then receives nothing until you attach one — e.g. a production endpoint that must never get staging's events. Omit it and it is implied: a `workspaceIds` list means `attached`, `null` or no list means `all`. `all` together with a `workspaceIds` list (or `attached` with `null`) is refused with `422 workspace_scope_conflict`.
+     *
+     * @return $this
+     */
+    public function setWorkspaceScope(?string $workspace_scope): static
+    {
+        if (is_null($workspace_scope)) {
+            throw new InvalidArgumentException('non-nullable workspace_scope cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['workspace_scope'] = $workspace_scope;
+
+        return $this;
+    }
+
+    /**
      * Gets workspace_ids
      *
      * @return string[]|null
@@ -402,7 +457,7 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets workspace_ids
      *
-     * @param string[]|null $workspace_ids Only receive events from these workspaces. Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). Omit it or send `null` to receive every workspace's events (your own and every sub-workspace's). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your own workspace's key, not with `X-Workspace-Id`.
+     * @param string[]|null $workspace_ids The workspaces this endpoint receives events from when `workspaceScope` is `attached`. Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). A list without `workspaceScope` means `attached`; omit it or send `null` to receive every workspace's events. An empty list is accepted only with `\"workspaceScope\": \"attached\"` (the endpoint receives nothing until you attach a workspace). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events, test events and replays too; pings are always sent. Set it with your own workspace's key, not with `X-Workspace-Id`.
      *
      * @return $this
      */
@@ -417,11 +472,6 @@ class CreateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
-        }
-
-
-        if (!is_null($workspace_ids) && (count($workspace_ids) < 1)) {
-            throw new InvalidArgumentException('invalid length for $workspace_ids when calling CreateWebhookRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['workspace_ids'] = $workspace_ids;
 
