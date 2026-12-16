@@ -60,8 +60,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     protected static array $openAPITypes = [
         'listing_id' => 'string',
         'airbnb_listing_id' => 'string',
-        'locale' => 'string',
         'written' => 'string[]',
+        'not_applied' => 'string[]',
+        'read_back' => 'string',
+        'data' => '\Repull\Model\UpdateAirbnbHouseRules200ResponseOneOfData',
+        'content_review' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview',
+        'content_review_note' => 'string',
+        'locale' => 'string',
         'blocked_fields' => 'string[]',
         'applied_to' => '\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo',
         'airbnb_property_id' => 'string'
@@ -75,8 +80,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     protected static array $openAPIFormats = [
         'listing_id' => null,
         'airbnb_listing_id' => null,
-        'locale' => null,
         'written' => null,
+        'not_applied' => null,
+        'read_back' => null,
+        'data' => null,
+        'content_review' => null,
+        'content_review_note' => null,
+        'locale' => null,
         'blocked_fields' => null,
         'applied_to' => null,
         'airbnb_property_id' => null
@@ -90,8 +100,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     protected static array $openAPINullables = [
         'listing_id' => false,
         'airbnb_listing_id' => false,
-        'locale' => false,
         'written' => false,
+        'not_applied' => false,
+        'read_back' => false,
+        'data' => false,
+        'content_review' => true,
+        'content_review_note' => false,
+        'locale' => false,
         'blocked_fields' => false,
         'applied_to' => false,
         'airbnb_property_id' => true
@@ -175,8 +190,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
         'airbnb_listing_id' => 'airbnbListingId',
-        'locale' => 'locale',
         'written' => 'written',
+        'not_applied' => 'notApplied',
+        'read_back' => 'readBack',
+        'data' => 'data',
+        'content_review' => 'contentReview',
+        'content_review_note' => 'contentReviewNote',
+        'locale' => 'locale',
         'blocked_fields' => 'blockedFields',
         'applied_to' => 'appliedTo',
         'airbnb_property_id' => 'airbnbPropertyId'
@@ -190,8 +210,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     protected static array $setters = [
         'listing_id' => 'setListingId',
         'airbnb_listing_id' => 'setAirbnbListingId',
-        'locale' => 'setLocale',
         'written' => 'setWritten',
+        'not_applied' => 'setNotApplied',
+        'read_back' => 'setReadBack',
+        'data' => 'setData',
+        'content_review' => 'setContentReview',
+        'content_review_note' => 'setContentReviewNote',
+        'locale' => 'setLocale',
         'blocked_fields' => 'setBlockedFields',
         'applied_to' => 'setAppliedTo',
         'airbnb_property_id' => 'setAirbnbPropertyId'
@@ -205,8 +230,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     protected static array $getters = [
         'listing_id' => 'getListingId',
         'airbnb_listing_id' => 'getAirbnbListingId',
-        'locale' => 'getLocale',
         'written' => 'getWritten',
+        'not_applied' => 'getNotApplied',
+        'read_back' => 'getReadBack',
+        'data' => 'getData',
+        'content_review' => 'getContentReview',
+        'content_review_note' => 'getContentReviewNote',
+        'locale' => 'getLocale',
         'blocked_fields' => 'getBlockedFields',
         'applied_to' => 'getAppliedTo',
         'airbnb_property_id' => 'getAirbnbPropertyId'
@@ -244,6 +274,19 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
+    public const READ_BACK_UNAVAILABLE = 'unavailable';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getReadBackAllowableValues()
+    {
+        return [
+            self::READ_BACK_UNAVAILABLE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -261,8 +304,13 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     {
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('airbnb_listing_id', $data ?? [], null);
-        $this->setIfExists('locale', $data ?? [], null);
         $this->setIfExists('written', $data ?? [], null);
+        $this->setIfExists('not_applied', $data ?? [], null);
+        $this->setIfExists('read_back', $data ?? [], null);
+        $this->setIfExists('data', $data ?? [], null);
+        $this->setIfExists('content_review', $data ?? [], null);
+        $this->setIfExists('content_review_note', $data ?? [], null);
+        $this->setIfExists('locale', $data ?? [], null);
         $this->setIfExists('blocked_fields', $data ?? [], null);
         $this->setIfExists('applied_to', $data ?? [], null);
         $this->setIfExists('airbnb_property_id', $data ?? [], null);
@@ -293,6 +341,30 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     {
         $invalidProperties = [];
 
+        if ($this->container['listing_id'] === null) {
+            $invalidProperties[] = "'listing_id' can't be null";
+        }
+        if ($this->container['airbnb_listing_id'] === null) {
+            $invalidProperties[] = "'airbnb_listing_id' can't be null";
+        }
+        if ($this->container['written'] === null) {
+            $invalidProperties[] = "'written' can't be null";
+        }
+        if ($this->container['not_applied'] === null) {
+            $invalidProperties[] = "'not_applied' can't be null";
+        }
+        $allowedValues = self::getReadBackAllowableValues();
+        if (!is_null($this->container['read_back']) && !in_array($this->container['read_back'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'read_back', must be one of '%s'",
+                $this->container['read_back'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -308,9 +380,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     /**
      * Gets listing_id
      *
-     * @return string|null
+     * @return string
      */
-    public function getListingId(): ?string
+    public function getListingId(): string
     {
         return $this->container['listing_id'];
     }
@@ -318,11 +390,11 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets listing_id
      *
-     * @param string|null $listing_id listing_id
+     * @param string $listing_id listing_id
      *
      * @return $this
      */
-    public function setListingId(?string $listing_id): static
+    public function setListingId(string $listing_id): static
     {
         if (is_null($listing_id)) {
             throw new InvalidArgumentException('non-nullable listing_id cannot be null');
@@ -335,9 +407,9 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     /**
      * Gets airbnb_listing_id
      *
-     * @return string|null
+     * @return string
      */
-    public function getAirbnbListingId(): ?string
+    public function getAirbnbListingId(): string
     {
         return $this->container['airbnb_listing_id'];
     }
@@ -345,16 +417,186 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets airbnb_listing_id
      *
-     * @param string|null $airbnb_listing_id airbnb_listing_id
+     * @param string $airbnb_listing_id airbnb_listing_id
      *
      * @return $this
      */
-    public function setAirbnbListingId(?string $airbnb_listing_id): static
+    public function setAirbnbListingId(string $airbnb_listing_id): static
     {
         if (is_null($airbnb_listing_id)) {
             throw new InvalidArgumentException('non-nullable airbnb_listing_id cannot be null');
         }
         $this->container['airbnb_listing_id'] = $airbnb_listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets written
+     *
+     * @return string[]
+     */
+    public function getWritten(): array
+    {
+        return $this->container['written'];
+    }
+
+    /**
+     * Sets written
+     *
+     * @param string[] $written written
+     *
+     * @return $this
+     */
+    public function setWritten(array $written): static
+    {
+        if (is_null($written)) {
+            throw new InvalidArgumentException('non-nullable written cannot be null');
+        }
+        $this->container['written'] = $written;
+
+        return $this;
+    }
+
+    /**
+     * Gets not_applied
+     *
+     * @return string[]
+     */
+    public function getNotApplied(): array
+    {
+        return $this->container['not_applied'];
+    }
+
+    /**
+     * Sets not_applied
+     *
+     * @param string[] $not_applied Fields you sent that Airbnb does not show after the write (read back). Normally `[]`.
+     *
+     * @return $this
+     */
+    public function setNotApplied(array $not_applied): static
+    {
+        if (is_null($not_applied)) {
+            throw new InvalidArgumentException('non-nullable not_applied cannot be null');
+        }
+        $this->container['not_applied'] = $not_applied;
+
+        return $this;
+    }
+
+    /**
+     * Gets read_back
+     *
+     * @return string|null
+     */
+    public function getReadBack(): ?string
+    {
+        return $this->container['read_back'];
+    }
+
+    /**
+     * Sets read_back
+     *
+     * @param string|null $read_back Present only when the read-back failed; `data` then shows the stored copy.
+     *
+     * @return $this
+     */
+    public function setReadBack(?string $read_back): static
+    {
+        if (is_null($read_back)) {
+            throw new InvalidArgumentException('non-nullable read_back cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['read_back'] = $read_back;
+
+        return $this;
+    }
+
+    /**
+     * Gets data
+     *
+     * @return \Repull\Model\UpdateAirbnbHouseRules200ResponseOneOfData
+     */
+    public function getData(): \Repull\Model\UpdateAirbnbHouseRules200ResponseOneOfData
+    {
+        return $this->container['data'];
+    }
+
+    /**
+     * Sets data
+     *
+     * @param \Repull\Model\UpdateAirbnbHouseRules200ResponseOneOfData $data data
+     *
+     * @return $this
+     */
+    public function setData(\Repull\Model\UpdateAirbnbHouseRules200ResponseOneOfData $data): static
+    {
+        if (is_null($data)) {
+            throw new InvalidArgumentException('non-nullable data cannot be null');
+        }
+        $this->container['data'] = $data;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_review
+     *
+     * @return \Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview|null
+     */
+    public function getContentReview(): ?\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview
+    {
+        return $this->container['content_review'];
+    }
+
+    /**
+     * Sets content_review
+     *
+     * @param \Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview|null $content_review content_review
+     *
+     * @return $this
+     */
+    public function setContentReview(?\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview $content_review): static
+    {
+        if (is_null($content_review)) {
+            array_push($this->openAPINullablesSetToNull, 'content_review');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('content_review', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['content_review'] = $content_review;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_review_note
+     *
+     * @return string|null
+     */
+    public function getContentReviewNote(): ?string
+    {
+        return $this->container['content_review_note'];
+    }
+
+    /**
+     * Sets content_review_note
+     *
+     * @param string|null $content_review_note content_review_note
+     *
+     * @return $this
+     */
+    public function setContentReviewNote(?string $content_review_note): static
+    {
+        if (is_null($content_review_note)) {
+            throw new InvalidArgumentException('non-nullable content_review_note cannot be null');
+        }
+        $this->container['content_review_note'] = $content_review_note;
 
         return $this;
     }
@@ -382,33 +624,6 @@ class UpdateAirbnbHouseRules200Response implements ModelInterface, ArrayAccess, 
             throw new InvalidArgumentException('non-nullable locale cannot be null');
         }
         $this->container['locale'] = $locale;
-
-        return $this;
-    }
-
-    /**
-     * Gets written
-     *
-     * @return string[]|null
-     */
-    public function getWritten(): ?array
-    {
-        return $this->container['written'];
-    }
-
-    /**
-     * Sets written
-     *
-     * @param string[]|null $written written
-     *
-     * @return $this
-     */
-    public function setWritten(?array $written): static
-    {
-        if (is_null($written)) {
-            throw new InvalidArgumentException('non-nullable written cannot be null');
-        }
-        $this->container['written'] = $written;
 
         return $this;
     }

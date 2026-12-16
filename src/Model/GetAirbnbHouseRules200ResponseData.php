@@ -69,6 +69,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'events' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataChildren',
         'expectations' => 'array<string,mixed>[]',
         'house_rules' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataHouseRulesInner[]',
+        'requests_during_stay' => 'string',
+        'local_rules' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataLocalRules',
+        'quiet_hours' => '\Repull\Model\GetAirbnbHouseRules200ResponseDataQuietHours',
+        'requests_source' => 'string',
+        'requests_synced_at' => '\DateTime',
         'airbnb_property_id' => 'string',
         'property_fields' => 'string[]',
         'content_review' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview'
@@ -91,6 +96,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'events' => null,
         'expectations' => null,
         'house_rules' => null,
+        'requests_during_stay' => null,
+        'local_rules' => null,
+        'quiet_hours' => null,
+        'requests_source' => null,
+        'requests_synced_at' => 'date-time',
         'airbnb_property_id' => null,
         'property_fields' => null,
         'content_review' => null
@@ -113,6 +123,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'events' => false,
         'expectations' => false,
         'house_rules' => false,
+        'requests_during_stay' => true,
+        'local_rules' => true,
+        'quiet_hours' => true,
+        'requests_source' => false,
+        'requests_synced_at' => true,
         'airbnb_property_id' => true,
         'property_fields' => false,
         'content_review' => true
@@ -205,6 +220,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'events' => 'events',
         'expectations' => 'expectations',
         'house_rules' => 'houseRules',
+        'requests_during_stay' => 'requestsDuringStay',
+        'local_rules' => 'localRules',
+        'quiet_hours' => 'quietHours',
+        'requests_source' => 'requestsSource',
+        'requests_synced_at' => 'requestsSyncedAt',
         'airbnb_property_id' => 'airbnbPropertyId',
         'property_fields' => 'propertyFields',
         'content_review' => 'contentReview'
@@ -227,6 +247,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'events' => 'setEvents',
         'expectations' => 'setExpectations',
         'house_rules' => 'setHouseRules',
+        'requests_during_stay' => 'setRequestsDuringStay',
+        'local_rules' => 'setLocalRules',
+        'quiet_hours' => 'setQuietHours',
+        'requests_source' => 'setRequestsSource',
+        'requests_synced_at' => 'setRequestsSyncedAt',
         'airbnb_property_id' => 'setAirbnbPropertyId',
         'property_fields' => 'setPropertyFields',
         'content_review' => 'setContentReview'
@@ -249,6 +274,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         'events' => 'getEvents',
         'expectations' => 'getExpectations',
         'house_rules' => 'getHouseRules',
+        'requests_during_stay' => 'getRequestsDuringStay',
+        'local_rules' => 'getLocalRules',
+        'quiet_hours' => 'getQuietHours',
+        'requests_source' => 'getRequestsSource',
+        'requests_synced_at' => 'getRequestsSyncedAt',
         'airbnb_property_id' => 'getAirbnbPropertyId',
         'property_fields' => 'getPropertyFields',
         'content_review' => 'getContentReview'
@@ -286,6 +316,23 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         return self::$openAPIModelName;
     }
 
+    public const REQUESTS_SOURCE_AIRBNB = 'airbnb';
+    public const REQUESTS_SOURCE_LEGACY_SYNC = 'legacy_sync';
+    public const REQUESTS_SOURCE_NONE = 'none';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getRequestsSourceAllowableValues()
+    {
+        return [
+            self::REQUESTS_SOURCE_AIRBNB,
+            self::REQUESTS_SOURCE_LEGACY_SYNC,
+            self::REQUESTS_SOURCE_NONE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -312,6 +359,11 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('expectations', $data ?? [], null);
         $this->setIfExists('house_rules', $data ?? [], null);
+        $this->setIfExists('requests_during_stay', $data ?? [], null);
+        $this->setIfExists('local_rules', $data ?? [], null);
+        $this->setIfExists('quiet_hours', $data ?? [], null);
+        $this->setIfExists('requests_source', $data ?? [], null);
+        $this->setIfExists('requests_synced_at', $data ?? [], null);
         $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('property_fields', $data ?? [], null);
         $this->setIfExists('content_review', $data ?? [], null);
@@ -341,6 +393,15 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getRequestsSourceAllowableValues();
+        if (!is_null($this->container['requests_source']) && !in_array($this->container['requests_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'requests_source', must be one of '%s'",
+                $this->container['requests_source'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -675,6 +736,170 @@ class GetAirbnbHouseRules200ResponseData implements ModelInterface, ArrayAccess,
             throw new InvalidArgumentException('non-nullable house_rules cannot be null');
         }
         $this->container['house_rules'] = $house_rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets requests_during_stay
+     *
+     * @return string|null
+     */
+    public function getRequestsDuringStay(): ?string
+    {
+        return $this->container['requests_during_stay'];
+    }
+
+    /**
+     * Sets requests_during_stay
+     *
+     * @param string|null $requests_during_stay The requests during the stay: the house rules as one text, as Airbnb shows them on the listing. `null` when empty.
+     *
+     * @return $this
+     */
+    public function setRequestsDuringStay(?string $requests_during_stay): static
+    {
+        if (is_null($requests_during_stay)) {
+            array_push($this->openAPINullablesSetToNull, 'requests_during_stay');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('requests_during_stay', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['requests_during_stay'] = $requests_during_stay;
+
+        return $this;
+    }
+
+    /**
+     * Gets local_rules
+     *
+     * @return \Repull\Model\GetAirbnbHouseRules200ResponseDataLocalRules|null
+     */
+    public function getLocalRules(): ?\Repull\Model\GetAirbnbHouseRules200ResponseDataLocalRules
+    {
+        return $this->container['local_rules'];
+    }
+
+    /**
+     * Sets local_rules
+     *
+     * @param \Repull\Model\GetAirbnbHouseRules200ResponseDataLocalRules|null $local_rules local_rules
+     *
+     * @return $this
+     */
+    public function setLocalRules(?\Repull\Model\GetAirbnbHouseRules200ResponseDataLocalRules $local_rules): static
+    {
+        if (is_null($local_rules)) {
+            array_push($this->openAPINullablesSetToNull, 'local_rules');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('local_rules', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['local_rules'] = $local_rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets quiet_hours
+     *
+     * @return \Repull\Model\GetAirbnbHouseRules200ResponseDataQuietHours|null
+     */
+    public function getQuietHours(): ?\Repull\Model\GetAirbnbHouseRules200ResponseDataQuietHours
+    {
+        return $this->container['quiet_hours'];
+    }
+
+    /**
+     * Sets quiet_hours
+     *
+     * @param \Repull\Model\GetAirbnbHouseRules200ResponseDataQuietHours|null $quiet_hours quiet_hours
+     *
+     * @return $this
+     */
+    public function setQuietHours(?\Repull\Model\GetAirbnbHouseRules200ResponseDataQuietHours $quiet_hours): static
+    {
+        if (is_null($quiet_hours)) {
+            array_push($this->openAPINullablesSetToNull, 'quiet_hours');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('quiet_hours', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['quiet_hours'] = $quiet_hours;
+
+        return $this;
+    }
+
+    /**
+     * Gets requests_source
+     *
+     * @return string|null
+     */
+    public function getRequestsSource(): ?string
+    {
+        return $this->container['requests_source'];
+    }
+
+    /**
+     * Sets requests_source
+     *
+     * @param string|null $requests_source Where the request fields come from: `airbnb` = Repull's copy of Airbnb's current read (see `requestsSyncedAt`); `legacy_sync` = the listing has not been read on Airbnb's newer API yet, so the values come from the older sync (it has no local rules or quiet hours); `none` = no data yet. `?source=live` reads Airbnb now.
+     *
+     * @return $this
+     */
+    public function setRequestsSource(?string $requests_source): static
+    {
+        if (is_null($requests_source)) {
+            throw new InvalidArgumentException('non-nullable requests_source cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['requests_source'] = $requests_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets requests_synced_at
+     *
+     * @return \DateTime|null
+     */
+    public function getRequestsSyncedAt(): ?\DateTime
+    {
+        return $this->container['requests_synced_at'];
+    }
+
+    /**
+     * Sets requests_synced_at
+     *
+     * @param \DateTime|null $requests_synced_at When Repull last read these fields from Airbnb.
+     *
+     * @return $this
+     */
+    public function setRequestsSyncedAt(?\DateTime $requests_synced_at): static
+    {
+        if (is_null($requests_synced_at)) {
+            array_push($this->openAPINullablesSetToNull, 'requests_synced_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('requests_synced_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['requests_synced_at'] = $requests_synced_at;
 
         return $this;
     }

@@ -58,6 +58,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
+        'requests_during_stay' => 'string',
+        'local_rules' => '\Repull\Model\ListingWideRulesLocalRules',
+        'quiet_hours' => '\Repull\Model\ListingWideRulesQuietHours',
         'locale' => 'string',
         'house_rules' => 'string'
     ];
@@ -68,6 +71,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
+        'requests_during_stay' => null,
+        'local_rules' => null,
+        'quiet_hours' => null,
         'locale' => null,
         'house_rules' => null
     ];
@@ -78,6 +84,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
+        'requests_during_stay' => true,
+        'local_rules' => true,
+        'quiet_hours' => true,
         'locale' => false,
         'house_rules' => true
     ];
@@ -158,6 +167,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      * @var array<string, string>
      */
     protected static array $attributeMap = [
+        'requests_during_stay' => 'requestsDuringStay',
+        'local_rules' => 'localRules',
+        'quiet_hours' => 'quietHours',
         'locale' => 'locale',
         'house_rules' => 'houseRules'
     ];
@@ -168,6 +180,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      * @var array<string, string>
      */
     protected static array $setters = [
+        'requests_during_stay' => 'setRequestsDuringStay',
+        'local_rules' => 'setLocalRules',
+        'quiet_hours' => 'setQuietHours',
         'locale' => 'setLocale',
         'house_rules' => 'setHouseRules'
     ];
@@ -178,6 +193,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      * @var array<string, string>
      */
     protected static array $getters = [
+        'requests_during_stay' => 'getRequestsDuringStay',
+        'local_rules' => 'getLocalRules',
+        'quiet_hours' => 'getQuietHours',
         'locale' => 'getLocale',
         'house_rules' => 'getHouseRules'
     ];
@@ -229,6 +247,9 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('requests_during_stay', $data ?? [], null);
+        $this->setIfExists('local_rules', $data ?? [], null);
+        $this->setIfExists('quiet_hours', $data ?? [], null);
         $this->setIfExists('locale', $data ?? [], null);
         $this->setIfExists('house_rules', $data ?? [], null);
     }
@@ -258,6 +279,10 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['requests_during_stay']) && (mb_strlen($this->container['requests_during_stay']) > 5000)) {
+            $invalidProperties[] = "invalid value for 'requests_during_stay', the character length must be smaller than or equal to 5000.";
+        }
+
         if ($this->container['locale'] === null) {
             $invalidProperties[] = "'locale' can't be null";
         }
@@ -279,6 +304,112 @@ class UpdateAirbnbHouseRulesRequest implements ModelInterface, ArrayAccess, Json
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets requests_during_stay
+     *
+     * @return string|null
+     */
+    public function getRequestsDuringStay(): ?string
+    {
+        return $this->container['requests_during_stay'];
+    }
+
+    /**
+     * Sets requests_during_stay
+     *
+     * @param string|null $requests_during_stay requests_during_stay
+     *
+     * @return $this
+     */
+    public function setRequestsDuringStay(?string $requests_during_stay): static
+    {
+        if (is_null($requests_during_stay)) {
+            array_push($this->openAPINullablesSetToNull, 'requests_during_stay');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('requests_during_stay', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($requests_during_stay) && (mb_strlen($requests_during_stay) > 5000)) {
+            throw new InvalidArgumentException('invalid length for $requests_during_stay when calling UpdateAirbnbHouseRulesRequest., must be smaller than or equal to 5000.');
+        }
+
+        $this->container['requests_during_stay'] = $requests_during_stay;
+
+        return $this;
+    }
+
+    /**
+     * Gets local_rules
+     *
+     * @return \Repull\Model\ListingWideRulesLocalRules|null
+     */
+    public function getLocalRules(): ?\Repull\Model\ListingWideRulesLocalRules
+    {
+        return $this->container['local_rules'];
+    }
+
+    /**
+     * Sets local_rules
+     *
+     * @param \Repull\Model\ListingWideRulesLocalRules|null $local_rules local_rules
+     *
+     * @return $this
+     */
+    public function setLocalRules(?\Repull\Model\ListingWideRulesLocalRules $local_rules): static
+    {
+        if (is_null($local_rules)) {
+            array_push($this->openAPINullablesSetToNull, 'local_rules');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('local_rules', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['local_rules'] = $local_rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets quiet_hours
+     *
+     * @return \Repull\Model\ListingWideRulesQuietHours|null
+     */
+    public function getQuietHours(): ?\Repull\Model\ListingWideRulesQuietHours
+    {
+        return $this->container['quiet_hours'];
+    }
+
+    /**
+     * Sets quiet_hours
+     *
+     * @param \Repull\Model\ListingWideRulesQuietHours|null $quiet_hours quiet_hours
+     *
+     * @return $this
+     */
+    public function setQuietHours(?\Repull\Model\ListingWideRulesQuietHours $quiet_hours): static
+    {
+        if (is_null($quiet_hours)) {
+            array_push($this->openAPINullablesSetToNull, 'quiet_hours');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('quiet_hours', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['quiet_hours'] = $quiet_hours;
+
+        return $this;
+    }
 
     /**
      * Gets locale

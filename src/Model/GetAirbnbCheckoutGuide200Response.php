@@ -59,6 +59,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $openAPITypes = [
         'content_review' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseContentReview',
+        'requests_before_checkout' => 'string',
+        'lock_up' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseLockUp',
+        'requests_source' => 'string',
+        'requests_synced_at' => '\DateTime',
         'data' => '\Repull\Model\GetAirbnbCheckoutGuide200ResponseDataInner[]',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness'
     ];
@@ -70,6 +74,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $openAPIFormats = [
         'content_review' => null,
+        'requests_before_checkout' => null,
+        'lock_up' => null,
+        'requests_source' => null,
+        'requests_synced_at' => 'date-time',
         'data' => null,
         'data_freshness' => null
     ];
@@ -81,6 +89,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $openAPINullables = [
         'content_review' => true,
+        'requests_before_checkout' => true,
+        'lock_up' => false,
+        'requests_source' => false,
+        'requests_synced_at' => true,
         'data' => false,
         'data_freshness' => false
     ];
@@ -162,6 +174,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $attributeMap = [
         'content_review' => 'contentReview',
+        'requests_before_checkout' => 'requestsBeforeCheckout',
+        'lock_up' => 'lockUp',
+        'requests_source' => 'requestsSource',
+        'requests_synced_at' => 'requestsSyncedAt',
         'data' => 'data',
         'data_freshness' => 'dataFreshness'
     ];
@@ -173,6 +189,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $setters = [
         'content_review' => 'setContentReview',
+        'requests_before_checkout' => 'setRequestsBeforeCheckout',
+        'lock_up' => 'setLockUp',
+        'requests_source' => 'setRequestsSource',
+        'requests_synced_at' => 'setRequestsSyncedAt',
         'data' => 'setData',
         'data_freshness' => 'setDataFreshness'
     ];
@@ -184,6 +204,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $getters = [
         'content_review' => 'getContentReview',
+        'requests_before_checkout' => 'getRequestsBeforeCheckout',
+        'lock_up' => 'getLockUp',
+        'requests_source' => 'getRequestsSource',
+        'requests_synced_at' => 'getRequestsSyncedAt',
         'data' => 'getData',
         'data_freshness' => 'getDataFreshness'
     ];
@@ -220,6 +244,23 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
+    public const REQUESTS_SOURCE_AIRBNB = 'airbnb';
+    public const REQUESTS_SOURCE_LEGACY_SYNC = 'legacy_sync';
+    public const REQUESTS_SOURCE_NONE = 'none';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getRequestsSourceAllowableValues()
+    {
+        return [
+            self::REQUESTS_SOURCE_AIRBNB,
+            self::REQUESTS_SOURCE_LEGACY_SYNC,
+            self::REQUESTS_SOURCE_NONE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -236,6 +277,10 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
     public function __construct(?array $data = null)
     {
         $this->setIfExists('content_review', $data ?? [], null);
+        $this->setIfExists('requests_before_checkout', $data ?? [], null);
+        $this->setIfExists('lock_up', $data ?? [], null);
+        $this->setIfExists('requests_source', $data ?? [], null);
+        $this->setIfExists('requests_synced_at', $data ?? [], null);
         $this->setIfExists('data', $data ?? [], null);
         $this->setIfExists('data_freshness', $data ?? [], null);
     }
@@ -264,6 +309,15 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getRequestsSourceAllowableValues();
+        if (!is_null($this->container['requests_source']) && !in_array($this->container['requests_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'requests_source', must be one of '%s'",
+                $this->container['requests_source'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         if ($this->container['data'] === null) {
             $invalidProperties[] = "'data' can't be null";
@@ -313,6 +367,129 @@ class GetAirbnbCheckoutGuide200Response implements ModelInterface, ArrayAccess, 
             }
         }
         $this->container['content_review'] = $content_review;
+
+        return $this;
+    }
+
+    /**
+     * Gets requests_before_checkout
+     *
+     * @return string|null
+     */
+    public function getRequestsBeforeCheckout(): ?string
+    {
+        return $this->container['requests_before_checkout'];
+    }
+
+    /**
+     * Sets requests_before_checkout
+     *
+     * @param string|null $requests_before_checkout What the guest is asked to do before leaving, as one text. `null` when empty.
+     *
+     * @return $this
+     */
+    public function setRequestsBeforeCheckout(?string $requests_before_checkout): static
+    {
+        if (is_null($requests_before_checkout)) {
+            array_push($this->openAPINullablesSetToNull, 'requests_before_checkout');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('requests_before_checkout', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['requests_before_checkout'] = $requests_before_checkout;
+
+        return $this;
+    }
+
+    /**
+     * Gets lock_up
+     *
+     * @return \Repull\Model\GetAirbnbCheckoutGuide200ResponseLockUp|null
+     */
+    public function getLockUp(): ?\Repull\Model\GetAirbnbCheckoutGuide200ResponseLockUp
+    {
+        return $this->container['lock_up'];
+    }
+
+    /**
+     * Sets lock_up
+     *
+     * @param \Repull\Model\GetAirbnbCheckoutGuide200ResponseLockUp|null $lock_up lock_up
+     *
+     * @return $this
+     */
+    public function setLockUp(?\Repull\Model\GetAirbnbCheckoutGuide200ResponseLockUp $lock_up): static
+    {
+        if (is_null($lock_up)) {
+            throw new InvalidArgumentException('non-nullable lock_up cannot be null');
+        }
+        $this->container['lock_up'] = $lock_up;
+
+        return $this;
+    }
+
+    /**
+     * Gets requests_source
+     *
+     * @return string|null
+     */
+    public function getRequestsSource(): ?string
+    {
+        return $this->container['requests_source'];
+    }
+
+    /**
+     * Sets requests_source
+     *
+     * @param string|null $requests_source Where the request fields come from: `airbnb` = Repull's copy of Airbnb's current read (see `requestsSyncedAt`); `legacy_sync` = the listing has not been read on Airbnb's newer API yet, so the values come from the older sync (it has no local rules or quiet hours); `none` = no data yet. `?source=live` reads Airbnb now.
+     *
+     * @return $this
+     */
+    public function setRequestsSource(?string $requests_source): static
+    {
+        if (is_null($requests_source)) {
+            throw new InvalidArgumentException('non-nullable requests_source cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['requests_source'] = $requests_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets requests_synced_at
+     *
+     * @return \DateTime|null
+     */
+    public function getRequestsSyncedAt(): ?\DateTime
+    {
+        return $this->container['requests_synced_at'];
+    }
+
+    /**
+     * Sets requests_synced_at
+     *
+     * @param \DateTime|null $requests_synced_at When Repull last read these fields from Airbnb.
+     *
+     * @return $this
+     */
+    public function setRequestsSyncedAt(?\DateTime $requests_synced_at): static
+    {
+        if (is_null($requests_synced_at)) {
+            array_push($this->openAPINullablesSetToNull, 'requests_synced_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('requests_synced_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['requests_synced_at'] = $requests_synced_at;
 
         return $this;
     }
