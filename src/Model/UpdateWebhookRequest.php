@@ -60,6 +60,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPITypes = [
         'url' => 'string',
         'description' => 'string',
+        'workspace_scope' => 'string',
         'workspace_ids' => 'string[]',
         'events' => '\Repull\Model\WebhookEventType[]',
         'status' => 'string'
@@ -73,6 +74,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPIFormats = [
         'url' => 'uri',
         'description' => null,
+        'workspace_scope' => null,
         'workspace_ids' => null,
         'events' => null,
         'status' => null
@@ -86,6 +88,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPINullables = [
         'url' => false,
         'description' => true,
+        'workspace_scope' => false,
         'workspace_ids' => true,
         'events' => false,
         'status' => false
@@ -169,6 +172,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $attributeMap = [
         'url' => 'url',
         'description' => 'description',
+        'workspace_scope' => 'workspaceScope',
         'workspace_ids' => 'workspaceIds',
         'events' => 'events',
         'status' => 'status'
@@ -182,6 +186,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $setters = [
         'url' => 'setUrl',
         'description' => 'setDescription',
+        'workspace_scope' => 'setWorkspaceScope',
         'workspace_ids' => 'setWorkspaceIds',
         'events' => 'setEvents',
         'status' => 'setStatus'
@@ -195,6 +200,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $getters = [
         'url' => 'getUrl',
         'description' => 'getDescription',
+        'workspace_scope' => 'getWorkspaceScope',
         'workspace_ids' => 'getWorkspaceIds',
         'events' => 'getEvents',
         'status' => 'getStatus'
@@ -232,8 +238,23 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
         return self::$openAPIModelName;
     }
 
+    public const WORKSPACE_SCOPE_ALL = 'all';
+    public const WORKSPACE_SCOPE_ATTACHED = 'attached';
     public const STATUS_ACTIVE = 'active';
     public const STATUS_PAUSED = 'paused';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getWorkspaceScopeAllowableValues()
+    {
+        return [
+            self::WORKSPACE_SCOPE_ALL,
+            self::WORKSPACE_SCOPE_ATTACHED,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -264,6 +285,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('workspace_scope', $data ?? [], null);
         $this->setIfExists('workspace_ids', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
@@ -294,8 +316,13 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['workspace_ids']) && (count($this->container['workspace_ids']) < 1)) {
-            $invalidProperties[] = "invalid value for 'workspace_ids', number of items must be greater than or equal to 1.";
+        $allowedValues = self::getWorkspaceScopeAllowableValues();
+        if (!is_null($this->container['workspace_scope']) && !in_array($this->container['workspace_scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'workspace_scope', must be one of '%s'",
+                $this->container['workspace_scope'],
+                implode("', '", $allowedValues)
+            );
         }
 
         $allowedValues = self::getStatusAllowableValues();
@@ -381,6 +408,34 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     }
 
     /**
+     * Gets workspace_scope
+     *
+     * @return string|null
+     */
+    public function getWorkspaceScope(): ?string
+    {
+        return $this->container['workspace_scope'];
+    }
+
+    /**
+     * Sets workspace_scope
+     *
+     * @param string|null $workspace_scope Which workspaces' events this endpoint receives (omit to leave unchanged). `all`: every workspace — your own and every sub-workspace's; clears `workspaceIds`. `attached`: only the workspaces in `workspaceIds` (sent alone, it keeps the current list, or starts with none when the endpoint was `all`). An `attached` endpoint with no workspaces receives nothing; detaching the last one keeps it `attached`. Omit it and it is implied from `workspaceIds`: a list means `attached`, `null` means `all`. `all` with a `workspaceIds` list (or `attached` with `null`) is refused with `422 workspace_scope_conflict`.
+     *
+     * @return $this
+     */
+    public function setWorkspaceScope(?string $workspace_scope): static
+    {
+        if (is_null($workspace_scope)) {
+            throw new InvalidArgumentException('non-nullable workspace_scope cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['workspace_scope'] = $workspace_scope;
+
+        return $this;
+    }
+
+    /**
      * Gets workspace_ids
      *
      * @return string[]|null
@@ -393,7 +448,7 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets workspace_ids
      *
-     * @param string[]|null $workspace_ids Only receive events from these workspaces (omit to leave unchanged). Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). Send `null` to go back to receiving every workspace's events (your own and every sub-workspace's). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your own workspace's key, not with `X-Workspace-Id`.
+     * @param string[]|null $workspace_ids The workspaces this endpoint receives events from when `workspaceScope` is `attached` (omit to leave unchanged). Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). A list without `workspaceScope` makes the endpoint `attached`; `null` makes it `all` (every workspace's events). `[]` on an `attached` endpoint detaches every workspace: it stays `attached` and receives nothing; on an `all` endpoint `[]` is refused. Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events, test events and replays too; pings are always sent. Set it with your own workspace's key, not with `X-Workspace-Id`.
      *
      * @return $this
      */
@@ -408,11 +463,6 @@ class UpdateWebhookRequest implements ModelInterface, ArrayAccess, JsonSerializa
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
-        }
-
-
-        if (!is_null($workspace_ids) && (count($workspace_ids) < 1)) {
-            throw new InvalidArgumentException('invalid length for $workspace_ids when calling UpdateWebhookRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['workspace_ids'] = $workspace_ids;
 

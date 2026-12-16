@@ -3003,15 +3003,16 @@ class WebhooksApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return void
+     * @return \Repull\Model\Error|null
      */
     public function testFireWebhook(
         string $id,
         \Repull\Model\WebhookEventType $event_type,
         string $contentType = self::contentTypes['testFireWebhook'][0]
-    ): void
+    ): ?\Repull\Model\Error
     {
-        $this->testFireWebhookWithHttpInfo($id, $event_type, $contentType);
+        list($response) = $this->testFireWebhookWithHttpInfo($id, $event_type, $contentType);
+        return $response;
     }
 
     /**
@@ -3061,6 +3062,14 @@ class WebhooksApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
             }
         
             throw $e;
@@ -3197,7 +3206,7 @@ class WebhooksApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            [],
+            ['application/json', ],
             $contentType,
             $multipart
         );
