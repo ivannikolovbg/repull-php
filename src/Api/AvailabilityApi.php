@@ -897,20 +897,20 @@ class AvailabilityApi
      * Set prices, block or unblock dates
      *
      * @param  int $property_id property_id (required)
-     * @param  \Repull\Model\AvailabilityWriteRequest $availability_write_request availability_write_request (required)
+     * @param  \Repull\Model\UpdateAvailabilityRequest $update_availability_request update_availability_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAvailability'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\AvailabilityWriteResult|\Repull\Model\Error
+     * @return \Repull\Model\UpdateAvailability200Response|\Repull\Model\Error
      */
     public function updateAvailability(
         int $property_id,
-        \Repull\Model\AvailabilityWriteRequest $availability_write_request,
+        \Repull\Model\UpdateAvailabilityRequest $update_availability_request,
         string $contentType = self::contentTypes['updateAvailability'][0]
-    ): \Repull\Model\AvailabilityWriteResult|\Repull\Model\Error
+    ): \Repull\Model\UpdateAvailability200Response|\Repull\Model\Error
     {
-        list($response) = $this->updateAvailabilityWithHttpInfo($property_id, $availability_write_request, $contentType);
+        list($response) = $this->updateAvailabilityWithHttpInfo($property_id, $update_availability_request, $contentType);
         return $response;
     }
 
@@ -920,20 +920,20 @@ class AvailabilityApi
      * Set prices, block or unblock dates
      *
      * @param  int $property_id (required)
-     * @param  \Repull\Model\AvailabilityWriteRequest $availability_write_request (required)
+     * @param  \Repull\Model\UpdateAvailabilityRequest $update_availability_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAvailability'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\AvailabilityWriteResult|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\UpdateAvailability200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAvailabilityWithHttpInfo(
         int $property_id,
-        \Repull\Model\AvailabilityWriteRequest $availability_write_request,
+        \Repull\Model\UpdateAvailabilityRequest $update_availability_request,
         string $contentType = self::contentTypes['updateAvailability'][0]
     ): array
     {
-        $request = $this->updateAvailabilityRequest($property_id, $availability_write_request, $contentType);
+        $request = $this->updateAvailabilityRequest($property_id, $update_availability_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -960,7 +960,7 @@ class AvailabilityApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\AvailabilityWriteResult',
+                        '\Repull\Model\UpdateAvailability200Response',
                         $request,
                         $response,
                     );
@@ -1011,7 +1011,7 @@ class AvailabilityApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\AvailabilityWriteResult',
+                '\Repull\Model\UpdateAvailability200Response',
                 $request,
                 $response,
             );
@@ -1020,7 +1020,7 @@ class AvailabilityApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\AvailabilityWriteResult',
+                        '\Repull\Model\UpdateAvailability200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1077,7 +1077,7 @@ class AvailabilityApi
      * Set prices, block or unblock dates
      *
      * @param  int $property_id (required)
-     * @param  \Repull\Model\AvailabilityWriteRequest $availability_write_request (required)
+     * @param  \Repull\Model\UpdateAvailabilityRequest $update_availability_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1085,11 +1085,11 @@ class AvailabilityApi
      */
     public function updateAvailabilityAsync(
         int $property_id,
-        \Repull\Model\AvailabilityWriteRequest $availability_write_request,
+        \Repull\Model\UpdateAvailabilityRequest $update_availability_request,
         string $contentType = self::contentTypes['updateAvailability'][0]
     ): PromiseInterface
     {
-        return $this->updateAvailabilityAsyncWithHttpInfo($property_id, $availability_write_request, $contentType)
+        return $this->updateAvailabilityAsyncWithHttpInfo($property_id, $update_availability_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1103,7 +1103,7 @@ class AvailabilityApi
      * Set prices, block or unblock dates
      *
      * @param  int $property_id (required)
-     * @param  \Repull\Model\AvailabilityWriteRequest $availability_write_request (required)
+     * @param  \Repull\Model\UpdateAvailabilityRequest $update_availability_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1111,12 +1111,12 @@ class AvailabilityApi
      */
     public function updateAvailabilityAsyncWithHttpInfo(
         int $property_id,
-        \Repull\Model\AvailabilityWriteRequest $availability_write_request,
+        \Repull\Model\UpdateAvailabilityRequest $update_availability_request,
         string $contentType = self::contentTypes['updateAvailability'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\AvailabilityWriteResult';
-        $request = $this->updateAvailabilityRequest($property_id, $availability_write_request, $contentType);
+        $returnType = '\Repull\Model\UpdateAvailability200Response';
+        $request = $this->updateAvailabilityRequest($property_id, $update_availability_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1158,7 +1158,7 @@ class AvailabilityApi
      * Create request for operation 'updateAvailability'
      *
      * @param  int $property_id (required)
-     * @param  \Repull\Model\AvailabilityWriteRequest $availability_write_request (required)
+     * @param  \Repull\Model\UpdateAvailabilityRequest $update_availability_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1166,7 +1166,7 @@ class AvailabilityApi
      */
     public function updateAvailabilityRequest(
         int $property_id,
-        \Repull\Model\AvailabilityWriteRequest $availability_write_request,
+        \Repull\Model\UpdateAvailabilityRequest $update_availability_request,
         string $contentType = self::contentTypes['updateAvailability'][0]
     ): Request
     {
@@ -1178,10 +1178,10 @@ class AvailabilityApi
             );
         }
 
-        // verify the required parameter 'availability_write_request' is set
-        if ($availability_write_request === null || (is_array($availability_write_request) && count($availability_write_request) === 0)) {
+        // verify the required parameter 'update_availability_request' is set
+        if ($update_availability_request === null || (is_array($update_availability_request) && count($update_availability_request) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $availability_write_request when calling updateAvailability'
+                'Missing the required parameter $update_availability_request when calling updateAvailability'
             );
         }
 
@@ -1212,12 +1212,12 @@ class AvailabilityApi
         );
 
         // for model (json/xml)
-        if (isset($availability_write_request)) {
+        if (isset($update_availability_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($availability_write_request));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_availability_request));
             } else {
-                $httpBody = $availability_write_request;
+                $httpBody = $update_availability_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

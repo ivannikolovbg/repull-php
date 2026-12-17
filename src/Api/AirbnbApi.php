@@ -12922,6 +12922,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\AirbnbReservationDetailResponse|\Repull\Model\Error
+     * @deprecated
      */
     public function getAirbnbReservation(
         string $code,
@@ -12943,6 +12944,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\AirbnbReservationDetailResponse|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getAirbnbReservationWithHttpInfo(
         string $code,
@@ -13041,6 +13043,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getAirbnbReservationAsync(
         string $code,
@@ -13065,6 +13068,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getAirbnbReservationAsyncWithHttpInfo(
         string $code,
@@ -13118,6 +13122,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getAirbnbReservationRequest(
         string $code,
@@ -23792,6 +23797,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\AirbnbCalendarWriteResult|\Repull\Model\Error
+     * @deprecated
      */
     public function updateAirbnbListingAvailability(
         string $id,
@@ -23815,6 +23821,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\AirbnbCalendarWriteResult|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateAirbnbListingAvailabilityWithHttpInfo(
         string $id,
@@ -23971,6 +23978,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateAirbnbListingAvailabilityAsync(
         string $id,
@@ -23997,6 +24005,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateAirbnbListingAvailabilityAsyncWithHttpInfo(
         string $id,
@@ -24052,6 +24061,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateAirbnbListingAvailabilityRequest(
         string $id,

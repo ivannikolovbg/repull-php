@@ -62,7 +62,9 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         'limits' => '\Repull\Model\GetBilling200ResponseLimits',
         'used' => '\Repull\Model\GetBilling200ResponseUsed',
         'resets_at' => '\DateTime',
-        'manage_url' => 'string'
+        'manage_url' => 'string',
+        'billing_unit' => 'string',
+        'billable' => '\Repull\Model\GetBilling200ResponseBillable'
     ];
 
     /**
@@ -75,7 +77,9 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         'limits' => null,
         'used' => null,
         'resets_at' => 'date-time',
-        'manage_url' => 'uri'
+        'manage_url' => 'uri',
+        'billing_unit' => null,
+        'billable' => null
     ];
 
     /**
@@ -88,7 +92,9 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         'limits' => false,
         'used' => false,
         'resets_at' => false,
-        'manage_url' => false
+        'manage_url' => false,
+        'billing_unit' => true,
+        'billable' => true
     ];
 
     /**
@@ -171,7 +177,9 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         'limits' => 'limits',
         'used' => 'used',
         'resets_at' => 'resetsAt',
-        'manage_url' => 'manageUrl'
+        'manage_url' => 'manageUrl',
+        'billing_unit' => 'billingUnit',
+        'billable' => 'billable'
     ];
 
     /**
@@ -184,7 +192,9 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         'limits' => 'setLimits',
         'used' => 'setUsed',
         'resets_at' => 'setResetsAt',
-        'manage_url' => 'setManageUrl'
+        'manage_url' => 'setManageUrl',
+        'billing_unit' => 'setBillingUnit',
+        'billable' => 'setBillable'
     ];
 
     /**
@@ -197,7 +207,9 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         'limits' => 'getLimits',
         'used' => 'getUsed',
         'resets_at' => 'getResetsAt',
-        'manage_url' => 'getManageUrl'
+        'manage_url' => 'getManageUrl',
+        'billing_unit' => 'getBillingUnit',
+        'billable' => 'getBillable'
     ];
 
     /**
@@ -232,6 +244,21 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         return self::$openAPIModelName;
     }
 
+    public const BILLING_UNIT_LISTING = 'listing';
+    public const BILLING_UNIT_ROOM = 'room';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getBillingUnitAllowableValues()
+    {
+        return [
+            self::BILLING_UNIT_LISTING,
+            self::BILLING_UNIT_ROOM,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -252,6 +279,8 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('used', $data ?? [], null);
         $this->setIfExists('resets_at', $data ?? [], null);
         $this->setIfExists('manage_url', $data ?? [], null);
+        $this->setIfExists('billing_unit', $data ?? [], null);
+        $this->setIfExists('billable', $data ?? [], null);
     }
 
     /**
@@ -278,6 +307,15 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getBillingUnitAllowableValues();
+        if (!is_null($this->container['billing_unit']) && !in_array($this->container['billing_unit'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'billing_unit', must be one of '%s'",
+                $this->container['billing_unit'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -422,6 +460,75 @@ class GetBilling200Response implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable manage_url cannot be null');
         }
         $this->container['manage_url'] = $manage_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets billing_unit
+     *
+     * @return string|null
+     */
+    public function getBillingUnit(): ?string
+    {
+        return $this->container['billing_unit'];
+    }
+
+    /**
+     * Sets billing_unit
+     *
+     * @param string|null $billing_unit What the plan counts: `listing` (each billable listing counts 1, the default) or `room` (for hotels that list room types as listings: each billable listing counts its rooms, at least 1). A sub-workspace follows the plan of the workspace that opened it. `null` if it could not be read.
+     *
+     * @return $this
+     */
+    public function setBillingUnit(?string $billing_unit): static
+    {
+        if (is_null($billing_unit)) {
+            array_push($this->openAPINullablesSetToNull, 'billing_unit');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('billing_unit', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['billing_unit'] = $billing_unit;
+
+        return $this;
+    }
+
+    /**
+     * Gets billable
+     *
+     * @return \Repull\Model\GetBilling200ResponseBillable|null
+     */
+    public function getBillable(): ?\Repull\Model\GetBilling200ResponseBillable
+    {
+        return $this->container['billable'];
+    }
+
+    /**
+     * Sets billable
+     *
+     * @param \Repull\Model\GetBilling200ResponseBillable|null $billable billable
+     *
+     * @return $this
+     */
+    public function setBillable(?\Repull\Model\GetBilling200ResponseBillable $billable): static
+    {
+        if (is_null($billable)) {
+            array_push($this->openAPINullablesSetToNull, 'billable');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('billable', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['billable'] = $billable;
 
         return $this;
     }

@@ -67,6 +67,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'int',
         'closed_to_arrival' => 'bool',
         'closed_to_departure' => 'bool',
+        'availability_type' => 'string',
+        'notes' => 'string',
         'units' => '\Repull\Model\PropertyAvailabilityUnit[]'
     ];
 
@@ -84,6 +86,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => null,
         'closed_to_arrival' => null,
         'closed_to_departure' => null,
+        'availability_type' => null,
+        'notes' => null,
         'units' => null
     ];
 
@@ -101,6 +105,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => true,
         'closed_to_arrival' => false,
         'closed_to_departure' => false,
+        'availability_type' => true,
+        'notes' => true,
         'units' => false
     ];
 
@@ -188,6 +194,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'maxNights',
         'closed_to_arrival' => 'closedToArrival',
         'closed_to_departure' => 'closedToDeparture',
+        'availability_type' => 'availabilityType',
+        'notes' => 'notes',
         'units' => 'units'
     ];
 
@@ -205,6 +213,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'setMaxNights',
         'closed_to_arrival' => 'setClosedToArrival',
         'closed_to_departure' => 'setClosedToDeparture',
+        'availability_type' => 'setAvailabilityType',
+        'notes' => 'setNotes',
         'units' => 'setUnits'
     ];
 
@@ -222,6 +232,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'max_nights' => 'getMaxNights',
         'closed_to_arrival' => 'getClosedToArrival',
         'closed_to_departure' => 'getClosedToDeparture',
+        'availability_type' => 'getAvailabilityType',
+        'notes' => 'getNotes',
         'units' => 'getUnits'
     ];
 
@@ -280,6 +292,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('max_nights', $data ?? [], null);
         $this->setIfExists('closed_to_arrival', $data ?? [], null);
         $this->setIfExists('closed_to_departure', $data ?? [], null);
+        $this->setIfExists('availability_type', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('units', $data ?? [], null);
     }
 
@@ -563,6 +577,74 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable closed_to_departure cannot be null');
         }
         $this->container['closed_to_departure'] = $closed_to_departure;
+
+        return $this;
+    }
+
+    /**
+     * Gets availability_type
+     *
+     * @return string|null
+     */
+    public function getAvailabilityType(): ?string
+    {
+        return $this->container['availability_type'];
+    }
+
+    /**
+     * Sets availability_type
+     *
+     * @param string|null $availability_type Why the night is or isn't bookable: `available`, `booked` (a reservation holds it) or `blocked` (closed by the host or a rule). Null when not stored.
+     *
+     * @return $this
+     */
+    public function setAvailabilityType(?string $availability_type): static
+    {
+        if (is_null($availability_type)) {
+            array_push($this->openAPINullablesSetToNull, 'availability_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('availability_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['availability_type'] = $availability_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets notes
+     *
+     * @return string|null
+     */
+    public function getNotes(): ?string
+    {
+        return $this->container['notes'];
+    }
+
+    /**
+     * Sets notes
+     *
+     * @param string|null $notes The host's note on the night (Airbnb calendar notes). Null when none.
+     *
+     * @return $this
+     */
+    public function setNotes(?string $notes): static
+    {
+        if (is_null($notes)) {
+            array_push($this->openAPINullablesSetToNull, 'notes');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('notes', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['notes'] = $notes;
 
         return $this;
     }

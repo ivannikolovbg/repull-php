@@ -60,6 +60,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'account' => '\Repull\Model\RecordAccount',
+        'channel_data' => 'mixed',
+        'channel_data_error' => '\Repull\Model\ReservationChannelDataError',
         'id' => 'string',
         'listing_id' => 'string',
         'listing_name' => 'string',
@@ -109,6 +111,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPIFormats = [
         'account' => null,
+        'channel_data' => null,
+        'channel_data_error' => null,
         'id' => null,
         'listing_id' => null,
         'listing_name' => null,
@@ -158,6 +162,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPINullables = [
         'account' => true,
+        'channel_data' => true,
+        'channel_data_error' => false,
         'id' => false,
         'listing_id' => false,
         'listing_name' => true,
@@ -277,6 +283,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $attributeMap = [
         'account' => 'account',
+        'channel_data' => 'channelData',
+        'channel_data_error' => 'channelDataError',
         'id' => 'id',
         'listing_id' => 'listingId',
         'listing_name' => 'listingName',
@@ -326,6 +334,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $setters = [
         'account' => 'setAccount',
+        'channel_data' => 'setChannelData',
+        'channel_data_error' => 'setChannelDataError',
         'id' => 'setId',
         'listing_id' => 'setListingId',
         'listing_name' => 'setListingName',
@@ -375,6 +385,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $getters = [
         'account' => 'getAccount',
+        'channel_data' => 'getChannelData',
+        'channel_data_error' => 'getChannelDataError',
         'id' => 'getId',
         'listing_id' => 'getListingId',
         'listing_name' => 'getListingName',
@@ -586,6 +598,8 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('account', $data ?? [], null);
+        $this->setIfExists('channel_data', $data ?? [], null);
+        $this->setIfExists('channel_data_error', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('listing_name', $data ?? [], null);
@@ -764,6 +778,67 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['account'] = $account;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_data
+     *
+     * @return mixed|null
+     */
+    public function getChannelData(): mixed
+    {
+        return $this->container['channel_data'];
+    }
+
+    /**
+     * Sets channel_data
+     *
+     * @param mixed|null $channel_data Only with `?include=channel_data`. The booking as its channel describes it, from the same read as the channel's own endpoint: Airbnb — `GET /v1/channels/airbnb/reservations/{code}` (on the list: a row of `GET /v1/channels/airbnb/reservations`); Booking.com — the reservation as Booking.com returns it (detail only, read live); tiket.com — the rows of `GET /v1/channels/tiket/reservations`; Vrbo / Expedia — their live view (detail only). `null` for a direct booking, a stay that came through a PMS, or (on the list) a channel read live.
+     *
+     * @return $this
+     */
+    public function setChannelData(mixed $channel_data): static
+    {
+        if (is_null($channel_data)) {
+            array_push($this->openAPINullablesSetToNull, 'channel_data');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('channel_data', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['channel_data'] = $channel_data;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_data_error
+     *
+     * @return \Repull\Model\ReservationChannelDataError|null
+     */
+    public function getChannelDataError(): ?\Repull\Model\ReservationChannelDataError
+    {
+        return $this->container['channel_data_error'];
+    }
+
+    /**
+     * Sets channel_data_error
+     *
+     * @param \Repull\Model\ReservationChannelDataError|null $channel_data_error channel_data_error
+     *
+     * @return $this
+     */
+    public function setChannelDataError(?\Repull\Model\ReservationChannelDataError $channel_data_error): static
+    {
+        if (is_null($channel_data_error)) {
+            throw new InvalidArgumentException('non-nullable channel_data_error cannot be null');
+        }
+        $this->container['channel_data_error'] = $channel_data_error;
 
         return $this;
     }

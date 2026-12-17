@@ -2303,6 +2303,7 @@ class ReservationsApi
      *
      * @param  int $id Internal Repull reservation ID. The booking&#39;s channel number (an Airbnb code such as &#x60;HMABCD1234&#x60;, a Booking.com reservation number) is also accepted here, so &#x60;/v1/reservations/HMABCD1234&#x60; replaces &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60;; typed SDKs can use &#x60;list_reservations&#x60; with &#x60;confirmation_code&#x60;. (required)
      * @param  string|null $x_schema Apply a custom or built-in schema to transform the response. Built-in: &#x60;native&#x60; (default), &#x60;calry&#x60;, &#x60;calry-v1&#x60;. Custom: any schema name created via &#x60;POST /v1/schema/custom&#x60;. Unknown / inactive schema names fall back to &#x60;native&#x60;. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60;: the booking as its channel describes it, from the same read as the channel&#39;s own endpoint. Airbnb: what &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60; returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&#39;s stored copy). tiket.com: the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Vrbo and Expedia: their live view (&#x60;GET /v1/channels/vrbo/reservations/{code}&#x60;, &#x60;GET /v1/channels/expedia/reservations/{code}&#x60;). &#x60;null&#x60; for a direct booking or a stay that came through a PMS. When a live read fails, &#x60;channelData&#x60; is &#x60;null&#x60; and &#x60;channelDataError&#x60; says why; the reservation is still returned. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReservation'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2312,10 +2313,11 @@ class ReservationsApi
     public function getReservation(
         int $id,
         ?string $x_schema = null,
+        ?string $include = null,
         string $contentType = self::contentTypes['getReservation'][0]
     ): \Repull\Model\Reservation|\Repull\Model\Error
     {
-        list($response) = $this->getReservationWithHttpInfo($id, $x_schema, $contentType);
+        list($response) = $this->getReservationWithHttpInfo($id, $x_schema, $include, $contentType);
         return $response;
     }
 
@@ -2326,6 +2328,7 @@ class ReservationsApi
      *
      * @param  int $id Internal Repull reservation ID. The booking&#39;s channel number (an Airbnb code such as &#x60;HMABCD1234&#x60;, a Booking.com reservation number) is also accepted here, so &#x60;/v1/reservations/HMABCD1234&#x60; replaces &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60;; typed SDKs can use &#x60;list_reservations&#x60; with &#x60;confirmation_code&#x60;. (required)
      * @param  string|null $x_schema Apply a custom or built-in schema to transform the response. Built-in: &#x60;native&#x60; (default), &#x60;calry&#x60;, &#x60;calry-v1&#x60;. Custom: any schema name created via &#x60;POST /v1/schema/custom&#x60;. Unknown / inactive schema names fall back to &#x60;native&#x60;. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60;: the booking as its channel describes it, from the same read as the channel&#39;s own endpoint. Airbnb: what &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60; returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&#39;s stored copy). tiket.com: the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Vrbo and Expedia: their live view (&#x60;GET /v1/channels/vrbo/reservations/{code}&#x60;, &#x60;GET /v1/channels/expedia/reservations/{code}&#x60;). &#x60;null&#x60; for a direct booking or a stay that came through a PMS. When a live read fails, &#x60;channelData&#x60; is &#x60;null&#x60; and &#x60;channelDataError&#x60; says why; the reservation is still returned. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReservation'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2335,10 +2338,11 @@ class ReservationsApi
     public function getReservationWithHttpInfo(
         int $id,
         ?string $x_schema = null,
+        ?string $include = null,
         string $contentType = self::contentTypes['getReservation'][0]
     ): array
     {
-        $request = $this->getReservationRequest($id, $x_schema, $contentType);
+        $request = $this->getReservationRequest($id, $x_schema, $include, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2483,6 +2487,7 @@ class ReservationsApi
      *
      * @param  int $id Internal Repull reservation ID. The booking&#39;s channel number (an Airbnb code such as &#x60;HMABCD1234&#x60;, a Booking.com reservation number) is also accepted here, so &#x60;/v1/reservations/HMABCD1234&#x60; replaces &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60;; typed SDKs can use &#x60;list_reservations&#x60; with &#x60;confirmation_code&#x60;. (required)
      * @param  string|null $x_schema Apply a custom or built-in schema to transform the response. Built-in: &#x60;native&#x60; (default), &#x60;calry&#x60;, &#x60;calry-v1&#x60;. Custom: any schema name created via &#x60;POST /v1/schema/custom&#x60;. Unknown / inactive schema names fall back to &#x60;native&#x60;. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60;: the booking as its channel describes it, from the same read as the channel&#39;s own endpoint. Airbnb: what &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60; returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&#39;s stored copy). tiket.com: the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Vrbo and Expedia: their live view (&#x60;GET /v1/channels/vrbo/reservations/{code}&#x60;, &#x60;GET /v1/channels/expedia/reservations/{code}&#x60;). &#x60;null&#x60; for a direct booking or a stay that came through a PMS. When a live read fails, &#x60;channelData&#x60; is &#x60;null&#x60; and &#x60;channelDataError&#x60; says why; the reservation is still returned. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReservation'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2491,10 +2496,11 @@ class ReservationsApi
     public function getReservationAsync(
         int $id,
         ?string $x_schema = null,
+        ?string $include = null,
         string $contentType = self::contentTypes['getReservation'][0]
     ): PromiseInterface
     {
-        return $this->getReservationAsyncWithHttpInfo($id, $x_schema, $contentType)
+        return $this->getReservationAsyncWithHttpInfo($id, $x_schema, $include, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2509,6 +2515,7 @@ class ReservationsApi
      *
      * @param  int $id Internal Repull reservation ID. The booking&#39;s channel number (an Airbnb code such as &#x60;HMABCD1234&#x60;, a Booking.com reservation number) is also accepted here, so &#x60;/v1/reservations/HMABCD1234&#x60; replaces &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60;; typed SDKs can use &#x60;list_reservations&#x60; with &#x60;confirmation_code&#x60;. (required)
      * @param  string|null $x_schema Apply a custom or built-in schema to transform the response. Built-in: &#x60;native&#x60; (default), &#x60;calry&#x60;, &#x60;calry-v1&#x60;. Custom: any schema name created via &#x60;POST /v1/schema/custom&#x60;. Unknown / inactive schema names fall back to &#x60;native&#x60;. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60;: the booking as its channel describes it, from the same read as the channel&#39;s own endpoint. Airbnb: what &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60; returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&#39;s stored copy). tiket.com: the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Vrbo and Expedia: their live view (&#x60;GET /v1/channels/vrbo/reservations/{code}&#x60;, &#x60;GET /v1/channels/expedia/reservations/{code}&#x60;). &#x60;null&#x60; for a direct booking or a stay that came through a PMS. When a live read fails, &#x60;channelData&#x60; is &#x60;null&#x60; and &#x60;channelDataError&#x60; says why; the reservation is still returned. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReservation'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2517,11 +2524,12 @@ class ReservationsApi
     public function getReservationAsyncWithHttpInfo(
         int $id,
         ?string $x_schema = null,
+        ?string $include = null,
         string $contentType = self::contentTypes['getReservation'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\Reservation';
-        $request = $this->getReservationRequest($id, $x_schema, $contentType);
+        $request = $this->getReservationRequest($id, $x_schema, $include, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2564,6 +2572,7 @@ class ReservationsApi
      *
      * @param  int $id Internal Repull reservation ID. The booking&#39;s channel number (an Airbnb code such as &#x60;HMABCD1234&#x60;, a Booking.com reservation number) is also accepted here, so &#x60;/v1/reservations/HMABCD1234&#x60; replaces &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60;; typed SDKs can use &#x60;list_reservations&#x60; with &#x60;confirmation_code&#x60;. (required)
      * @param  string|null $x_schema Apply a custom or built-in schema to transform the response. Built-in: &#x60;native&#x60; (default), &#x60;calry&#x60;, &#x60;calry-v1&#x60;. Custom: any schema name created via &#x60;POST /v1/schema/custom&#x60;. Unknown / inactive schema names fall back to &#x60;native&#x60;. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60;: the booking as its channel describes it, from the same read as the channel&#39;s own endpoint. Airbnb: what &#x60;GET /v1/channels/airbnb/reservations/{code}&#x60; returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&#39;s stored copy). tiket.com: the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Vrbo and Expedia: their live view (&#x60;GET /v1/channels/vrbo/reservations/{code}&#x60;, &#x60;GET /v1/channels/expedia/reservations/{code}&#x60;). &#x60;null&#x60; for a direct booking or a stay that came through a PMS. When a live read fails, &#x60;channelData&#x60; is &#x60;null&#x60; and &#x60;channelDataError&#x60; says why; the reservation is still returned. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReservation'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2572,6 +2581,7 @@ class ReservationsApi
     public function getReservationRequest(
         int $id,
         ?string $x_schema = null,
+        ?string $include = null,
         string $contentType = self::contentTypes['getReservation'][0]
     ): Request
     {
@@ -2585,6 +2595,7 @@ class ReservationsApi
 
 
 
+
         $resourcePath = '/v1/reservations/{id}';
         $formParams = [];
         $queryParams = [];
@@ -2592,6 +2603,16 @@ class ReservationsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include,
+            'include', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
         // header params
         if ($x_schema !== null) {
@@ -3458,7 +3479,7 @@ class ReservationsApi
      * @param  string|null $cursor Opaque cursor returned in the previous response&#39;s &#x60;pagination.nextCursor&#x60;. Omit to fetch the first page. (optional)
      * @param  int|null $offset First-class alias for cursor-based pagination. Mutually exclusive with &#x60;cursor&#x60; — passing both returns 422. Accepts integers in &#x60;[0, 10000]&#x60;; deeper walks must use &#x60;cursor&#x60; (constant per-page cost). The response always includes &#x60;pagination.nextCursor&#x60; so consumers can switch from offset → cursor mid-walk for deep pagination without re-keying. (optional, default to 0)
      * @param  string|null $platform Filter by booking platform (optional)
-     * @param  string|null $status Filter by lifecycle status. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
+     * @param  string|null $status Filter by lifecycle status. Airbnb&#39;s own status names are accepted too, so a filter moved from &#x60;GET /v1/channels/airbnb/reservations&#x60; keeps working: &#x60;accepted&#x60; (&#x3D; &#x60;confirmed&#x60;), &#x60;denied&#x60; (the host declined the request), &#x60;request_voided&#x60;, &#x60;expired&#x60; (a request nobody answered in time) and &#x60;failed_verification&#x60;. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
      * @param  int|null $listing_id Filter to a single listing (optional)
      * @param  \DateTime|null $check_in_after Check-in date &gt;&#x3D; this value (optional)
      * @param  \DateTime|null $check_in_before Check-in date &lt;&#x3D; this value (optional)
@@ -3472,6 +3493,8 @@ class ReservationsApi
      * @param  \DateTime|null $check_out_before2 Use &#x60;check_out_before&#x60; (snake_case) instead. (optional) (deprecated)
      * @param  string|null $confirmation_code One booking by its channel number: an Airbnb confirmation code, a Booking.com reservation number (also matched as the canonical number of a Booking.com booking imported through the Extranet), a Vrbo or Expedia confirmation. Replaces &#x60;GET /v1/channels/{channel}/reservations/{code}&#x60;. (optional)
      * @param  string|null $confirmation_code2 Use &#x60;confirmation_code&#x60; (snake_case) instead. (optional) (deprecated)
+     * @param  string|null $airbnb_listing_id Airbnb&#39;s own listing id: the Airbnb bookings of the listing linked to it. This is what &#x60;listing_id&#x60; meant on &#x60;GET /v1/channels/airbnb/reservations&#x60;; here &#x60;listing_id&#x60; is the Repull listing id. An Airbnb id not linked in this workspace returns an empty page. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60; to each row: the booking as its channel describes it, from Repull&#39;s stored copy — for Airbnb the row &#x60;GET /v1/channels/airbnb/reservations&#x60; returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Other rows carry &#x60;channelData: null&#x60; on the list; &#x60;GET /v1/reservations/{id}?include&#x3D;channel_data&#x60; also reads Booking.com, Vrbo and Expedia live. (optional)
      * @param  \DateTime|null $start_date Alias for &#x60;check_in_after&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_after&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $end_date Alias for &#x60;check_in_before&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_before&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $updated_since Incremental sync: return only records whose &#x60;updatedAt&#x60; is at or after this instant. This is the only filter on record **mutation** time — every &#x60;check_*&#x60; filter targets guest **stay** dates.  **Accepted formats.** ISO 8601, with &#x60;Z&#x60; or a numeric offset — both work: - &#x60;2026-08-01T00:00:00Z&#x60; - &#x60;2026-08-01T00:00:00.123Z&#x60; - &#x60;2026-08-01T00:00:00+00:00&#x60; - &#x60;2026-08-01T02:30:00-07:00&#x60; (offset colon optional: &#x60;-0700&#x60;) - &#x60;2026-08-01T00:00&#x60; (seconds optional) - &#x60;2026-08-01T00:00:00&#x60; — no zone designator, interpreted as **UTC** - &#x60;2026-08-01&#x60; — date only, means midnight UTC  Anything else returns 422 &#x60;invalid_params&#x60; naming the field; the value is never silently ignored.  **Ordering changes when you pass this.** Results are ordered &#x60;updatedAt ASC, id ASC&#x60; (instead of the endpoint default) and the cursor keys on the same pair. That is required for correctness: under the default ordering a record amended mid-walk can move behind the cursor and never be emitted — which is exactly the event you are polling for. Ascending mutation time is monotonic with the cursor, so anything touched during a walk resurfaces later in it or on the next poll.  **Cursors are not interchangeable between the two orderings.** Keep &#x60;updated_since&#x60; on every page of an incremental walk; replaying a cursor from the other ordering returns 422 rather than a page that silently skips rows.  **Watermark.** The bound is inclusive (&#x60;updatedAt &gt;&#x3D; value&#x60;), so the last row of the final page is the watermark for the next poll — re-polling with it re-emits that row. Delivery is at-least-once; upsert by &#x60;id&#x60;. (optional)
@@ -3503,6 +3526,8 @@ class ReservationsApi
         ?\DateTime $check_out_before2 = null,
         ?string $confirmation_code = null,
         ?string $confirmation_code2 = null,
+        ?string $airbnb_listing_id = null,
+        ?string $include = null,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
         ?\DateTime $updated_since = null,
@@ -3510,7 +3535,7 @@ class ReservationsApi
         string $contentType = self::contentTypes['listReservations'][0]
     ): \Repull\Model\ReservationListResponse|\Repull\Model\Error
     {
-        list($response) = $this->listReservationsWithHttpInfo($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $start_date, $end_date, $updated_since, $include_total, $contentType);
+        list($response) = $this->listReservationsWithHttpInfo($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $airbnb_listing_id, $include, $start_date, $end_date, $updated_since, $include_total, $contentType);
         return $response;
     }
 
@@ -3525,7 +3550,7 @@ class ReservationsApi
      * @param  string|null $cursor Opaque cursor returned in the previous response&#39;s &#x60;pagination.nextCursor&#x60;. Omit to fetch the first page. (optional)
      * @param  int|null $offset First-class alias for cursor-based pagination. Mutually exclusive with &#x60;cursor&#x60; — passing both returns 422. Accepts integers in &#x60;[0, 10000]&#x60;; deeper walks must use &#x60;cursor&#x60; (constant per-page cost). The response always includes &#x60;pagination.nextCursor&#x60; so consumers can switch from offset → cursor mid-walk for deep pagination without re-keying. (optional, default to 0)
      * @param  string|null $platform Filter by booking platform (optional)
-     * @param  string|null $status Filter by lifecycle status. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
+     * @param  string|null $status Filter by lifecycle status. Airbnb&#39;s own status names are accepted too, so a filter moved from &#x60;GET /v1/channels/airbnb/reservations&#x60; keeps working: &#x60;accepted&#x60; (&#x3D; &#x60;confirmed&#x60;), &#x60;denied&#x60; (the host declined the request), &#x60;request_voided&#x60;, &#x60;expired&#x60; (a request nobody answered in time) and &#x60;failed_verification&#x60;. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
      * @param  int|null $listing_id Filter to a single listing (optional)
      * @param  \DateTime|null $check_in_after Check-in date &gt;&#x3D; this value (optional)
      * @param  \DateTime|null $check_in_before Check-in date &lt;&#x3D; this value (optional)
@@ -3539,6 +3564,8 @@ class ReservationsApi
      * @param  \DateTime|null $check_out_before2 Use &#x60;check_out_before&#x60; (snake_case) instead. (optional) (deprecated)
      * @param  string|null $confirmation_code One booking by its channel number: an Airbnb confirmation code, a Booking.com reservation number (also matched as the canonical number of a Booking.com booking imported through the Extranet), a Vrbo or Expedia confirmation. Replaces &#x60;GET /v1/channels/{channel}/reservations/{code}&#x60;. (optional)
      * @param  string|null $confirmation_code2 Use &#x60;confirmation_code&#x60; (snake_case) instead. (optional) (deprecated)
+     * @param  string|null $airbnb_listing_id Airbnb&#39;s own listing id: the Airbnb bookings of the listing linked to it. This is what &#x60;listing_id&#x60; meant on &#x60;GET /v1/channels/airbnb/reservations&#x60;; here &#x60;listing_id&#x60; is the Repull listing id. An Airbnb id not linked in this workspace returns an empty page. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60; to each row: the booking as its channel describes it, from Repull&#39;s stored copy — for Airbnb the row &#x60;GET /v1/channels/airbnb/reservations&#x60; returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Other rows carry &#x60;channelData: null&#x60; on the list; &#x60;GET /v1/reservations/{id}?include&#x3D;channel_data&#x60; also reads Booking.com, Vrbo and Expedia live. (optional)
      * @param  \DateTime|null $start_date Alias for &#x60;check_in_after&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_after&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $end_date Alias for &#x60;check_in_before&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_before&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $updated_since Incremental sync: return only records whose &#x60;updatedAt&#x60; is at or after this instant. This is the only filter on record **mutation** time — every &#x60;check_*&#x60; filter targets guest **stay** dates.  **Accepted formats.** ISO 8601, with &#x60;Z&#x60; or a numeric offset — both work: - &#x60;2026-08-01T00:00:00Z&#x60; - &#x60;2026-08-01T00:00:00.123Z&#x60; - &#x60;2026-08-01T00:00:00+00:00&#x60; - &#x60;2026-08-01T02:30:00-07:00&#x60; (offset colon optional: &#x60;-0700&#x60;) - &#x60;2026-08-01T00:00&#x60; (seconds optional) - &#x60;2026-08-01T00:00:00&#x60; — no zone designator, interpreted as **UTC** - &#x60;2026-08-01&#x60; — date only, means midnight UTC  Anything else returns 422 &#x60;invalid_params&#x60; naming the field; the value is never silently ignored.  **Ordering changes when you pass this.** Results are ordered &#x60;updatedAt ASC, id ASC&#x60; (instead of the endpoint default) and the cursor keys on the same pair. That is required for correctness: under the default ordering a record amended mid-walk can move behind the cursor and never be emitted — which is exactly the event you are polling for. Ascending mutation time is monotonic with the cursor, so anything touched during a walk resurfaces later in it or on the next poll.  **Cursors are not interchangeable between the two orderings.** Keep &#x60;updated_since&#x60; on every page of an incremental walk; replaying a cursor from the other ordering returns 422 rather than a page that silently skips rows.  **Watermark.** The bound is inclusive (&#x60;updatedAt &gt;&#x3D; value&#x60;), so the last row of the final page is the watermark for the next poll — re-polling with it re-emits that row. Delivery is at-least-once; upsert by &#x60;id&#x60;. (optional)
@@ -3570,6 +3597,8 @@ class ReservationsApi
         ?\DateTime $check_out_before2 = null,
         ?string $confirmation_code = null,
         ?string $confirmation_code2 = null,
+        ?string $airbnb_listing_id = null,
+        ?string $include = null,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
         ?\DateTime $updated_since = null,
@@ -3577,7 +3606,7 @@ class ReservationsApi
         string $contentType = self::contentTypes['listReservations'][0]
     ): array
     {
-        $request = $this->listReservationsRequest($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $start_date, $end_date, $updated_since, $include_total, $contentType);
+        $request = $this->listReservationsRequest($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $airbnb_listing_id, $include, $start_date, $end_date, $updated_since, $include_total, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3684,7 +3713,7 @@ class ReservationsApi
      * @param  string|null $cursor Opaque cursor returned in the previous response&#39;s &#x60;pagination.nextCursor&#x60;. Omit to fetch the first page. (optional)
      * @param  int|null $offset First-class alias for cursor-based pagination. Mutually exclusive with &#x60;cursor&#x60; — passing both returns 422. Accepts integers in &#x60;[0, 10000]&#x60;; deeper walks must use &#x60;cursor&#x60; (constant per-page cost). The response always includes &#x60;pagination.nextCursor&#x60; so consumers can switch from offset → cursor mid-walk for deep pagination without re-keying. (optional, default to 0)
      * @param  string|null $platform Filter by booking platform (optional)
-     * @param  string|null $status Filter by lifecycle status. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
+     * @param  string|null $status Filter by lifecycle status. Airbnb&#39;s own status names are accepted too, so a filter moved from &#x60;GET /v1/channels/airbnb/reservations&#x60; keeps working: &#x60;accepted&#x60; (&#x3D; &#x60;confirmed&#x60;), &#x60;denied&#x60; (the host declined the request), &#x60;request_voided&#x60;, &#x60;expired&#x60; (a request nobody answered in time) and &#x60;failed_verification&#x60;. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
      * @param  int|null $listing_id Filter to a single listing (optional)
      * @param  \DateTime|null $check_in_after Check-in date &gt;&#x3D; this value (optional)
      * @param  \DateTime|null $check_in_before Check-in date &lt;&#x3D; this value (optional)
@@ -3698,6 +3727,8 @@ class ReservationsApi
      * @param  \DateTime|null $check_out_before2 Use &#x60;check_out_before&#x60; (snake_case) instead. (optional) (deprecated)
      * @param  string|null $confirmation_code One booking by its channel number: an Airbnb confirmation code, a Booking.com reservation number (also matched as the canonical number of a Booking.com booking imported through the Extranet), a Vrbo or Expedia confirmation. Replaces &#x60;GET /v1/channels/{channel}/reservations/{code}&#x60;. (optional)
      * @param  string|null $confirmation_code2 Use &#x60;confirmation_code&#x60; (snake_case) instead. (optional) (deprecated)
+     * @param  string|null $airbnb_listing_id Airbnb&#39;s own listing id: the Airbnb bookings of the listing linked to it. This is what &#x60;listing_id&#x60; meant on &#x60;GET /v1/channels/airbnb/reservations&#x60;; here &#x60;listing_id&#x60; is the Repull listing id. An Airbnb id not linked in this workspace returns an empty page. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60; to each row: the booking as its channel describes it, from Repull&#39;s stored copy — for Airbnb the row &#x60;GET /v1/channels/airbnb/reservations&#x60; returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Other rows carry &#x60;channelData: null&#x60; on the list; &#x60;GET /v1/reservations/{id}?include&#x3D;channel_data&#x60; also reads Booking.com, Vrbo and Expedia live. (optional)
      * @param  \DateTime|null $start_date Alias for &#x60;check_in_after&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_after&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $end_date Alias for &#x60;check_in_before&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_before&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $updated_since Incremental sync: return only records whose &#x60;updatedAt&#x60; is at or after this instant. This is the only filter on record **mutation** time — every &#x60;check_*&#x60; filter targets guest **stay** dates.  **Accepted formats.** ISO 8601, with &#x60;Z&#x60; or a numeric offset — both work: - &#x60;2026-08-01T00:00:00Z&#x60; - &#x60;2026-08-01T00:00:00.123Z&#x60; - &#x60;2026-08-01T00:00:00+00:00&#x60; - &#x60;2026-08-01T02:30:00-07:00&#x60; (offset colon optional: &#x60;-0700&#x60;) - &#x60;2026-08-01T00:00&#x60; (seconds optional) - &#x60;2026-08-01T00:00:00&#x60; — no zone designator, interpreted as **UTC** - &#x60;2026-08-01&#x60; — date only, means midnight UTC  Anything else returns 422 &#x60;invalid_params&#x60; naming the field; the value is never silently ignored.  **Ordering changes when you pass this.** Results are ordered &#x60;updatedAt ASC, id ASC&#x60; (instead of the endpoint default) and the cursor keys on the same pair. That is required for correctness: under the default ordering a record amended mid-walk can move behind the cursor and never be emitted — which is exactly the event you are polling for. Ascending mutation time is monotonic with the cursor, so anything touched during a walk resurfaces later in it or on the next poll.  **Cursors are not interchangeable between the two orderings.** Keep &#x60;updated_since&#x60; on every page of an incremental walk; replaying a cursor from the other ordering returns 422 rather than a page that silently skips rows.  **Watermark.** The bound is inclusive (&#x60;updatedAt &gt;&#x3D; value&#x60;), so the last row of the final page is the watermark for the next poll — re-polling with it re-emits that row. Delivery is at-least-once; upsert by &#x60;id&#x60;. (optional)
@@ -3728,6 +3759,8 @@ class ReservationsApi
         ?\DateTime $check_out_before2 = null,
         ?string $confirmation_code = null,
         ?string $confirmation_code2 = null,
+        ?string $airbnb_listing_id = null,
+        ?string $include = null,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
         ?\DateTime $updated_since = null,
@@ -3735,7 +3768,7 @@ class ReservationsApi
         string $contentType = self::contentTypes['listReservations'][0]
     ): PromiseInterface
     {
-        return $this->listReservationsAsyncWithHttpInfo($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $start_date, $end_date, $updated_since, $include_total, $contentType)
+        return $this->listReservationsAsyncWithHttpInfo($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $airbnb_listing_id, $include, $start_date, $end_date, $updated_since, $include_total, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3754,7 +3787,7 @@ class ReservationsApi
      * @param  string|null $cursor Opaque cursor returned in the previous response&#39;s &#x60;pagination.nextCursor&#x60;. Omit to fetch the first page. (optional)
      * @param  int|null $offset First-class alias for cursor-based pagination. Mutually exclusive with &#x60;cursor&#x60; — passing both returns 422. Accepts integers in &#x60;[0, 10000]&#x60;; deeper walks must use &#x60;cursor&#x60; (constant per-page cost). The response always includes &#x60;pagination.nextCursor&#x60; so consumers can switch from offset → cursor mid-walk for deep pagination without re-keying. (optional, default to 0)
      * @param  string|null $platform Filter by booking platform (optional)
-     * @param  string|null $status Filter by lifecycle status. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
+     * @param  string|null $status Filter by lifecycle status. Airbnb&#39;s own status names are accepted too, so a filter moved from &#x60;GET /v1/channels/airbnb/reservations&#x60; keeps working: &#x60;accepted&#x60; (&#x3D; &#x60;confirmed&#x60;), &#x60;denied&#x60; (the host declined the request), &#x60;request_voided&#x60;, &#x60;expired&#x60; (a request nobody answered in time) and &#x60;failed_verification&#x60;. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
      * @param  int|null $listing_id Filter to a single listing (optional)
      * @param  \DateTime|null $check_in_after Check-in date &gt;&#x3D; this value (optional)
      * @param  \DateTime|null $check_in_before Check-in date &lt;&#x3D; this value (optional)
@@ -3768,6 +3801,8 @@ class ReservationsApi
      * @param  \DateTime|null $check_out_before2 Use &#x60;check_out_before&#x60; (snake_case) instead. (optional) (deprecated)
      * @param  string|null $confirmation_code One booking by its channel number: an Airbnb confirmation code, a Booking.com reservation number (also matched as the canonical number of a Booking.com booking imported through the Extranet), a Vrbo or Expedia confirmation. Replaces &#x60;GET /v1/channels/{channel}/reservations/{code}&#x60;. (optional)
      * @param  string|null $confirmation_code2 Use &#x60;confirmation_code&#x60; (snake_case) instead. (optional) (deprecated)
+     * @param  string|null $airbnb_listing_id Airbnb&#39;s own listing id: the Airbnb bookings of the listing linked to it. This is what &#x60;listing_id&#x60; meant on &#x60;GET /v1/channels/airbnb/reservations&#x60;; here &#x60;listing_id&#x60; is the Repull listing id. An Airbnb id not linked in this workspace returns an empty page. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60; to each row: the booking as its channel describes it, from Repull&#39;s stored copy — for Airbnb the row &#x60;GET /v1/channels/airbnb/reservations&#x60; returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Other rows carry &#x60;channelData: null&#x60; on the list; &#x60;GET /v1/reservations/{id}?include&#x3D;channel_data&#x60; also reads Booking.com, Vrbo and Expedia live. (optional)
      * @param  \DateTime|null $start_date Alias for &#x60;check_in_after&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_after&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $end_date Alias for &#x60;check_in_before&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_before&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $updated_since Incremental sync: return only records whose &#x60;updatedAt&#x60; is at or after this instant. This is the only filter on record **mutation** time — every &#x60;check_*&#x60; filter targets guest **stay** dates.  **Accepted formats.** ISO 8601, with &#x60;Z&#x60; or a numeric offset — both work: - &#x60;2026-08-01T00:00:00Z&#x60; - &#x60;2026-08-01T00:00:00.123Z&#x60; - &#x60;2026-08-01T00:00:00+00:00&#x60; - &#x60;2026-08-01T02:30:00-07:00&#x60; (offset colon optional: &#x60;-0700&#x60;) - &#x60;2026-08-01T00:00&#x60; (seconds optional) - &#x60;2026-08-01T00:00:00&#x60; — no zone designator, interpreted as **UTC** - &#x60;2026-08-01&#x60; — date only, means midnight UTC  Anything else returns 422 &#x60;invalid_params&#x60; naming the field; the value is never silently ignored.  **Ordering changes when you pass this.** Results are ordered &#x60;updatedAt ASC, id ASC&#x60; (instead of the endpoint default) and the cursor keys on the same pair. That is required for correctness: under the default ordering a record amended mid-walk can move behind the cursor and never be emitted — which is exactly the event you are polling for. Ascending mutation time is monotonic with the cursor, so anything touched during a walk resurfaces later in it or on the next poll.  **Cursors are not interchangeable between the two orderings.** Keep &#x60;updated_since&#x60; on every page of an incremental walk; replaying a cursor from the other ordering returns 422 rather than a page that silently skips rows.  **Watermark.** The bound is inclusive (&#x60;updatedAt &gt;&#x3D; value&#x60;), so the last row of the final page is the watermark for the next poll — re-polling with it re-emits that row. Delivery is at-least-once; upsert by &#x60;id&#x60;. (optional)
@@ -3798,6 +3833,8 @@ class ReservationsApi
         ?\DateTime $check_out_before2 = null,
         ?string $confirmation_code = null,
         ?string $confirmation_code2 = null,
+        ?string $airbnb_listing_id = null,
+        ?string $include = null,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
         ?\DateTime $updated_since = null,
@@ -3806,7 +3843,7 @@ class ReservationsApi
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\ReservationListResponse';
-        $request = $this->listReservationsRequest($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $start_date, $end_date, $updated_since, $include_total, $contentType);
+        $request = $this->listReservationsRequest($account, $x_schema, $limit, $cursor, $offset, $platform, $status, $listing_id, $check_in_after, $check_in_before, $check_out_after, $check_out_before, $check_in_from, $check_in_to, $check_in_after2, $check_in_before2, $check_out_after2, $check_out_before2, $confirmation_code, $confirmation_code2, $airbnb_listing_id, $include, $start_date, $end_date, $updated_since, $include_total, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3853,7 +3890,7 @@ class ReservationsApi
      * @param  string|null $cursor Opaque cursor returned in the previous response&#39;s &#x60;pagination.nextCursor&#x60;. Omit to fetch the first page. (optional)
      * @param  int|null $offset First-class alias for cursor-based pagination. Mutually exclusive with &#x60;cursor&#x60; — passing both returns 422. Accepts integers in &#x60;[0, 10000]&#x60;; deeper walks must use &#x60;cursor&#x60; (constant per-page cost). The response always includes &#x60;pagination.nextCursor&#x60; so consumers can switch from offset → cursor mid-walk for deep pagination without re-keying. (optional, default to 0)
      * @param  string|null $platform Filter by booking platform (optional)
-     * @param  string|null $status Filter by lifecycle status. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
+     * @param  string|null $status Filter by lifecycle status. Airbnb&#39;s own status names are accepted too, so a filter moved from &#x60;GET /v1/channels/airbnb/reservations&#x60; keeps working: &#x60;accepted&#x60; (&#x3D; &#x60;confirmed&#x60;), &#x60;denied&#x60; (the host declined the request), &#x60;request_voided&#x60;, &#x60;expired&#x60; (a request nobody answered in time) and &#x60;failed_verification&#x60;. **Case-insensitive** — &#x60;confirmed&#x60;, &#x60;Confirmed&#x60;, and &#x60;CONFIRMED&#x60; all match. Each public value expands to the full set of internal sub-states server-side: &#x60;confirmed&#x60; matches &#x60;accept&#x60;/&#x60;confirmed&#x60;/&#x60;modified&#x60;, &#x60;cancelled&#x60; matches every cancellation sub-state (&#x60;cancelled_by_host&#x60;, &#x60;declined&#x60;, &#x60;expired&#x60;, etc.), &#x60;pending&#x60; covers three different situations, told apart by &#x60;pendingReason&#x60; on each reservation: a booking **request** awaiting the host (&#x60;host_approval&#x60; — answer it with &#x60;POST /v1/reservations/{id}/accept&#x60; or &#x60;/decline&#x60; before its &#x60;respondBy&#x60;), and a booking Airbnb is holding for the guest to pay (&#x60;guest_payment&#x60;) or to complete identity verification (&#x60;guest_verification&#x60;), which need no action from the host. &#x60;completed&#x60; is a derived state — combine &#x60;status&#x3D;confirmed&#x60; with &#x60;check_out_before&#x3D;&lt;today&gt;&#x60; to filter for past stays. &#x60;pending&#x60; lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under &#x60;cancelled&#x60; with &#x60;statusDetail: \&quot;request_expired\&quot;&#x60; instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with &#x60;GET /v1/inquiries&#x60;. (optional)
      * @param  int|null $listing_id Filter to a single listing (optional)
      * @param  \DateTime|null $check_in_after Check-in date &gt;&#x3D; this value (optional)
      * @param  \DateTime|null $check_in_before Check-in date &lt;&#x3D; this value (optional)
@@ -3867,6 +3904,8 @@ class ReservationsApi
      * @param  \DateTime|null $check_out_before2 Use &#x60;check_out_before&#x60; (snake_case) instead. (optional) (deprecated)
      * @param  string|null $confirmation_code One booking by its channel number: an Airbnb confirmation code, a Booking.com reservation number (also matched as the canonical number of a Booking.com booking imported through the Extranet), a Vrbo or Expedia confirmation. Replaces &#x60;GET /v1/channels/{channel}/reservations/{code}&#x60;. (optional)
      * @param  string|null $confirmation_code2 Use &#x60;confirmation_code&#x60; (snake_case) instead. (optional) (deprecated)
+     * @param  string|null $airbnb_listing_id Airbnb&#39;s own listing id: the Airbnb bookings of the listing linked to it. This is what &#x60;listing_id&#x60; meant on &#x60;GET /v1/channels/airbnb/reservations&#x60;; here &#x60;listing_id&#x60; is the Repull listing id. An Airbnb id not linked in this workspace returns an empty page. (optional)
+     * @param  string|null $include &#x60;channel_data&#x60; adds &#x60;channelData&#x60; to each row: the booking as its channel describes it, from Repull&#39;s stored copy — for Airbnb the row &#x60;GET /v1/channels/airbnb/reservations&#x60; returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of &#x60;GET /v1/channels/tiket/reservations&#x60; (one per room). Other rows carry &#x60;channelData: null&#x60; on the list; &#x60;GET /v1/reservations/{id}?include&#x3D;channel_data&#x60; also reads Booking.com, Vrbo and Expedia live. (optional)
      * @param  \DateTime|null $start_date Alias for &#x60;check_in_after&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_after&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $end_date Alias for &#x60;check_in_before&#x60;, the name &#x60;GET /v1/channels/airbnb/reservations&#x60; takes. Use &#x60;check_in_before&#x60;. (optional) (deprecated)
      * @param  \DateTime|null $updated_since Incremental sync: return only records whose &#x60;updatedAt&#x60; is at or after this instant. This is the only filter on record **mutation** time — every &#x60;check_*&#x60; filter targets guest **stay** dates.  **Accepted formats.** ISO 8601, with &#x60;Z&#x60; or a numeric offset — both work: - &#x60;2026-08-01T00:00:00Z&#x60; - &#x60;2026-08-01T00:00:00.123Z&#x60; - &#x60;2026-08-01T00:00:00+00:00&#x60; - &#x60;2026-08-01T02:30:00-07:00&#x60; (offset colon optional: &#x60;-0700&#x60;) - &#x60;2026-08-01T00:00&#x60; (seconds optional) - &#x60;2026-08-01T00:00:00&#x60; — no zone designator, interpreted as **UTC** - &#x60;2026-08-01&#x60; — date only, means midnight UTC  Anything else returns 422 &#x60;invalid_params&#x60; naming the field; the value is never silently ignored.  **Ordering changes when you pass this.** Results are ordered &#x60;updatedAt ASC, id ASC&#x60; (instead of the endpoint default) and the cursor keys on the same pair. That is required for correctness: under the default ordering a record amended mid-walk can move behind the cursor and never be emitted — which is exactly the event you are polling for. Ascending mutation time is monotonic with the cursor, so anything touched during a walk resurfaces later in it or on the next poll.  **Cursors are not interchangeable between the two orderings.** Keep &#x60;updated_since&#x60; on every page of an incremental walk; replaying a cursor from the other ordering returns 422 rather than a page that silently skips rows.  **Watermark.** The bound is inclusive (&#x60;updatedAt &gt;&#x3D; value&#x60;), so the last row of the final page is the watermark for the next poll — re-polling with it re-emits that row. Delivery is at-least-once; upsert by &#x60;id&#x60;. (optional)
@@ -3897,6 +3936,8 @@ class ReservationsApi
         ?\DateTime $check_out_before2 = null,
         ?string $confirmation_code = null,
         ?string $confirmation_code2 = null,
+        ?string $airbnb_listing_id = null,
+        ?string $include = null,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
         ?\DateTime $updated_since = null,
@@ -3936,6 +3977,11 @@ class ReservationsApi
 
 
 
+
+        if ($airbnb_listing_id !== null && !preg_match("/^[0-9]{1,20}$/", $airbnb_listing_id)) {
+            throw new InvalidArgumentException("invalid value for \"airbnb_listing_id\" when calling ReservationsApi.listReservations, must conform to the pattern /^[0-9]{1,20}$/.");
+        }
+        
 
 
 
@@ -4133,6 +4179,26 @@ class ReservationsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $confirmation_code2,
             'confirmationCode', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $airbnb_listing_id,
+            'airbnb_listing_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include,
+            'include', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

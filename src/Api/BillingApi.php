@@ -422,6 +422,7 @@ class BillingApi
      *
      * Get plan and usage
      *
+     * @param  string|null $include &#x60;listings&#x60; adds &#x60;billable.byListing&#x60;: each billable listing and the rooms it counts for. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBilling'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -429,10 +430,11 @@ class BillingApi
      * @return \Repull\Model\GetBilling200Response
      */
     public function getBilling(
+        ?string $include = null,
         string $contentType = self::contentTypes['getBilling'][0]
     ): \Repull\Model\GetBilling200Response
     {
-        list($response) = $this->getBillingWithHttpInfo($contentType);
+        list($response) = $this->getBillingWithHttpInfo($include, $contentType);
         return $response;
     }
 
@@ -441,6 +443,7 @@ class BillingApi
      *
      * Get plan and usage
      *
+     * @param  string|null $include &#x60;listings&#x60; adds &#x60;billable.byListing&#x60;: each billable listing and the rooms it counts for. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBilling'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -448,10 +451,11 @@ class BillingApi
      * @return array of \Repull\Model\GetBilling200Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBillingWithHttpInfo(
+        ?string $include = null,
         string $contentType = self::contentTypes['getBilling'][0]
     ): array
     {
-        $request = $this->getBillingRequest($contentType);
+        $request = $this->getBillingRequest($include, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -524,16 +528,18 @@ class BillingApi
      *
      * Get plan and usage
      *
+     * @param  string|null $include &#x60;listings&#x60; adds &#x60;billable.byListing&#x60;: each billable listing and the rooms it counts for. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBilling'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function getBillingAsync(
+        ?string $include = null,
         string $contentType = self::contentTypes['getBilling'][0]
     ): PromiseInterface
     {
-        return $this->getBillingAsyncWithHttpInfo($contentType)
+        return $this->getBillingAsyncWithHttpInfo($include, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -546,17 +552,19 @@ class BillingApi
      *
      * Get plan and usage
      *
+     * @param  string|null $include &#x60;listings&#x60; adds &#x60;billable.byListing&#x60;: each billable listing and the rooms it counts for. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBilling'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function getBillingAsyncWithHttpInfo(
+        ?string $include = null,
         string $contentType = self::contentTypes['getBilling'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\GetBilling200Response';
-        $request = $this->getBillingRequest($contentType);
+        $request = $this->getBillingRequest($include, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -597,15 +605,18 @@ class BillingApi
     /**
      * Create request for operation 'getBilling'
      *
+     * @param  string|null $include &#x60;listings&#x60; adds &#x60;billable.byListing&#x60;: each billable listing and the rooms it counts for. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBilling'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getBillingRequest(
+        ?string $include = null,
         string $contentType = self::contentTypes['getBilling'][0]
     ): Request
     {
+
 
 
         $resourcePath = '/v1/billing';
@@ -615,6 +626,16 @@ class BillingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include,
+            'include', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
 
 
