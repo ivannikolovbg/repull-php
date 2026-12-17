@@ -61,6 +61,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'string',
         'website_id' => 'string',
         'pricing_source' => 'string',
+        'provider' => 'string',
         'check_in' => '\DateTime',
         'check_out' => '\DateTime',
         'guests' => 'int',
@@ -81,6 +82,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => null,
         'website_id' => null,
         'pricing_source' => null,
+        'provider' => null,
         'check_in' => 'date',
         'check_out' => 'date',
         'guests' => null,
@@ -101,6 +103,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => false,
         'website_id' => true,
         'pricing_source' => false,
+        'provider' => true,
         'check_in' => false,
         'check_out' => false,
         'guests' => false,
@@ -191,6 +194,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'listingId',
         'website_id' => 'websiteId',
         'pricing_source' => 'pricingSource',
+        'provider' => 'provider',
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
         'guests' => 'guests',
@@ -211,6 +215,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'setListingId',
         'website_id' => 'setWebsiteId',
         'pricing_source' => 'setPricingSource',
+        'provider' => 'setProvider',
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
         'guests' => 'setGuests',
@@ -231,6 +236,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'getListingId',
         'website_id' => 'getWebsiteId',
         'pricing_source' => 'getPricingSource',
+        'provider' => 'getProvider',
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
         'guests' => 'getGuests',
@@ -276,6 +282,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
 
     public const PRICING_SOURCE_WEBSITE = 'website';
     public const PRICING_SOURCE_LISTING = 'listing';
+    public const PRICING_SOURCE_PMS = 'pms';
 
     /**
      * Gets allowable values of the enum
@@ -287,6 +294,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         return [
             self::PRICING_SOURCE_WEBSITE,
             self::PRICING_SOURCE_LISTING,
+            self::PRICING_SOURCE_PMS,
         ];
     }
 
@@ -307,6 +315,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('website_id', $data ?? [], null);
         $this->setIfExists('pricing_source', $data ?? [], null);
+        $this->setIfExists('provider', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
         $this->setIfExists('guests', $data ?? [], null);
@@ -438,7 +447,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets pricing_source
      *
-     * @param string|null $pricing_source What the price is based on. `website`: the workspace's booking website, with its markup, custom fees and tax overrides. `listing`: the host's own rates, fees and taxes for the listing (the workspace has no booking website). A listing price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.
+     * @param string|null $pricing_source What the price is based on. `website`: the workspace's booking website, with its markup, custom fees and tax overrides. `listing`: the host's own rates, fees and taxes for the listing (the workspace has no booking website). `pms`: a live quote from the PMS that manages the listing (named in `provider`), at the PMS's own price. A listing or PMS price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.
      *
      * @return $this
      */
@@ -449,6 +458,40 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['pricing_source'] = $pricing_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets provider
+     *
+     * @return string|null
+     */
+    public function getProvider(): ?string
+    {
+        return $this->container['provider'];
+    }
+
+    /**
+     * Sets provider
+     *
+     * @param string|null $provider The PMS that priced the stay, when `pricingSource` is `pms` (e.g. `streamline`).
+     *
+     * @return $this
+     */
+    public function setProvider(?string $provider): static
+    {
+        if (is_null($provider)) {
+            array_push($this->openAPINullablesSetToNull, 'provider');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['provider'] = $provider;
 
         return $this;
     }
