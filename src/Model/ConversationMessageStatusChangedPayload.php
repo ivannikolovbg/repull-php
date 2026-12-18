@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ConversationMessageStatusChangedPayload Class Doc Comment
  *
- * @description Payload for &#x60;conversation.message.status_changed&#x60;: a message you sent changed delivery status after the send call returned — a Vrbo reply accepted as &#x60;queued&#x60; (&#x60;202&#x60;) was delivered (&#x60;sent&#x60;) or gave up (&#x60;failed&#x60;).
+ * @description Payload for &#x60;conversation.message.status_changed&#x60;: a message you sent changed delivery status after the send call returned — a Vrbo reply accepted as &#x60;queued&#x60; (&#x60;202&#x60;), or a Booking.com reply sent through an Extranet connection (&#x60;sending&#x60;), was delivered (&#x60;sent&#x60;) or not (&#x60;failed&#x60;, with &#x60;statusReason&#x60;).
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,7 +62,8 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         'conversation_id' => 'string',
         'message_id' => 'string',
         'status' => 'string',
-        'status_reason' => 'string'
+        'status_reason' => 'string',
+        'channel' => 'string'
     ];
 
     /**
@@ -74,7 +75,8 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         'conversation_id' => null,
         'message_id' => null,
         'status' => null,
-        'status_reason' => null
+        'status_reason' => null,
+        'channel' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         'conversation_id' => false,
         'message_id' => false,
         'status' => false,
-        'status_reason' => true
+        'status_reason' => true,
+        'channel' => false
     ];
 
     /**
@@ -168,7 +171,8 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         'conversation_id' => 'conversationId',
         'message_id' => 'messageId',
         'status' => 'status',
-        'status_reason' => 'statusReason'
+        'status_reason' => 'statusReason',
+        'channel' => 'channel'
     ];
 
     /**
@@ -180,7 +184,8 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         'conversation_id' => 'setConversationId',
         'message_id' => 'setMessageId',
         'status' => 'setStatus',
-        'status_reason' => 'setStatusReason'
+        'status_reason' => 'setStatusReason',
+        'channel' => 'setChannel'
     ];
 
     /**
@@ -192,7 +197,8 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         'conversation_id' => 'getConversationId',
         'message_id' => 'getMessageId',
         'status' => 'getStatus',
-        'status_reason' => 'getStatusReason'
+        'status_reason' => 'getStatusReason',
+        'channel' => 'getChannel'
     ];
 
     /**
@@ -261,6 +267,7 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
         $this->setIfExists('message_id', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('status_reason', $data ?? [], null);
+        $this->setIfExists('channel', $data ?? [], null);
     }
 
     /**
@@ -433,6 +440,33 @@ class ConversationMessageStatusChangedPayload implements ModelInterface, ArrayAc
             }
         }
         $this->container['status_reason'] = $status_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel
+     *
+     * @return string|null
+     */
+    public function getChannel(): ?string
+    {
+        return $this->container['channel'];
+    }
+
+    /**
+     * Sets channel
+     *
+     * @param string|null $channel The channel the message was sent on, e.g. `vrbo`, `booking`, `tokeet`.
+     *
+     * @return $this
+     */
+    public function setChannel(?string $channel): static
+    {
+        if (is_null($channel)) {
+            throw new InvalidArgumentException('non-nullable channel cannot be null');
+        }
+        $this->container['channel'] = $channel;
 
         return $this;
     }
