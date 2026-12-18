@@ -69,6 +69,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'allows_pets' => 'bool',
         'allows_smoking' => 'bool',
         'allows_events' => 'bool',
+        'pet_fee' => 'float',
+        'damage_deposit' => 'float',
         'quiet_hours_start' => 'string',
         'quiet_hours_end' => 'string',
         'check_in_method' => 'string',
@@ -94,6 +96,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'allows_pets' => null,
         'allows_smoking' => null,
         'allows_events' => null,
+        'pet_fee' => null,
+        'damage_deposit' => null,
         'quiet_hours_start' => null,
         'quiet_hours_end' => null,
         'check_in_method' => null,
@@ -119,6 +123,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'allows_pets' => true,
         'allows_smoking' => true,
         'allows_events' => true,
+        'pet_fee' => true,
+        'damage_deposit' => true,
         'quiet_hours_start' => true,
         'quiet_hours_end' => true,
         'check_in_method' => true,
@@ -214,6 +220,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'allows_pets' => 'allowsPets',
         'allows_smoking' => 'allowsSmoking',
         'allows_events' => 'allowsEvents',
+        'pet_fee' => 'petFee',
+        'damage_deposit' => 'damageDeposit',
         'quiet_hours_start' => 'quietHoursStart',
         'quiet_hours_end' => 'quietHoursEnd',
         'check_in_method' => 'checkInMethod',
@@ -239,6 +247,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'allows_pets' => 'setAllowsPets',
         'allows_smoking' => 'setAllowsSmoking',
         'allows_events' => 'setAllowsEvents',
+        'pet_fee' => 'setPetFee',
+        'damage_deposit' => 'setDamageDeposit',
         'quiet_hours_start' => 'setQuietHoursStart',
         'quiet_hours_end' => 'setQuietHoursEnd',
         'check_in_method' => 'setCheckInMethod',
@@ -264,6 +274,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'allows_pets' => 'getAllowsPets',
         'allows_smoking' => 'getAllowsSmoking',
         'allows_events' => 'getAllowsEvents',
+        'pet_fee' => 'getPetFee',
+        'damage_deposit' => 'getDamageDeposit',
         'quiet_hours_start' => 'getQuietHoursStart',
         'quiet_hours_end' => 'getQuietHoursEnd',
         'check_in_method' => 'getCheckInMethod',
@@ -353,6 +365,8 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         $this->setIfExists('allows_pets', $data ?? [], null);
         $this->setIfExists('allows_smoking', $data ?? [], null);
         $this->setIfExists('allows_events', $data ?? [], null);
+        $this->setIfExists('pet_fee', $data ?? [], null);
+        $this->setIfExists('damage_deposit', $data ?? [], null);
         $this->setIfExists('quiet_hours_start', $data ?? [], null);
         $this->setIfExists('quiet_hours_end', $data ?? [], null);
         $this->setIfExists('check_in_method', $data ?? [], null);
@@ -385,6 +399,14 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['pet_fee']) && ($this->container['pet_fee'] < 0)) {
+            $invalidProperties[] = "invalid value for 'pet_fee', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['damage_deposit']) && ($this->container['damage_deposit'] < 0)) {
+            $invalidProperties[] = "invalid value for 'damage_deposit', must be bigger than or equal to 0.";
+        }
 
         $allowedValues = self::getCheckInMethodAllowableValues();
         if (!is_null($this->container['check_in_method']) && !in_array($this->container['check_in_method'], $allowedValues, true)) {
@@ -777,6 +799,84 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
             }
         }
         $this->container['allows_events'] = $allows_events;
+
+        return $this;
+    }
+
+    /**
+     * Gets pet_fee
+     *
+     * @return float|null
+     */
+    public function getPetFee(): ?float
+    {
+        return $this->container['pet_fee'];
+    }
+
+    /**
+     * Sets pet_fee
+     *
+     * @param float|null $pet_fee Pet fee per stay. Sent to Airbnb as its pet fee and to Booking.com where pets are allowed there. `0` removes it.
+     *
+     * @return $this
+     */
+    public function setPetFee(?float $pet_fee): static
+    {
+        if (is_null($pet_fee)) {
+            array_push($this->openAPINullablesSetToNull, 'pet_fee');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pet_fee', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($pet_fee) && ($pet_fee < 0)) {
+            throw new InvalidArgumentException('invalid value for $pet_fee when calling ListingContentUpdateRequestPolicies., must be bigger than or equal to 0.');
+        }
+
+        $this->container['pet_fee'] = $pet_fee;
+
+        return $this;
+    }
+
+    /**
+     * Gets damage_deposit
+     *
+     * @return float|null
+     */
+    public function getDamageDeposit(): ?float
+    {
+        return $this->container['damage_deposit'];
+    }
+
+    /**
+     * Sets damage_deposit
+     *
+     * @param float|null $damage_deposit Damage deposit, sent to Booking.com as its damage policy (Booking.com takes at most 300). The Airbnb security deposit is `pricing.securityDeposit`.
+     *
+     * @return $this
+     */
+    public function setDamageDeposit(?float $damage_deposit): static
+    {
+        if (is_null($damage_deposit)) {
+            array_push($this->openAPINullablesSetToNull, 'damage_deposit');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('damage_deposit', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($damage_deposit) && ($damage_deposit < 0)) {
+            throw new InvalidArgumentException('invalid value for $damage_deposit when calling ListingContentUpdateRequestPolicies., must be bigger than or equal to 0.');
+        }
+
+        $this->container['damage_deposit'] = $damage_deposit;
 
         return $this;
     }

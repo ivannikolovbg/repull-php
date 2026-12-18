@@ -66,6 +66,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         'security_deposit' => 'float',
         'weekly_discount' => 'float',
         'monthly_discount' => 'float',
+        'last_minute_discount' => 'float',
+        'last_minute_days' => 'int',
+        'early_bird_discount' => 'float',
+        'early_bird_days' => 'int',
         'guests_included' => 'int',
         'currency' => 'string'
     ];
@@ -83,6 +87,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         'security_deposit' => null,
         'weekly_discount' => null,
         'monthly_discount' => null,
+        'last_minute_discount' => null,
+        'last_minute_days' => null,
+        'early_bird_discount' => null,
+        'early_bird_days' => null,
         'guests_included' => null,
         'currency' => null
     ];
@@ -100,6 +108,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         'security_deposit' => true,
         'weekly_discount' => true,
         'monthly_discount' => true,
+        'last_minute_discount' => true,
+        'last_minute_days' => true,
+        'early_bird_discount' => true,
+        'early_bird_days' => true,
         'guests_included' => true,
         'currency' => true
     ];
@@ -187,6 +199,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         'security_deposit' => 'securityDeposit',
         'weekly_discount' => 'weeklyDiscount',
         'monthly_discount' => 'monthlyDiscount',
+        'last_minute_discount' => 'lastMinuteDiscount',
+        'last_minute_days' => 'lastMinuteDays',
+        'early_bird_discount' => 'earlyBirdDiscount',
+        'early_bird_days' => 'earlyBirdDays',
         'guests_included' => 'guestsIncluded',
         'currency' => 'currency'
     ];
@@ -204,6 +220,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         'security_deposit' => 'setSecurityDeposit',
         'weekly_discount' => 'setWeeklyDiscount',
         'monthly_discount' => 'setMonthlyDiscount',
+        'last_minute_discount' => 'setLastMinuteDiscount',
+        'last_minute_days' => 'setLastMinuteDays',
+        'early_bird_discount' => 'setEarlyBirdDiscount',
+        'early_bird_days' => 'setEarlyBirdDays',
         'guests_included' => 'setGuestsIncluded',
         'currency' => 'setCurrency'
     ];
@@ -221,6 +241,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         'security_deposit' => 'getSecurityDeposit',
         'weekly_discount' => 'getWeeklyDiscount',
         'monthly_discount' => 'getMonthlyDiscount',
+        'last_minute_discount' => 'getLastMinuteDiscount',
+        'last_minute_days' => 'getLastMinuteDays',
+        'early_bird_discount' => 'getEarlyBirdDiscount',
+        'early_bird_days' => 'getEarlyBirdDays',
         'guests_included' => 'getGuestsIncluded',
         'currency' => 'getCurrency'
     ];
@@ -279,6 +303,10 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         $this->setIfExists('security_deposit', $data ?? [], null);
         $this->setIfExists('weekly_discount', $data ?? [], null);
         $this->setIfExists('monthly_discount', $data ?? [], null);
+        $this->setIfExists('last_minute_discount', $data ?? [], null);
+        $this->setIfExists('last_minute_days', $data ?? [], null);
+        $this->setIfExists('early_bird_discount', $data ?? [], null);
+        $this->setIfExists('early_bird_days', $data ?? [], null);
         $this->setIfExists('guests_included', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
     }
@@ -322,6 +350,30 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
 
         if (!is_null($this->container['monthly_discount']) && ($this->container['monthly_discount'] < 0)) {
             $invalidProperties[] = "invalid value for 'monthly_discount', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['last_minute_discount']) && ($this->container['last_minute_discount'] > 99)) {
+            $invalidProperties[] = "invalid value for 'last_minute_discount', must be smaller than or equal to 99.";
+        }
+
+        if (!is_null($this->container['last_minute_discount']) && ($this->container['last_minute_discount'] < 0)) {
+            $invalidProperties[] = "invalid value for 'last_minute_discount', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['last_minute_days']) && ($this->container['last_minute_days'] < 1)) {
+            $invalidProperties[] = "invalid value for 'last_minute_days', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['early_bird_discount']) && ($this->container['early_bird_discount'] > 99)) {
+            $invalidProperties[] = "invalid value for 'early_bird_discount', must be smaller than or equal to 99.";
+        }
+
+        if (!is_null($this->container['early_bird_discount']) && ($this->container['early_bird_discount'] < 0)) {
+            $invalidProperties[] = "invalid value for 'early_bird_discount', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['early_bird_days']) && ($this->container['early_bird_days'] < 1)) {
+            $invalidProperties[] = "invalid value for 'early_bird_days', must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -586,6 +638,168 @@ class ListingContentUpdateRequestPricing implements ModelInterface, ArrayAccess,
         }
 
         $this->container['monthly_discount'] = $monthly_discount;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_minute_discount
+     *
+     * @return float|null
+     */
+    public function getLastMinuteDiscount(): ?float
+    {
+        return $this->container['last_minute_discount'];
+    }
+
+    /**
+     * Sets last_minute_discount
+     *
+     * @param float|null $last_minute_discount A percentage off a stay booked at most `lastMinuteDays` days before check-in. Sent to Airbnb when both are set. `0` removes it.
+     *
+     * @return $this
+     */
+    public function setLastMinuteDiscount(?float $last_minute_discount): static
+    {
+        if (is_null($last_minute_discount)) {
+            array_push($this->openAPINullablesSetToNull, 'last_minute_discount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_minute_discount', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($last_minute_discount) && ($last_minute_discount > 99)) {
+            throw new InvalidArgumentException('invalid value for $last_minute_discount when calling ListingContentUpdateRequestPricing., must be smaller than or equal to 99.');
+        }
+        if (!is_null($last_minute_discount) && ($last_minute_discount < 0)) {
+            throw new InvalidArgumentException('invalid value for $last_minute_discount when calling ListingContentUpdateRequestPricing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['last_minute_discount'] = $last_minute_discount;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_minute_days
+     *
+     * @return int|null
+     */
+    public function getLastMinuteDays(): ?int
+    {
+        return $this->container['last_minute_days'];
+    }
+
+    /**
+     * Sets last_minute_days
+     *
+     * @param int|null $last_minute_days Days before check-in within which `lastMinuteDiscount` applies.
+     *
+     * @return $this
+     */
+    public function setLastMinuteDays(?int $last_minute_days): static
+    {
+        if (is_null($last_minute_days)) {
+            array_push($this->openAPINullablesSetToNull, 'last_minute_days');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_minute_days', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($last_minute_days) && ($last_minute_days < 1)) {
+            throw new InvalidArgumentException('invalid value for $last_minute_days when calling ListingContentUpdateRequestPricing., must be bigger than or equal to 1.');
+        }
+
+        $this->container['last_minute_days'] = $last_minute_days;
+
+        return $this;
+    }
+
+    /**
+     * Gets early_bird_discount
+     *
+     * @return float|null
+     */
+    public function getEarlyBirdDiscount(): ?float
+    {
+        return $this->container['early_bird_discount'];
+    }
+
+    /**
+     * Sets early_bird_discount
+     *
+     * @param float|null $early_bird_discount A percentage off a stay booked at least `earlyBirdDays` days before check-in. Sent to Airbnb when both are set. `0` removes it.
+     *
+     * @return $this
+     */
+    public function setEarlyBirdDiscount(?float $early_bird_discount): static
+    {
+        if (is_null($early_bird_discount)) {
+            array_push($this->openAPINullablesSetToNull, 'early_bird_discount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('early_bird_discount', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($early_bird_discount) && ($early_bird_discount > 99)) {
+            throw new InvalidArgumentException('invalid value for $early_bird_discount when calling ListingContentUpdateRequestPricing., must be smaller than or equal to 99.');
+        }
+        if (!is_null($early_bird_discount) && ($early_bird_discount < 0)) {
+            throw new InvalidArgumentException('invalid value for $early_bird_discount when calling ListingContentUpdateRequestPricing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['early_bird_discount'] = $early_bird_discount;
+
+        return $this;
+    }
+
+    /**
+     * Gets early_bird_days
+     *
+     * @return int|null
+     */
+    public function getEarlyBirdDays(): ?int
+    {
+        return $this->container['early_bird_days'];
+    }
+
+    /**
+     * Sets early_bird_days
+     *
+     * @param int|null $early_bird_days Days before check-in from which `earlyBirdDiscount` applies.
+     *
+     * @return $this
+     */
+    public function setEarlyBirdDays(?int $early_bird_days): static
+    {
+        if (is_null($early_bird_days)) {
+            array_push($this->openAPINullablesSetToNull, 'early_bird_days');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('early_bird_days', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($early_bird_days) && ($early_bird_days < 1)) {
+            throw new InvalidArgumentException('invalid value for $early_bird_days when calling ListingContentUpdateRequestPricing., must be bigger than or equal to 1.');
+        }
+
+        $this->container['early_bird_days'] = $early_bird_days;
 
         return $this;
     }

@@ -60,7 +60,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      */
     protected static array $openAPITypes = [
         'allows_pets' => 'bool',
-        'advance_booking' => '\Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking'
+        'advance_booking' => '\Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking',
+        'copy_fees' => 'bool'
     ];
 
     /**
@@ -70,7 +71,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      */
     protected static array $openAPIFormats = [
         'allows_pets' => null,
-        'advance_booking' => null
+        'advance_booking' => null,
+        'copy_fees' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      */
     protected static array $openAPINullables = [
         'allows_pets' => true,
-        'advance_booking' => true
+        'advance_booking' => true,
+        'copy_fees' => true
     ];
 
     /**
@@ -160,7 +163,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      */
     protected static array $attributeMap = [
         'allows_pets' => 'allowsPets',
-        'advance_booking' => 'advanceBooking'
+        'advance_booking' => 'advanceBooking',
+        'copy_fees' => 'copyFees'
     ];
 
     /**
@@ -170,7 +174,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      */
     protected static array $setters = [
         'allows_pets' => 'setAllowsPets',
-        'advance_booking' => 'setAdvanceBooking'
+        'advance_booking' => 'setAdvanceBooking',
+        'copy_fees' => 'setCopyFees'
     ];
 
     /**
@@ -180,7 +185,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      */
     protected static array $getters = [
         'allows_pets' => 'getAllowsPets',
-        'advance_booking' => 'getAdvanceBooking'
+        'advance_booking' => 'getAdvanceBooking',
+        'copy_fees' => 'getCopyFees'
     ];
 
     /**
@@ -232,6 +238,7 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
     {
         $this->setIfExists('allows_pets', $data ?? [], null);
         $this->setIfExists('advance_booking', $data ?? [], null);
+        $this->setIfExists('copy_fees', $data ?? [], null);
     }
 
     /**
@@ -335,6 +342,40 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
             }
         }
         $this->container['advance_booking'] = $advance_booking;
+
+        return $this;
+    }
+
+    /**
+     * Gets copy_fees
+     *
+     * @return bool|null
+     */
+    public function getCopyFees(): ?bool
+    {
+        return $this->container['copy_fees'];
+    }
+
+    /**
+     * Sets copy_fees
+     *
+     * @param bool|null $copy_fees `false` stops copying the listing's fees (cleaning fee, pet fee) to the Booking.com property, for a property whose charges you manage elsewhere. `true` or `null` copies them again on the next Booking.com publish. Same setting as `copy_fees` when the property was created.
+     *
+     * @return $this
+     */
+    public function setCopyFees(?bool $copy_fees): static
+    {
+        if (is_null($copy_fees)) {
+            array_push($this->openAPINullablesSetToNull, 'copy_fees');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('copy_fees', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['copy_fees'] = $copy_fees;
 
         return $this;
     }

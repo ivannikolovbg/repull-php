@@ -64,15 +64,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'name' => 'string',
         'description' => 'string',
         'summary' => 'string',
+        'space' => 'string',
+        'guest_access' => 'string',
+        'interaction_with_guests' => 'string',
+        'neighborhood_overview' => 'string',
+        'transit' => 'string',
+        'notes' => 'string',
         'amenities' => '\Repull\Model\ListingContentUpdateRequestAmenities',
         'address' => '\Repull\Model\ListingContentUpdateRequestAddress',
         'details' => '\Repull\Model\ListingContentUpdateRequestDetails',
+        'stay_rules' => '\Repull\Model\ListingContentUpdateRequestStayRules',
         'occupancy' => '\Repull\Model\ListingContentUpdateRequestOccupancy',
         'rooms' => '\Repull\Model\ListingContentUpdateRequestRoomsInner[]',
         'checkout_tasks' => '\Repull\Model\ListingContentUpdateRequestCheckoutTasksInner[]',
         'vrbo' => '\Repull\Model\ListingContentUpdateRequestVrbo',
         'pricing' => '\Repull\Model\ListingContentUpdateRequestPricing',
         'policies' => '\Repull\Model\ListingContentUpdateRequestPolicies',
+        'checkin_guide' => '\Repull\Model\ListingContentUpdateRequestCheckinGuide',
+        'permits' => '\Repull\Model\ListingContentUpdateRequestPermitsInner[]',
         'photos' => '\Repull\Model\ListingContentUpdateRequestPhotosInner[]',
         'photos_mode' => 'string'
     ];
@@ -88,15 +97,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'name' => null,
         'description' => null,
         'summary' => null,
+        'space' => null,
+        'guest_access' => null,
+        'interaction_with_guests' => null,
+        'neighborhood_overview' => null,
+        'transit' => null,
+        'notes' => null,
         'amenities' => null,
         'address' => null,
         'details' => null,
+        'stay_rules' => null,
         'occupancy' => null,
         'rooms' => null,
         'checkout_tasks' => null,
         'vrbo' => null,
         'pricing' => null,
         'policies' => null,
+        'checkin_guide' => null,
+        'permits' => null,
         'photos' => null,
         'photos_mode' => null
     ];
@@ -112,15 +130,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'name' => true,
         'description' => true,
         'summary' => true,
+        'space' => true,
+        'guest_access' => true,
+        'interaction_with_guests' => true,
+        'neighborhood_overview' => true,
+        'transit' => true,
+        'notes' => true,
         'amenities' => false,
         'address' => false,
         'details' => false,
+        'stay_rules' => false,
         'occupancy' => false,
         'rooms' => true,
         'checkout_tasks' => true,
         'vrbo' => true,
         'pricing' => false,
         'policies' => false,
+        'checkin_guide' => false,
+        'permits' => false,
         'photos' => false,
         'photos_mode' => false
     ];
@@ -206,15 +233,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'name' => 'name',
         'description' => 'description',
         'summary' => 'summary',
+        'space' => 'space',
+        'guest_access' => 'guestAccess',
+        'interaction_with_guests' => 'interactionWithGuests',
+        'neighborhood_overview' => 'neighborhoodOverview',
+        'transit' => 'transit',
+        'notes' => 'notes',
         'amenities' => 'amenities',
         'address' => 'address',
         'details' => 'details',
+        'stay_rules' => 'stayRules',
         'occupancy' => 'occupancy',
         'rooms' => 'rooms',
         'checkout_tasks' => 'checkoutTasks',
         'vrbo' => 'vrbo',
         'pricing' => 'pricing',
         'policies' => 'policies',
+        'checkin_guide' => 'checkinGuide',
+        'permits' => 'permits',
         'photos' => 'photos',
         'photos_mode' => 'photosMode'
     ];
@@ -230,15 +266,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'name' => 'setName',
         'description' => 'setDescription',
         'summary' => 'setSummary',
+        'space' => 'setSpace',
+        'guest_access' => 'setGuestAccess',
+        'interaction_with_guests' => 'setInteractionWithGuests',
+        'neighborhood_overview' => 'setNeighborhoodOverview',
+        'transit' => 'setTransit',
+        'notes' => 'setNotes',
         'amenities' => 'setAmenities',
         'address' => 'setAddress',
         'details' => 'setDetails',
+        'stay_rules' => 'setStayRules',
         'occupancy' => 'setOccupancy',
         'rooms' => 'setRooms',
         'checkout_tasks' => 'setCheckoutTasks',
         'vrbo' => 'setVrbo',
         'pricing' => 'setPricing',
         'policies' => 'setPolicies',
+        'checkin_guide' => 'setCheckinGuide',
+        'permits' => 'setPermits',
         'photos' => 'setPhotos',
         'photos_mode' => 'setPhotosMode'
     ];
@@ -254,15 +299,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'name' => 'getName',
         'description' => 'getDescription',
         'summary' => 'getSummary',
+        'space' => 'getSpace',
+        'guest_access' => 'getGuestAccess',
+        'interaction_with_guests' => 'getInteractionWithGuests',
+        'neighborhood_overview' => 'getNeighborhoodOverview',
+        'transit' => 'getTransit',
+        'notes' => 'getNotes',
         'amenities' => 'getAmenities',
         'address' => 'getAddress',
         'details' => 'getDetails',
+        'stay_rules' => 'getStayRules',
         'occupancy' => 'getOccupancy',
         'rooms' => 'getRooms',
         'checkout_tasks' => 'getCheckoutTasks',
         'vrbo' => 'getVrbo',
         'pricing' => 'getPricing',
         'policies' => 'getPolicies',
+        'checkin_guide' => 'getCheckinGuide',
+        'permits' => 'getPermits',
         'photos' => 'getPhotos',
         'photos_mode' => 'getPhotosMode'
     ];
@@ -334,15 +388,24 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('summary', $data ?? [], null);
+        $this->setIfExists('space', $data ?? [], null);
+        $this->setIfExists('guest_access', $data ?? [], null);
+        $this->setIfExists('interaction_with_guests', $data ?? [], null);
+        $this->setIfExists('neighborhood_overview', $data ?? [], null);
+        $this->setIfExists('transit', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('amenities', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
         $this->setIfExists('details', $data ?? [], null);
+        $this->setIfExists('stay_rules', $data ?? [], null);
         $this->setIfExists('occupancy', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
         $this->setIfExists('checkout_tasks', $data ?? [], null);
         $this->setIfExists('vrbo', $data ?? [], null);
         $this->setIfExists('pricing', $data ?? [], null);
         $this->setIfExists('policies', $data ?? [], null);
+        $this->setIfExists('checkin_guide', $data ?? [], null);
+        $this->setIfExists('permits', $data ?? [], null);
         $this->setIfExists('photos', $data ?? [], null);
         $this->setIfExists('photos_mode', $data ?? [], 'replace');
     }
@@ -433,7 +496,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets title
      *
-     * @param string|null $title Guest-facing title. Written to the listing name and the description row for `locale`.
+     * @param string|null $title Guest-facing title. Written to the listing name, its public name (what Airbnb and Booking.com show) and the description row for `locale`.
      *
      * @return $this
      */
@@ -557,6 +620,210 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
     }
 
     /**
+     * Gets space
+     *
+     * @return string|null
+     */
+    public function getSpace(): ?string
+    {
+        return $this->container['space'];
+    }
+
+    /**
+     * Sets space
+     *
+     * @param string|null $space About the property (\"Your property\" on Airbnb). Stored per `locale`.
+     *
+     * @return $this
+     */
+    public function setSpace(?string $space): static
+    {
+        if (is_null($space)) {
+            array_push($this->openAPINullablesSetToNull, 'space');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('space', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['space'] = $space;
+
+        return $this;
+    }
+
+    /**
+     * Gets guest_access
+     *
+     * @return string|null
+     */
+    public function getGuestAccess(): ?string
+    {
+        return $this->container['guest_access'];
+    }
+
+    /**
+     * Sets guest_access
+     *
+     * @param string|null $guest_access What guests can use (\"Guest access\" on Airbnb). Stored per `locale`.
+     *
+     * @return $this
+     */
+    public function setGuestAccess(?string $guest_access): static
+    {
+        if (is_null($guest_access)) {
+            array_push($this->openAPINullablesSetToNull, 'guest_access');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('guest_access', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['guest_access'] = $guest_access;
+
+        return $this;
+    }
+
+    /**
+     * Gets interaction_with_guests
+     *
+     * @return string|null
+     */
+    public function getInteractionWithGuests(): ?string
+    {
+        return $this->container['interaction_with_guests'];
+    }
+
+    /**
+     * Sets interaction_with_guests
+     *
+     * @param string|null $interaction_with_guests How you are in touch during the stay (\"Interaction with guests\" on Airbnb). Stored per `locale`.
+     *
+     * @return $this
+     */
+    public function setInteractionWithGuests(?string $interaction_with_guests): static
+    {
+        if (is_null($interaction_with_guests)) {
+            array_push($this->openAPINullablesSetToNull, 'interaction_with_guests');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('interaction_with_guests', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['interaction_with_guests'] = $interaction_with_guests;
+
+        return $this;
+    }
+
+    /**
+     * Gets neighborhood_overview
+     *
+     * @return string|null
+     */
+    public function getNeighborhoodOverview(): ?string
+    {
+        return $this->container['neighborhood_overview'];
+    }
+
+    /**
+     * Sets neighborhood_overview
+     *
+     * @param string|null $neighborhood_overview The neighbourhood. Stored per `locale`.
+     *
+     * @return $this
+     */
+    public function setNeighborhoodOverview(?string $neighborhood_overview): static
+    {
+        if (is_null($neighborhood_overview)) {
+            array_push($this->openAPINullablesSetToNull, 'neighborhood_overview');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('neighborhood_overview', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['neighborhood_overview'] = $neighborhood_overview;
+
+        return $this;
+    }
+
+    /**
+     * Gets transit
+     *
+     * @return string|null
+     */
+    public function getTransit(): ?string
+    {
+        return $this->container['transit'];
+    }
+
+    /**
+     * Sets transit
+     *
+     * @param string|null $transit Getting around. Stored per `locale`.
+     *
+     * @return $this
+     */
+    public function setTransit(?string $transit): static
+    {
+        if (is_null($transit)) {
+            array_push($this->openAPINullablesSetToNull, 'transit');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('transit', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['transit'] = $transit;
+
+        return $this;
+    }
+
+    /**
+     * Gets notes
+     *
+     * @return string|null
+     */
+    public function getNotes(): ?string
+    {
+        return $this->container['notes'];
+    }
+
+    /**
+     * Sets notes
+     *
+     * @param string|null $notes Other things to note. Stored per `locale`.
+     *
+     * @return $this
+     */
+    public function setNotes(?string $notes): static
+    {
+        if (is_null($notes)) {
+            array_push($this->openAPINullablesSetToNull, 'notes');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('notes', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['notes'] = $notes;
+
+        return $this;
+    }
+
+    /**
      * Gets amenities
      *
      * @return \Repull\Model\ListingContentUpdateRequestAmenities|null
@@ -633,6 +900,33 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
             throw new InvalidArgumentException('non-nullable details cannot be null');
         }
         $this->container['details'] = $details;
+
+        return $this;
+    }
+
+    /**
+     * Gets stay_rules
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestStayRules|null
+     */
+    public function getStayRules(): ?\Repull\Model\ListingContentUpdateRequestStayRules
+    {
+        return $this->container['stay_rules'];
+    }
+
+    /**
+     * Sets stay_rules
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestStayRules|null $stay_rules stay_rules
+     *
+     * @return $this
+     */
+    public function setStayRules(?\Repull\Model\ListingContentUpdateRequestStayRules $stay_rules): static
+    {
+        if (is_null($stay_rules)) {
+            throw new InvalidArgumentException('non-nullable stay_rules cannot be null');
+        }
+        $this->container['stay_rules'] = $stay_rules;
 
         return $this;
     }
@@ -816,6 +1110,60 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
             throw new InvalidArgumentException('non-nullable policies cannot be null');
         }
         $this->container['policies'] = $policies;
+
+        return $this;
+    }
+
+    /**
+     * Gets checkin_guide
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestCheckinGuide|null
+     */
+    public function getCheckinGuide(): ?\Repull\Model\ListingContentUpdateRequestCheckinGuide
+    {
+        return $this->container['checkin_guide'];
+    }
+
+    /**
+     * Sets checkin_guide
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestCheckinGuide|null $checkin_guide checkin_guide
+     *
+     * @return $this
+     */
+    public function setCheckinGuide(?\Repull\Model\ListingContentUpdateRequestCheckinGuide $checkin_guide): static
+    {
+        if (is_null($checkin_guide)) {
+            throw new InvalidArgumentException('non-nullable checkin_guide cannot be null');
+        }
+        $this->container['checkin_guide'] = $checkin_guide;
+
+        return $this;
+    }
+
+    /**
+     * Gets permits
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestPermitsInner[]|null
+     */
+    public function getPermits(): ?array
+    {
+        return $this->container['permits'];
+    }
+
+    /**
+     * Sets permits
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestPermitsInner[]|null $permits Permit, licence or registration numbers. FULL replacement: omit to leave them, send `[]` to clear. Each one is in force: Booking.com gets the numbers as the property licence; Airbnb updates the number on the registration it already has for that `regulatoryBody`.
+     *
+     * @return $this
+     */
+    public function setPermits(?array $permits): static
+    {
+        if (is_null($permits)) {
+            throw new InvalidArgumentException('non-nullable permits cannot be null');
+        }
+        $this->container['permits'] = $permits;
 
         return $this;
     }

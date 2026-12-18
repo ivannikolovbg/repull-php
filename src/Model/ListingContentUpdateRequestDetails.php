@@ -61,7 +61,15 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
     protected static array $openAPITypes = [
         'property_type' => 'string',
         'property_type_category' => 'string',
-        'room_type_category' => 'string'
+        'room_type_category' => 'string',
+        'wifi_network' => 'string',
+        'wifi_password' => 'string',
+        'house_manual' => 'string',
+        'directions' => 'string',
+        'property_size' => '\Repull\Model\ListingContentUpdateRequestDetailsPropertySize',
+        'year_built' => 'int',
+        'number_of_floors' => 'int',
+        'listing_floor' => 'int'
     ];
 
     /**
@@ -72,7 +80,15 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
     protected static array $openAPIFormats = [
         'property_type' => null,
         'property_type_category' => null,
-        'room_type_category' => null
+        'room_type_category' => null,
+        'wifi_network' => null,
+        'wifi_password' => null,
+        'house_manual' => null,
+        'directions' => null,
+        'property_size' => null,
+        'year_built' => null,
+        'number_of_floors' => null,
+        'listing_floor' => null
     ];
 
     /**
@@ -83,7 +99,15 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
     protected static array $openAPINullables = [
         'property_type' => true,
         'property_type_category' => true,
-        'room_type_category' => true
+        'room_type_category' => true,
+        'wifi_network' => true,
+        'wifi_password' => true,
+        'house_manual' => true,
+        'directions' => true,
+        'property_size' => true,
+        'year_built' => true,
+        'number_of_floors' => true,
+        'listing_floor' => true
     ];
 
     /**
@@ -164,7 +188,15 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
     protected static array $attributeMap = [
         'property_type' => 'propertyType',
         'property_type_category' => 'propertyTypeCategory',
-        'room_type_category' => 'roomTypeCategory'
+        'room_type_category' => 'roomTypeCategory',
+        'wifi_network' => 'wifiNetwork',
+        'wifi_password' => 'wifiPassword',
+        'house_manual' => 'houseManual',
+        'directions' => 'directions',
+        'property_size' => 'propertySize',
+        'year_built' => 'yearBuilt',
+        'number_of_floors' => 'numberOfFloors',
+        'listing_floor' => 'listingFloor'
     ];
 
     /**
@@ -175,7 +207,15 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
     protected static array $setters = [
         'property_type' => 'setPropertyType',
         'property_type_category' => 'setPropertyTypeCategory',
-        'room_type_category' => 'setRoomTypeCategory'
+        'room_type_category' => 'setRoomTypeCategory',
+        'wifi_network' => 'setWifiNetwork',
+        'wifi_password' => 'setWifiPassword',
+        'house_manual' => 'setHouseManual',
+        'directions' => 'setDirections',
+        'property_size' => 'setPropertySize',
+        'year_built' => 'setYearBuilt',
+        'number_of_floors' => 'setNumberOfFloors',
+        'listing_floor' => 'setListingFloor'
     ];
 
     /**
@@ -186,7 +226,15 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
     protected static array $getters = [
         'property_type' => 'getPropertyType',
         'property_type_category' => 'getPropertyTypeCategory',
-        'room_type_category' => 'getRoomTypeCategory'
+        'room_type_category' => 'getRoomTypeCategory',
+        'wifi_network' => 'getWifiNetwork',
+        'wifi_password' => 'getWifiPassword',
+        'house_manual' => 'getHouseManual',
+        'directions' => 'getDirections',
+        'property_size' => 'getPropertySize',
+        'year_built' => 'getYearBuilt',
+        'number_of_floors' => 'getNumberOfFloors',
+        'listing_floor' => 'getListingFloor'
     ];
 
     /**
@@ -258,6 +306,14 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
         $this->setIfExists('property_type', $data ?? [], null);
         $this->setIfExists('property_type_category', $data ?? [], null);
         $this->setIfExists('room_type_category', $data ?? [], null);
+        $this->setIfExists('wifi_network', $data ?? [], null);
+        $this->setIfExists('wifi_password', $data ?? [], null);
+        $this->setIfExists('house_manual', $data ?? [], null);
+        $this->setIfExists('directions', $data ?? [], null);
+        $this->setIfExists('property_size', $data ?? [], null);
+        $this->setIfExists('year_built', $data ?? [], null);
+        $this->setIfExists('number_of_floors', $data ?? [], null);
+        $this->setIfExists('listing_floor', $data ?? [], null);
     }
 
     /**
@@ -292,6 +348,22 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
                 $this->container['room_type_category'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['wifi_network']) && (mb_strlen($this->container['wifi_network']) > 255)) {
+            $invalidProperties[] = "invalid value for 'wifi_network', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['wifi_password']) && (mb_strlen($this->container['wifi_password']) > 255)) {
+            $invalidProperties[] = "invalid value for 'wifi_password', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['number_of_floors']) && ($this->container['number_of_floors'] < 1)) {
+            $invalidProperties[] = "invalid value for 'number_of_floors', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['listing_floor']) && ($this->container['listing_floor'] < 0)) {
+            $invalidProperties[] = "invalid value for 'listing_floor', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -405,6 +477,296 @@ class ListingContentUpdateRequestDetails implements ModelInterface, ArrayAccess,
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['room_type_category'] = $room_type_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets wifi_network
+     *
+     * @return string|null
+     */
+    public function getWifiNetwork(): ?string
+    {
+        return $this->container['wifi_network'];
+    }
+
+    /**
+     * Sets wifi_network
+     *
+     * @param string|null $wifi_network WiFi network name, sent to Airbnb with the listing details.
+     *
+     * @return $this
+     */
+    public function setWifiNetwork(?string $wifi_network): static
+    {
+        if (is_null($wifi_network)) {
+            array_push($this->openAPINullablesSetToNull, 'wifi_network');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wifi_network', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($wifi_network) && (mb_strlen($wifi_network) > 255)) {
+            throw new InvalidArgumentException('invalid length for $wifi_network when calling ListingContentUpdateRequestDetails., must be smaller than or equal to 255.');
+        }
+
+        $this->container['wifi_network'] = $wifi_network;
+
+        return $this;
+    }
+
+    /**
+     * Gets wifi_password
+     *
+     * @return string|null
+     */
+    public function getWifiPassword(): ?string
+    {
+        return $this->container['wifi_password'];
+    }
+
+    /**
+     * Sets wifi_password
+     *
+     * @param string|null $wifi_password WiFi password, sent to Airbnb with the listing details.
+     *
+     * @return $this
+     */
+    public function setWifiPassword(?string $wifi_password): static
+    {
+        if (is_null($wifi_password)) {
+            array_push($this->openAPINullablesSetToNull, 'wifi_password');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wifi_password', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($wifi_password) && (mb_strlen($wifi_password) > 255)) {
+            throw new InvalidArgumentException('invalid length for $wifi_password when calling ListingContentUpdateRequestDetails., must be smaller than or equal to 255.');
+        }
+
+        $this->container['wifi_password'] = $wifi_password;
+
+        return $this;
+    }
+
+    /**
+     * Gets house_manual
+     *
+     * @return string|null
+     */
+    public function getHouseManual(): ?string
+    {
+        return $this->container['house_manual'];
+    }
+
+    /**
+     * Sets house_manual
+     *
+     * @param string|null $house_manual House manual guests see after booking.
+     *
+     * @return $this
+     */
+    public function setHouseManual(?string $house_manual): static
+    {
+        if (is_null($house_manual)) {
+            array_push($this->openAPINullablesSetToNull, 'house_manual');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('house_manual', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['house_manual'] = $house_manual;
+
+        return $this;
+    }
+
+    /**
+     * Gets directions
+     *
+     * @return string|null
+     */
+    public function getDirections(): ?string
+    {
+        return $this->container['directions'];
+    }
+
+    /**
+     * Sets directions
+     *
+     * @param string|null $directions Directions to the property guests see after booking.
+     *
+     * @return $this
+     */
+    public function setDirections(?string $directions): static
+    {
+        if (is_null($directions)) {
+            array_push($this->openAPINullablesSetToNull, 'directions');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('directions', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['directions'] = $directions;
+
+        return $this;
+    }
+
+    /**
+     * Gets property_size
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestDetailsPropertySize|null
+     */
+    public function getPropertySize(): ?\Repull\Model\ListingContentUpdateRequestDetailsPropertySize
+    {
+        return $this->container['property_size'];
+    }
+
+    /**
+     * Sets property_size
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestDetailsPropertySize|null $property_size property_size
+     *
+     * @return $this
+     */
+    public function setPropertySize(?\Repull\Model\ListingContentUpdateRequestDetailsPropertySize $property_size): static
+    {
+        if (is_null($property_size)) {
+            array_push($this->openAPINullablesSetToNull, 'property_size');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('property_size', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['property_size'] = $property_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets year_built
+     *
+     * @return int|null
+     */
+    public function getYearBuilt(): ?int
+    {
+        return $this->container['year_built'];
+    }
+
+    /**
+     * Sets year_built
+     *
+     * @param int|null $year_built Year the building was built.
+     *
+     * @return $this
+     */
+    public function setYearBuilt(?int $year_built): static
+    {
+        if (is_null($year_built)) {
+            array_push($this->openAPINullablesSetToNull, 'year_built');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('year_built', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['year_built'] = $year_built;
+
+        return $this;
+    }
+
+    /**
+     * Gets number_of_floors
+     *
+     * @return int|null
+     */
+    public function getNumberOfFloors(): ?int
+    {
+        return $this->container['number_of_floors'];
+    }
+
+    /**
+     * Sets number_of_floors
+     *
+     * @param int|null $number_of_floors Floors in the building.
+     *
+     * @return $this
+     */
+    public function setNumberOfFloors(?int $number_of_floors): static
+    {
+        if (is_null($number_of_floors)) {
+            array_push($this->openAPINullablesSetToNull, 'number_of_floors');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('number_of_floors', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($number_of_floors) && ($number_of_floors < 1)) {
+            throw new InvalidArgumentException('invalid value for $number_of_floors when calling ListingContentUpdateRequestDetails., must be bigger than or equal to 1.');
+        }
+
+        $this->container['number_of_floors'] = $number_of_floors;
+
+        return $this;
+    }
+
+    /**
+     * Gets listing_floor
+     *
+     * @return int|null
+     */
+    public function getListingFloor(): ?int
+    {
+        return $this->container['listing_floor'];
+    }
+
+    /**
+     * Sets listing_floor
+     *
+     * @param int|null $listing_floor Floor the listing is on (0 = ground floor).
+     *
+     * @return $this
+     */
+    public function setListingFloor(?int $listing_floor): static
+    {
+        if (is_null($listing_floor)) {
+            array_push($this->openAPINullablesSetToNull, 'listing_floor');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('listing_floor', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($listing_floor) && ($listing_floor < 0)) {
+            throw new InvalidArgumentException('invalid value for $listing_floor when calling ListingContentUpdateRequestDetails., must be bigger than or equal to 0.');
+        }
+
+        $this->container['listing_floor'] = $listing_floor;
 
         return $this;
     }
