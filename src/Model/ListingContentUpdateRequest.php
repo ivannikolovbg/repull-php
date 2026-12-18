@@ -70,6 +70,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'occupancy' => '\Repull\Model\ListingContentUpdateRequestOccupancy',
         'rooms' => '\Repull\Model\ListingContentUpdateRequestRoomsInner[]',
         'checkout_tasks' => '\Repull\Model\ListingContentUpdateRequestCheckoutTasksInner[]',
+        'vrbo' => '\Repull\Model\ListingContentUpdateRequestVrbo',
         'pricing' => '\Repull\Model\ListingContentUpdateRequestPricing',
         'policies' => '\Repull\Model\ListingContentUpdateRequestPolicies',
         'photos' => '\Repull\Model\ListingContentUpdateRequestPhotosInner[]',
@@ -93,6 +94,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'occupancy' => null,
         'rooms' => null,
         'checkout_tasks' => null,
+        'vrbo' => null,
         'pricing' => null,
         'policies' => null,
         'photos' => null,
@@ -116,6 +118,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'occupancy' => false,
         'rooms' => true,
         'checkout_tasks' => true,
+        'vrbo' => true,
         'pricing' => false,
         'policies' => false,
         'photos' => false,
@@ -209,6 +212,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'occupancy' => 'occupancy',
         'rooms' => 'rooms',
         'checkout_tasks' => 'checkoutTasks',
+        'vrbo' => 'vrbo',
         'pricing' => 'pricing',
         'policies' => 'policies',
         'photos' => 'photos',
@@ -232,6 +236,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'occupancy' => 'setOccupancy',
         'rooms' => 'setRooms',
         'checkout_tasks' => 'setCheckoutTasks',
+        'vrbo' => 'setVrbo',
         'pricing' => 'setPricing',
         'policies' => 'setPolicies',
         'photos' => 'setPhotos',
@@ -255,6 +260,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         'occupancy' => 'getOccupancy',
         'rooms' => 'getRooms',
         'checkout_tasks' => 'getCheckoutTasks',
+        'vrbo' => 'getVrbo',
         'pricing' => 'getPricing',
         'policies' => 'getPolicies',
         'photos' => 'getPhotos',
@@ -334,6 +340,7 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
         $this->setIfExists('occupancy', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
         $this->setIfExists('checkout_tasks', $data ?? [], null);
+        $this->setIfExists('vrbo', $data ?? [], null);
         $this->setIfExists('pricing', $data ?? [], null);
         $this->setIfExists('policies', $data ?? [], null);
         $this->setIfExists('photos', $data ?? [], null);
@@ -721,6 +728,40 @@ class ListingContentUpdateRequest implements ModelInterface, ArrayAccess, JsonSe
             }
         }
         $this->container['checkout_tasks'] = $checkout_tasks;
+
+        return $this;
+    }
+
+    /**
+     * Gets vrbo
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestVrbo|null
+     */
+    public function getVrbo(): ?\Repull\Model\ListingContentUpdateRequestVrbo
+    {
+        return $this->container['vrbo'];
+    }
+
+    /**
+     * Sets vrbo
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestVrbo|null $vrbo vrbo
+     *
+     * @return $this
+     */
+    public function setVrbo(?\Repull\Model\ListingContentUpdateRequestVrbo $vrbo): static
+    {
+        if (is_null($vrbo)) {
+            array_push($this->openAPINullablesSetToNull, 'vrbo');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('vrbo', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['vrbo'] = $vrbo;
 
         return $this;
     }

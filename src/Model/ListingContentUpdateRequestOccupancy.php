@@ -61,7 +61,10 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         'max_guests' => 'int',
         'bedrooms' => 'int',
         'beds' => 'int',
-        'bathrooms' => 'float'
+        'bathrooms' => 'float',
+        'max_adults' => 'int',
+        'max_children' => 'int',
+        'bathroom_details' => '\Repull\Model\ListingContentUpdateRequestOccupancyBathroomDetailsInner[]'
     ];
 
     /**
@@ -73,7 +76,10 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         'max_guests' => null,
         'bedrooms' => null,
         'beds' => null,
-        'bathrooms' => null
+        'bathrooms' => null,
+        'max_adults' => null,
+        'max_children' => null,
+        'bathroom_details' => null
     ];
 
     /**
@@ -85,7 +91,10 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         'max_guests' => true,
         'bedrooms' => true,
         'beds' => true,
-        'bathrooms' => true
+        'bathrooms' => true,
+        'max_adults' => true,
+        'max_children' => true,
+        'bathroom_details' => true
     ];
 
     /**
@@ -167,7 +176,10 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         'max_guests' => 'maxGuests',
         'bedrooms' => 'bedrooms',
         'beds' => 'beds',
-        'bathrooms' => 'bathrooms'
+        'bathrooms' => 'bathrooms',
+        'max_adults' => 'maxAdults',
+        'max_children' => 'maxChildren',
+        'bathroom_details' => 'bathroomDetails'
     ];
 
     /**
@@ -179,7 +191,10 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         'max_guests' => 'setMaxGuests',
         'bedrooms' => 'setBedrooms',
         'beds' => 'setBeds',
-        'bathrooms' => 'setBathrooms'
+        'bathrooms' => 'setBathrooms',
+        'max_adults' => 'setMaxAdults',
+        'max_children' => 'setMaxChildren',
+        'bathroom_details' => 'setBathroomDetails'
     ];
 
     /**
@@ -191,7 +206,10 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         'max_guests' => 'getMaxGuests',
         'bedrooms' => 'getBedrooms',
         'beds' => 'getBeds',
-        'bathrooms' => 'getBathrooms'
+        'bathrooms' => 'getBathrooms',
+        'max_adults' => 'getMaxAdults',
+        'max_children' => 'getMaxChildren',
+        'bathroom_details' => 'getBathroomDetails'
     ];
 
     /**
@@ -245,6 +263,9 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
         $this->setIfExists('bedrooms', $data ?? [], null);
         $this->setIfExists('beds', $data ?? [], null);
         $this->setIfExists('bathrooms', $data ?? [], null);
+        $this->setIfExists('max_adults', $data ?? [], null);
+        $this->setIfExists('max_children', $data ?? [], null);
+        $this->setIfExists('bathroom_details', $data ?? [], null);
     }
 
     /**
@@ -271,6 +292,26 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['max_adults']) && ($this->container['max_adults'] > 100)) {
+            $invalidProperties[] = "invalid value for 'max_adults', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['max_adults']) && ($this->container['max_adults'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_adults', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['max_children']) && ($this->container['max_children'] > 100)) {
+            $invalidProperties[] = "invalid value for 'max_children', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['max_children']) && ($this->container['max_children'] < 0)) {
+            $invalidProperties[] = "invalid value for 'max_children', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['bathroom_details']) && (count($this->container['bathroom_details']) > 20)) {
+            $invalidProperties[] = "invalid value for 'bathroom_details', number of items must be less than or equal to 20.";
+        }
 
         return $invalidProperties;
     }
@@ -399,7 +440,7 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
     /**
      * Sets bathrooms
      *
-     * @param float|null $bathrooms Decimal, e.g. 1.5.
+     * @param float|null $bathrooms Decimal, e.g. 1.5 (0 to 20, in halves). Booking.com: the room gets this many bathrooms (a half bathroom counts as one); when it already has that many, Booking.com's own bathrooms (and where they are) are left alone. Send `bathroomDetails` to say what they are.
      *
      * @return $this
      */
@@ -416,6 +457,128 @@ class ListingContentUpdateRequestOccupancy implements ModelInterface, ArrayAcces
             }
         }
         $this->container['bathrooms'] = $bathrooms;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_adults
+     *
+     * @return int|null
+     */
+    public function getMaxAdults(): ?int
+    {
+        return $this->container['max_adults'];
+    }
+
+    /**
+     * Sets max_adults
+     *
+     * @param int|null $max_adults Max adults, at most `maxGuests`. Booking.com: the room's max adults (an RLO rate is priced for up to this many). `null`: same as `maxGuests`, which is what Booking.com gets when this is not set.
+     *
+     * @return $this
+     */
+    public function setMaxAdults(?int $max_adults): static
+    {
+        if (is_null($max_adults)) {
+            array_push($this->openAPINullablesSetToNull, 'max_adults');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('max_adults', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($max_adults) && ($max_adults > 100)) {
+            throw new InvalidArgumentException('invalid value for $max_adults when calling ListingContentUpdateRequestOccupancy., must be smaller than or equal to 100.');
+        }
+        if (!is_null($max_adults) && ($max_adults < 1)) {
+            throw new InvalidArgumentException('invalid value for $max_adults when calling ListingContentUpdateRequestOccupancy., must be bigger than or equal to 1.');
+        }
+
+        $this->container['max_adults'] = $max_adults;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_children
+     *
+     * @return int|null
+     */
+    public function getMaxChildren(): ?int
+    {
+        return $this->container['max_children'];
+    }
+
+    /**
+     * Sets max_children
+     *
+     * @param int|null $max_children Max children (ages 3-17), at most `maxGuests`. Booking.com: the room's max children. `null`: the Booking.com room keeps its own value.
+     *
+     * @return $this
+     */
+    public function setMaxChildren(?int $max_children): static
+    {
+        if (is_null($max_children)) {
+            array_push($this->openAPINullablesSetToNull, 'max_children');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('max_children', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($max_children) && ($max_children > 100)) {
+            throw new InvalidArgumentException('invalid value for $max_children when calling ListingContentUpdateRequestOccupancy., must be smaller than or equal to 100.');
+        }
+        if (!is_null($max_children) && ($max_children < 0)) {
+            throw new InvalidArgumentException('invalid value for $max_children when calling ListingContentUpdateRequestOccupancy., must be bigger than or equal to 0.');
+        }
+
+        $this->container['max_children'] = $max_children;
+
+        return $this;
+    }
+
+    /**
+     * Gets bathroom_details
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestOccupancyBathroomDetailsInner[]|null
+     */
+    public function getBathroomDetails(): ?array
+    {
+        return $this->container['bathroom_details'];
+    }
+
+    /**
+     * Sets bathroom_details
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestOccupancyBathroomDetailsInner[]|null $bathroom_details The bathrooms, one entry each. Booking.com: the room gets exactly these (it replaces Booking.com's list). `[]` = no bathrooms; `null` clears it, so only `bathrooms` (the count) is sent.
+     *
+     * @return $this
+     */
+    public function setBathroomDetails(?array $bathroom_details): static
+    {
+        if (is_null($bathroom_details)) {
+            array_push($this->openAPINullablesSetToNull, 'bathroom_details');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('bathroom_details', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($bathroom_details) && (count($bathroom_details) > 20)) {
+            throw new InvalidArgumentException('invalid value for $bathroom_details when calling ListingContentUpdateRequestOccupancy., number of items must be less than or equal to 20.');
+        }
+        $this->container['bathroom_details'] = $bathroom_details;
 
         return $this;
     }

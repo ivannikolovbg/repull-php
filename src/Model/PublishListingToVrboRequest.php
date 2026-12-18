@@ -235,6 +235,12 @@ class PublishListingToVrboRequest implements ModelInterface, ArrayAccess, JsonSe
     public const SECTIONS_FEES = 'fees';
     public const SECTIONS_PRICING = 'pricing';
     public const SECTIONS_RATES = 'rates';
+    public const SECTIONS_STORY = 'story';
+    public const SECTIONS_ADDITIONAL_INFO = 'additional-info';
+    public const SECTIONS_LOCATION = 'location';
+    public const SECTIONS_CHECKIN_GUIDE = 'checkin-guide';
+    public const SECTIONS_PROTECTION = 'protection';
+    public const SECTIONS_ROOMS = 'rooms';
 
     /**
      * Gets allowable values of the enum
@@ -253,6 +259,12 @@ class PublishListingToVrboRequest implements ModelInterface, ArrayAccess, JsonSe
             self::SECTIONS_FEES,
             self::SECTIONS_PRICING,
             self::SECTIONS_RATES,
+            self::SECTIONS_STORY,
+            self::SECTIONS_ADDITIONAL_INFO,
+            self::SECTIONS_LOCATION,
+            self::SECTIONS_CHECKIN_GUIDE,
+            self::SECTIONS_PROTECTION,
+            self::SECTIONS_ROOMS,
         ];
     }
 
@@ -380,7 +392,7 @@ class PublishListingToVrboRequest implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets sections
      *
-     * @param string[]|null $sections Update only: push just these sections (default: all of them).
+     * @param string[]|null $sections Update only: push just these sections (default: all of them except `rooms`, which is pushed only when named).
      *
      * @return $this
      */

@@ -59,7 +59,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'allows_pets' => 'bool'
+        'allows_pets' => 'bool',
+        'advance_booking' => '\Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking'
     ];
 
     /**
@@ -68,7 +69,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'allows_pets' => null
+        'allows_pets' => null,
+        'advance_booking' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'allows_pets' => true
+        'allows_pets' => true,
+        'advance_booking' => true
     ];
 
     /**
@@ -156,7 +159,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'allows_pets' => 'allowsPets'
+        'allows_pets' => 'allowsPets',
+        'advance_booking' => 'advanceBooking'
     ];
 
     /**
@@ -165,7 +169,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      * @var array<string, string>
      */
     protected static array $setters = [
-        'allows_pets' => 'setAllowsPets'
+        'allows_pets' => 'setAllowsPets',
+        'advance_booking' => 'setAdvanceBooking'
     ];
 
     /**
@@ -174,7 +179,8 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
      * @var array<string, string>
      */
     protected static array $getters = [
-        'allows_pets' => 'getAllowsPets'
+        'allows_pets' => 'getAllowsPets',
+        'advance_booking' => 'getAdvanceBooking'
     ];
 
     /**
@@ -225,6 +231,7 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
     public function __construct(?array $data = null)
     {
         $this->setIfExists('allows_pets', $data ?? [], null);
+        $this->setIfExists('advance_booking', $data ?? [], null);
     }
 
     /**
@@ -294,6 +301,40 @@ class ListingContentUpdateRequestPoliciesBooking implements ModelInterface, Arra
             }
         }
         $this->container['allows_pets'] = $allows_pets;
+
+        return $this;
+    }
+
+    /**
+     * Gets advance_booking
+     *
+     * @return \Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking|null
+     */
+    public function getAdvanceBooking(): ?\Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking
+    {
+        return $this->container['advance_booking'];
+    }
+
+    /**
+     * Sets advance_booking
+     *
+     * @param \Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking|null $advance_booking advance_booking
+     *
+     * @return $this
+     */
+    public function setAdvanceBooking(?\Repull\Model\ListingContentUpdateRequestPoliciesBookingAdvanceBooking $advance_booking): static
+    {
+        if (is_null($advance_booking)) {
+            array_push($this->openAPINullablesSetToNull, 'advance_booking');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('advance_booking', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['advance_booking'] = $advance_booking;
 
         return $this;
     }

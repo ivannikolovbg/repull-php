@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * BookingRoomRenameRequest Class Doc Comment
  *
- * @description Body of &#x60;PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}&#x60;. Send &#x60;unitNameId&#x60; or &#x60;name&#x60; (or both, naming the same name). Any other field is refused: prices, availability and restrictions are never sent from here.
+ * @description Body of &#x60;PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}&#x60;. Send any of: a new name (&#x60;unitNameId&#x60; or &#x60;name&#x60;, optionally with &#x60;unitTypeId&#x60;); the room&#39;s occupancy (&#x60;maxGuests&#x60;, &#x60;maxAdults&#x60;, &#x60;maxChildren&#x60;); its bathrooms (&#x60;bathrooms&#x60; as a count, or &#x60;bathroomDetails&#x60; as the layout). Any other field is refused: prices, availability and restrictions are never sent from here.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -59,6 +59,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
+        'max_guests' => 'int',
+        'max_adults' => 'int',
+        'max_children' => 'int',
+        'bathrooms' => 'int',
+        'bathroom_details' => '\Repull\Model\BookingRoomRenameRequestBathroomDetailsInner[]',
         'unit_name_id' => 'int',
         'name' => 'string',
         'unit_type_id' => 'int'
@@ -70,6 +75,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
+        'max_guests' => null,
+        'max_adults' => null,
+        'max_children' => null,
+        'bathrooms' => null,
+        'bathroom_details' => null,
         'unit_name_id' => null,
         'name' => null,
         'unit_type_id' => null
@@ -81,6 +91,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
+        'max_guests' => false,
+        'max_adults' => false,
+        'max_children' => false,
+        'bathrooms' => false,
+        'bathroom_details' => false,
         'unit_name_id' => false,
         'name' => false,
         'unit_type_id' => false
@@ -162,6 +177,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $attributeMap = [
+        'max_guests' => 'maxGuests',
+        'max_adults' => 'maxAdults',
+        'max_children' => 'maxChildren',
+        'bathrooms' => 'bathrooms',
+        'bathroom_details' => 'bathroomDetails',
         'unit_name_id' => 'unitNameId',
         'name' => 'name',
         'unit_type_id' => 'unitTypeId'
@@ -173,6 +193,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $setters = [
+        'max_guests' => 'setMaxGuests',
+        'max_adults' => 'setMaxAdults',
+        'max_children' => 'setMaxChildren',
+        'bathrooms' => 'setBathrooms',
+        'bathroom_details' => 'setBathroomDetails',
         'unit_name_id' => 'setUnitNameId',
         'name' => 'setName',
         'unit_type_id' => 'setUnitTypeId'
@@ -184,6 +209,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $getters = [
+        'max_guests' => 'getMaxGuests',
+        'max_adults' => 'getMaxAdults',
+        'max_children' => 'getMaxChildren',
+        'bathrooms' => 'getBathrooms',
+        'bathroom_details' => 'getBathroomDetails',
         'unit_name_id' => 'getUnitNameId',
         'name' => 'getName',
         'unit_type_id' => 'getUnitTypeId'
@@ -236,6 +266,11 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('max_guests', $data ?? [], null);
+        $this->setIfExists('max_adults', $data ?? [], null);
+        $this->setIfExists('max_children', $data ?? [], null);
+        $this->setIfExists('bathrooms', $data ?? [], null);
+        $this->setIfExists('bathroom_details', $data ?? [], null);
         $this->setIfExists('unit_name_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('unit_type_id', $data ?? [], null);
@@ -266,6 +301,42 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['max_guests']) && ($this->container['max_guests'] > 100)) {
+            $invalidProperties[] = "invalid value for 'max_guests', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['max_guests']) && ($this->container['max_guests'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_guests', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['max_adults']) && ($this->container['max_adults'] > 100)) {
+            $invalidProperties[] = "invalid value for 'max_adults', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['max_adults']) && ($this->container['max_adults'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_adults', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['max_children']) && ($this->container['max_children'] > 100)) {
+            $invalidProperties[] = "invalid value for 'max_children', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['max_children']) && ($this->container['max_children'] < 0)) {
+            $invalidProperties[] = "invalid value for 'max_children', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['bathrooms']) && ($this->container['bathrooms'] > 20)) {
+            $invalidProperties[] = "invalid value for 'bathrooms', must be smaller than or equal to 20.";
+        }
+
+        if (!is_null($this->container['bathrooms']) && ($this->container['bathrooms'] < 0)) {
+            $invalidProperties[] = "invalid value for 'bathrooms', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['bathroom_details']) && (count($this->container['bathroom_details']) > 20)) {
+            $invalidProperties[] = "invalid value for 'bathroom_details', number of items must be less than or equal to 20.";
+        }
+
         return $invalidProperties;
     }
 
@@ -277,6 +348,177 @@ class BookingRoomRenameRequest implements ModelInterface, ArrayAccess, JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets max_guests
+     *
+     * @return int|null
+     */
+    public function getMaxGuests(): ?int
+    {
+        return $this->container['max_guests'];
+    }
+
+    /**
+     * Sets max_guests
+     *
+     * @param int|null $max_guests Max guests in the room.
+     *
+     * @return $this
+     */
+    public function setMaxGuests(?int $max_guests): static
+    {
+        if (is_null($max_guests)) {
+            throw new InvalidArgumentException('non-nullable max_guests cannot be null');
+        }
+
+        if (($max_guests > 100)) {
+            throw new InvalidArgumentException('invalid value for $max_guests when calling BookingRoomRenameRequest., must be smaller than or equal to 100.');
+        }
+        if (($max_guests < 1)) {
+            throw new InvalidArgumentException('invalid value for $max_guests when calling BookingRoomRenameRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['max_guests'] = $max_guests;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_adults
+     *
+     * @return int|null
+     */
+    public function getMaxAdults(): ?int
+    {
+        return $this->container['max_adults'];
+    }
+
+    /**
+     * Sets max_adults
+     *
+     * @param int|null $max_adults Max adults, at most max guests. Booking.com prices an RLO rate for up to this many adults.
+     *
+     * @return $this
+     */
+    public function setMaxAdults(?int $max_adults): static
+    {
+        if (is_null($max_adults)) {
+            throw new InvalidArgumentException('non-nullable max_adults cannot be null');
+        }
+
+        if (($max_adults > 100)) {
+            throw new InvalidArgumentException('invalid value for $max_adults when calling BookingRoomRenameRequest., must be smaller than or equal to 100.');
+        }
+        if (($max_adults < 1)) {
+            throw new InvalidArgumentException('invalid value for $max_adults when calling BookingRoomRenameRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['max_adults'] = $max_adults;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_children
+     *
+     * @return int|null
+     */
+    public function getMaxChildren(): ?int
+    {
+        return $this->container['max_children'];
+    }
+
+    /**
+     * Sets max_children
+     *
+     * @param int|null $max_children Max children (ages 3-17), at most max guests. Infants are left as they are.
+     *
+     * @return $this
+     */
+    public function setMaxChildren(?int $max_children): static
+    {
+        if (is_null($max_children)) {
+            throw new InvalidArgumentException('non-nullable max_children cannot be null');
+        }
+
+        if (($max_children > 100)) {
+            throw new InvalidArgumentException('invalid value for $max_children when calling BookingRoomRenameRequest., must be smaller than or equal to 100.');
+        }
+        if (($max_children < 0)) {
+            throw new InvalidArgumentException('invalid value for $max_children when calling BookingRoomRenameRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['max_children'] = $max_children;
+
+        return $this;
+    }
+
+    /**
+     * Gets bathrooms
+     *
+     * @return int|null
+     */
+    public function getBathrooms(): ?int
+    {
+        return $this->container['bathrooms'];
+    }
+
+    /**
+     * Sets bathrooms
+     *
+     * @param int|null $bathrooms How many bathrooms the room has. Booking.com's existing bathrooms (and where they are) are kept; private ones are added or the last ones removed to reach the count. Send this or `bathroomDetails`.
+     *
+     * @return $this
+     */
+    public function setBathrooms(?int $bathrooms): static
+    {
+        if (is_null($bathrooms)) {
+            throw new InvalidArgumentException('non-nullable bathrooms cannot be null');
+        }
+
+        if (($bathrooms > 20)) {
+            throw new InvalidArgumentException('invalid value for $bathrooms when calling BookingRoomRenameRequest., must be smaller than or equal to 20.');
+        }
+        if (($bathrooms < 0)) {
+            throw new InvalidArgumentException('invalid value for $bathrooms when calling BookingRoomRenameRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['bathrooms'] = $bathrooms;
+
+        return $this;
+    }
+
+    /**
+     * Gets bathroom_details
+     *
+     * @return \Repull\Model\BookingRoomRenameRequestBathroomDetailsInner[]|null
+     */
+    public function getBathroomDetails(): ?array
+    {
+        return $this->container['bathroom_details'];
+    }
+
+    /**
+     * Sets bathroom_details
+     *
+     * @param \Repull\Model\BookingRoomRenameRequestBathroomDetailsInner[]|null $bathroom_details The room's bathrooms, exactly: replaces what Booking.com has. `[]` removes them all. Send this or `bathrooms`.
+     *
+     * @return $this
+     */
+    public function setBathroomDetails(?array $bathroom_details): static
+    {
+        if (is_null($bathroom_details)) {
+            throw new InvalidArgumentException('non-nullable bathroom_details cannot be null');
+        }
+
+        if ((count($bathroom_details) > 20)) {
+            throw new InvalidArgumentException('invalid value for $bathroom_details when calling BookingRoomRenameRequest., number of items must be less than or equal to 20.');
+        }
+        $this->container['bathroom_details'] = $bathroom_details;
+
+        return $this;
+    }
 
     /**
      * Gets unit_name_id

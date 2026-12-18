@@ -60,7 +60,8 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $openAPITypes = [
         'listing_id' => 'string',
         'room_id' => 'string',
-        'sellable' => 'bool'
+        'sellable' => 'bool',
+        'pricing_type' => 'string'
     ];
 
     /**
@@ -71,7 +72,8 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $openAPIFormats = [
         'listing_id' => null,
         'room_id' => null,
-        'sellable' => null
+        'sellable' => null,
+        'pricing_type' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $openAPINullables = [
         'listing_id' => true,
         'room_id' => false,
-        'sellable' => false
+        'sellable' => false,
+        'pricing_type' => true
     ];
 
     /**
@@ -163,7 +166,8 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
         'room_id' => 'roomId',
-        'sellable' => 'sellable'
+        'sellable' => 'sellable',
+        'pricing_type' => 'pricingType'
     ];
 
     /**
@@ -174,7 +178,8 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $setters = [
         'listing_id' => 'setListingId',
         'room_id' => 'setRoomId',
-        'sellable' => 'setSellable'
+        'sellable' => 'setSellable',
+        'pricing_type' => 'setPricingType'
     ];
 
     /**
@@ -185,7 +190,8 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $getters = [
         'listing_id' => 'getListingId',
         'room_id' => 'getRoomId',
-        'sellable' => 'getSellable'
+        'sellable' => 'getSellable',
+        'pricing_type' => 'getPricingType'
     ];
 
     /**
@@ -220,6 +226,25 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
         return self::$openAPIModelName;
     }
 
+    public const PRICING_TYPE_STANDARD = 'standard';
+    public const PRICING_TYPE_RLO = 'rlo';
+    public const PRICING_TYPE_OBP = 'obp';
+    public const PRICING_TYPE_LOS = 'los';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingTypeAllowableValues()
+    {
+        return [
+            self::PRICING_TYPE_STANDARD,
+            self::PRICING_TYPE_RLO,
+            self::PRICING_TYPE_OBP,
+            self::PRICING_TYPE_LOS,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -238,6 +263,7 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('room_id', $data ?? [], null);
         $this->setIfExists('sellable', $data ?? [], null);
+        $this->setIfExists('pricing_type', $data ?? [], null);
     }
 
     /**
@@ -264,6 +290,15 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getPricingTypeAllowableValues();
+        if (!is_null($this->container['pricing_type']) && !in_array($this->container['pricing_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_type', must be one of '%s'",
+                $this->container['pricing_type'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -361,6 +396,41 @@ class RatePlanRoomsInner implements ModelInterface, ArrayAccess, JsonSerializabl
             throw new InvalidArgumentException('non-nullable sellable cannot be null');
         }
         $this->container['sellable'] = $sellable;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_type
+     *
+     * @return string|null
+     */
+    public function getPricingType(): ?string
+    {
+        return $this->container['pricing_type'];
+    }
+
+    /**
+     * Sets pricing_type
+     *
+     * @param string|null $pricing_type Booking.com: how this room-rate is priced — `standard` (one price), `rlo` (one price with occupancy offsets), `obp` (a price per occupancy), `los` (a price per length of stay). Null when the plan is not sold on the room.
+     *
+     * @return $this
+     */
+    public function setPricingType(?string $pricing_type): static
+    {
+        if (is_null($pricing_type)) {
+            array_push($this->openAPINullablesSetToNull, 'pricing_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pricing_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_type'] = $pricing_type;
 
         return $this;
     }

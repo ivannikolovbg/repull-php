@@ -64,6 +64,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'int',
         'legal_entity_id' => 'int',
         'legal_entity' => '\Repull\Model\BookingSetupRequestLegalEntity',
+        'name' => 'string',
+        'property_category' => 'int',
+        'occupancy' => '\Repull\Model\BookingSetupRequestOccupancy',
+        'rooms' => 'array<string,mixed>[]',
+        'advance_booking' => '\Repull\Model\BookingSetupRequestAdvanceBooking',
+        'pricing_type' => 'string',
+        'max_occupancy' => 'int',
+        'accepted_payment_types' => 'int[]',
         'copy_fees' => 'bool',
         'leid' => 'int',
         'contacts' => 'array<string,mixed>[]'
@@ -81,6 +89,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => null,
         'legal_entity_id' => null,
         'legal_entity' => null,
+        'name' => null,
+        'property_category' => null,
+        'occupancy' => null,
+        'rooms' => null,
+        'advance_booking' => null,
+        'pricing_type' => null,
+        'max_occupancy' => null,
+        'accepted_payment_types' => null,
         'copy_fees' => null,
         'leid' => null,
         'contacts' => null
@@ -98,6 +114,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => false,
         'legal_entity_id' => false,
         'legal_entity' => false,
+        'name' => false,
+        'property_category' => false,
+        'occupancy' => false,
+        'rooms' => false,
+        'advance_booking' => false,
+        'pricing_type' => false,
+        'max_occupancy' => false,
+        'accepted_payment_types' => false,
         'copy_fees' => false,
         'leid' => false,
         'contacts' => false
@@ -185,6 +209,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'room_id',
         'legal_entity_id' => 'legal_entity_id',
         'legal_entity' => 'legal_entity',
+        'name' => 'name',
+        'property_category' => 'property_category',
+        'occupancy' => 'occupancy',
+        'rooms' => 'rooms',
+        'advance_booking' => 'advance_booking',
+        'pricing_type' => 'pricing_type',
+        'max_occupancy' => 'max_occupancy',
+        'accepted_payment_types' => 'accepted_payment_types',
         'copy_fees' => 'copy_fees',
         'leid' => 'leid',
         'contacts' => 'contacts'
@@ -202,6 +234,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'setRoomId',
         'legal_entity_id' => 'setLegalEntityId',
         'legal_entity' => 'setLegalEntity',
+        'name' => 'setName',
+        'property_category' => 'setPropertyCategory',
+        'occupancy' => 'setOccupancy',
+        'rooms' => 'setRooms',
+        'advance_booking' => 'setAdvanceBooking',
+        'pricing_type' => 'setPricingType',
+        'max_occupancy' => 'setMaxOccupancy',
+        'accepted_payment_types' => 'setAcceptedPaymentTypes',
         'copy_fees' => 'setCopyFees',
         'leid' => 'setLeid',
         'contacts' => 'setContacts'
@@ -219,6 +259,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'room_id' => 'getRoomId',
         'legal_entity_id' => 'getLegalEntityId',
         'legal_entity' => 'getLegalEntity',
+        'name' => 'getName',
+        'property_category' => 'getPropertyCategory',
+        'occupancy' => 'getOccupancy',
+        'rooms' => 'getRooms',
+        'advance_booking' => 'getAdvanceBooking',
+        'pricing_type' => 'getPricingType',
+        'max_occupancy' => 'getMaxOccupancy',
+        'accepted_payment_types' => 'getAcceptedPaymentTypes',
         'copy_fees' => 'getCopyFees',
         'leid' => 'getLeid',
         'contacts' => 'getContacts'
@@ -266,6 +314,10 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
     public const ACTION_OPEN_PROPERTY = 'open-property';
     public const ACTION_SET_CONTACTS = 'set-contacts';
     public const ACTION_SET_POLICIES = 'set-policies';
+    public const PRICING_TYPE_STANDARD = 'standard';
+    public const PRICING_TYPE_RLO = 'rlo';
+    public const PRICING_TYPE_OBP = 'obp';
+    public const PRICING_TYPE_LOS = 'los';
 
     /**
      * Gets allowable values of the enum
@@ -289,6 +341,21 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingTypeAllowableValues()
+    {
+        return [
+            self::PRICING_TYPE_STANDARD,
+            self::PRICING_TYPE_RLO,
+            self::PRICING_TYPE_OBP,
+            self::PRICING_TYPE_LOS,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var array
@@ -308,6 +375,14 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('room_id', $data ?? [], null);
         $this->setIfExists('legal_entity_id', $data ?? [], null);
         $this->setIfExists('legal_entity', $data ?? [], null);
+        $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('property_category', $data ?? [], null);
+        $this->setIfExists('occupancy', $data ?? [], null);
+        $this->setIfExists('rooms', $data ?? [], null);
+        $this->setIfExists('advance_booking', $data ?? [], null);
+        $this->setIfExists('pricing_type', $data ?? [], null);
+        $this->setIfExists('max_occupancy', $data ?? [], null);
+        $this->setIfExists('accepted_payment_types', $data ?? [], null);
         $this->setIfExists('copy_fees', $data ?? [], null);
         $this->setIfExists('leid', $data ?? [], null);
         $this->setIfExists('contacts', $data ?? [], null);
@@ -346,6 +421,23 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'action', must be one of '%s'",
                 $this->container['action'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) > 255)) {
+            $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) < 3)) {
+            $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 3.";
+        }
+
+        $allowedValues = self::getPricingTypeAllowableValues();
+        if (!is_null($this->container['pricing_type']) && !in_array($this->container['pricing_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_type', must be one of '%s'",
+                $this->container['pricing_type'],
                 implode("', '", $allowedValues)
             );
         }
@@ -521,6 +613,230 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable legal_entity cannot be null');
         }
         $this->container['legal_entity'] = $legal_entity;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string|null
+     */
+    public function getName(): ?string
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string|null $name `create-property`: the property name guests see on Booking.com. Default: the listing's guest title. 3–255 characters, no emoji, none of `| < >`, not all capitals. Rename later with `PATCH /v1/channels/booking/properties/{id}`. `propertyName` is accepted as an alias.
+     *
+     * @return $this
+     */
+    public function setName(?string $name): static
+    {
+        if (is_null($name)) {
+            throw new InvalidArgumentException('non-nullable name cannot be null');
+        }
+        if ((mb_strlen($name) > 255)) {
+            throw new InvalidArgumentException('invalid length for $name when calling BookingSetupRequest., must be smaller than or equal to 255.');
+        }
+        if ((mb_strlen($name) < 3)) {
+            throw new InvalidArgumentException('invalid length for $name when calling BookingSetupRequest., must be bigger than or equal to 3.');
+        }
+
+        $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets property_category
+     *
+     * @return int|null
+     */
+    public function getPropertyCategory(): ?int
+    {
+        return $this->container['property_category'];
+    }
+
+    /**
+     * Sets property_category
+     *
+     * @param int|null $property_category `create-property`: Booking.com property category, e.g. 201 Apartment, 220 Holiday home, 213 Villa, 228 Chalet, 206 Resort. It decides the room's type (an Apartment property gets an Apartment room). Default: the category of the Booking.com property this listing is already on, else the listing's property type. `propertyCategory` is accepted as an alias.
+     *
+     * @return $this
+     */
+    public function setPropertyCategory(?int $property_category): static
+    {
+        if (is_null($property_category)) {
+            throw new InvalidArgumentException('non-nullable property_category cannot be null');
+        }
+        $this->container['property_category'] = $property_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets occupancy
+     *
+     * @return \Repull\Model\BookingSetupRequestOccupancy|null
+     */
+    public function getOccupancy(): ?\Repull\Model\BookingSetupRequestOccupancy
+    {
+        return $this->container['occupancy'];
+    }
+
+    /**
+     * Sets occupancy
+     *
+     * @param \Repull\Model\BookingSetupRequestOccupancy|null $occupancy occupancy
+     *
+     * @return $this
+     */
+    public function setOccupancy(?\Repull\Model\BookingSetupRequestOccupancy $occupancy): static
+    {
+        if (is_null($occupancy)) {
+            throw new InvalidArgumentException('non-nullable occupancy cannot be null');
+        }
+        $this->container['occupancy'] = $occupancy;
+
+        return $this;
+    }
+
+    /**
+     * Gets rooms
+     *
+     * @return array<string,mixed>[]|null
+     */
+    public function getRooms(): ?array
+    {
+        return $this->container['rooms'];
+    }
+
+    /**
+     * Sets rooms
+     *
+     * @param array<string,mixed>[]|null $rooms `create-property`: the listing's rooms and the beds in each — what the Booking.com room's bedrooms and beds are built from. Saved on the listing first; same shape as `PUT /v1/listings/{id}/content` `rooms` (a full replacement).
+     *
+     * @return $this
+     */
+    public function setRooms(?array $rooms): static
+    {
+        if (is_null($rooms)) {
+            throw new InvalidArgumentException('non-nullable rooms cannot be null');
+        }
+        $this->container['rooms'] = $rooms;
+
+        return $this;
+    }
+
+    /**
+     * Gets advance_booking
+     *
+     * @return \Repull\Model\BookingSetupRequestAdvanceBooking|null
+     */
+    public function getAdvanceBooking(): ?\Repull\Model\BookingSetupRequestAdvanceBooking
+    {
+        return $this->container['advance_booking'];
+    }
+
+    /**
+     * Sets advance_booking
+     *
+     * @param \Repull\Model\BookingSetupRequestAdvanceBooking|null $advance_booking advance_booking
+     *
+     * @return $this
+     */
+    public function setAdvanceBooking(?\Repull\Model\BookingSetupRequestAdvanceBooking $advance_booking): static
+    {
+        if (is_null($advance_booking)) {
+            throw new InvalidArgumentException('non-nullable advance_booking cannot be null');
+        }
+        $this->container['advance_booking'] = $advance_booking;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_type
+     *
+     * @return string|null
+     */
+    public function getPricingType(): ?string
+    {
+        return $this->container['pricing_type'];
+    }
+
+    /**
+     * Sets pricing_type
+     *
+     * @param string|null $pricing_type `create-property`: pricing type of the first room-rate, set as it is created (no price exists yet, so nothing is lost). `rlo` = one price with occupancy offsets, for up to `max_occupancy` (default: the room's max adults). `obp` and `los` only where Booking.com has enabled them for the property. Default: Booking.com's (`standard`). Change it later with `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` `pricingType` (which removes that rate's prices). `pricingType` is accepted as an alias.
+     *
+     * @return $this
+     */
+    public function setPricingType(?string $pricing_type): static
+    {
+        if (is_null($pricing_type)) {
+            throw new InvalidArgumentException('non-nullable pricing_type cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_type'] = $pricing_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_occupancy
+     *
+     * @return int|null
+     */
+    public function getMaxOccupancy(): ?int
+    {
+        return $this->container['max_occupancy'];
+    }
+
+    /**
+     * Sets max_occupancy
+     *
+     * @param int|null $max_occupancy `create-property` with `pricing_type: \"rlo\"` only. `maxOccupancy` is accepted as an alias.
+     *
+     * @return $this
+     */
+    public function setMaxOccupancy(?int $max_occupancy): static
+    {
+        if (is_null($max_occupancy)) {
+            throw new InvalidArgumentException('non-nullable max_occupancy cannot be null');
+        }
+        $this->container['max_occupancy'] = $max_occupancy;
+
+        return $this;
+    }
+
+    /**
+     * Gets accepted_payment_types
+     *
+     * @return int[]|null
+     */
+    public function getAcceptedPaymentTypes(): ?array
+    {
+        return $this->container['accepted_payment_types'];
+    }
+
+    /**
+     * Sets accepted_payment_types
+     *
+     * @param int[]|null $accepted_payment_types `create-property`: the payment methods the property accepts, as Booking.com payment type codes (developers.booking.com, \"Booking.com payment type codes\"); written to the property's settings (`accepted_payment_types`). The same block can be changed later with `POST /v1/channels/booking/content` `type: \"settings\"`. **Payments by Booking.com itself cannot be switched off through any Booking.com API** — only in the Extranet or by your Booking.com account manager. `acceptedPaymentTypes` is accepted as an alias.
+     *
+     * @return $this
+     */
+    public function setAcceptedPaymentTypes(?array $accepted_payment_types): static
+    {
+        if (is_null($accepted_payment_types)) {
+            throw new InvalidArgumentException('non-nullable accepted_payment_types cannot be null');
+        }
+        $this->container['accepted_payment_types'] = $accepted_payment_types;
 
         return $this;
     }

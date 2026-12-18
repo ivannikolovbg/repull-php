@@ -64,7 +64,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'cancellation_policy' => 'string',
         'listing_ids' => 'int[]',
         'active' => 'bool',
-        'property_id' => 'string'
+        'property_id' => 'string',
+        'pricing_type' => 'string',
+        'max_occupancy' => 'int',
+        'confirm' => 'bool'
     ];
 
     /**
@@ -79,7 +82,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'cancellation_policy' => null,
         'listing_ids' => null,
         'active' => null,
-        'property_id' => null
+        'property_id' => null,
+        'pricing_type' => null,
+        'max_occupancy' => null,
+        'confirm' => null
     ];
 
     /**
@@ -94,7 +100,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'cancellation_policy' => false,
         'listing_ids' => false,
         'active' => false,
-        'property_id' => false
+        'property_id' => false,
+        'pricing_type' => false,
+        'max_occupancy' => false,
+        'confirm' => false
     ];
 
     /**
@@ -179,7 +188,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'cancellation_policy' => 'cancellationPolicy',
         'listing_ids' => 'listingIds',
         'active' => 'active',
-        'property_id' => 'propertyId'
+        'property_id' => 'propertyId',
+        'pricing_type' => 'pricingType',
+        'max_occupancy' => 'maxOccupancy',
+        'confirm' => 'confirm'
     ];
 
     /**
@@ -194,7 +206,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'cancellation_policy' => 'setCancellationPolicy',
         'listing_ids' => 'setListingIds',
         'active' => 'setActive',
-        'property_id' => 'setPropertyId'
+        'property_id' => 'setPropertyId',
+        'pricing_type' => 'setPricingType',
+        'max_occupancy' => 'setMaxOccupancy',
+        'confirm' => 'setConfirm'
     ];
 
     /**
@@ -209,7 +224,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'cancellation_policy' => 'getCancellationPolicy',
         'listing_ids' => 'getListingIds',
         'active' => 'getActive',
-        'property_id' => 'getPropertyId'
+        'property_id' => 'getPropertyId',
+        'pricing_type' => 'getPricingType',
+        'max_occupancy' => 'getMaxOccupancy',
+        'confirm' => 'getConfirm'
     ];
 
     /**
@@ -260,6 +278,10 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
     public const CANCELLATION_POLICY_SUPER_STRICT_30 = 'super_strict_30';
     public const CANCELLATION_POLICY_SUPER_STRICT_60 = 'super_strict_60';
     public const CANCELLATION_POLICY_NON_REFUNDABLE = 'non_refundable';
+    public const PRICING_TYPE_STANDARD = 'standard';
+    public const PRICING_TYPE_RLO = 'rlo';
+    public const PRICING_TYPE_OBP = 'obp';
+    public const PRICING_TYPE_LOS = 'los';
 
     /**
      * Gets allowable values of the enum
@@ -300,6 +322,21 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingTypeAllowableValues()
+    {
+        return [
+            self::PRICING_TYPE_STANDARD,
+            self::PRICING_TYPE_RLO,
+            self::PRICING_TYPE_OBP,
+            self::PRICING_TYPE_LOS,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var array
@@ -320,6 +357,9 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('listing_ids', $data ?? [], null);
         $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('property_id', $data ?? [], null);
+        $this->setIfExists('pricing_type', $data ?? [], null);
+        $this->setIfExists('max_occupancy', $data ?? [], null);
+        $this->setIfExists('confirm', $data ?? [], null);
     }
 
     /**
@@ -375,6 +415,19 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
 
         if (!is_null($this->container['listing_ids']) && (count($this->container['listing_ids']) < 1)) {
             $invalidProperties[] = "invalid value for 'listing_ids', number of items must be greater than or equal to 1.";
+        }
+
+        $allowedValues = self::getPricingTypeAllowableValues();
+        if (!is_null($this->container['pricing_type']) && !in_array($this->container['pricing_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_type', must be one of '%s'",
+                $this->container['pricing_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['max_occupancy']) && ($this->container['max_occupancy'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_occupancy', must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -587,6 +640,93 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable property_id cannot be null');
         }
         $this->container['property_id'] = $property_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_type
+     *
+     * @return string|null
+     */
+    public function getPricingType(): ?string
+    {
+        return $this->container['pricing_type'];
+    }
+
+    /**
+     * Sets pricing_type
+     *
+     * @param string|null $pricing_type Booking.com: switch every room-rate of the plan to this pricing type. **Booking.com removes the existing prices of each room-rate that changes type** — send `confirm: true`, then send the prices again. `obp` and `los` work only where Booking.com has enabled them for the property.
+     *
+     * @return $this
+     */
+    public function setPricingType(?string $pricing_type): static
+    {
+        if (is_null($pricing_type)) {
+            throw new InvalidArgumentException('non-nullable pricing_type cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_type'] = $pricing_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_occupancy
+     *
+     * @return int|null
+     */
+    public function getMaxOccupancy(): ?int
+    {
+        return $this->container['max_occupancy'];
+    }
+
+    /**
+     * Sets max_occupancy
+     *
+     * @param int|null $max_occupancy With `pricingType: \"rlo\"` only: the occupancy the single price is for (at most the room's max adults). Default: the room's max adults.
+     *
+     * @return $this
+     */
+    public function setMaxOccupancy(?int $max_occupancy): static
+    {
+        if (is_null($max_occupancy)) {
+            throw new InvalidArgumentException('non-nullable max_occupancy cannot be null');
+        }
+
+        if (($max_occupancy < 1)) {
+            throw new InvalidArgumentException('invalid value for $max_occupancy when calling RatePlanUpdateRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['max_occupancy'] = $max_occupancy;
+
+        return $this;
+    }
+
+    /**
+     * Gets confirm
+     *
+     * @return bool|null
+     */
+    public function getConfirm(): ?bool
+    {
+        return $this->container['confirm'];
+    }
+
+    /**
+     * Sets confirm
+     *
+     * @param bool|null $confirm Required as `true` with a `pricingType` that changes a room-rate: you accept that Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing is sent.
+     *
+     * @return $this
+     */
+    public function setConfirm(?bool $confirm): static
+    {
+        if (is_null($confirm)) {
+            throw new InvalidArgumentException('non-nullable confirm cannot be null');
+        }
+        $this->container['confirm'] = $confirm;
 
         return $this;
     }

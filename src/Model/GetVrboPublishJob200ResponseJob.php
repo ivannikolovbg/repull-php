@@ -71,6 +71,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         'rejected_photos' => '\Repull\Model\GetVrboPublishJob200ResponseJobRejectedPhotosInner[]',
         'adjustments' => 'string[]',
         'resumed_property_id' => 'string',
+        'follow_up' => '\Repull\Model\GetVrboPublishJob200ResponseJobFollowUp',
         'sections' => '\Repull\Model\GetVrboPublishJob200ResponseJobSectionsInner[]',
         'skipped' => '\Repull\Model\GetVrboPublishJob200ResponseJobSkippedInner[]',
         'started_at' => '\DateTime',
@@ -96,6 +97,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         'rejected_photos' => null,
         'adjustments' => null,
         'resumed_property_id' => null,
+        'follow_up' => null,
         'sections' => null,
         'skipped' => null,
         'started_at' => 'date-time',
@@ -121,6 +123,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         'rejected_photos' => false,
         'adjustments' => false,
         'resumed_property_id' => true,
+        'follow_up' => true,
         'sections' => false,
         'skipped' => false,
         'started_at' => false,
@@ -216,6 +219,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         'rejected_photos' => 'rejectedPhotos',
         'adjustments' => 'adjustments',
         'resumed_property_id' => 'resumedPropertyId',
+        'follow_up' => 'followUp',
         'sections' => 'sections',
         'skipped' => 'skipped',
         'started_at' => 'startedAt',
@@ -241,6 +245,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         'rejected_photos' => 'setRejectedPhotos',
         'adjustments' => 'setAdjustments',
         'resumed_property_id' => 'setResumedPropertyId',
+        'follow_up' => 'setFollowUp',
         'sections' => 'setSections',
         'skipped' => 'setSkipped',
         'started_at' => 'setStartedAt',
@@ -266,6 +271,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         'rejected_photos' => 'getRejectedPhotos',
         'adjustments' => 'getAdjustments',
         'resumed_property_id' => 'getResumedPropertyId',
+        'follow_up' => 'getFollowUp',
         'sections' => 'getSections',
         'skipped' => 'getSkipped',
         'started_at' => 'getStartedAt',
@@ -364,6 +370,7 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
         $this->setIfExists('rejected_photos', $data ?? [], null);
         $this->setIfExists('adjustments', $data ?? [], null);
         $this->setIfExists('resumed_property_id', $data ?? [], null);
+        $this->setIfExists('follow_up', $data ?? [], null);
         $this->setIfExists('sections', $data ?? [], null);
         $this->setIfExists('skipped', $data ?? [], null);
         $this->setIfExists('started_at', $data ?? [], null);
@@ -809,6 +816,40 @@ class GetVrboPublishJob200ResponseJob implements ModelInterface, ArrayAccess, Js
             }
         }
         $this->container['resumed_property_id'] = $resumed_property_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets follow_up
+     *
+     * @return \Repull\Model\GetVrboPublishJob200ResponseJobFollowUp|null
+     */
+    public function getFollowUp(): ?\Repull\Model\GetVrboPublishJob200ResponseJobFollowUp
+    {
+        return $this->container['follow_up'];
+    }
+
+    /**
+     * Sets follow_up
+     *
+     * @param \Repull\Model\GetVrboPublishJob200ResponseJobFollowUp|null $follow_up follow_up
+     *
+     * @return $this
+     */
+    public function setFollowUp(?\Repull\Model\GetVrboPublishJob200ResponseJobFollowUp $follow_up): static
+    {
+        if (is_null($follow_up)) {
+            array_push($this->openAPINullablesSetToNull, 'follow_up');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('follow_up', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['follow_up'] = $follow_up;
 
         return $this;
     }
