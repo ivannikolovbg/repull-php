@@ -83,7 +83,13 @@ class BookingComApi
         'bookingSetup' => [
             'application/json',
         ],
+        'bulkUpdateBookingHostProfile' => [
+            'application/json',
+        ],
         'createBookingWebhook' => [
+            'application/json',
+        ],
+        'deleteBookingHostPhoto' => [
             'application/json',
         ],
         'deleteBookingWebhook' => [
@@ -96,6 +102,9 @@ class BookingComApi
             'application/json',
         ],
         'getBookingContent' => [
+            'application/json',
+        ],
+        'getBookingHostProfile' => [
             'application/json',
         ],
         'getBookingListingPricing' => [
@@ -149,7 +158,13 @@ class BookingComApi
         'updateBookingContent' => [
             'application/json',
         ],
+        'updateBookingHostProfile' => [
+            'application/json',
+        ],
         'updateBookingListingPricing' => [
+            'application/json',
+        ],
+        'uploadBookingHostPhoto' => [
             'application/json',
         ],
     ];
@@ -1248,6 +1263,331 @@ class BookingComApi
     }
 
     /**
+     * Operation bulkUpdateBookingHostProfile
+     *
+     * Set the Booking.com host profile on many properties
+     *
+     * @param  \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update booking_host_profile_bulk_update (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkUpdateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingHostProfileBulkResponse|\Repull\Model\Error
+     */
+    public function bulkUpdateBookingHostProfile(
+        \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update,
+        string $contentType = self::contentTypes['bulkUpdateBookingHostProfile'][0]
+    ): \Repull\Model\BookingHostProfileBulkResponse|\Repull\Model\Error
+    {
+        list($response) = $this->bulkUpdateBookingHostProfileWithHttpInfo($booking_host_profile_bulk_update, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bulkUpdateBookingHostProfileWithHttpInfo
+     *
+     * Set the Booking.com host profile on many properties
+     *
+     * @param  \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkUpdateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingHostProfileBulkResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bulkUpdateBookingHostProfileWithHttpInfo(
+        \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update,
+        string $contentType = self::contentTypes['bulkUpdateBookingHostProfile'][0]
+    ): array
+    {
+        $request = $this->bulkUpdateBookingHostProfileRequest($booking_host_profile_bulk_update, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingHostProfileBulkResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingHostProfileBulkResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingHostProfileBulkResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bulkUpdateBookingHostProfileAsync
+     *
+     * Set the Booking.com host profile on many properties
+     *
+     * @param  \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkUpdateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function bulkUpdateBookingHostProfileAsync(
+        \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update,
+        string $contentType = self::contentTypes['bulkUpdateBookingHostProfile'][0]
+    ): PromiseInterface
+    {
+        return $this->bulkUpdateBookingHostProfileAsyncWithHttpInfo($booking_host_profile_bulk_update, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bulkUpdateBookingHostProfileAsyncWithHttpInfo
+     *
+     * Set the Booking.com host profile on many properties
+     *
+     * @param  \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkUpdateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function bulkUpdateBookingHostProfileAsyncWithHttpInfo(
+        \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update,
+        string $contentType = self::contentTypes['bulkUpdateBookingHostProfile'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingHostProfileBulkResponse';
+        $request = $this->bulkUpdateBookingHostProfileRequest($booking_host_profile_bulk_update, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bulkUpdateBookingHostProfile'
+     *
+     * @param  \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkUpdateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bulkUpdateBookingHostProfileRequest(
+        \Repull\Model\BookingHostProfileBulkUpdate $booking_host_profile_bulk_update,
+        string $contentType = self::contentTypes['bulkUpdateBookingHostProfile'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'booking_host_profile_bulk_update' is set
+        if ($booking_host_profile_bulk_update === null || (is_array($booking_host_profile_bulk_update) && count($booking_host_profile_bulk_update) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $booking_host_profile_bulk_update when calling bulkUpdateBookingHostProfile'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/booking/host-profile';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($booking_host_profile_bulk_update)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($booking_host_profile_bulk_update));
+            } else {
+                $httpBody = $booking_host_profile_bulk_update;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation createBookingWebhook
      *
      * Subscribe to a Booking.com notification
@@ -1498,6 +1838,395 @@ class BookingComApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteBookingHostPhoto
+     *
+     * Remove a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingHostPhotoResponse|\Repull\Model\Error|null
+     */
+    public function deleteBookingHostPhoto(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['deleteBookingHostPhoto'][0]
+    ): \Repull\Model\BookingHostPhotoResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->deleteBookingHostPhotoWithHttpInfo($id, $hotel_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation deleteBookingHostPhotoWithHttpInfo
+     *
+     * Remove a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingHostPhotoResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteBookingHostPhotoWithHttpInfo(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['deleteBookingHostPhoto'][0]
+    ): array
+    {
+        $request = $this->deleteBookingHostPhotoRequest($id, $hotel_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingHostPhotoResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingHostPhotoResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingHostPhotoResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteBookingHostPhotoAsync
+     *
+     * Remove a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function deleteBookingHostPhotoAsync(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['deleteBookingHostPhoto'][0]
+    ): PromiseInterface
+    {
+        return $this->deleteBookingHostPhotoAsyncWithHttpInfo($id, $hotel_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteBookingHostPhotoAsyncWithHttpInfo
+     *
+     * Remove a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function deleteBookingHostPhotoAsyncWithHttpInfo(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['deleteBookingHostPhoto'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingHostPhotoResponse';
+        $request = $this->deleteBookingHostPhotoRequest($id, $hotel_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteBookingHostPhoto'
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteBookingHostPhotoRequest(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['deleteBookingHostPhoto'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling deleteBookingHostPhoto'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/booking/properties/{id}/host-profile/photo';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_id,
+            'hotel_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -2858,6 +3587,381 @@ class BookingComApi
         ) ?? []);
 
 
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBookingHostProfile
+     *
+     * Get a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingHostProfile|\Repull\Model\Error|null
+     */
+    public function getBookingHostProfile(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['getBookingHostProfile'][0]
+    ): \Repull\Model\BookingHostProfile|\Repull\Model\Error|null
+    {
+        list($response) = $this->getBookingHostProfileWithHttpInfo($id, $hotel_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getBookingHostProfileWithHttpInfo
+     *
+     * Get a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingHostProfile|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBookingHostProfileWithHttpInfo(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['getBookingHostProfile'][0]
+    ): array
+    {
+        $request = $this->getBookingHostProfileRequest($id, $hotel_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingHostProfile',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingHostProfile',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingHostProfile',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBookingHostProfileAsync
+     *
+     * Get a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getBookingHostProfileAsync(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['getBookingHostProfile'][0]
+    ): PromiseInterface
+    {
+        return $this->getBookingHostProfileAsyncWithHttpInfo($id, $hotel_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBookingHostProfileAsyncWithHttpInfo
+     *
+     * Get a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getBookingHostProfileAsyncWithHttpInfo(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['getBookingHostProfile'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingHostProfile';
+        $request = $this->getBookingHostProfileRequest($id, $hotel_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBookingHostProfile'
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBookingHostProfileRequest(
+        int $id,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['getBookingHostProfile'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getBookingHostProfile'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/booking/properties/{id}/host-profile';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_id,
+            'hotel_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
 
 
         $headers = $this->headerSelector->selectHeaders(
@@ -8708,6 +9812,419 @@ class BookingComApi
     }
 
     /**
+     * Operation updateBookingHostProfile
+     *
+     * Set a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update booking_host_profile_update (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingHostProfileWriteResponse|\Repull\Model\Error|null
+     */
+    public function updateBookingHostProfile(
+        int $id,
+        \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['updateBookingHostProfile'][0]
+    ): \Repull\Model\BookingHostProfileWriteResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->updateBookingHostProfileWithHttpInfo($id, $booking_host_profile_update, $hotel_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateBookingHostProfileWithHttpInfo
+     *
+     * Set a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingHostProfileWriteResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateBookingHostProfileWithHttpInfo(
+        int $id,
+        \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['updateBookingHostProfile'][0]
+    ): array
+    {
+        $request = $this->updateBookingHostProfileRequest($id, $booking_host_profile_update, $hotel_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingHostProfileWriteResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingHostProfileWriteResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingHostProfileWriteResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateBookingHostProfileAsync
+     *
+     * Set a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateBookingHostProfileAsync(
+        int $id,
+        \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['updateBookingHostProfile'][0]
+    ): PromiseInterface
+    {
+        return $this->updateBookingHostProfileAsyncWithHttpInfo($id, $booking_host_profile_update, $hotel_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateBookingHostProfileAsyncWithHttpInfo
+     *
+     * Set a Booking.com property&#39;s host profile
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateBookingHostProfileAsyncWithHttpInfo(
+        int $id,
+        \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['updateBookingHostProfile'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingHostProfileWriteResponse';
+        $request = $this->updateBookingHostProfileRequest($id, $booking_host_profile_update, $hotel_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateBookingHostProfile'
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. The host profile of the Booking.com property this listing is published under. (required)
+     * @param  \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. A read without it uses the oldest mapping (the rest are in &#x60;otherHotelIds&#x60;); a write without it is refused with &#x60;409 ambiguous_booking_mapping&#x60;. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateBookingHostProfile'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateBookingHostProfileRequest(
+        int $id,
+        \Repull\Model\BookingHostProfileUpdate $booking_host_profile_update,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['updateBookingHostProfile'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateBookingHostProfile'
+            );
+        }
+
+        // verify the required parameter 'booking_host_profile_update' is set
+        if ($booking_host_profile_update === null || (is_array($booking_host_profile_update) && count($booking_host_profile_update) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $booking_host_profile_update when calling updateBookingHostProfile'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/booking/properties/{id}/host-profile';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_id,
+            'hotel_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($booking_host_profile_update)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($booking_host_profile_update));
+            } else {
+                $httpBody = $booking_host_profile_update;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation updateBookingListingPricing
      *
      * Update Booking.com pricing for a listing
@@ -9111,6 +10628,419 @@ class BookingComApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($booking_pricing_update_request));
             } else {
                 $httpBody = $booking_pricing_update_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation uploadBookingHostPhoto
+     *
+     * Upload a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request upload_booking_host_photo_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\BookingHostPhotoResponse|\Repull\Model\Error|null
+     */
+    public function uploadBookingHostPhoto(
+        int $id,
+        \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['uploadBookingHostPhoto'][0]
+    ): \Repull\Model\BookingHostPhotoResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->uploadBookingHostPhotoWithHttpInfo($id, $upload_booking_host_photo_request, $hotel_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation uploadBookingHostPhotoWithHttpInfo
+     *
+     * Upload a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\BookingHostPhotoResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function uploadBookingHostPhotoWithHttpInfo(
+        int $id,
+        \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['uploadBookingHostPhoto'][0]
+    ): array
+    {
+        $request = $this->uploadBookingHostPhotoRequest($id, $upload_booking_host_photo_request, $hotel_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\BookingHostPhotoResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\BookingHostPhotoResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\BookingHostPhotoResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation uploadBookingHostPhotoAsync
+     *
+     * Upload a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function uploadBookingHostPhotoAsync(
+        int $id,
+        \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['uploadBookingHostPhoto'][0]
+    ): PromiseInterface
+    {
+        return $this->uploadBookingHostPhotoAsyncWithHttpInfo($id, $upload_booking_host_photo_request, $hotel_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation uploadBookingHostPhotoAsyncWithHttpInfo
+     *
+     * Upload a Booking.com host photo or company logo
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function uploadBookingHostPhotoAsyncWithHttpInfo(
+        int $id,
+        \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['uploadBookingHostPhoto'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\BookingHostPhotoResponse';
+        $request = $this->uploadBookingHostPhotoRequest($id, $upload_booking_host_photo_request, $hotel_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'uploadBookingHostPhoto'
+     *
+     * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
+     * @param  \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request (required)
+     * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one property. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['uploadBookingHostPhoto'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function uploadBookingHostPhotoRequest(
+        int $id,
+        \Repull\Model\UploadBookingHostPhotoRequest $upload_booking_host_photo_request,
+        ?string $hotel_id = null,
+        string $contentType = self::contentTypes['uploadBookingHostPhoto'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling uploadBookingHostPhoto'
+            );
+        }
+
+        // verify the required parameter 'upload_booking_host_photo_request' is set
+        if ($upload_booking_host_photo_request === null || (is_array($upload_booking_host_photo_request) && count($upload_booking_host_photo_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $upload_booking_host_photo_request when calling uploadBookingHostPhoto'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/booking/properties/{id}/host-profile/photo';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hotel_id,
+            'hotel_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($upload_booking_host_photo_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($upload_booking_host_photo_request));
+            } else {
+                $httpBody = $upload_booking_host_photo_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

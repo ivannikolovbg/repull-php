@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AirbnbContentWriteResponse Class Doc Comment
  *
- * @description Result of a content write. **A 200 does not by itself mean the change was applied**: Airbnb locks host-managed fields on established listings and answers 200 while applying nothing for them. &#x60;blockedFields&#x60; is the list of fields YOU sent that Airbnb dropped; &#x60;blockedFields: []&#x60; is what a landed write looks like.
+ * @description Result of a content write. **A 200 does not by itself mean the change was applied**: Airbnb locks a field from API updates once the host edits it on Airbnb, and answers 200 while applying nothing for it. &#x60;blockedFields&#x60; is the list of fields YOU sent that Airbnb dropped; &#x60;blockedFields: []&#x60; is what a landed write looks like.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -457,7 +457,7 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets blocked_fields
      *
-     * @param string[] $blocked_fields Fields you sent that Airbnb refused to change. Not retryable — the content is managed on Airbnb.
+     * @param string[] $blocked_fields Fields you sent that Airbnb ignored because they are locked on this listing. Retrying unchanged does not help; the host can unlock them on Airbnb, after which the write applies — `fix` gives the steps.
      *
      * @return $this
      */
@@ -572,7 +572,7 @@ class AirbnbContentWriteResponse implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets fix
      *
-     * @param string|null $fix Present only when `blockedFields` is non-empty: what to do about it.
+     * @param string|null $fix Present only when `blockedFields` is non-empty: how the host unlocks the fields on Airbnb (with Airbnb's guide, https://www.airbnb.com/help/article/2973) and, for a listing grouped into an Airbnb property, where its texts live.
      *
      * @return $this
      */
