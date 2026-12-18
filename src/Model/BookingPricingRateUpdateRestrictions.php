@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * BookingPricingRateUpdateRestrictions Class Doc Comment
  *
- * @description Length-of-stay and arrival restrictions for the nights in this update. Omit a field to leave that restriction untouched — nothing you do not state is changed.  These are written on Booking.com&#39;s availability notification, which is the wire that carries a restriction when no inventory changes hands. Sending them alongside a price is supported: the prices and the restrictions are two writes, and the response reports each one separately (&#x60;price&#x60; and &#x60;restrictions&#x60;), so a half that lands is never reported as a failure and a half that is refused is never reported as applied.  Three restrictions are refused with &#x60;422 restriction_not_supported&#x60; naming the field: Booking.com&#39;s notification has no element for them, and dropping a restriction you stated would be worse than refusing it. Set those on the rate plan in the Booking.com Extranet.
+ * @description Length-of-stay and arrival restrictions for the nights in this update. Omit a field to leave that restriction untouched — nothing you do not state is changed.  These are written on Booking.com&#39;s availability notification, which is the wire that carries a restriction when no inventory changes hands. Sending them alongside a price is supported: the prices and the restrictions are two writes, and the response reports each one separately (&#x60;price&#x60; and &#x60;restrictions&#x60;), so a half that lands is never reported as a failure and a half that is refused is never reported as applied.  The advance booking window (&#x60;minAdvanceRes&#x60; / &#x60;maxAdvanceRes&#x60;) goes on the same notification, beside each night&#39;s own open/closed status, which Repull reads first so a closed night stays closed.  &#x60;exactStayArrival&#x60; is refused with &#x60;422 restriction_not_supported&#x60; naming the field: Repull does not write it, and dropping a restriction you stated would be worse than refusing it. Set it on the rate plan in the Booking.com Extranet.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -340,6 +340,14 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
             $invalidProperties[] = "invalid value for 'max_stay_arrival', must be bigger than or equal to 0.";
         }
 
+        if (!is_null($this->container['min_advance_res']) && !preg_match("/^(\\d+[Dd])?(\\d+[Hh])?$/", $this->container['min_advance_res'])) {
+            $invalidProperties[] = "invalid value for 'min_advance_res', must be conform to the pattern /^(\\d+[Dd])?(\\d+[Hh])?$/.";
+        }
+
+        if (!is_null($this->container['max_advance_res']) && !preg_match("/^(\\d+[Dd])?(\\d+[Hh])?$/", $this->container['max_advance_res'])) {
+            $invalidProperties[] = "invalid value for 'max_advance_res', must be conform to the pattern /^(\\d+[Dd])?(\\d+[Hh])?$/.";
+        }
+
         return $invalidProperties;
     }
 
@@ -602,7 +610,7 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
     /**
      * Sets exact_stay_arrival
      *
-     * @param int|null $exact_stay_arrival Refused. Booking.com's restriction notification has no element for an exact arrival-based stay length, so it cannot be written through the API; sending it returns `422 restriction_not_supported` naming `updates[N].restrictions.exactStayArrival`. Set it on the rate plan in the Booking.com Extranet.
+     * @param int|null $exact_stay_arrival Refused. Repull does not write an exact arrival-based stay length to Booking.com; sending it returns `422 restriction_not_supported` naming `updates[N].restrictions.exactStayArrival`. Set it on the rate plan in the Booking.com Extranet.
      *
      * @return $this
      * @deprecated
@@ -628,7 +636,6 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
      * Gets min_advance_res
      *
      * @return string|null
-     * @deprecated
      */
     public function getMinAdvanceRes(): ?string
     {
@@ -638,10 +645,9 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
     /**
      * Sets min_advance_res
      *
-     * @param string|null $min_advance_res Refused, for the same reason as `exactStayArrival` — returns `422 restriction_not_supported`. Set the minimum advance-reservation window on the rate plan in the Booking.com Extranet.
+     * @param string|null $min_advance_res Minimum advance booking window — how long before a night (counted to 24:00 on that night, property time) a guest must book it. Booking.com's format: days and/or hours as `nD`, `nH` or `nDnH` (`\"2D\"`, `\"12H\"`, `\"1D6H\"`), at most `\"360D\"`. `\"0D\"` removes it. Anything else returns `422 restriction_out_of_range`. Booking.com keeps the window per night beside the night's own open/closed status, so Repull reads each night first and writes it back with that status — a closed night stays closed. Read back after the write like the other restrictions (`verification.rows`, where no window reads as `\"0D\"`).
      *
      * @return $this
-     * @deprecated
      */
     public function setMinAdvanceRes(?string $min_advance_res): static
     {
@@ -655,6 +661,11 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+
+        if (!is_null($min_advance_res) && (!preg_match("/^(\\d+[Dd])?(\\d+[Hh])?$/", ObjectSerializer::toString($min_advance_res)))) {
+            throw new InvalidArgumentException("invalid value for \$min_advance_res when calling BookingPricingRateUpdateRestrictions., must conform to the pattern /^(\\d+[Dd])?(\\d+[Hh])?$/.");
+        }
+
         $this->container['min_advance_res'] = $min_advance_res;
 
         return $this;
@@ -664,7 +675,6 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
      * Gets max_advance_res
      *
      * @return string|null
-     * @deprecated
      */
     public function getMaxAdvanceRes(): ?string
     {
@@ -674,10 +684,9 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
     /**
      * Sets max_advance_res
      *
-     * @param string|null $max_advance_res Refused, for the same reason as `exactStayArrival` — returns `422 restriction_not_supported`. Set the maximum advance-reservation window on the rate plan in the Booking.com Extranet.
+     * @param string|null $max_advance_res Maximum advance booking window — how far ahead a guest may book a night. Same format and limits as `minAdvanceRes` (`nD`, `nH` or `nDnH`, at most `\"360D\"`; `\"0D\"` removes it). Send only the one you want to change: the other is left as it is.
      *
      * @return $this
-     * @deprecated
      */
     public function setMaxAdvanceRes(?string $max_advance_res): static
     {
@@ -691,6 +700,11 @@ class BookingPricingRateUpdateRestrictions implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+
+        if (!is_null($max_advance_res) && (!preg_match("/^(\\d+[Dd])?(\\d+[Hh])?$/", ObjectSerializer::toString($max_advance_res)))) {
+            throw new InvalidArgumentException("invalid value for \$max_advance_res when calling BookingPricingRateUpdateRestrictions., must conform to the pattern /^(\\d+[Dd])?(\\d+[Hh])?$/.");
+        }
+
         $this->container['max_advance_res'] = $max_advance_res;
 
         return $this;
