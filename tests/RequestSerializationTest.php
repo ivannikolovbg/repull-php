@@ -108,7 +108,7 @@ final class RequestSerializationTest extends TestCase
         $api = new AvailabilityApi($this->http, $this->config);
         $api->getAvailability(42, new DateTime('2026-03-01'), new DateTime('2026-03-31'));
 
-        $this->assertSame(['GET', '/v1/availability/42', 'from=2026-03-01&to=2026-03-31', null], $this->sent());
+        $this->assertSame(['GET', '/v1/availability/42', 'from=2026-03-01&to=2026-03-31&source=stored&room_level=1', null], $this->sent());
     }
 
     public function testDateTimeQueryKeepsTime(): void
