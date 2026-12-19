@@ -80,10 +80,19 @@ class AvailabilityApi
         'getAvailability' => [
             'application/json',
         ],
+        'getAvailabilityJob' => [
+            'application/json',
+        ],
+        'getListingBaseRates' => [
+            'application/json',
+        ],
         'listAvailability' => [
             'application/json',
         ],
         'updateAvailability' => [
+            'application/json',
+        ],
+        'updateListingBaseRates' => [
             'application/json',
         ],
     ];
@@ -499,6 +508,8 @@ class AvailabilityApi
      * @param  string|null $source &#x60;stored&#x60; (default): Repull&#39;s calendar. &#x60;channel&#x60;: Booking.com live, per rate plan. (optional, default to 'stored')
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read instead of the room-level one. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;, &#x60;include&#x3D;channel_data&#x60; adds Booking.com&#39;s answer as it came, under &#x60;channelData&#x60;. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read, when the listing is on both Booking.com and Vrbo. (optional)
+     * @param  string|null $vrbo_listing_number With &#x60;source&#x3D;channel&#x60; on Vrbo, and with &#x60;channels: [\&quot;vrbo\&quot;]&#x60; writes: the Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when the listing is published under several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
@@ -514,11 +525,13 @@ class AvailabilityApi
         ?string $source = 'stored',
         ?bool $room_level = true,
         ?string $include = null,
+        ?string $channel = null,
+        ?string $vrbo_listing_number = null,
         ?string $hotel_id = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): \Repull\Model\GetAvailability200Response|\Repull\Model\Error
     {
-        list($response) = $this->getAvailabilityWithHttpInfo($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType);
+        list($response) = $this->getAvailabilityWithHttpInfo($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $channel, $vrbo_listing_number, $hotel_id, $contentType);
         return $response;
     }
 
@@ -534,6 +547,8 @@ class AvailabilityApi
      * @param  string|null $source &#x60;stored&#x60; (default): Repull&#39;s calendar. &#x60;channel&#x60;: Booking.com live, per rate plan. (optional, default to 'stored')
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read instead of the room-level one. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;, &#x60;include&#x3D;channel_data&#x60; adds Booking.com&#39;s answer as it came, under &#x60;channelData&#x60;. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read, when the listing is on both Booking.com and Vrbo. (optional)
+     * @param  string|null $vrbo_listing_number With &#x60;source&#x3D;channel&#x60; on Vrbo, and with &#x60;channels: [\&quot;vrbo\&quot;]&#x60; writes: the Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when the listing is published under several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
@@ -549,11 +564,13 @@ class AvailabilityApi
         ?string $source = 'stored',
         ?bool $room_level = true,
         ?string $include = null,
+        ?string $channel = null,
+        ?string $vrbo_listing_number = null,
         ?string $hotel_id = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): array
     {
-        $request = $this->getAvailabilityRequest($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType);
+        $request = $this->getAvailabilityRequest($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $channel, $vrbo_listing_number, $hotel_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -675,6 +692,8 @@ class AvailabilityApi
      * @param  string|null $source &#x60;stored&#x60; (default): Repull&#39;s calendar. &#x60;channel&#x60;: Booking.com live, per rate plan. (optional, default to 'stored')
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read instead of the room-level one. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;, &#x60;include&#x3D;channel_data&#x60; adds Booking.com&#39;s answer as it came, under &#x60;channelData&#x60;. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read, when the listing is on both Booking.com and Vrbo. (optional)
+     * @param  string|null $vrbo_listing_number With &#x60;source&#x3D;channel&#x60; on Vrbo, and with &#x60;channels: [\&quot;vrbo\&quot;]&#x60; writes: the Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when the listing is published under several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
@@ -689,11 +708,13 @@ class AvailabilityApi
         ?string $source = 'stored',
         ?bool $room_level = true,
         ?string $include = null,
+        ?string $channel = null,
+        ?string $vrbo_listing_number = null,
         ?string $hotel_id = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): PromiseInterface
     {
-        return $this->getAvailabilityAsyncWithHttpInfo($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType)
+        return $this->getAvailabilityAsyncWithHttpInfo($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $channel, $vrbo_listing_number, $hotel_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -713,6 +734,8 @@ class AvailabilityApi
      * @param  string|null $source &#x60;stored&#x60; (default): Repull&#39;s calendar. &#x60;channel&#x60;: Booking.com live, per rate plan. (optional, default to 'stored')
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read instead of the room-level one. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;, &#x60;include&#x3D;channel_data&#x60; adds Booking.com&#39;s answer as it came, under &#x60;channelData&#x60;. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read, when the listing is on both Booking.com and Vrbo. (optional)
+     * @param  string|null $vrbo_listing_number With &#x60;source&#x3D;channel&#x60; on Vrbo, and with &#x60;channels: [\&quot;vrbo\&quot;]&#x60; writes: the Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when the listing is published under several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
@@ -727,12 +750,14 @@ class AvailabilityApi
         ?string $source = 'stored',
         ?bool $room_level = true,
         ?string $include = null,
+        ?string $channel = null,
+        ?string $vrbo_listing_number = null,
         ?string $hotel_id = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\GetAvailability200Response';
-        $request = $this->getAvailabilityRequest($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType);
+        $request = $this->getAvailabilityRequest($property_id, $from, $to, $number_of_days, $source, $room_level, $include, $channel, $vrbo_listing_number, $hotel_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -780,6 +805,8 @@ class AvailabilityApi
      * @param  string|null $source &#x60;stored&#x60; (default): Repull&#39;s calendar. &#x60;channel&#x60;: Booking.com live, per rate plan. (optional, default to 'stored')
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read instead of the room-level one. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;, &#x60;include&#x3D;channel_data&#x60; adds Booking.com&#39;s answer as it came, under &#x60;channelData&#x60;. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read, when the listing is on both Booking.com and Vrbo. (optional)
+     * @param  string|null $vrbo_listing_number With &#x60;source&#x3D;channel&#x60; on Vrbo, and with &#x60;channels: [\&quot;vrbo\&quot;]&#x60; writes: the Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when the listing is published under several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailability'] to see the possible values for this operation
      *
@@ -794,6 +821,8 @@ class AvailabilityApi
         ?string $source = 'stored',
         ?bool $room_level = true,
         ?string $include = null,
+        ?string $channel = null,
+        ?string $vrbo_listing_number = null,
         ?string $hotel_id = null,
         string $contentType = self::contentTypes['getAvailability'][0]
     ): Request
@@ -827,6 +856,8 @@ class AvailabilityApi
             throw new InvalidArgumentException('invalid value for "$number_of_days" when calling AvailabilityApi.getAvailability, must be bigger than or equal to 1.');
         }
         
+
+
 
 
 
@@ -893,6 +924,26 @@ class AvailabilityApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $include,
             'include', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $vrbo_listing_number,
+            'vrboListingNumber', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -979,6 +1030,900 @@ class AvailabilityApi
     }
 
     /**
+     * Operation getAvailabilityJob
+     *
+     * Get a channel calendar write job
+     *
+     * @param  int $property_id property_id (required)
+     * @param  string $job_id The &#x60;jobId&#x60; the write returned. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailabilityJob'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\GetAvailabilityJob200Response|\Repull\Model\Error
+     */
+    public function getAvailabilityJob(
+        int $property_id,
+        string $job_id,
+        ?string $vrbo_listing_number = null,
+        string $contentType = self::contentTypes['getAvailabilityJob'][0]
+    ): \Repull\Model\GetAvailabilityJob200Response|\Repull\Model\Error
+    {
+        list($response) = $this->getAvailabilityJobWithHttpInfo($property_id, $job_id, $vrbo_listing_number, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getAvailabilityJobWithHttpInfo
+     *
+     * Get a channel calendar write job
+     *
+     * @param  int $property_id (required)
+     * @param  string $job_id The &#x60;jobId&#x60; the write returned. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailabilityJob'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\GetAvailabilityJob200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAvailabilityJobWithHttpInfo(
+        int $property_id,
+        string $job_id,
+        ?string $vrbo_listing_number = null,
+        string $contentType = self::contentTypes['getAvailabilityJob'][0]
+    ): array
+    {
+        $request = $this->getAvailabilityJobRequest($property_id, $job_id, $vrbo_listing_number, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\GetAvailabilityJob200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\GetAvailabilityJob200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\GetAvailabilityJob200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAvailabilityJobAsync
+     *
+     * Get a channel calendar write job
+     *
+     * @param  int $property_id (required)
+     * @param  string $job_id The &#x60;jobId&#x60; the write returned. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailabilityJob'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAvailabilityJobAsync(
+        int $property_id,
+        string $job_id,
+        ?string $vrbo_listing_number = null,
+        string $contentType = self::contentTypes['getAvailabilityJob'][0]
+    ): PromiseInterface
+    {
+        return $this->getAvailabilityJobAsyncWithHttpInfo($property_id, $job_id, $vrbo_listing_number, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAvailabilityJobAsyncWithHttpInfo
+     *
+     * Get a channel calendar write job
+     *
+     * @param  int $property_id (required)
+     * @param  string $job_id The &#x60;jobId&#x60; the write returned. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailabilityJob'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAvailabilityJobAsyncWithHttpInfo(
+        int $property_id,
+        string $job_id,
+        ?string $vrbo_listing_number = null,
+        string $contentType = self::contentTypes['getAvailabilityJob'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\GetAvailabilityJob200Response';
+        $request = $this->getAvailabilityJobRequest($property_id, $job_id, $vrbo_listing_number, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAvailabilityJob'
+     *
+     * @param  int $property_id (required)
+     * @param  string $job_id The &#x60;jobId&#x60; the write returned. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAvailabilityJob'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAvailabilityJobRequest(
+        int $property_id,
+        string $job_id,
+        ?string $vrbo_listing_number = null,
+        string $contentType = self::contentTypes['getAvailabilityJob'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'property_id' is set
+        if ($property_id === null || (is_array($property_id) && count($property_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $property_id when calling getAvailabilityJob'
+            );
+        }
+
+        // verify the required parameter 'job_id' is set
+        if ($job_id === null || (is_array($job_id) && count($job_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $job_id when calling getAvailabilityJob'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/availability/{propertyId}/jobs/{jobId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $vrbo_listing_number,
+            'vrboListingNumber', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($property_id !== null) {
+            $resourcePath = str_replace(
+                '{propertyId}',
+                ObjectSerializer::toPathValue($property_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($job_id !== null) {
+            $resourcePath = str_replace(
+                '{jobId}',
+                ObjectSerializer::toPathValue($job_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getListingBaseRates
+     *
+     * Get the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  \DateTime|null $from First night (default today). &#x60;start&#x60; is accepted. (optional)
+     * @param  \DateTime|null $to Last night (default today + 13 days; at most 3 years). &#x60;end&#x60; is accepted. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\GetVrboListingRates200Response|\Repull\Model\Error
+     */
+    public function getListingBaseRates(
+        string $id,
+        ?string $vrbo_listing_number = null,
+        ?\DateTime $from = null,
+        ?\DateTime $to = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['getListingBaseRates'][0]
+    ): \Repull\Model\GetVrboListingRates200Response|\Repull\Model\Error
+    {
+        list($response) = $this->getListingBaseRatesWithHttpInfo($id, $vrbo_listing_number, $from, $to, $channel, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getListingBaseRatesWithHttpInfo
+     *
+     * Get the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  \DateTime|null $from First night (default today). &#x60;start&#x60; is accepted. (optional)
+     * @param  \DateTime|null $to Last night (default today + 13 days; at most 3 years). &#x60;end&#x60; is accepted. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\GetVrboListingRates200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getListingBaseRatesWithHttpInfo(
+        string $id,
+        ?string $vrbo_listing_number = null,
+        ?\DateTime $from = null,
+        ?\DateTime $to = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['getListingBaseRates'][0]
+    ): array
+    {
+        $request = $this->getListingBaseRatesRequest($id, $vrbo_listing_number, $from, $to, $channel, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\GetVrboListingRates200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 504:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\GetVrboListingRates200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\GetVrboListingRates200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getListingBaseRatesAsync
+     *
+     * Get the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  \DateTime|null $from First night (default today). &#x60;start&#x60; is accepted. (optional)
+     * @param  \DateTime|null $to Last night (default today + 13 days; at most 3 years). &#x60;end&#x60; is accepted. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getListingBaseRatesAsync(
+        string $id,
+        ?string $vrbo_listing_number = null,
+        ?\DateTime $from = null,
+        ?\DateTime $to = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['getListingBaseRates'][0]
+    ): PromiseInterface
+    {
+        return $this->getListingBaseRatesAsyncWithHttpInfo($id, $vrbo_listing_number, $from, $to, $channel, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getListingBaseRatesAsyncWithHttpInfo
+     *
+     * Get the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  \DateTime|null $from First night (default today). &#x60;start&#x60; is accepted. (optional)
+     * @param  \DateTime|null $to Last night (default today + 13 days; at most 3 years). &#x60;end&#x60; is accepted. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getListingBaseRatesAsyncWithHttpInfo(
+        string $id,
+        ?string $vrbo_listing_number = null,
+        ?\DateTime $from = null,
+        ?\DateTime $to = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['getListingBaseRates'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\GetVrboListingRates200Response';
+        $request = $this->getListingBaseRatesRequest($id, $vrbo_listing_number, $from, $to, $channel, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getListingBaseRates'
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  \DateTime|null $from First night (default today). &#x60;start&#x60; is accepted. (optional)
+     * @param  \DateTime|null $to Last night (default today + 13 days; at most 3 years). &#x60;end&#x60; is accepted. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getListingBaseRatesRequest(
+        string $id,
+        ?string $vrbo_listing_number = null,
+        ?\DateTime $from = null,
+        ?\DateTime $to = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['getListingBaseRates'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getListingBaseRates'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/v1/listings/{id}/base-rates';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $vrbo_listing_number,
+            'vrboListingNumber', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $from,
+            'from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            'date' // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $to,
+            'to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            'date' // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listAvailability
      *
      * Get availability for several properties
@@ -991,6 +1936,7 @@ class AvailabilityApi
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;: add Booking.com&#39;s answer as it came. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when a listing is published under several. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in &#x60;errors[]&#x60; (&#x60;ambiguous_channel&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAvailability'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1006,10 +1952,11 @@ class AvailabilityApi
         ?bool $room_level = true,
         ?string $include = null,
         ?string $hotel_id = null,
+        ?string $channel = null,
         string $contentType = self::contentTypes['listAvailability'][0]
     ): \Repull\Model\AvailabilityList|\Repull\Model\Error
     {
-        list($response) = $this->listAvailabilityWithHttpInfo($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType);
+        list($response) = $this->listAvailabilityWithHttpInfo($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $channel, $contentType);
         return $response;
     }
 
@@ -1026,6 +1973,7 @@ class AvailabilityApi
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;: add Booking.com&#39;s answer as it came. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when a listing is published under several. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in &#x60;errors[]&#x60; (&#x60;ambiguous_channel&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAvailability'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1041,10 +1989,11 @@ class AvailabilityApi
         ?bool $room_level = true,
         ?string $include = null,
         ?string $hotel_id = null,
+        ?string $channel = null,
         string $contentType = self::contentTypes['listAvailability'][0]
     ): array
     {
-        $request = $this->listAvailabilityRequest($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType);
+        $request = $this->listAvailabilityRequest($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $channel, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1153,6 +2102,7 @@ class AvailabilityApi
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;: add Booking.com&#39;s answer as it came. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when a listing is published under several. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in &#x60;errors[]&#x60; (&#x60;ambiguous_channel&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1167,10 +2117,11 @@ class AvailabilityApi
         ?bool $room_level = true,
         ?string $include = null,
         ?string $hotel_id = null,
+        ?string $channel = null,
         string $contentType = self::contentTypes['listAvailability'][0]
     ): PromiseInterface
     {
-        return $this->listAvailabilityAsyncWithHttpInfo($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType)
+        return $this->listAvailabilityAsyncWithHttpInfo($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $channel, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1191,6 +2142,7 @@ class AvailabilityApi
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;: add Booking.com&#39;s answer as it came. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when a listing is published under several. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in &#x60;errors[]&#x60; (&#x60;ambiguous_channel&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1205,11 +2157,12 @@ class AvailabilityApi
         ?bool $room_level = true,
         ?string $include = null,
         ?string $hotel_id = null,
+        ?string $channel = null,
         string $contentType = self::contentTypes['listAvailability'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\AvailabilityList';
-        $request = $this->listAvailabilityRequest($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $contentType);
+        $request = $this->listAvailabilityRequest($listing_ids, $from, $to, $number_of_days, $source, $room_level, $include, $hotel_id, $channel, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1258,6 +2211,7 @@ class AvailabilityApi
      * @param  bool|null $room_level With &#x60;source&#x3D;channel&#x60;: &#x60;false&#x60; asks Booking.com for its per-rate-plan read. (optional, default to true)
      * @param  string|null $include With &#x60;source&#x3D;channel&#x60;: add Booking.com&#39;s answer as it came. (optional)
      * @param  string|null $hotel_id With &#x60;source&#x3D;channel&#x60;: the Booking.com property, when a listing is published under several. (optional)
+     * @param  string|null $channel With &#x60;source&#x3D;channel&#x60;: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in &#x60;errors[]&#x60; (&#x60;ambiguous_channel&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAvailability'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1272,6 +2226,7 @@ class AvailabilityApi
         ?bool $room_level = true,
         ?string $include = null,
         ?string $hotel_id = null,
+        ?string $channel = null,
         string $contentType = self::contentTypes['listAvailability'][0]
     ): Request
     {
@@ -1304,6 +2259,7 @@ class AvailabilityApi
             throw new InvalidArgumentException('invalid value for "$number_of_days" when calling AvailabilityApi.listAvailability, must be bigger than or equal to 1.');
         }
         
+
 
 
 
@@ -1396,6 +2352,16 @@ class AvailabilityApi
             false, // required
             null // openApiFormat
         ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
 
 
@@ -1468,13 +2434,13 @@ class AvailabilityApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\UpdateAvailability200Response|\Repull\Model\Error
+     * @return \Repull\Model\UpdateAvailability200Response|\Repull\Model\VrboCalendarJobQueued|\Repull\Model\Error
      */
     public function updateAvailability(
         int $property_id,
         \Repull\Model\UpdateAvailabilityRequest $update_availability_request,
         string $contentType = self::contentTypes['updateAvailability'][0]
-    ): \Repull\Model\UpdateAvailability200Response|\Repull\Model\Error
+    ): \Repull\Model\UpdateAvailability200Response|\Repull\Model\VrboCalendarJobQueued|\Repull\Model\Error
     {
         list($response) = $this->updateAvailabilityWithHttpInfo($property_id, $update_availability_request, $contentType);
         return $response;
@@ -1491,7 +2457,7 @@ class AvailabilityApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\UpdateAvailability200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\UpdateAvailability200Response|\Repull\Model\VrboCalendarJobQueued|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateAvailabilityWithHttpInfo(
         int $property_id,
@@ -1527,6 +2493,12 @@ class AvailabilityApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\UpdateAvailability200Response',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\VrboCalendarJobQueued',
                         $request,
                         $response,
                     );
@@ -1587,6 +2559,14 @@ class AvailabilityApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\UpdateAvailability200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\VrboCalendarJobQueued',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1784,6 +2764,482 @@ class AvailabilityApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_availability_request));
             } else {
                 $httpBody = $update_availability_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateListingBaseRates
+     *
+     * Set the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request update_listing_base_rates_request (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\UpdateVrboListingRates200Response|\Repull\Model\Error
+     */
+    public function updateListingBaseRates(
+        string $id,
+        \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request,
+        ?string $vrbo_listing_number = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['updateListingBaseRates'][0]
+    ): \Repull\Model\UpdateVrboListingRates200Response|\Repull\Model\Error
+    {
+        list($response) = $this->updateListingBaseRatesWithHttpInfo($id, $update_listing_base_rates_request, $vrbo_listing_number, $channel, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateListingBaseRatesWithHttpInfo
+     *
+     * Set the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\UpdateVrboListingRates200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateListingBaseRatesWithHttpInfo(
+        string $id,
+        \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request,
+        ?string $vrbo_listing_number = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['updateListingBaseRates'][0]
+    ): array
+    {
+        $request = $this->updateListingBaseRatesRequest($id, $update_listing_base_rates_request, $vrbo_listing_number, $channel, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\UpdateVrboListingRates200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 504:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\UpdateVrboListingRates200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\UpdateVrboListingRates200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateListingBaseRatesAsync
+     *
+     * Set the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateListingBaseRatesAsync(
+        string $id,
+        \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request,
+        ?string $vrbo_listing_number = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['updateListingBaseRates'][0]
+    ): PromiseInterface
+    {
+        return $this->updateListingBaseRatesAsyncWithHttpInfo($id, $update_listing_base_rates_request, $vrbo_listing_number, $channel, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateListingBaseRatesAsyncWithHttpInfo
+     *
+     * Set the listing&#39;s base rates (Vrbo)
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateListingBaseRatesAsyncWithHttpInfo(
+        string $id,
+        \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request,
+        ?string $vrbo_listing_number = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['updateListingBaseRates'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\UpdateVrboListingRates200Response';
+        $request = $this->updateListingBaseRatesRequest($id, $update_listing_base_rates_request, $vrbo_listing_number, $channel, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateListingBaseRates'
+     *
+     * @param  string $id Repull listing id (numeric string) of a listing linked to Vrbo. (required)
+     * @param  \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request (required)
+     * @param  string|null $vrbo_listing_number The Vrbo listing number to work on, when the listing is linked to more than one Vrbo unit. (optional)
+     * @param  string|null $channel The channel whose base rates to read or write. Weekday base rates and stay discounts are Vrbo&#39;s; any other value is &#x60;422 channel_not_supported&#x60;. (optional, default to 'vrbo')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingBaseRates'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateListingBaseRatesRequest(
+        string $id,
+        \Repull\Model\UpdateListingBaseRatesRequest $update_listing_base_rates_request,
+        ?string $vrbo_listing_number = null,
+        ?string $channel = 'vrbo',
+        string $contentType = self::contentTypes['updateListingBaseRates'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateListingBaseRates'
+            );
+        }
+
+        // verify the required parameter 'update_listing_base_rates_request' is set
+        if ($update_listing_base_rates_request === null || (is_array($update_listing_base_rates_request) && count($update_listing_base_rates_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $update_listing_base_rates_request when calling updateListingBaseRates'
+            );
+        }
+
+
+
+
+        $resourcePath = '/v1/listings/{id}/base-rates';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $vrbo_listing_number,
+            'vrboListingNumber', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_listing_base_rates_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_listing_base_rates_request));
+            } else {
+                $httpBody = $update_listing_base_rates_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

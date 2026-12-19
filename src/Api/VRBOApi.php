@@ -5894,6 +5894,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\GetVrboListingAvailability200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function getVrboListingAvailability(
         string $id,
@@ -5923,6 +5924,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\GetVrboListingAvailability200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getVrboListingAvailabilityWithHttpInfo(
         string $id,
@@ -6099,6 +6101,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getVrboListingAvailabilityAsync(
         string $id,
@@ -6131,6 +6134,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getVrboListingAvailabilityAsyncWithHttpInfo(
         string $id,
@@ -6192,6 +6196,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getVrboListingAvailabilityRequest(
         string $id,
@@ -13173,6 +13178,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\GetVrboListingRates200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function getVrboListingRates(
         string $id,
@@ -13200,6 +13206,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\GetVrboListingRates200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getVrboListingRatesWithHttpInfo(
         string $id,
@@ -13416,6 +13423,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getVrboListingRatesAsync(
         string $id,
@@ -13446,6 +13454,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function getVrboListingRatesAsyncWithHttpInfo(
         string $id,
@@ -13505,6 +13514,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getVrboListingRatesRequest(
         string $id,
@@ -23062,6 +23072,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\UpdateVrboListingAvailability202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function updateVrboListingAvailability(
         string $id,
@@ -23087,6 +23098,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\UpdateVrboListingAvailability202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateVrboListingAvailabilityWithHttpInfo(
         string $id,
@@ -23259,6 +23271,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateVrboListingAvailabilityAsync(
         string $id,
@@ -23287,6 +23300,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateVrboListingAvailabilityAsyncWithHttpInfo(
         string $id,
@@ -23344,6 +23358,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateVrboListingAvailabilityRequest(
         string $id,
@@ -29390,6 +29405,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\UpdateVrboListingRates200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function updateVrboListingRates(
         string $id,
@@ -29415,6 +29431,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\UpdateVrboListingRates200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateVrboListingRatesWithHttpInfo(
         string $id,
@@ -29629,6 +29646,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateVrboListingRatesAsync(
         string $id,
@@ -29657,6 +29675,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateVrboListingRatesAsyncWithHttpInfo(
         string $id,
@@ -29714,6 +29733,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateVrboListingRatesRequest(
         string $id,

@@ -60,7 +60,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     protected static array $openAPITypes = [
         'property_id' => 'string',
         'currency' => 'string',
-        'days' => '\Repull\Model\ChannelAvailabilityDay[]',
+        'days' => '\Repull\Model\VrboChannelAvailabilityDaysInner[]',
         'coverage' => '\Repull\Model\PropertyAvailabilityCoverage',
         'stored_window' => '\Repull\Model\PropertyAvailabilityStoredWindow',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness',
@@ -68,7 +68,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         'channel' => 'string',
         'hotel_id' => 'string',
         'room_id' => 'string',
-        'channel_data' => 'array<string,mixed>'
+        'channel_data' => 'array<string,mixed>',
+        'vrbo_listing_number' => 'string',
+        'warning' => 'string'
     ];
 
     /**
@@ -87,7 +89,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         'channel' => null,
         'hotel_id' => null,
         'room_id' => null,
-        'channel_data' => null
+        'channel_data' => null,
+        'vrbo_listing_number' => null,
+        'warning' => null
     ];
 
     /**
@@ -106,7 +110,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         'channel' => false,
         'hotel_id' => false,
         'room_id' => false,
-        'channel_data' => false
+        'channel_data' => false,
+        'vrbo_listing_number' => false,
+        'warning' => false
     ];
 
     /**
@@ -195,7 +201,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         'channel' => 'channel',
         'hotel_id' => 'hotelId',
         'room_id' => 'roomId',
-        'channel_data' => 'channelData'
+        'channel_data' => 'channelData',
+        'vrbo_listing_number' => 'vrboListingNumber',
+        'warning' => 'warning'
     ];
 
     /**
@@ -214,7 +222,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         'channel' => 'setChannel',
         'hotel_id' => 'setHotelId',
         'room_id' => 'setRoomId',
-        'channel_data' => 'setChannelData'
+        'channel_data' => 'setChannelData',
+        'vrbo_listing_number' => 'setVrboListingNumber',
+        'warning' => 'setWarning'
     ];
 
     /**
@@ -233,7 +243,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         'channel' => 'getChannel',
         'hotel_id' => 'getHotelId',
         'room_id' => 'getRoomId',
-        'channel_data' => 'getChannelData'
+        'channel_data' => 'getChannelData',
+        'vrbo_listing_number' => 'getVrboListingNumber',
+        'warning' => 'getWarning'
     ];
 
     /**
@@ -269,7 +281,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     }
 
     public const SOURCE_CHANNEL = 'channel';
-    public const CHANNEL_BOOKING = 'booking';
+    public const CHANNEL_VRBO = 'vrbo';
 
     /**
      * Gets allowable values of the enum
@@ -291,7 +303,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     public static function getChannelAllowableValues()
     {
         return [
-            self::CHANNEL_BOOKING,
+            self::CHANNEL_VRBO,
         ];
     }
 
@@ -320,6 +332,8 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         $this->setIfExists('hotel_id', $data ?? [], null);
         $this->setIfExists('room_id', $data ?? [], null);
         $this->setIfExists('channel_data', $data ?? [], null);
+        $this->setIfExists('vrbo_listing_number', $data ?? [], null);
+        $this->setIfExists('warning', $data ?? [], null);
     }
 
     /**
@@ -389,6 +403,9 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
         if ($this->container['room_id'] === null) {
             $invalidProperties[] = "'room_id' can't be null";
         }
+        if ($this->container['vrbo_listing_number'] === null) {
+            $invalidProperties[] = "'vrbo_listing_number' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -441,7 +458,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets currency
      *
-     * @param string|null $currency The listing's currency. Booking.com prices are in the Booking.com property's currency.
+     * @param string|null $currency currency
      *
      * @return $this
      */
@@ -465,7 +482,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets days
      *
-     * @return \Repull\Model\ChannelAvailabilityDay[]
+     * @return \Repull\Model\VrboChannelAvailabilityDaysInner[]
      */
     public function getDays(): array
     {
@@ -475,7 +492,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets days
      *
-     * @param \Repull\Model\ChannelAvailabilityDay[] $days days
+     * @param \Repull\Model\VrboChannelAvailabilityDaysInner[] $days days
      *
      * @return $this
      */
@@ -700,7 +717,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets channel_data
      *
-     * @param array<string,mixed>|null $channel_data Only with `include=channel_data`: Booking.com's answer as it came (`booking`), field names unchanged.
+     * @param array<string,mixed>|null $channel_data Only with `include=channel_data`: Vrbo's answer (`vrbo`).
      *
      * @return $this
      */
@@ -710,6 +727,60 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
             throw new InvalidArgumentException('non-nullable channel_data cannot be null');
         }
         $this->container['channel_data'] = $channel_data;
+
+        return $this;
+    }
+
+    /**
+     * Gets vrbo_listing_number
+     *
+     * @return string
+     */
+    public function getVrboListingNumber(): string
+    {
+        return $this->container['vrbo_listing_number'];
+    }
+
+    /**
+     * Sets vrbo_listing_number
+     *
+     * @param string $vrbo_listing_number vrbo_listing_number
+     *
+     * @return $this
+     */
+    public function setVrboListingNumber(string $vrbo_listing_number): static
+    {
+        if (is_null($vrbo_listing_number)) {
+            throw new InvalidArgumentException('non-nullable vrbo_listing_number cannot be null');
+        }
+        $this->container['vrbo_listing_number'] = $vrbo_listing_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets warning
+     *
+     * @return string|null
+     */
+    public function getWarning(): ?string
+    {
+        return $this->container['warning'];
+    }
+
+    /**
+     * Sets warning
+     *
+     * @param string|null $warning warning
+     *
+     * @return $this
+     */
+    public function setWarning(?string $warning): static
+    {
+        if (is_null($warning)) {
+            throw new InvalidArgumentException('non-nullable warning cannot be null');
+        }
+        $this->container['warning'] = $warning;
 
         return $this;
     }

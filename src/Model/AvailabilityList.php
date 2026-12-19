@@ -58,7 +58,7 @@ class AvailabilityList implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\Repull\Model\GetAvailability200Response[]',
+        'data' => '\Repull\Model\AvailabilityListDataInner[]',
         'errors' => '\Repull\Model\AvailabilityListErrorsInner[]'
     ];
 
@@ -279,7 +279,7 @@ class AvailabilityList implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets data
      *
-     * @return \Repull\Model\GetAvailability200Response[]
+     * @return \Repull\Model\AvailabilityListDataInner[]
      */
     public function getData(): array
     {
@@ -289,7 +289,7 @@ class AvailabilityList implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets data
      *
-     * @param \Repull\Model\GetAvailability200Response[] $data One entry per listing that could be read, in the order asked: what `GET /v1/availability/{propertyId}` returns for it.
+     * @param \Repull\Model\AvailabilityListDataInner[] $data One entry per listing that could be read, in the order asked: what `GET /v1/availability/{propertyId}` returns for it.
      *
      * @return $this
      */
