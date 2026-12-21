@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * PayoutCompletedPayload Class Doc Comment
  *
- * @description Payload for &#x60;payout.completed&#x60;: one Airbnb payout and every line it paid. &#x60;payout&#x60; and each of &#x60;lines&#x60; are &#x60;AirbnbTransaction&#x60; objects, identical — ids included — to what &#x60;GET /v1/channels/airbnb/transactions?payout_id&#x3D;&#x60; returns, so you can deduplicate on &#x60;transactionId&#x60; across webhooks and reads. The lines&#39; signed &#x60;amount&#x60;s sum to &#x60;payout.payout.paidOutAmount&#x60;.
+ * @description Payload for &#x60;payout.completed&#x60;: one payout a channel made to the host and every line it paid. Sent for Airbnb, Vrbo and Booking.com (Payments by Booking.com) payouts; &#x60;platform&#x60; says which. &#x60;lines&#x60; are exactly that channel&#39;s ledger rows for the payout — &#x60;AirbnbTransaction&#x60; (&#x60;GET /v1/channels/airbnb/transactions?payout_id&#x3D;&#x60;), &#x60;VrboTransaction&#x60; (&#x60;GET /v1/channels/vrbo/transactions?payout_id&#x3D;&#x60;) or &#x60;Transaction&#x60; (&#x60;GET /v1/channels/booking/transactions&#x60;, rows with that &#x60;payout.payoutId&#x60;) — ids included, so you can deduplicate on &#x60;transactionId&#x60; across webhooks and reads. &#x60;payout&#x60; is the payout&#39;s own row (Airbnb, Vrbo) or, for Booking.com, the bank transfer summed over the bookings sent (&#x60;transactionId&#x60; &#x3D; &#x60;payout.payoutId&#x60;). The lines&#39; signed &#x60;amount&#x60;s sum to &#x60;payout.payout.paidOutAmount&#x60;. Payouts stored before Vrbo and Booking.com events existed (2026-12-21) are never sent.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,10 +60,11 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $openAPITypes = [
         'channel' => 'string',
+        'platform' => 'string',
         'account_id' => 'string',
         'account_name' => 'string',
-        'payout' => '\Repull\Model\AirbnbTransaction',
-        'lines' => '\Repull\Model\AirbnbTransaction[]'
+        'payout' => '\Repull\Model\PayoutCompletedPayloadPayout',
+        'lines' => '\Repull\Model\PayoutCompletedPayloadLinesInner[]'
     ];
 
     /**
@@ -73,6 +74,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $openAPIFormats = [
         'channel' => null,
+        'platform' => null,
         'account_id' => null,
         'account_name' => null,
         'payout' => null,
@@ -86,7 +88,8 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $openAPINullables = [
         'channel' => false,
-        'account_id' => false,
+        'platform' => false,
+        'account_id' => true,
         'account_name' => true,
         'payout' => false,
         'lines' => false
@@ -169,6 +172,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $attributeMap = [
         'channel' => 'channel',
+        'platform' => 'platform',
         'account_id' => 'accountId',
         'account_name' => 'accountName',
         'payout' => 'payout',
@@ -182,6 +186,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $setters = [
         'channel' => 'setChannel',
+        'platform' => 'setPlatform',
         'account_id' => 'setAccountId',
         'account_name' => 'setAccountName',
         'payout' => 'setPayout',
@@ -195,6 +200,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $getters = [
         'channel' => 'getChannel',
+        'platform' => 'getPlatform',
         'account_id' => 'getAccountId',
         'account_name' => 'getAccountName',
         'payout' => 'getPayout',
@@ -234,6 +240,11 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     }
 
     public const CHANNEL_AIRBNB = 'airbnb';
+    public const CHANNEL_VRBO = 'vrbo';
+    public const CHANNEL_BOOKING = 'booking';
+    public const PLATFORM_AIRBNB = 'airbnb';
+    public const PLATFORM_VRBO = 'vrbo';
+    public const PLATFORM_BOOKING = 'booking';
 
     /**
      * Gets allowable values of the enum
@@ -244,6 +255,22 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     {
         return [
             self::CHANNEL_AIRBNB,
+            self::CHANNEL_VRBO,
+            self::CHANNEL_BOOKING,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPlatformAllowableValues()
+    {
+        return [
+            self::PLATFORM_AIRBNB,
+            self::PLATFORM_VRBO,
+            self::PLATFORM_BOOKING,
         ];
     }
 
@@ -262,6 +289,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     public function __construct(?array $data = null)
     {
         $this->setIfExists('channel', $data ?? [], null);
+        $this->setIfExists('platform', $data ?? [], null);
         $this->setIfExists('account_id', $data ?? [], null);
         $this->setIfExists('account_name', $data ?? [], null);
         $this->setIfExists('payout', $data ?? [], null);
@@ -305,8 +333,20 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
             );
         }
 
-        if ($this->container['account_id'] === null) {
-            $invalidProperties[] = "'account_id' can't be null";
+        if ($this->container['platform'] === null) {
+            $invalidProperties[] = "'platform' can't be null";
+        }
+        $allowedValues = self::getPlatformAllowableValues();
+        if (!is_null($this->container['platform']) && !in_array($this->container['platform'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'platform', must be one of '%s'",
+                $this->container['platform'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['account_id'] === null && !$this->isNullableSetToNull('account_id')) {
+            $invalidProperties[] = "'account_id' is required";
         }
         if ($this->container['payout'] === null) {
             $invalidProperties[] = "'payout' can't be null";
@@ -339,7 +379,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets channel
      *
-     * @param string $channel channel
+     * @param string $channel Same as `platform`.
      *
      * @return $this
      */
@@ -355,11 +395,39 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     }
 
     /**
-     * Gets account_id
+     * Gets platform
      *
      * @return string
      */
-    public function getAccountId(): string
+    public function getPlatform(): string
+    {
+        return $this->container['platform'];
+    }
+
+    /**
+     * Sets platform
+     *
+     * @param string $platform The channel that paid, as `GET /v1/transactions` names it (`booking` = Booking.com, however it is connected). Additive (2026-12-21): Airbnb events carry it too.
+     *
+     * @return $this
+     */
+    public function setPlatform(string $platform): static
+    {
+        if (is_null($platform)) {
+            throw new InvalidArgumentException('non-nullable platform cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['platform'] = $platform;
+
+        return $this;
+    }
+
+    /**
+     * Gets account_id
+     *
+     * @return string|null
+     */
+    public function getAccountId(): ?string
     {
         return $this->container['account_id'];
     }
@@ -367,14 +435,21 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets account_id
      *
-     * @param string $account_id The Airbnb account (host id) that was paid.
+     * @param string|null $account_id The account that was paid: the Airbnb host id; the Vrbo account (`vrbo:…`, as `GET /v1/channels/vrbo/connection` names it); the Booking.com property (hotel) id, `null` when unknown.
      *
      * @return $this
      */
-    public function setAccountId(string $account_id): static
+    public function setAccountId(?string $account_id): static
     {
         if (is_null($account_id)) {
-            throw new InvalidArgumentException('non-nullable account_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'account_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('account_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['account_id'] = $account_id;
 
@@ -418,9 +493,9 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets payout
      *
-     * @return \Repull\Model\AirbnbTransaction
+     * @return \Repull\Model\PayoutCompletedPayloadPayout
      */
-    public function getPayout(): \Repull\Model\AirbnbTransaction
+    public function getPayout(): \Repull\Model\PayoutCompletedPayloadPayout
     {
         return $this->container['payout'];
     }
@@ -428,11 +503,11 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets payout
      *
-     * @param \Repull\Model\AirbnbTransaction $payout payout
+     * @param \Repull\Model\PayoutCompletedPayloadPayout $payout payout
      *
      * @return $this
      */
-    public function setPayout(\Repull\Model\AirbnbTransaction $payout): static
+    public function setPayout(\Repull\Model\PayoutCompletedPayloadPayout $payout): static
     {
         if (is_null($payout)) {
             throw new InvalidArgumentException('non-nullable payout cannot be null');
@@ -445,7 +520,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets lines
      *
-     * @return \Repull\Model\AirbnbTransaction[]
+     * @return \Repull\Model\PayoutCompletedPayloadLinesInner[]
      */
     public function getLines(): array
     {
@@ -455,7 +530,7 @@ class PayoutCompletedPayload implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets lines
      *
-     * @param \Repull\Model\AirbnbTransaction[] $lines In payout order (`payout.lineIndex`).
+     * @param \Repull\Model\PayoutCompletedPayloadLinesInner[] $lines In payout order (`payout.lineIndex`) for Airbnb and Vrbo. Same type as `payout`.
      *
      * @return $this
      */
