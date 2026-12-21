@@ -24997,7 +24997,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetails
      *
-     * Update property type, quiet hours, check-in method, house manual, directions or Wi-Fi
+     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request airbnb_listing_details_write_request (required)
@@ -25022,7 +25022,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetailsWithHttpInfo
      *
-     * Update property type, quiet hours, check-in method, house manual, directions or Wi-Fi
+     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request (required)
@@ -25209,7 +25209,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetailsAsync
      *
-     * Update property type, quiet hours, check-in method, house manual, directions or Wi-Fi
+     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request (required)
@@ -25237,7 +25237,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetailsAsyncWithHttpInfo
      *
-     * Update property type, quiet hours, check-in method, house manual, directions or Wi-Fi
+     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request (required)

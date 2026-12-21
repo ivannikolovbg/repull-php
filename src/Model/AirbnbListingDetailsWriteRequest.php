@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AirbnbListingDetailsWriteRequest Class Doc Comment
  *
- * @description Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions or Wi-Fi details. At least one field required. These are among the attributes Airbnb locks on established listings — see &#x60;blockedFields&#x60; on the response.
+ * @description Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb locks on established listings — see &#x60;blockedFields&#x60; on the response.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -67,7 +67,8 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'house_manual' => 'string',
         'directions' => 'string',
         'wifi_network' => 'string',
-        'wifi_password' => 'string'
+        'wifi_password' => 'string',
+        'listing_nickname' => 'string'
     ];
 
     /**
@@ -84,7 +85,8 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'house_manual' => null,
         'directions' => null,
         'wifi_network' => null,
-        'wifi_password' => null
+        'wifi_password' => null,
+        'listing_nickname' => null
     ];
 
     /**
@@ -101,7 +103,8 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'house_manual' => true,
         'directions' => true,
         'wifi_network' => true,
-        'wifi_password' => true
+        'wifi_password' => true,
+        'listing_nickname' => false
     ];
 
     /**
@@ -188,7 +191,8 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'house_manual' => 'house_manual',
         'directions' => 'directions',
         'wifi_network' => 'wifi_network',
-        'wifi_password' => 'wifi_password'
+        'wifi_password' => 'wifi_password',
+        'listing_nickname' => 'listing_nickname'
     ];
 
     /**
@@ -205,7 +209,8 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'house_manual' => 'setHouseManual',
         'directions' => 'setDirections',
         'wifi_network' => 'setWifiNetwork',
-        'wifi_password' => 'setWifiPassword'
+        'wifi_password' => 'setWifiPassword',
+        'listing_nickname' => 'setListingNickname'
     ];
 
     /**
@@ -222,7 +227,8 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'house_manual' => 'getHouseManual',
         'directions' => 'getDirections',
         'wifi_network' => 'getWifiNetwork',
-        'wifi_password' => 'getWifiPassword'
+        'wifi_password' => 'getWifiPassword',
+        'listing_nickname' => 'getListingNickname'
     ];
 
     /**
@@ -323,6 +329,7 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         $this->setIfExists('directions', $data ?? [], null);
         $this->setIfExists('wifi_network', $data ?? [], null);
         $this->setIfExists('wifi_password', $data ?? [], null);
+        $this->setIfExists('listing_nickname', $data ?? [], null);
     }
 
     /**
@@ -386,6 +393,14 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
 
         if (!is_null($this->container['wifi_password']) && (mb_strlen($this->container['wifi_password']) > 255)) {
             $invalidProperties[] = "invalid value for 'wifi_password', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['listing_nickname']) && (mb_strlen($this->container['listing_nickname']) > 40)) {
+            $invalidProperties[] = "invalid value for 'listing_nickname', the character length must be smaller than or equal to 40.";
+        }
+
+        if (!is_null($this->container['listing_nickname']) && (mb_strlen($this->container['listing_nickname']) < 1)) {
+            $invalidProperties[] = "invalid value for 'listing_nickname', the character length must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -690,6 +705,40 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         }
 
         $this->container['wifi_password'] = $wifi_password;
+
+        return $this;
+    }
+
+    /**
+     * Gets listing_nickname
+     *
+     * @return string|null
+     */
+    public function getListingNickname(): ?string
+    {
+        return $this->container['listing_nickname'];
+    }
+
+    /**
+     * Sets listing_nickname
+     *
+     * @param string|null $listing_nickname The listing's internal name in Airbnb — shown only to the host (in the listings list, calendar and reservations), never to guests. 1-40 characters; Airbnb refuses longer. Not the guest-facing title, which is `name` on `PUT …/descriptions`. Read it back as `listingNickname` on `GET …/details`.
+     *
+     * @return $this
+     */
+    public function setListingNickname(?string $listing_nickname): static
+    {
+        if (is_null($listing_nickname)) {
+            throw new InvalidArgumentException('non-nullable listing_nickname cannot be null');
+        }
+        if ((mb_strlen($listing_nickname) > 40)) {
+            throw new InvalidArgumentException('invalid length for $listing_nickname when calling AirbnbListingDetailsWriteRequest., must be smaller than or equal to 40.');
+        }
+        if ((mb_strlen($listing_nickname) < 1)) {
+            throw new InvalidArgumentException('invalid length for $listing_nickname when calling AirbnbListingDetailsWriteRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['listing_nickname'] = $listing_nickname;
 
         return $this;
     }

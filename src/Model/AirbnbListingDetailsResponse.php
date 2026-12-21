@@ -735,7 +735,7 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets listing_nickname
      *
-     * @param string|null $listing_nickname listing_nickname
+     * @param string|null $listing_nickname The listing's internal name in Airbnb — host-only, never shown to guests. Set it with `PUT …/details` and `listing_nickname`.
      *
      * @return $this
      */
