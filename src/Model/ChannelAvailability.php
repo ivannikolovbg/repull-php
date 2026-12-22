@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ChannelAvailability Class Doc Comment
  *
- * @description &#x60;GET /v1/availability/{propertyId}?source&#x3D;channel&#x60;: the calendar Booking.com holds right now for the listing&#39;s room, read live in one Booking.com call. Each day has the same fields as the stored calendar, plus &#x60;roomsToSell&#x60;, &#x60;booked&#x60; and one entry per rate plan in &#x60;rates&#x60;.
+ * @description &#x60;GET /v1/availability/{propertyId}?source&#x3D;channel&#x60;: the calendar Booking.com holds right now for the listing&#39;s room, read live (one Booking.com call per 31 days of the window — Booking.com answers at most 31 days per read). Each day has the same fields as the stored calendar, plus &#x60;roomsToSell&#x60;, &#x60;booked&#x60; and one entry per rate plan in &#x60;rates&#x60;.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

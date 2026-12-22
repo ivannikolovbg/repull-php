@@ -2505,8 +2505,8 @@ class BookingComApi
      * Read current Booking.com rates/availability/restrictions
      *
      * @param  string $property_id Booking.com hotel/property id. (required)
-     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). (optional)
-     * @param  int|null $number_of_days Window length in days. (optional)
+     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). Without it the window starts today. (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com itself answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged, so &#x60;result&#x60; has every night of it in the same shape as a short read (each room once, its nights in date order). More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id Restrict to a single Booking.com room id. (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingAvailability'] to see the possible values for this operation
@@ -2535,8 +2535,8 @@ class BookingComApi
      * Read current Booking.com rates/availability/restrictions
      *
      * @param  string $property_id Booking.com hotel/property id. (required)
-     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). (optional)
-     * @param  int|null $number_of_days Window length in days. (optional)
+     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). Without it the window starts today. (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com itself answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged, so &#x60;result&#x60; has every night of it in the same shape as a short read (each room once, its nights in date order). More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id Restrict to a single Booking.com room id. (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingAvailability'] to see the possible values for this operation
@@ -2727,8 +2727,8 @@ class BookingComApi
      * Read current Booking.com rates/availability/restrictions
      *
      * @param  string $property_id Booking.com hotel/property id. (required)
-     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). (optional)
-     * @param  int|null $number_of_days Window length in days. (optional)
+     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). Without it the window starts today. (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com itself answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged, so &#x60;result&#x60; has every night of it in the same shape as a short read (each room once, its nights in date order). More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id Restrict to a single Booking.com room id. (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingAvailability'] to see the possible values for this operation
@@ -2760,8 +2760,8 @@ class BookingComApi
      * Read current Booking.com rates/availability/restrictions
      *
      * @param  string $property_id Booking.com hotel/property id. (required)
-     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). (optional)
-     * @param  int|null $number_of_days Window length in days. (optional)
+     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). Without it the window starts today. (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com itself answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged, so &#x60;result&#x60; has every night of it in the same shape as a short read (each room once, its nights in date order). More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id Restrict to a single Booking.com room id. (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingAvailability'] to see the possible values for this operation
@@ -2822,8 +2822,8 @@ class BookingComApi
      * Create request for operation 'getBookingAvailability'
      *
      * @param  string $property_id Booking.com hotel/property id. (required)
-     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). (optional)
-     * @param  int|null $number_of_days Window length in days. (optional)
+     * @param  \DateTime|null $start_date Window start (ISO YYYY-MM-DD). Without it the window starts today. (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com itself answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged, so &#x60;result&#x60; has every night of it in the same shape as a short read (each room once, its nights in date order). More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id Restrict to a single Booking.com room id. (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBookingAvailability'] to see the possible values for this operation
@@ -2850,7 +2850,13 @@ class BookingComApi
         }
 
 
-
+        if ($number_of_days !== null && $number_of_days > 366) {
+            throw new InvalidArgumentException('invalid value for "$number_of_days" when calling BookingComApi.getBookingAvailability, must be smaller than or equal to 366.');
+        }
+        if ($number_of_days !== null && $number_of_days < 1) {
+            throw new InvalidArgumentException('invalid value for "$number_of_days" when calling BookingComApi.getBookingAvailability, must be bigger than or equal to 1.');
+        }
+        
 
 
 
@@ -4039,7 +4045,7 @@ class BookingComApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. Resolved to a Booking.com hotel id via the workspace mapping. (required)
      * @param  \DateTime|null $start_date start_date (optional)
-     * @param  int|null $number_of_days number_of_days (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged into one answer. More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id room_id (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string|null $hotel_id Booking.com hotel id, when this listing is published under more than one property. Omit it and a read uses the oldest mapping (reporting the rest in &#x60;otherHotelIds&#x60;), while a write is refused with &#x60;409 ambiguous_booking_mapping&#x60; rather than guess. &#x60;GET /v1/channels/booking/properties&#x60; lists the valid ids. (optional)
@@ -4070,7 +4076,7 @@ class BookingComApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. Resolved to a Booking.com hotel id via the workspace mapping. (required)
      * @param  \DateTime|null $start_date (optional)
-     * @param  int|null $number_of_days (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged into one answer. More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string|null $hotel_id Booking.com hotel id, when this listing is published under more than one property. Omit it and a read uses the oldest mapping (reporting the rest in &#x60;otherHotelIds&#x60;), while a write is refused with &#x60;409 ambiguous_booking_mapping&#x60; rather than guess. &#x60;GET /v1/channels/booking/properties&#x60; lists the valid ids. (optional)
@@ -4249,7 +4255,7 @@ class BookingComApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. Resolved to a Booking.com hotel id via the workspace mapping. (required)
      * @param  \DateTime|null $start_date (optional)
-     * @param  int|null $number_of_days (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged into one answer. More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string|null $hotel_id Booking.com hotel id, when this listing is published under more than one property. Omit it and a read uses the oldest mapping (reporting the rest in &#x60;otherHotelIds&#x60;), while a write is refused with &#x60;409 ambiguous_booking_mapping&#x60; rather than guess. &#x60;GET /v1/channels/booking/properties&#x60; lists the valid ids. (optional)
@@ -4283,7 +4289,7 @@ class BookingComApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. Resolved to a Booking.com hotel id via the workspace mapping. (required)
      * @param  \DateTime|null $start_date (optional)
-     * @param  int|null $number_of_days (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged into one answer. More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string|null $hotel_id Booking.com hotel id, when this listing is published under more than one property. Omit it and a read uses the oldest mapping (reporting the rest in &#x60;otherHotelIds&#x60;), while a write is refused with &#x60;409 ambiguous_booking_mapping&#x60; rather than guess. &#x60;GET /v1/channels/booking/properties&#x60; lists the valid ids. (optional)
@@ -4346,7 +4352,7 @@ class BookingComApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. Resolved to a Booking.com hotel id via the workspace mapping. (required)
      * @param  \DateTime|null $start_date (optional)
-     * @param  int|null $number_of_days (optional)
+     * @param  int|null $number_of_days Window length in days, 1 to 366. Booking.com answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged into one answer. More than 366 returns &#x60;400 invalid_params&#x60;. (optional)
      * @param  string|null $room_id (optional)
      * @param  bool|null $room_level Defaults to &#x60;true&#x60;: availability per room, which is how Booking.com keeps inventory. Send &#x60;false&#x60; for the per-rate read — its &#x60;roomsToSell&#x60; is often 0 for rooms that are on sale. (optional)
      * @param  string|null $hotel_id Booking.com hotel id, when this listing is published under more than one property. Omit it and a read uses the oldest mapping (reporting the rest in &#x60;otherHotelIds&#x60;), while a write is refused with &#x60;409 ambiguous_booking_mapping&#x60; rather than guess. &#x60;GET /v1/channels/booking/properties&#x60; lists the valid ids. (optional)
@@ -4374,7 +4380,13 @@ class BookingComApi
         }
 
 
-
+        if ($number_of_days !== null && $number_of_days > 366) {
+            throw new InvalidArgumentException('invalid value for "$number_of_days" when calling BookingComApi.getBookingListingPricing, must be smaller than or equal to 366.');
+        }
+        if ($number_of_days !== null && $number_of_days < 1) {
+            throw new InvalidArgumentException('invalid value for "$number_of_days" when calling BookingComApi.getBookingListingPricing, must be bigger than or equal to 1.');
+        }
+        
 
 
 
