@@ -61,6 +61,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     protected static array $openAPITypes = [
         'success' => 'bool',
         'kept_closed' => '\Repull\Model\KeptClosedNight[]',
+        'pricing_model_set' => 'string',
         'warning' => 'string'
     ];
 
@@ -72,6 +73,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     protected static array $openAPIFormats = [
         'success' => null,
         'kept_closed' => null,
+        'pricing_model_set' => null,
         'warning' => null
     ];
 
@@ -83,6 +85,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     protected static array $openAPINullables = [
         'success' => false,
         'kept_closed' => false,
+        'pricing_model_set' => false,
         'warning' => false
     ];
 
@@ -164,6 +167,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     protected static array $attributeMap = [
         'success' => 'success',
         'kept_closed' => 'keptClosed',
+        'pricing_model_set' => 'pricingModelSet',
         'warning' => 'warning'
     ];
 
@@ -175,6 +179,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     protected static array $setters = [
         'success' => 'setSuccess',
         'kept_closed' => 'setKeptClosed',
+        'pricing_model_set' => 'setPricingModelSet',
         'warning' => 'setWarning'
     ];
 
@@ -186,6 +191,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     protected static array $getters = [
         'success' => 'getSuccess',
         'kept_closed' => 'getKeptClosed',
+        'pricing_model_set' => 'getPricingModelSet',
         'warning' => 'getWarning'
     ];
 
@@ -221,6 +227,19 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
+    public const PRICING_MODEL_SET_STANDARD = 'STANDARD';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingModelSetAllowableValues()
+    {
+        return [
+            self::PRICING_MODEL_SET_STANDARD,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -238,6 +257,7 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     {
         $this->setIfExists('success', $data ?? [], null);
         $this->setIfExists('kept_closed', $data ?? [], null);
+        $this->setIfExists('pricing_model_set', $data ?? [], null);
         $this->setIfExists('warning', $data ?? [], null);
     }
 
@@ -265,6 +285,15 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getPricingModelSetAllowableValues();
+        if (!is_null($this->container['pricing_model_set']) && !in_array($this->container['pricing_model_set'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_model_set', must be one of '%s'",
+                $this->container['pricing_model_set'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -328,6 +357,34 @@ class AirbnbOnlyAvailabilityWriteResult implements ModelInterface, ArrayAccess, 
             throw new InvalidArgumentException('non-nullable kept_closed cannot be null');
         }
         $this->container['kept_closed'] = $kept_closed;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_model_set
+     *
+     * @return string|null
+     */
+    public function getPricingModelSet(): ?string
+    {
+        return $this->container['pricing_model_set'];
+    }
+
+    /**
+     * Sets pricing_model_set
+     *
+     * @param string|null $pricing_model_set Present only when Airbnb refused the write because the listing had no pricing model, and Repull set this model (Full access only) and applied the write.
+     *
+     * @return $this
+     */
+    public function setPricingModelSet(?string $pricing_model_set): static
+    {
+        if (is_null($pricing_model_set)) {
+            throw new InvalidArgumentException('non-nullable pricing_model_set cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_model_set'] = $pricing_model_set;
 
         return $this;
     }

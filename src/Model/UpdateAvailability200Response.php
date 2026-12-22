@@ -71,7 +71,8 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'applied' => 'string',
         'rates' => 'array<string,mixed>',
         'availability' => 'array<string,mixed>',
-        'success' => 'bool'
+        'success' => 'bool',
+        'pricing_model_set' => 'string'
     ];
 
     /**
@@ -93,7 +94,8 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'applied' => null,
         'rates' => null,
         'availability' => null,
-        'success' => null
+        'success' => null,
+        'pricing_model_set' => null
     ];
 
     /**
@@ -115,7 +117,8 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'applied' => false,
         'rates' => false,
         'availability' => false,
-        'success' => false
+        'success' => false,
+        'pricing_model_set' => false
     ];
 
     /**
@@ -207,7 +210,8 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'applied' => 'applied',
         'rates' => 'rates',
         'availability' => 'availability',
-        'success' => 'success'
+        'success' => 'success',
+        'pricing_model_set' => 'pricingModelSet'
     ];
 
     /**
@@ -229,7 +233,8 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'applied' => 'setApplied',
         'rates' => 'setRates',
         'availability' => 'setAvailability',
-        'success' => 'setSuccess'
+        'success' => 'setSuccess',
+        'pricing_model_set' => 'setPricingModelSet'
     ];
 
     /**
@@ -251,7 +256,8 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'applied' => 'getApplied',
         'rates' => 'getRates',
         'availability' => 'getAvailability',
-        'success' => 'getSuccess'
+        'success' => 'getSuccess',
+        'pricing_model_set' => 'getPricingModelSet'
     ];
 
     /**
@@ -293,6 +299,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     public const APPLIED_MISMATCH = 'mismatch';
     public const APPLIED_PARTIAL = 'partial';
     public const APPLIED_REJECTED = 'rejected';
+    public const PRICING_MODEL_SET_STANDARD = 'STANDARD';
 
     /**
      * Gets allowable values of the enum
@@ -324,6 +331,18 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingModelSetAllowableValues()
+    {
+        return [
+            self::PRICING_MODEL_SET_STANDARD,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var array
@@ -351,6 +370,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('rates', $data ?? [], null);
         $this->setIfExists('availability', $data ?? [], null);
         $this->setIfExists('success', $data ?? [], null);
+        $this->setIfExists('pricing_model_set', $data ?? [], null);
     }
 
     /**
@@ -392,6 +412,15 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'applied', must be one of '%s'",
                 $this->container['applied'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getPricingModelSetAllowableValues();
+        if (!is_null($this->container['pricing_model_set']) && !in_array($this->container['pricing_model_set'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_model_set', must be one of '%s'",
+                $this->container['pricing_model_set'],
                 implode("', '", $allowedValues)
             );
         }
@@ -784,6 +813,34 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('non-nullable success cannot be null');
         }
         $this->container['success'] = $success;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_model_set
+     *
+     * @return string|null
+     */
+    public function getPricingModelSet(): ?string
+    {
+        return $this->container['pricing_model_set'];
+    }
+
+    /**
+     * Sets pricing_model_set
+     *
+     * @param string|null $pricing_model_set Present only when Airbnb refused the write because the listing had no pricing model, and Repull set this model (Full access only) and applied the write.
+     *
+     * @return $this
+     */
+    public function setPricingModelSet(?string $pricing_model_set): static
+    {
+        if (is_null($pricing_model_set)) {
+            throw new InvalidArgumentException('non-nullable pricing_model_set cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_model_set'] = $pricing_model_set;
 
         return $this;
     }
