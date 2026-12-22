@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * Transaction Class Doc Comment
  *
- * @description One row of the unified transactions &amp; payments ledger: a payout (&#x60;isPayout: true&#x60;) or a reservation charge / refund, on any channel. &#x60;platform&#x60; is normalized — &#x60;booking&#x60; is Booking.com however the account was connected (never &#x60;booking_extranet&#x60;). For a payout, &#x60;amount&#x60; is the net the host received, &#x60;grossAmount&#x60; the guest-paid gross, and &#x60;fees&#x60; the deductions (commission, payments service fee, processing fee).
+ * @description One row of the unified transactions &amp; payments ledger: a payout (&#x60;isPayout: true&#x60;), a line it paid, a reservation charge / refund, an unpaid line or an Expedia invoice, on any channel. &#x60;platform&#x60; is normalized — &#x60;booking&#x60; is Booking.com however the account was connected (never &#x60;booking_extranet&#x60;). For a payout, &#x60;amount&#x60; is the net the host received, &#x60;grossAmount&#x60; the guest-paid gross (Booking.com), and &#x60;fees&#x60; the deductions (commission, payments service fee, processing fee). The channel&#39;s own fields are in &#x60;details&#x60;.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -76,6 +76,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'on_inactive_listing' => 'bool',
         'collapsed_line_count' => 'int',
         'synced_at' => '\DateTime',
+        'account' => '\Repull\Model\RecordAccount',
+        'details' => '\Repull\Model\TransactionDetails',
         'booking_payments_api' => '\Repull\Model\TransactionBookingPaymentsApi'
     ];
 
@@ -102,6 +104,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'on_inactive_listing' => null,
         'collapsed_line_count' => null,
         'synced_at' => 'date-time',
+        'account' => null,
+        'details' => null,
         'booking_payments_api' => null
     ];
 
@@ -128,6 +132,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'on_inactive_listing' => false,
         'collapsed_line_count' => true,
         'synced_at' => true,
+        'account' => true,
+        'details' => false,
         'booking_payments_api' => true
     ];
 
@@ -224,6 +230,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'on_inactive_listing' => 'onInactiveListing',
         'collapsed_line_count' => 'collapsedLineCount',
         'synced_at' => 'syncedAt',
+        'account' => 'account',
+        'details' => 'details',
         'booking_payments_api' => 'bookingPaymentsApi'
     ];
 
@@ -250,6 +258,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'on_inactive_listing' => 'setOnInactiveListing',
         'collapsed_line_count' => 'setCollapsedLineCount',
         'synced_at' => 'setSyncedAt',
+        'account' => 'setAccount',
+        'details' => 'setDetails',
         'booking_payments_api' => 'setBookingPaymentsApi'
     ];
 
@@ -276,6 +286,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'on_inactive_listing' => 'getOnInactiveListing',
         'collapsed_line_count' => 'getCollapsedLineCount',
         'synced_at' => 'getSyncedAt',
+        'account' => 'getAccount',
+        'details' => 'getDetails',
         'booking_payments_api' => 'getBookingPaymentsApi'
     ];
 
@@ -343,6 +355,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('on_inactive_listing', $data ?? [], null);
         $this->setIfExists('collapsed_line_count', $data ?? [], null);
         $this->setIfExists('synced_at', $data ?? [], null);
+        $this->setIfExists('account', $data ?? [], null);
+        $this->setIfExists('details', $data ?? [], null);
         $this->setIfExists('booking_payments_api', $data ?? [], null);
     }
 
@@ -411,7 +425,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets transaction_id
      *
-     * @param string|null $transaction_id Stable id of the transaction (the underlying payment id). Upsert on it.
+     * @param string|null $transaction_id Stable id of the transaction. Upsert on it. Airbnb rows: `c<workspace>:<the line's Airbnb ledger id>` (the ledger id alone is `details.airbnb.transactionId`); Expedia rows: `expedia:<property id>:payment:<id>` / `…:invoice:<number>`.
      *
      * @return $this
      */
@@ -445,7 +459,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets platform
      *
-     * @param string|null $platform Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never `booking_extranet`), or `vrbo`.
+     * @param string|null $platform Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never `booking_extranet`), `vrbo` or `expedia` (other sources, such as website payments, pass through as stored).
      *
      * @return $this
      */
@@ -540,7 +554,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param string|null $status Normalized settlement status (`COMPLETED` / `UPCOMING`; the raw value passes through when it maps to neither).
+     * @param string|null $status Normalized settlement status: `COMPLETED` (paid out), `RELEASED` (Airbnb released it and has not paid it out yet — the payout is held or accumulating toward the next one; it becomes `COMPLETED` under its payout), `UPCOMING` (not released / scheduled). The stored value passes through when it maps to none.
      *
      * @return $this
      */
@@ -574,7 +588,7 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date
      *
-     * @param string|null $date Transaction / payout date (the channel's display form or ISO).
+     * @param string|null $date Transaction / payout date: `YYYY-MM-DD`, an ISO timestamp (Airbnb), or Booking.com's display form.
      *
      * @return $this
      */
@@ -948,6 +962,67 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['synced_at'] = $synced_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets account
+     *
+     * @return \Repull\Model\RecordAccount|null
+     */
+    public function getAccount(): ?\Repull\Model\RecordAccount
+    {
+        return $this->container['account'];
+    }
+
+    /**
+     * Sets account
+     *
+     * @param \Repull\Model\RecordAccount|null $account The connected account this row belongs to — the same block as on reservations and webhooks (Airbnb: the host; Booking.com: the hotel's account; Vrbo: the sign-in; Expedia: the Partner Central login, `hotelId` the property). Filter on it with `?account=`. Null when it cannot be resolved.
+     *
+     * @return $this
+     */
+    public function setAccount(?\Repull\Model\RecordAccount $account): static
+    {
+        if (is_null($account)) {
+            array_push($this->openAPINullablesSetToNull, 'account');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('account', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['account'] = $account;
+
+        return $this;
+    }
+
+    /**
+     * Gets details
+     *
+     * @return \Repull\Model\TransactionDetails|null
+     */
+    public function getDetails(): ?\Repull\Model\TransactionDetails
+    {
+        return $this->container['details'];
+    }
+
+    /**
+     * Sets details
+     *
+     * @param \Repull\Model\TransactionDetails|null $details The channel's own fields (always on `GET /v1/transactions`; not on the deprecated per-channel endpoints).
+     *
+     * @return $this
+     */
+    public function setDetails(?\Repull\Model\TransactionDetails $details): static
+    {
+        if (is_null($details)) {
+            throw new InvalidArgumentException('non-nullable details cannot be null');
+        }
+        $this->container['details'] = $details;
 
         return $this;
     }

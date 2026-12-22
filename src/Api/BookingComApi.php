@@ -7287,6 +7287,7 @@ class BookingComApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\ListBookingTransactions200Response
+     * @deprecated
      */
     public function listBookingTransactions(
         ?string $type = null,
@@ -7316,6 +7317,7 @@ class BookingComApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\ListBookingTransactions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listBookingTransactionsWithHttpInfo(
         ?string $type = null,
@@ -7408,6 +7410,7 @@ class BookingComApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listBookingTransactionsAsync(
         ?string $type = null,
@@ -7440,6 +7443,7 @@ class BookingComApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listBookingTransactionsAsyncWithHttpInfo(
         ?string $type = null,
@@ -7501,6 +7505,7 @@ class BookingComApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listBookingTransactionsRequest(
         ?string $type = null,

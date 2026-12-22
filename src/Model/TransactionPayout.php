@@ -349,7 +349,7 @@ class TransactionPayout implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets payout_id
      *
-     * @param string|null $payout_id Reference of the payout this row belongs to.
+     * @param string|null $payout_id Reference of the payout this row belongs to. A payout row carries its own reference, so a payout and the lines it paid share one value (group on it to reconcile a deposit).
      *
      * @return $this
      */

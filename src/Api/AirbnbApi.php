@@ -18311,6 +18311,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\ListAirbnbTransactions200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function listAirbnbTransactions(
         ?string $account_id = null,
@@ -18348,6 +18349,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\ListAirbnbTransactions200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listAirbnbTransactionsWithHttpInfo(
         ?string $account_id = null,
@@ -18504,6 +18506,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listAirbnbTransactionsAsync(
         ?string $account_id = null,
@@ -18544,6 +18547,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listAirbnbTransactionsAsyncWithHttpInfo(
         ?string $account_id = null,
@@ -18613,6 +18617,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listAirbnbTransactionsRequest(
         ?string $account_id = null,
@@ -21423,6 +21428,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\SyncAirbnbTransactions200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function syncAirbnbTransactions(
         ?string $account_id = null,
@@ -21446,6 +21452,7 @@ class AirbnbApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\SyncAirbnbTransactions200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function syncAirbnbTransactionsWithHttpInfo(
         ?string $account_id = null,
@@ -21644,6 +21651,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function syncAirbnbTransactionsAsync(
         ?string $account_id = null,
@@ -21670,6 +21678,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function syncAirbnbTransactionsAsyncWithHttpInfo(
         ?string $account_id = null,
@@ -21725,6 +21734,7 @@ class AirbnbApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function syncAirbnbTransactionsRequest(
         ?string $account_id = null,

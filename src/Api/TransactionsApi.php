@@ -80,6 +80,9 @@ class TransactionsApi
         'listTransactions' => [
             'application/json',
         ],
+        'refreshTransactions' => [
+            'application/json',
+        ],
     ];
 
     /**
@@ -523,29 +526,43 @@ class TransactionsApi
      *
      * List transactions &amp; payments (unified ledger)
      *
-     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), or &#x60;vrbo&#x60;. Omit for all channels. (optional)
-     * @param  string|null $type Filter by transaction type, e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Refund&#x60;. (optional)
-     * @param  string|null $status Filter by raw status. (optional)
-     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host). (optional)
+     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), &#x60;vrbo&#x60; or &#x60;expedia&#x60;. Omit for all channels. (optional)
+     * @param  string|null $account One connected account, &#x60;provider:externalAccountId&#x60; — as in &#x60;account&#x60; on each row: &#x60;airbnb:&lt;host id&gt;&#x60;, &#x60;booking:&lt;hotel id&gt;&#x60;, &#x60;booking_extranet:&lt;account id&gt;&#x60;, &#x60;vrbo:&lt;account id&gt;&#x60;, &#x60;expedia:&lt;property id&gt;&#x60;. Implies its platform. (optional)
+     * @param  string|null $account_id The same as &#x60;account&#x60;. A bare id (e.g. an Airbnb host id, as &#x60;/v1/channels/airbnb/transactions&#x60; took it) needs &#x60;platform&#x60;. (optional)
+     * @param  \DateTime|null $start_date Inclusive lower bound on the row&#39;s filed date — its payout&#39;s date when settled, its own date otherwise. YYYY-MM-DD. (optional)
+     * @param  \DateTime|null $end_date Inclusive upper bound, as &#x60;start_date&#x60;. (optional)
+     * @param  string|null $status &#x60;COMPLETED&#x60;, &#x60;RELEASED&#x60; or &#x60;UPCOMING&#x60; (any case). Any other value matches the stored status exactly, as this filter did before. (optional)
+     * @param  string|null $type Transaction type, any case — e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Adjustment&#x60;, &#x60;Resolution Payout&#x60;, &#x60;Refund&#x60;, &#x60;Invoice&#x60;. (optional)
+     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host); &#x60;false&#x60; leaves them out. (optional)
+     * @param  string|null $payout_id One payout: its payout row and every line it paid. (optional)
+     * @param  string|null $confirmation_code Every row for one reservation — each installment, adjustment and resolution — by the channel&#39;s confirmation code. (optional)
      * @param  int|null $limit Page size (default 100, max 500). (optional)
      * @param  string|null $cursor Opaque pagination cursor from a previous &#x60;pagination.nextCursor&#x60;. (optional)
+     * @param  bool|null $include_total &#x60;false&#x60; skips counting &#x60;pagination.total&#x60;. Default &#x60;true&#x60;. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTransactions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListBookingTransactions200Response
+     * @return \Repull\Model\ListTransactions200Response|\Repull\Model\Error
      */
     public function listTransactions(
         ?string $platform = null,
-        ?string $type = null,
+        ?string $account = null,
+        ?string $account_id = null,
+        ?\DateTime $start_date = null,
+        ?\DateTime $end_date = null,
         ?string $status = null,
+        ?string $type = null,
         ?bool $is_payout = null,
+        ?string $payout_id = null,
+        ?string $confirmation_code = null,
         ?int $limit = null,
         ?string $cursor = null,
+        ?bool $include_total = true,
         string $contentType = self::contentTypes['listTransactions'][0]
-    ): \Repull\Model\ListBookingTransactions200Response
+    ): \Repull\Model\ListTransactions200Response|\Repull\Model\Error
     {
-        list($response) = $this->listTransactionsWithHttpInfo($platform, $type, $status, $is_payout, $limit, $cursor, $contentType);
+        list($response) = $this->listTransactionsWithHttpInfo($platform, $account, $account_id, $start_date, $end_date, $status, $type, $is_payout, $payout_id, $confirmation_code, $limit, $cursor, $include_total, $contentType);
         return $response;
     }
 
@@ -554,29 +571,43 @@ class TransactionsApi
      *
      * List transactions &amp; payments (unified ledger)
      *
-     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), or &#x60;vrbo&#x60;. Omit for all channels. (optional)
-     * @param  string|null $type Filter by transaction type, e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Refund&#x60;. (optional)
-     * @param  string|null $status Filter by raw status. (optional)
-     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host). (optional)
+     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), &#x60;vrbo&#x60; or &#x60;expedia&#x60;. Omit for all channels. (optional)
+     * @param  string|null $account One connected account, &#x60;provider:externalAccountId&#x60; — as in &#x60;account&#x60; on each row: &#x60;airbnb:&lt;host id&gt;&#x60;, &#x60;booking:&lt;hotel id&gt;&#x60;, &#x60;booking_extranet:&lt;account id&gt;&#x60;, &#x60;vrbo:&lt;account id&gt;&#x60;, &#x60;expedia:&lt;property id&gt;&#x60;. Implies its platform. (optional)
+     * @param  string|null $account_id The same as &#x60;account&#x60;. A bare id (e.g. an Airbnb host id, as &#x60;/v1/channels/airbnb/transactions&#x60; took it) needs &#x60;platform&#x60;. (optional)
+     * @param  \DateTime|null $start_date Inclusive lower bound on the row&#39;s filed date — its payout&#39;s date when settled, its own date otherwise. YYYY-MM-DD. (optional)
+     * @param  \DateTime|null $end_date Inclusive upper bound, as &#x60;start_date&#x60;. (optional)
+     * @param  string|null $status &#x60;COMPLETED&#x60;, &#x60;RELEASED&#x60; or &#x60;UPCOMING&#x60; (any case). Any other value matches the stored status exactly, as this filter did before. (optional)
+     * @param  string|null $type Transaction type, any case — e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Adjustment&#x60;, &#x60;Resolution Payout&#x60;, &#x60;Refund&#x60;, &#x60;Invoice&#x60;. (optional)
+     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host); &#x60;false&#x60; leaves them out. (optional)
+     * @param  string|null $payout_id One payout: its payout row and every line it paid. (optional)
+     * @param  string|null $confirmation_code Every row for one reservation — each installment, adjustment and resolution — by the channel&#39;s confirmation code. (optional)
      * @param  int|null $limit Page size (default 100, max 500). (optional)
      * @param  string|null $cursor Opaque pagination cursor from a previous &#x60;pagination.nextCursor&#x60;. (optional)
+     * @param  bool|null $include_total &#x60;false&#x60; skips counting &#x60;pagination.total&#x60;. Default &#x60;true&#x60;. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTransactions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListBookingTransactions200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListTransactions200Response|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listTransactionsWithHttpInfo(
         ?string $platform = null,
-        ?string $type = null,
+        ?string $account = null,
+        ?string $account_id = null,
+        ?\DateTime $start_date = null,
+        ?\DateTime $end_date = null,
         ?string $status = null,
+        ?string $type = null,
         ?bool $is_payout = null,
+        ?string $payout_id = null,
+        ?string $confirmation_code = null,
         ?int $limit = null,
         ?string $cursor = null,
+        ?bool $include_total = true,
         string $contentType = self::contentTypes['listTransactions'][0]
     ): array
     {
-        $request = $this->listTransactionsRequest($platform, $type, $status, $is_payout, $limit, $cursor, $contentType);
+        $request = $this->listTransactionsRequest($platform, $account, $account_id, $start_date, $end_date, $status, $type, $is_payout, $payout_id, $confirmation_code, $limit, $cursor, $include_total, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -603,7 +634,13 @@ class TransactionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ListBookingTransactions200Response',
+                        '\Repull\Model\ListTransactions200Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
                         $request,
                         $response,
                     );
@@ -624,7 +661,7 @@ class TransactionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ListBookingTransactions200Response',
+                '\Repull\Model\ListTransactions200Response',
                 $request,
                 $response,
             );
@@ -633,7 +670,15 @@ class TransactionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ListBookingTransactions200Response',
+                        '\Repull\Model\ListTransactions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -649,12 +694,19 @@ class TransactionsApi
      *
      * List transactions &amp; payments (unified ledger)
      *
-     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), or &#x60;vrbo&#x60;. Omit for all channels. (optional)
-     * @param  string|null $type Filter by transaction type, e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Refund&#x60;. (optional)
-     * @param  string|null $status Filter by raw status. (optional)
-     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host). (optional)
+     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), &#x60;vrbo&#x60; or &#x60;expedia&#x60;. Omit for all channels. (optional)
+     * @param  string|null $account One connected account, &#x60;provider:externalAccountId&#x60; — as in &#x60;account&#x60; on each row: &#x60;airbnb:&lt;host id&gt;&#x60;, &#x60;booking:&lt;hotel id&gt;&#x60;, &#x60;booking_extranet:&lt;account id&gt;&#x60;, &#x60;vrbo:&lt;account id&gt;&#x60;, &#x60;expedia:&lt;property id&gt;&#x60;. Implies its platform. (optional)
+     * @param  string|null $account_id The same as &#x60;account&#x60;. A bare id (e.g. an Airbnb host id, as &#x60;/v1/channels/airbnb/transactions&#x60; took it) needs &#x60;platform&#x60;. (optional)
+     * @param  \DateTime|null $start_date Inclusive lower bound on the row&#39;s filed date — its payout&#39;s date when settled, its own date otherwise. YYYY-MM-DD. (optional)
+     * @param  \DateTime|null $end_date Inclusive upper bound, as &#x60;start_date&#x60;. (optional)
+     * @param  string|null $status &#x60;COMPLETED&#x60;, &#x60;RELEASED&#x60; or &#x60;UPCOMING&#x60; (any case). Any other value matches the stored status exactly, as this filter did before. (optional)
+     * @param  string|null $type Transaction type, any case — e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Adjustment&#x60;, &#x60;Resolution Payout&#x60;, &#x60;Refund&#x60;, &#x60;Invoice&#x60;. (optional)
+     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host); &#x60;false&#x60; leaves them out. (optional)
+     * @param  string|null $payout_id One payout: its payout row and every line it paid. (optional)
+     * @param  string|null $confirmation_code Every row for one reservation — each installment, adjustment and resolution — by the channel&#39;s confirmation code. (optional)
      * @param  int|null $limit Page size (default 100, max 500). (optional)
      * @param  string|null $cursor Opaque pagination cursor from a previous &#x60;pagination.nextCursor&#x60;. (optional)
+     * @param  bool|null $include_total &#x60;false&#x60; skips counting &#x60;pagination.total&#x60;. Default &#x60;true&#x60;. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTransactions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -662,15 +714,22 @@ class TransactionsApi
      */
     public function listTransactionsAsync(
         ?string $platform = null,
-        ?string $type = null,
+        ?string $account = null,
+        ?string $account_id = null,
+        ?\DateTime $start_date = null,
+        ?\DateTime $end_date = null,
         ?string $status = null,
+        ?string $type = null,
         ?bool $is_payout = null,
+        ?string $payout_id = null,
+        ?string $confirmation_code = null,
         ?int $limit = null,
         ?string $cursor = null,
+        ?bool $include_total = true,
         string $contentType = self::contentTypes['listTransactions'][0]
     ): PromiseInterface
     {
-        return $this->listTransactionsAsyncWithHttpInfo($platform, $type, $status, $is_payout, $limit, $cursor, $contentType)
+        return $this->listTransactionsAsyncWithHttpInfo($platform, $account, $account_id, $start_date, $end_date, $status, $type, $is_payout, $payout_id, $confirmation_code, $limit, $cursor, $include_total, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -683,12 +742,19 @@ class TransactionsApi
      *
      * List transactions &amp; payments (unified ledger)
      *
-     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), or &#x60;vrbo&#x60;. Omit for all channels. (optional)
-     * @param  string|null $type Filter by transaction type, e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Refund&#x60;. (optional)
-     * @param  string|null $status Filter by raw status. (optional)
-     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host). (optional)
+     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), &#x60;vrbo&#x60; or &#x60;expedia&#x60;. Omit for all channels. (optional)
+     * @param  string|null $account One connected account, &#x60;provider:externalAccountId&#x60; — as in &#x60;account&#x60; on each row: &#x60;airbnb:&lt;host id&gt;&#x60;, &#x60;booking:&lt;hotel id&gt;&#x60;, &#x60;booking_extranet:&lt;account id&gt;&#x60;, &#x60;vrbo:&lt;account id&gt;&#x60;, &#x60;expedia:&lt;property id&gt;&#x60;. Implies its platform. (optional)
+     * @param  string|null $account_id The same as &#x60;account&#x60;. A bare id (e.g. an Airbnb host id, as &#x60;/v1/channels/airbnb/transactions&#x60; took it) needs &#x60;platform&#x60;. (optional)
+     * @param  \DateTime|null $start_date Inclusive lower bound on the row&#39;s filed date — its payout&#39;s date when settled, its own date otherwise. YYYY-MM-DD. (optional)
+     * @param  \DateTime|null $end_date Inclusive upper bound, as &#x60;start_date&#x60;. (optional)
+     * @param  string|null $status &#x60;COMPLETED&#x60;, &#x60;RELEASED&#x60; or &#x60;UPCOMING&#x60; (any case). Any other value matches the stored status exactly, as this filter did before. (optional)
+     * @param  string|null $type Transaction type, any case — e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Adjustment&#x60;, &#x60;Resolution Payout&#x60;, &#x60;Refund&#x60;, &#x60;Invoice&#x60;. (optional)
+     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host); &#x60;false&#x60; leaves them out. (optional)
+     * @param  string|null $payout_id One payout: its payout row and every line it paid. (optional)
+     * @param  string|null $confirmation_code Every row for one reservation — each installment, adjustment and resolution — by the channel&#39;s confirmation code. (optional)
      * @param  int|null $limit Page size (default 100, max 500). (optional)
      * @param  string|null $cursor Opaque pagination cursor from a previous &#x60;pagination.nextCursor&#x60;. (optional)
+     * @param  bool|null $include_total &#x60;false&#x60; skips counting &#x60;pagination.total&#x60;. Default &#x60;true&#x60;. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTransactions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -696,16 +762,23 @@ class TransactionsApi
      */
     public function listTransactionsAsyncWithHttpInfo(
         ?string $platform = null,
-        ?string $type = null,
+        ?string $account = null,
+        ?string $account_id = null,
+        ?\DateTime $start_date = null,
+        ?\DateTime $end_date = null,
         ?string $status = null,
+        ?string $type = null,
         ?bool $is_payout = null,
+        ?string $payout_id = null,
+        ?string $confirmation_code = null,
         ?int $limit = null,
         ?string $cursor = null,
+        ?bool $include_total = true,
         string $contentType = self::contentTypes['listTransactions'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ListBookingTransactions200Response';
-        $request = $this->listTransactionsRequest($platform, $type, $status, $is_payout, $limit, $cursor, $contentType);
+        $returnType = '\Repull\Model\ListTransactions200Response';
+        $request = $this->listTransactionsRequest($platform, $account, $account_id, $start_date, $end_date, $status, $type, $is_payout, $payout_id, $confirmation_code, $limit, $cursor, $include_total, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -746,12 +819,19 @@ class TransactionsApi
     /**
      * Create request for operation 'listTransactions'
      *
-     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), or &#x60;vrbo&#x60;. Omit for all channels. (optional)
-     * @param  string|null $type Filter by transaction type, e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Refund&#x60;. (optional)
-     * @param  string|null $status Filter by raw status. (optional)
-     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host). (optional)
+     * @param  string|null $platform Filter to one channel: &#x60;airbnb&#x60;, &#x60;booking&#x60; (Booking.com, however connected), &#x60;vrbo&#x60; or &#x60;expedia&#x60;. Omit for all channels. (optional)
+     * @param  string|null $account One connected account, &#x60;provider:externalAccountId&#x60; — as in &#x60;account&#x60; on each row: &#x60;airbnb:&lt;host id&gt;&#x60;, &#x60;booking:&lt;hotel id&gt;&#x60;, &#x60;booking_extranet:&lt;account id&gt;&#x60;, &#x60;vrbo:&lt;account id&gt;&#x60;, &#x60;expedia:&lt;property id&gt;&#x60;. Implies its platform. (optional)
+     * @param  string|null $account_id The same as &#x60;account&#x60;. A bare id (e.g. an Airbnb host id, as &#x60;/v1/channels/airbnb/transactions&#x60; took it) needs &#x60;platform&#x60;. (optional)
+     * @param  \DateTime|null $start_date Inclusive lower bound on the row&#39;s filed date — its payout&#39;s date when settled, its own date otherwise. YYYY-MM-DD. (optional)
+     * @param  \DateTime|null $end_date Inclusive upper bound, as &#x60;start_date&#x60;. (optional)
+     * @param  string|null $status &#x60;COMPLETED&#x60;, &#x60;RELEASED&#x60; or &#x60;UPCOMING&#x60; (any case). Any other value matches the stored status exactly, as this filter did before. (optional)
+     * @param  string|null $type Transaction type, any case — e.g. &#x60;Payout&#x60;, &#x60;Reservation&#x60;, &#x60;Adjustment&#x60;, &#x60;Resolution Payout&#x60;, &#x60;Refund&#x60;, &#x60;Invoice&#x60;. (optional)
+     * @param  bool|null $is_payout When &#x60;true&#x60;, only payout rows (money that reached the host); &#x60;false&#x60; leaves them out. (optional)
+     * @param  string|null $payout_id One payout: its payout row and every line it paid. (optional)
+     * @param  string|null $confirmation_code Every row for one reservation — each installment, adjustment and resolution — by the channel&#39;s confirmation code. (optional)
      * @param  int|null $limit Page size (default 100, max 500). (optional)
      * @param  string|null $cursor Opaque pagination cursor from a previous &#x60;pagination.nextCursor&#x60;. (optional)
+     * @param  bool|null $include_total &#x60;false&#x60; skips counting &#x60;pagination.total&#x60;. Default &#x60;true&#x60;. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTransactions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -759,14 +839,27 @@ class TransactionsApi
      */
     public function listTransactionsRequest(
         ?string $platform = null,
-        ?string $type = null,
+        ?string $account = null,
+        ?string $account_id = null,
+        ?\DateTime $start_date = null,
+        ?\DateTime $end_date = null,
         ?string $status = null,
+        ?string $type = null,
         ?bool $is_payout = null,
+        ?string $payout_id = null,
+        ?string $confirmation_code = null,
         ?int $limit = null,
         ?string $cursor = null,
+        ?bool $include_total = true,
         string $contentType = self::contentTypes['listTransactions'][0]
     ): Request
     {
+
+
+
+
+
+
 
 
 
@@ -779,6 +872,7 @@ class TransactionsApi
             throw new InvalidArgumentException('invalid value for "$limit" when calling TransactionsApi.listTransactions, must be bigger than or equal to 1.');
         }
         
+
 
 
         $resourcePath = '/v1/transactions';
@@ -800,13 +894,43 @@ class TransactionsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $type,
-            'type', // param base name
+            $account,
+            'account', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
             false, // required
             null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account_id,
+            'account_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $start_date,
+            'start_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            'date' // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $end_date,
+            'end_date', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            'date' // openApiFormat
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
@@ -820,9 +944,39 @@ class TransactionsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $is_payout,
             'is_payout', // param base name
             'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $payout_id,
+            'payout_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $confirmation_code,
+            'confirmation_code', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false, // required
@@ -843,6 +997,16 @@ class TransactionsApi
             $cursor,
             'cursor', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include_total,
+            'include_total', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false, // required
@@ -903,6 +1067,311 @@ class TransactionsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation refreshTransactions
+     *
+     * Refresh the transactions ledger from the channels
+     *
+     * @param  \Repull\Model\RefreshTransactionsRequest|null $refresh_transactions_request refresh_transactions_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshTransactions'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\RefreshTransactions200Response|\Repull\Model\Error
+     */
+    public function refreshTransactions(
+        ?\Repull\Model\RefreshTransactionsRequest $refresh_transactions_request = null,
+        string $contentType = self::contentTypes['refreshTransactions'][0]
+    ): \Repull\Model\RefreshTransactions200Response|\Repull\Model\Error
+    {
+        list($response) = $this->refreshTransactionsWithHttpInfo($refresh_transactions_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation refreshTransactionsWithHttpInfo
+     *
+     * Refresh the transactions ledger from the channels
+     *
+     * @param  \Repull\Model\RefreshTransactionsRequest|null $refresh_transactions_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshTransactions'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\RefreshTransactions200Response|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function refreshTransactionsWithHttpInfo(
+        ?\Repull\Model\RefreshTransactionsRequest $refresh_transactions_request = null,
+        string $contentType = self::contentTypes['refreshTransactions'][0]
+    ): array
+    {
+        $request = $this->refreshTransactionsRequest($refresh_transactions_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\RefreshTransactions200Response',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\RefreshTransactions200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\RefreshTransactions200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation refreshTransactionsAsync
+     *
+     * Refresh the transactions ledger from the channels
+     *
+     * @param  \Repull\Model\RefreshTransactionsRequest|null $refresh_transactions_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshTransactions'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function refreshTransactionsAsync(
+        ?\Repull\Model\RefreshTransactionsRequest $refresh_transactions_request = null,
+        string $contentType = self::contentTypes['refreshTransactions'][0]
+    ): PromiseInterface
+    {
+        return $this->refreshTransactionsAsyncWithHttpInfo($refresh_transactions_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation refreshTransactionsAsyncWithHttpInfo
+     *
+     * Refresh the transactions ledger from the channels
+     *
+     * @param  \Repull\Model\RefreshTransactionsRequest|null $refresh_transactions_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshTransactions'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function refreshTransactionsAsyncWithHttpInfo(
+        ?\Repull\Model\RefreshTransactionsRequest $refresh_transactions_request = null,
+        string $contentType = self::contentTypes['refreshTransactions'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\RefreshTransactions200Response';
+        $request = $this->refreshTransactionsRequest($refresh_transactions_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'refreshTransactions'
+     *
+     * @param  \Repull\Model\RefreshTransactionsRequest|null $refresh_transactions_request (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshTransactions'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function refreshTransactionsRequest(
+        ?\Repull\Model\RefreshTransactionsRequest $refresh_transactions_request = null,
+        string $contentType = self::contentTypes['refreshTransactions'][0]
+    ): Request
+    {
+
+
+
+        $resourcePath = '/v1/transactions/refresh';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($refresh_transactions_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($refresh_transactions_request));
+            } else {
+                $httpBody = $refresh_transactions_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

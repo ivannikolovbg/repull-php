@@ -17622,6 +17622,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function listExpediaTransactions(
         ?string $property_id = null,
@@ -17649,6 +17650,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listExpediaTransactionsWithHttpInfo(
         ?string $property_id = null,
@@ -17823,6 +17825,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listExpediaTransactionsAsync(
         ?string $property_id = null,
@@ -17853,6 +17856,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listExpediaTransactionsAsyncWithHttpInfo(
         ?string $property_id = null,
@@ -17912,6 +17916,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listExpediaTransactionsRequest(
         ?string $property_id = null,

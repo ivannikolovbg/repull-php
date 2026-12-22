@@ -19316,6 +19316,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\ListVrboTransactions200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function listVrboTransactions(
         ?string $account_id = null,
@@ -19353,6 +19354,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\ListVrboTransactions200Response|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function listVrboTransactionsWithHttpInfo(
         ?string $account_id = null,
@@ -19467,6 +19469,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listVrboTransactionsAsync(
         ?string $account_id = null,
@@ -19507,6 +19510,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function listVrboTransactionsAsyncWithHttpInfo(
         ?string $account_id = null,
@@ -19576,6 +19580,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function listVrboTransactionsRequest(
         ?string $account_id = null,
@@ -21835,6 +21840,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\SyncVrboTransactions200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function syncVrboTransactions(
         ?string $account_id = null,
@@ -21858,6 +21864,7 @@ class VRBOApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\SyncVrboTransactions200Response|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function syncVrboTransactionsWithHttpInfo(
         ?string $account_id = null,
@@ -21972,6 +21979,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function syncVrboTransactionsAsync(
         ?string $account_id = null,
@@ -21998,6 +22006,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function syncVrboTransactionsAsyncWithHttpInfo(
         ?string $account_id = null,
@@ -22053,6 +22062,7 @@ class VRBOApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function syncVrboTransactionsRequest(
         ?string $account_id = null,

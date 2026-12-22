@@ -87,6 +87,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         'vrbo_listing_number' => 'string',
         'upcoming_status' => 'string',
         'platform' => 'string',
+        'account' => '\Repull\Model\RecordAccount',
+        'details' => '\Repull\Model\TransactionDetails',
         'booking_payments_api' => '\Repull\Model\TransactionBookingPaymentsApi'
     ];
 
@@ -124,6 +126,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         'vrbo_listing_number' => null,
         'upcoming_status' => null,
         'platform' => null,
+        'account' => null,
+        'details' => null,
         'booking_payments_api' => null
     ];
 
@@ -161,6 +165,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         'vrbo_listing_number' => true,
         'upcoming_status' => true,
         'platform' => true,
+        'account' => true,
+        'details' => false,
         'booking_payments_api' => true
     ];
 
@@ -268,6 +274,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         'vrbo_listing_number' => 'vrboListingNumber',
         'upcoming_status' => 'upcomingStatus',
         'platform' => 'platform',
+        'account' => 'account',
+        'details' => 'details',
         'booking_payments_api' => 'bookingPaymentsApi'
     ];
 
@@ -305,6 +313,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         'vrbo_listing_number' => 'setVrboListingNumber',
         'upcoming_status' => 'setUpcomingStatus',
         'platform' => 'setPlatform',
+        'account' => 'setAccount',
+        'details' => 'setDetails',
         'booking_payments_api' => 'setBookingPaymentsApi'
     ];
 
@@ -342,6 +352,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         'vrbo_listing_number' => 'getVrboListingNumber',
         'upcoming_status' => 'getUpcomingStatus',
         'platform' => 'getPlatform',
+        'account' => 'getAccount',
+        'details' => 'getDetails',
         'booking_payments_api' => 'getBookingPaymentsApi'
     ];
 
@@ -420,6 +432,8 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('vrbo_listing_number', $data ?? [], null);
         $this->setIfExists('upcoming_status', $data ?? [], null);
         $this->setIfExists('platform', $data ?? [], null);
+        $this->setIfExists('account', $data ?? [], null);
+        $this->setIfExists('details', $data ?? [], null);
         $this->setIfExists('booking_payments_api', $data ?? [], null);
     }
 
@@ -500,7 +514,7 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets transaction_id
      *
-     * @param string|null $transaction_id Stable id of the transaction (the underlying payment id). Upsert on it.
+     * @param string|null $transaction_id Stable id of the transaction. Upsert on it. Airbnb rows: `c<workspace>:<the line's Airbnb ledger id>` (the ledger id alone is `details.airbnb.transactionId`); Expedia rows: `expedia:<property id>:payment:<id>` / `…:invoice:<number>`.
      *
      * @return $this
      */
@@ -602,7 +616,7 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets status
      *
-     * @param string|null $status Normalized settlement status (`COMPLETED` / `UPCOMING`; the raw value passes through when it maps to neither).
+     * @param string|null $status Normalized settlement status: `COMPLETED` (paid out), `RELEASED` (Airbnb released it and has not paid it out yet — the payout is held or accumulating toward the next one; it becomes `COMPLETED` under its payout), `UPCOMING` (not released / scheduled). The stored value passes through when it maps to none.
      *
      * @return $this
      */
@@ -697,7 +711,7 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets date
      *
-     * @param string|null $date Transaction / payout date (the channel's display form or ISO).
+     * @param string|null $date Transaction / payout date: `YYYY-MM-DD`, an ISO timestamp (Airbnb), or Booking.com's display form.
      *
      * @return $this
      */
@@ -1387,7 +1401,7 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets platform
      *
-     * @param string|null $platform Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never `booking_extranet`), or `vrbo`.
+     * @param string|null $platform Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never `booking_extranet`), `vrbo` or `expedia` (other sources, such as website payments, pass through as stored).
      *
      * @return $this
      */
@@ -1404,6 +1418,67 @@ class PayoutCompletedPayloadPayout implements ModelInterface, ArrayAccess, JsonS
             }
         }
         $this->container['platform'] = $platform;
+
+        return $this;
+    }
+
+    /**
+     * Gets account
+     *
+     * @return \Repull\Model\RecordAccount|null
+     */
+    public function getAccount(): ?\Repull\Model\RecordAccount
+    {
+        return $this->container['account'];
+    }
+
+    /**
+     * Sets account
+     *
+     * @param \Repull\Model\RecordAccount|null $account The connected account this row belongs to — the same block as on reservations and webhooks (Airbnb: the host; Booking.com: the hotel's account; Vrbo: the sign-in; Expedia: the Partner Central login, `hotelId` the property). Filter on it with `?account=`. Null when it cannot be resolved.
+     *
+     * @return $this
+     */
+    public function setAccount(?\Repull\Model\RecordAccount $account): static
+    {
+        if (is_null($account)) {
+            array_push($this->openAPINullablesSetToNull, 'account');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('account', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['account'] = $account;
+
+        return $this;
+    }
+
+    /**
+     * Gets details
+     *
+     * @return \Repull\Model\TransactionDetails|null
+     */
+    public function getDetails(): ?\Repull\Model\TransactionDetails
+    {
+        return $this->container['details'];
+    }
+
+    /**
+     * Sets details
+     *
+     * @param \Repull\Model\TransactionDetails|null $details The channel's own fields (always on `GET /v1/transactions`; not on the deprecated per-channel endpoints).
+     *
+     * @return $this
+     */
+    public function setDetails(?\Repull\Model\TransactionDetails $details): static
+    {
+        if (is_null($details)) {
+            throw new InvalidArgumentException('non-nullable details cannot be null');
+        }
+        $this->container['details'] = $details;
 
         return $this;
     }
