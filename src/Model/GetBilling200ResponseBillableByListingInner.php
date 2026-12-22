@@ -60,7 +60,8 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
     protected static array $openAPITypes = [
         'listing_id' => 'string',
         'name' => 'string',
-        'rooms' => 'int'
+        'rooms' => 'int',
+        'connectivity' => 'string'
     ];
 
     /**
@@ -71,7 +72,8 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
     protected static array $openAPIFormats = [
         'listing_id' => null,
         'name' => null,
-        'rooms' => null
+        'rooms' => null,
+        'connectivity' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
     protected static array $openAPINullables = [
         'listing_id' => false,
         'name' => true,
-        'rooms' => false
+        'rooms' => false,
+        'connectivity' => false
     ];
 
     /**
@@ -163,7 +166,8 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
         'name' => 'name',
-        'rooms' => 'rooms'
+        'rooms' => 'rooms',
+        'connectivity' => 'connectivity'
     ];
 
     /**
@@ -174,7 +178,8 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
     protected static array $setters = [
         'listing_id' => 'setListingId',
         'name' => 'setName',
-        'rooms' => 'setRooms'
+        'rooms' => 'setRooms',
+        'connectivity' => 'setConnectivity'
     ];
 
     /**
@@ -185,7 +190,8 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
     protected static array $getters = [
         'listing_id' => 'getListingId',
         'name' => 'getName',
-        'rooms' => 'getRooms'
+        'rooms' => 'getRooms',
+        'connectivity' => 'getConnectivity'
     ];
 
     /**
@@ -220,6 +226,21 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
         return self::$openAPIModelName;
     }
 
+    public const CONNECTIVITY_OTA = 'ota';
+    public const CONNECTIVITY_PMS = 'pms';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getConnectivityAllowableValues()
+    {
+        return [
+            self::CONNECTIVITY_OTA,
+            self::CONNECTIVITY_PMS,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -238,6 +259,7 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
+        $this->setIfExists('connectivity', $data ?? [], null);
     }
 
     /**
@@ -267,6 +289,15 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
 
         if (!is_null($this->container['rooms']) && ($this->container['rooms'] < 1)) {
             $invalidProperties[] = "invalid value for 'rooms', must be bigger than or equal to 1.";
+        }
+
+        $allowedValues = self::getConnectivityAllowableValues();
+        if (!is_null($this->container['connectivity']) && !in_array($this->container['connectivity'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'connectivity', must be one of '%s'",
+                $this->container['connectivity'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -370,6 +401,34 @@ class GetBilling200ResponseBillableByListingInner implements ModelInterface, Arr
         }
 
         $this->container['rooms'] = $rooms;
+
+        return $this;
+    }
+
+    /**
+     * Gets connectivity
+     *
+     * @return string|null
+     */
+    public function getConnectivity(): ?string
+    {
+        return $this->container['connectivity'];
+    }
+
+    /**
+     * Sets connectivity
+     *
+     * @param string|null $connectivity `ota` when the listing is connected to a booking channel (even if also to a PMS), `pms` when only a PMS connects it.
+     *
+     * @return $this
+     */
+    public function setConnectivity(?string $connectivity): static
+    {
+        if (is_null($connectivity)) {
+            throw new InvalidArgumentException('non-nullable connectivity cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['connectivity'] = $connectivity;
 
         return $this;
     }

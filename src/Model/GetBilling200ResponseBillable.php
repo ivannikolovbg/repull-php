@@ -63,6 +63,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         'quantity' => 'int',
         'listings' => 'int',
         'rooms' => 'int',
+        'ota' => 'int',
+        'pms' => 'int',
+        'split' => '\Repull\Model\GetBilling200ResponseBillableSplit',
         'by_listing' => '\Repull\Model\GetBilling200ResponseBillableByListingInner[]'
     ];
 
@@ -76,6 +79,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         'quantity' => null,
         'listings' => null,
         'rooms' => null,
+        'ota' => null,
+        'pms' => null,
+        'split' => null,
         'by_listing' => null
     ];
 
@@ -89,6 +95,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         'quantity' => false,
         'listings' => false,
         'rooms' => false,
+        'ota' => false,
+        'pms' => false,
+        'split' => true,
         'by_listing' => false
     ];
 
@@ -172,6 +181,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         'quantity' => 'quantity',
         'listings' => 'listings',
         'rooms' => 'rooms',
+        'ota' => 'ota',
+        'pms' => 'pms',
+        'split' => 'split',
         'by_listing' => 'byListing'
     ];
 
@@ -185,6 +197,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         'quantity' => 'setQuantity',
         'listings' => 'setListings',
         'rooms' => 'setRooms',
+        'ota' => 'setOta',
+        'pms' => 'setPms',
+        'split' => 'setSplit',
         'by_listing' => 'setByListing'
     ];
 
@@ -198,6 +213,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         'quantity' => 'getQuantity',
         'listings' => 'getListings',
         'rooms' => 'getRooms',
+        'ota' => 'getOta',
+        'pms' => 'getPms',
+        'split' => 'getSplit',
         'by_listing' => 'getByListing'
     ];
 
@@ -267,6 +285,9 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('quantity', $data ?? [], null);
         $this->setIfExists('listings', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
+        $this->setIfExists('ota', $data ?? [], null);
+        $this->setIfExists('pms', $data ?? [], null);
+        $this->setIfExists('split', $data ?? [], null);
         $this->setIfExists('by_listing', $data ?? [], null);
     }
 
@@ -421,6 +442,94 @@ class GetBilling200ResponseBillable implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('non-nullable rooms cannot be null');
         }
         $this->container['rooms'] = $rooms;
+
+        return $this;
+    }
+
+    /**
+     * Gets ota
+     *
+     * @return int|null
+     */
+    public function getOta(): ?int
+    {
+        return $this->container['ota'];
+    }
+
+    /**
+     * Sets ota
+     *
+     * @param int|null $ota Of `quantity`, the count (in `unit`) for listings connected to at least one booking channel (Airbnb, Booking.com, Vrbo, Expedia and other OTAs). A listing on both a channel and a PMS counts here.
+     *
+     * @return $this
+     */
+    public function setOta(?int $ota): static
+    {
+        if (is_null($ota)) {
+            throw new InvalidArgumentException('non-nullable ota cannot be null');
+        }
+        $this->container['ota'] = $ota;
+
+        return $this;
+    }
+
+    /**
+     * Gets pms
+     *
+     * @return int|null
+     */
+    public function getPms(): ?int
+    {
+        return $this->container['pms'];
+    }
+
+    /**
+     * Sets pms
+     *
+     * @param int|null $pms Of `quantity`, the count (in `unit`) for listings connected through a PMS only, with no booking channel. `ota + pms = quantity`.
+     *
+     * @return $this
+     */
+    public function setPms(?int $pms): static
+    {
+        if (is_null($pms)) {
+            throw new InvalidArgumentException('non-nullable pms cannot be null');
+        }
+        $this->container['pms'] = $pms;
+
+        return $this;
+    }
+
+    /**
+     * Gets split
+     *
+     * @return \Repull\Model\GetBilling200ResponseBillableSplit|null
+     */
+    public function getSplit(): ?\Repull\Model\GetBilling200ResponseBillableSplit
+    {
+        return $this->container['split'];
+    }
+
+    /**
+     * Sets split
+     *
+     * @param \Repull\Model\GetBilling200ResponseBillableSplit|null $split split
+     *
+     * @return $this
+     */
+    public function setSplit(?\Repull\Model\GetBilling200ResponseBillableSplit $split): static
+    {
+        if (is_null($split)) {
+            array_push($this->openAPINullablesSetToNull, 'split');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('split', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['split'] = $split;
 
         return $this;
     }
