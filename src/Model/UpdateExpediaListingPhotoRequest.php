@@ -61,7 +61,8 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         'photo_id' => 'string',
         'caption' => 'string',
         'label' => 'string',
-        'room_type_ids' => 'string[]'
+        'room_type_ids' => 'string[]',
+        'room_cover' => 'bool'
     ];
 
     /**
@@ -73,7 +74,8 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         'photo_id' => null,
         'caption' => null,
         'label' => null,
-        'room_type_ids' => null
+        'room_type_ids' => null,
+        'room_cover' => null
     ];
 
     /**
@@ -85,7 +87,8 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         'photo_id' => false,
         'caption' => false,
         'label' => true,
-        'room_type_ids' => false
+        'room_type_ids' => false,
+        'room_cover' => false
     ];
 
     /**
@@ -167,7 +170,8 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         'photo_id' => 'photo_id',
         'caption' => 'caption',
         'label' => 'label',
-        'room_type_ids' => 'room_type_ids'
+        'room_type_ids' => 'room_type_ids',
+        'room_cover' => 'room_cover'
     ];
 
     /**
@@ -179,7 +183,8 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         'photo_id' => 'setPhotoId',
         'caption' => 'setCaption',
         'label' => 'setLabel',
-        'room_type_ids' => 'setRoomTypeIds'
+        'room_type_ids' => 'setRoomTypeIds',
+        'room_cover' => 'setRoomCover'
     ];
 
     /**
@@ -191,7 +196,8 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         'photo_id' => 'getPhotoId',
         'caption' => 'getCaption',
         'label' => 'getLabel',
-        'room_type_ids' => 'getRoomTypeIds'
+        'room_type_ids' => 'getRoomTypeIds',
+        'room_cover' => 'getRoomCover'
     ];
 
     /**
@@ -245,6 +251,7 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
         $this->setIfExists('caption', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('room_type_ids', $data ?? [], null);
+        $this->setIfExists('room_cover', $data ?? [], null);
     }
 
     /**
@@ -398,6 +405,33 @@ class UpdateExpediaListingPhotoRequest implements ModelInterface, ArrayAccess, J
             throw new InvalidArgumentException('non-nullable room_type_ids cannot be null');
         }
         $this->container['room_type_ids'] = $room_type_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets room_cover
+     *
+     * @return bool|null
+     */
+    public function getRoomCover(): ?bool
+    {
+        return $this->container['room_cover'];
+    }
+
+    /**
+     * Sets room_cover
+     *
+     * @param bool|null $room_cover room_cover
+     *
+     * @return $this
+     */
+    public function setRoomCover(?bool $room_cover): static
+    {
+        if (is_null($room_cover)) {
+            throw new InvalidArgumentException('non-nullable room_cover cannot be null');
+        }
+        $this->container['room_cover'] = $room_cover;
 
         return $this;
     }

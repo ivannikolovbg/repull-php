@@ -375,7 +375,7 @@ class UpdateExpediaListingAvailabilityRequest implements ModelInterface, ArrayAc
     /**
      * Sets price
      *
-     * @param float|null $price Nightly base price.
+     * @param float|null $price Nightly base price. Expedia is sent it plus the property's Expedia markup.
      *
      * @return $this
      */

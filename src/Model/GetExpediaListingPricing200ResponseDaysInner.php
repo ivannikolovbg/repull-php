@@ -331,7 +331,7 @@ class GetExpediaListingPricing200ResponseDaysInner implements ModelInterface, Ar
     /**
      * Sets price
      *
-     * @param float|null $price price
+     * @param float|null $price The price Expedia sells this unit's night at, as the Expedia push sends it: the listing's Expedia price when set, else its base price plus the property's Expedia markup (a 177 base with an 18% markup is 208.86).
      *
      * @return $this
      */
@@ -365,7 +365,7 @@ class GetExpediaListingPricing200ResponseDaysInner implements ModelInterface, Ar
     /**
      * Sets base_price
      *
-     * @param float|null $base_price base_price
+     * @param float|null $base_price The calendar's nightly base price, before the Expedia markup.
      *
      * @return $this
      */
