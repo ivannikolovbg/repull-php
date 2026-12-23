@@ -501,7 +501,7 @@ class AccountImport implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets outcome
      *
-     * @param string|null $outcome `completed` imports only: `partial` when some units failed (see `stages`).
+     * @param string|null $outcome `completed` imports only: `partial` when some units failed (see `stages`), or when bookings it pulled wait for units to be mapped (`reason: needs_mapping`, `counts.unplacedReservations`).
      *
      * @return $this
      */
@@ -536,7 +536,7 @@ class AccountImport implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets reason
      *
-     * @param string|null $reason `failed` imports only: why it stopped — e.g. `needs_permissions`, `duplicate_account`, `stalled` (stopped reporting progress), `did_not_start` (queued, but no worker picked it up within 10 minutes: start it again with `POST /v1/connections/{id}/imports`), `queue_failed` (could not be queued).
+     * @param string|null $reason `partial` imports: why it is not complete — `units_failed`, or `needs_mapping` (bookings wait for units to be mapped; finish the mapping through the connection's `fixUrl`). `failed` imports: why it stopped — e.g. `needs_permissions`, `duplicate_account`, `stalled` (stopped reporting progress), `did_not_start` (queued, but no worker picked it up within 10 minutes: start it again with `POST /v1/connections/{id}/imports`), `queue_failed` (could not be queued).
      *
      * @return $this
      */

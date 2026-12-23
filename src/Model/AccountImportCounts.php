@@ -64,7 +64,8 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         'conversations' => 'int',
         'messages' => 'int',
         'reviews' => 'int',
-        'payments' => 'int'
+        'payments' => 'int',
+        'unplaced_reservations' => 'int'
     ];
 
     /**
@@ -78,7 +79,8 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         'conversations' => null,
         'messages' => null,
         'reviews' => null,
-        'payments' => null
+        'payments' => null,
+        'unplaced_reservations' => null
     ];
 
     /**
@@ -92,7 +94,8 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         'conversations' => false,
         'messages' => false,
         'reviews' => false,
-        'payments' => false
+        'payments' => false,
+        'unplaced_reservations' => false
     ];
 
     /**
@@ -176,7 +179,8 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         'conversations' => 'conversations',
         'messages' => 'messages',
         'reviews' => 'reviews',
-        'payments' => 'payments'
+        'payments' => 'payments',
+        'unplaced_reservations' => 'unplacedReservations'
     ];
 
     /**
@@ -190,7 +194,8 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         'conversations' => 'setConversations',
         'messages' => 'setMessages',
         'reviews' => 'setReviews',
-        'payments' => 'setPayments'
+        'payments' => 'setPayments',
+        'unplaced_reservations' => 'setUnplacedReservations'
     ];
 
     /**
@@ -204,7 +209,8 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         'conversations' => 'getConversations',
         'messages' => 'getMessages',
         'reviews' => 'getReviews',
-        'payments' => 'getPayments'
+        'payments' => 'getPayments',
+        'unplaced_reservations' => 'getUnplacedReservations'
     ];
 
     /**
@@ -260,6 +266,7 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('messages', $data ?? [], null);
         $this->setIfExists('reviews', $data ?? [], null);
         $this->setIfExists('payments', $data ?? [], null);
+        $this->setIfExists('unplaced_reservations', $data ?? [], null);
     }
 
     /**
@@ -457,6 +464,33 @@ class AccountImportCounts implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable payments cannot be null');
         }
         $this->container['payments'] = $payments;
+
+        return $this;
+    }
+
+    /**
+     * Gets unplaced_reservations
+     *
+     * @return int|null
+     */
+    public function getUnplacedReservations(): ?int
+    {
+        return $this->container['unplaced_reservations'];
+    }
+
+    /**
+     * Sets unplaced_reservations
+     *
+     * @param int|null $unplaced_reservations Expedia: bookings the import pulled that are on no listing yet because their units are not mapped (the import is then `partial` with reason `needs_mapping`). They land on their listings once the units are mapped. Not counted in `reservations`.
+     *
+     * @return $this
+     */
+    public function setUnplacedReservations(?int $unplaced_reservations): static
+    {
+        if (is_null($unplaced_reservations)) {
+            throw new InvalidArgumentException('non-nullable unplaced_reservations cannot be null');
+        }
+        $this->container['unplaced_reservations'] = $unplaced_reservations;
 
         return $this;
     }
