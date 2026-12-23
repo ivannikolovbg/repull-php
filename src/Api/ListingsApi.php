@@ -4335,7 +4335,7 @@ class ListingsApi
      * Progress of a Vrbo listing creation or update
      *
      * @param  int $id Repull listing id (required)
-     * @param  string $job_id &#x60;job.jobId&#x60; from the POST. (required)
+     * @param  string|null $job_id &#x60;job.jobId&#x60; from the POST. Leave it out to get the listing&#39;s latest creation, including one re-run after a failure, whose job id differs from the one you started (&#x60;404&#x60; when the listing was never sent to Vrbo). A push (&#x60;vrbo_push_…&#x60;) always needs its &#x60;jobId&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVrboPublishJob'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -4344,7 +4344,7 @@ class ListingsApi
      */
     public function getVrboPublishJob(
         int $id,
-        string $job_id,
+        ?string $job_id = null,
         string $contentType = self::contentTypes['getVrboPublishJob'][0]
     ): \Repull\Model\GetVrboPublishJob200Response|\Repull\Model\Error
     {
@@ -4358,7 +4358,7 @@ class ListingsApi
      * Progress of a Vrbo listing creation or update
      *
      * @param  int $id Repull listing id (required)
-     * @param  string $job_id &#x60;job.jobId&#x60; from the POST. (required)
+     * @param  string|null $job_id &#x60;job.jobId&#x60; from the POST. Leave it out to get the listing&#39;s latest creation, including one re-run after a failure, whose job id differs from the one you started (&#x60;404&#x60; when the listing was never sent to Vrbo). A push (&#x60;vrbo_push_…&#x60;) always needs its &#x60;jobId&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVrboPublishJob'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -4367,7 +4367,7 @@ class ListingsApi
      */
     public function getVrboPublishJobWithHttpInfo(
         int $id,
-        string $job_id,
+        ?string $job_id = null,
         string $contentType = self::contentTypes['getVrboPublishJob'][0]
     ): array
     {
@@ -4487,7 +4487,7 @@ class ListingsApi
      * Progress of a Vrbo listing creation or update
      *
      * @param  int $id Repull listing id (required)
-     * @param  string $job_id &#x60;job.jobId&#x60; from the POST. (required)
+     * @param  string|null $job_id &#x60;job.jobId&#x60; from the POST. Leave it out to get the listing&#39;s latest creation, including one re-run after a failure, whose job id differs from the one you started (&#x60;404&#x60; when the listing was never sent to Vrbo). A push (&#x60;vrbo_push_…&#x60;) always needs its &#x60;jobId&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVrboPublishJob'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4495,7 +4495,7 @@ class ListingsApi
      */
     public function getVrboPublishJobAsync(
         int $id,
-        string $job_id,
+        ?string $job_id = null,
         string $contentType = self::contentTypes['getVrboPublishJob'][0]
     ): PromiseInterface
     {
@@ -4513,7 +4513,7 @@ class ListingsApi
      * Progress of a Vrbo listing creation or update
      *
      * @param  int $id Repull listing id (required)
-     * @param  string $job_id &#x60;job.jobId&#x60; from the POST. (required)
+     * @param  string|null $job_id &#x60;job.jobId&#x60; from the POST. Leave it out to get the listing&#39;s latest creation, including one re-run after a failure, whose job id differs from the one you started (&#x60;404&#x60; when the listing was never sent to Vrbo). A push (&#x60;vrbo_push_…&#x60;) always needs its &#x60;jobId&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVrboPublishJob'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4521,7 +4521,7 @@ class ListingsApi
      */
     public function getVrboPublishJobAsyncWithHttpInfo(
         int $id,
-        string $job_id,
+        ?string $job_id = null,
         string $contentType = self::contentTypes['getVrboPublishJob'][0]
     ): PromiseInterface
     {
@@ -4568,7 +4568,7 @@ class ListingsApi
      * Create request for operation 'getVrboPublishJob'
      *
      * @param  int $id Repull listing id (required)
-     * @param  string $job_id &#x60;job.jobId&#x60; from the POST. (required)
+     * @param  string|null $job_id &#x60;job.jobId&#x60; from the POST. Leave it out to get the listing&#39;s latest creation, including one re-run after a failure, whose job id differs from the one you started (&#x60;404&#x60; when the listing was never sent to Vrbo). A push (&#x60;vrbo_push_…&#x60;) always needs its &#x60;jobId&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVrboPublishJob'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4576,7 +4576,7 @@ class ListingsApi
      */
     public function getVrboPublishJobRequest(
         int $id,
-        string $job_id,
+        ?string $job_id = null,
         string $contentType = self::contentTypes['getVrboPublishJob'][0]
     ): Request
     {
@@ -4588,12 +4588,6 @@ class ListingsApi
             );
         }
 
-        // verify the required parameter 'job_id' is set
-        if ($job_id === null || (is_array($job_id) && count($job_id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $job_id when calling getVrboPublishJob'
-            );
-        }
 
 
         $resourcePath = '/v1/listings/{id}/publish/vrbo';
@@ -4610,7 +4604,7 @@ class ListingsApi
             'string', // openApiType
             'form', // style
             true, // explode
-            true, // required
+            false, // required
             null // openApiFormat
         ) ?? []);
 
