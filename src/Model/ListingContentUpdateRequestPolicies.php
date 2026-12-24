@@ -66,6 +66,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'cancellation' => 'string',
         'allows_children' => 'bool',
         'allows_infants' => 'bool',
+        'children_not_allowed_details' => 'string',
         'allows_pets' => 'bool',
         'allows_smoking' => 'bool',
         'allows_events' => 'bool',
@@ -93,6 +94,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'cancellation' => null,
         'allows_children' => null,
         'allows_infants' => null,
+        'children_not_allowed_details' => null,
         'allows_pets' => null,
         'allows_smoking' => null,
         'allows_events' => null,
@@ -120,6 +122,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'cancellation' => true,
         'allows_children' => true,
         'allows_infants' => true,
+        'children_not_allowed_details' => true,
         'allows_pets' => true,
         'allows_smoking' => true,
         'allows_events' => true,
@@ -217,6 +220,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'cancellation' => 'cancellation',
         'allows_children' => 'allowsChildren',
         'allows_infants' => 'allowsInfants',
+        'children_not_allowed_details' => 'childrenNotAllowedDetails',
         'allows_pets' => 'allowsPets',
         'allows_smoking' => 'allowsSmoking',
         'allows_events' => 'allowsEvents',
@@ -244,6 +248,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'cancellation' => 'setCancellation',
         'allows_children' => 'setAllowsChildren',
         'allows_infants' => 'setAllowsInfants',
+        'children_not_allowed_details' => 'setChildrenNotAllowedDetails',
         'allows_pets' => 'setAllowsPets',
         'allows_smoking' => 'setAllowsSmoking',
         'allows_events' => 'setAllowsEvents',
@@ -271,6 +276,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         'cancellation' => 'getCancellation',
         'allows_children' => 'getAllowsChildren',
         'allows_infants' => 'getAllowsInfants',
+        'children_not_allowed_details' => 'getChildrenNotAllowedDetails',
         'allows_pets' => 'getAllowsPets',
         'allows_smoking' => 'getAllowsSmoking',
         'allows_events' => 'getAllowsEvents',
@@ -362,6 +368,7 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
         $this->setIfExists('cancellation', $data ?? [], null);
         $this->setIfExists('allows_children', $data ?? [], null);
         $this->setIfExists('allows_infants', $data ?? [], null);
+        $this->setIfExists('children_not_allowed_details', $data ?? [], null);
         $this->setIfExists('allows_pets', $data ?? [], null);
         $this->setIfExists('allows_smoking', $data ?? [], null);
         $this->setIfExists('allows_events', $data ?? [], null);
@@ -399,6 +406,10 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['children_not_allowed_details']) && (mb_strlen($this->container['children_not_allowed_details']) > 1000)) {
+            $invalidProperties[] = "invalid value for 'children_not_allowed_details', the character length must be smaller than or equal to 1000.";
+        }
 
         if (!is_null($this->container['pet_fee']) && ($this->container['pet_fee'] < 0)) {
             $invalidProperties[] = "invalid value for 'pet_fee', must be bigger than or equal to 0.";
@@ -697,6 +708,44 @@ class ListingContentUpdateRequestPolicies implements ModelInterface, ArrayAccess
             }
         }
         $this->container['allows_infants'] = $allows_infants;
+
+        return $this;
+    }
+
+    /**
+     * Gets children_not_allowed_details
+     *
+     * @return string|null
+     */
+    public function getChildrenNotAllowedDetails(): ?string
+    {
+        return $this->container['children_not_allowed_details'];
+    }
+
+    /**
+     * Sets children_not_allowed_details
+     *
+     * @param string|null $children_not_allowed_details Why the place is not suitable for children or infants. Airbnb requires it when `allowsChildren` or `allowsInfants` is false, and the Airbnb publish sends it with that setting. `null` clears it.
+     *
+     * @return $this
+     */
+    public function setChildrenNotAllowedDetails(?string $children_not_allowed_details): static
+    {
+        if (is_null($children_not_allowed_details)) {
+            array_push($this->openAPINullablesSetToNull, 'children_not_allowed_details');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('children_not_allowed_details', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($children_not_allowed_details) && (mb_strlen($children_not_allowed_details) > 1000)) {
+            throw new InvalidArgumentException('invalid length for $children_not_allowed_details when calling ListingContentUpdateRequestPolicies., must be smaller than or equal to 1000.');
+        }
+
+        $this->container['children_not_allowed_details'] = $children_not_allowed_details;
 
         return $this;
     }
