@@ -63,7 +63,13 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'channel_listing_id' => 'string',
         'status' => 'string',
         'error' => 'string',
-        'auth_error' => 'bool'
+        'auth_error' => 'bool',
+        'currency' => 'string',
+        'source_currency' => 'string',
+        'fx_rate' => 'float',
+        'fx_rate_date' => '\DateTime',
+        'fx_markup_pct' => 'float',
+        'price_refused' => '\Repull\Model\AvailabilityWriteResultSyncedChannelsInnerPriceRefused'
     ];
 
     /**
@@ -77,7 +83,13 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'channel_listing_id' => null,
         'status' => null,
         'error' => null,
-        'auth_error' => null
+        'auth_error' => null,
+        'currency' => null,
+        'source_currency' => null,
+        'fx_rate' => null,
+        'fx_rate_date' => 'date',
+        'fx_markup_pct' => null,
+        'price_refused' => null
     ];
 
     /**
@@ -91,7 +103,13 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'channel_listing_id' => true,
         'status' => false,
         'error' => true,
-        'auth_error' => false
+        'auth_error' => false,
+        'currency' => false,
+        'source_currency' => false,
+        'fx_rate' => false,
+        'fx_rate_date' => false,
+        'fx_markup_pct' => false,
+        'price_refused' => false
     ];
 
     /**
@@ -175,7 +193,13 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'channel_listing_id' => 'channelListingId',
         'status' => 'status',
         'error' => 'error',
-        'auth_error' => 'authError'
+        'auth_error' => 'authError',
+        'currency' => 'currency',
+        'source_currency' => 'sourceCurrency',
+        'fx_rate' => 'fxRate',
+        'fx_rate_date' => 'fxRateDate',
+        'fx_markup_pct' => 'fxMarkupPct',
+        'price_refused' => 'priceRefused'
     ];
 
     /**
@@ -189,7 +213,13 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'channel_listing_id' => 'setChannelListingId',
         'status' => 'setStatus',
         'error' => 'setError',
-        'auth_error' => 'setAuthError'
+        'auth_error' => 'setAuthError',
+        'currency' => 'setCurrency',
+        'source_currency' => 'setSourceCurrency',
+        'fx_rate' => 'setFxRate',
+        'fx_rate_date' => 'setFxRateDate',
+        'fx_markup_pct' => 'setFxMarkupPct',
+        'price_refused' => 'setPriceRefused'
     ];
 
     /**
@@ -203,7 +233,13 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'channel_listing_id' => 'getChannelListingId',
         'status' => 'getStatus',
         'error' => 'getError',
-        'auth_error' => 'getAuthError'
+        'auth_error' => 'getAuthError',
+        'currency' => 'getCurrency',
+        'source_currency' => 'getSourceCurrency',
+        'fx_rate' => 'getFxRate',
+        'fx_rate_date' => 'getFxRateDate',
+        'fx_markup_pct' => 'getFxMarkupPct',
+        'price_refused' => 'getPriceRefused'
     ];
 
     /**
@@ -276,6 +312,12 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('auth_error', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('source_currency', $data ?? [], null);
+        $this->setIfExists('fx_rate', $data ?? [], null);
+        $this->setIfExists('fx_rate_date', $data ?? [], null);
+        $this->setIfExists('fx_markup_pct', $data ?? [], null);
+        $this->setIfExists('price_refused', $data ?? [], null);
     }
 
     /**
@@ -497,6 +539,168 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
             throw new InvalidArgumentException('non-nullable auth_error cannot be null');
         }
         $this->container['auth_error'] = $auth_error;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency(): ?string
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency FX conversion on: the channel's currency the price was sent in. Absent when no conversion happened.
+     *
+     * @return $this
+     */
+    public function setCurrency(?string $currency): static
+    {
+        if (is_null($currency)) {
+            throw new InvalidArgumentException('non-nullable currency cannot be null');
+        }
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets source_currency
+     *
+     * @return string|null
+     */
+    public function getSourceCurrency(): ?string
+    {
+        return $this->container['source_currency'];
+    }
+
+    /**
+     * Sets source_currency
+     *
+     * @param string|null $source_currency FX conversion on: the listing's currency the price was set in.
+     *
+     * @return $this
+     */
+    public function setSourceCurrency(?string $source_currency): static
+    {
+        if (is_null($source_currency)) {
+            throw new InvalidArgumentException('non-nullable source_currency cannot be null');
+        }
+        $this->container['source_currency'] = $source_currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets fx_rate
+     *
+     * @return float|null
+     */
+    public function getFxRate(): ?float
+    {
+        return $this->container['fx_rate'];
+    }
+
+    /**
+     * Sets fx_rate
+     *
+     * @param float|null $fx_rate Units of `currency` per 1 `sourceCurrency` — the ECB euro reference rate used, before the markup.
+     *
+     * @return $this
+     */
+    public function setFxRate(?float $fx_rate): static
+    {
+        if (is_null($fx_rate)) {
+            throw new InvalidArgumentException('non-nullable fx_rate cannot be null');
+        }
+        $this->container['fx_rate'] = $fx_rate;
+
+        return $this;
+    }
+
+    /**
+     * Gets fx_rate_date
+     *
+     * @return \DateTime|null
+     */
+    public function getFxRateDate(): ?\DateTime
+    {
+        return $this->container['fx_rate_date'];
+    }
+
+    /**
+     * Sets fx_rate_date
+     *
+     * @param \DateTime|null $fx_rate_date The ECB reference date of `fxRate`.
+     *
+     * @return $this
+     */
+    public function setFxRateDate(?\DateTime $fx_rate_date): static
+    {
+        if (is_null($fx_rate_date)) {
+            throw new InvalidArgumentException('non-nullable fx_rate_date cannot be null');
+        }
+        $this->container['fx_rate_date'] = $fx_rate_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets fx_markup_pct
+     *
+     * @return float|null
+     */
+    public function getFxMarkupPct(): ?float
+    {
+        return $this->container['fx_markup_pct'];
+    }
+
+    /**
+     * Sets fx_markup_pct
+     *
+     * @param float|null $fx_markup_pct Percent added on top of the converted price (`fx.markupPct`).
+     *
+     * @return $this
+     */
+    public function setFxMarkupPct(?float $fx_markup_pct): static
+    {
+        if (is_null($fx_markup_pct)) {
+            throw new InvalidArgumentException('non-nullable fx_markup_pct cannot be null');
+        }
+        $this->container['fx_markup_pct'] = $fx_markup_pct;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_refused
+     *
+     * @return \Repull\Model\AvailabilityWriteResultSyncedChannelsInnerPriceRefused|null
+     */
+    public function getPriceRefused(): ?\Repull\Model\AvailabilityWriteResultSyncedChannelsInnerPriceRefused
+    {
+        return $this->container['price_refused'];
+    }
+
+    /**
+     * Sets price_refused
+     *
+     * @param \Repull\Model\AvailabilityWriteResultSyncedChannelsInnerPriceRefused|null $price_refused price_refused
+     *
+     * @return $this
+     */
+    public function setPriceRefused(?\Repull\Model\AvailabilityWriteResultSyncedChannelsInnerPriceRefused $price_refused): static
+    {
+        if (is_null($price_refused)) {
+            throw new InvalidArgumentException('non-nullable price_refused cannot be null');
+        }
+        $this->container['price_refused'] = $price_refused;
 
         return $this;
     }

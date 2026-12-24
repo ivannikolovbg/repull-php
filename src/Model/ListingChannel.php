@@ -63,7 +63,9 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         'external_id' => 'string',
         'active' => 'bool',
         'sync_enabled' => 'bool',
-        'account' => '\Repull\Model\RecordAccount'
+        'account' => '\Repull\Model\RecordAccount',
+        'channel_currency' => 'string',
+        'fx' => '\Repull\Model\ListingChannelFx'
     ];
 
     /**
@@ -76,7 +78,9 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         'external_id' => null,
         'active' => null,
         'sync_enabled' => null,
-        'account' => null
+        'account' => null,
+        'channel_currency' => null,
+        'fx' => null
     ];
 
     /**
@@ -89,7 +93,9 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         'external_id' => false,
         'active' => false,
         'sync_enabled' => false,
-        'account' => true
+        'account' => true,
+        'channel_currency' => true,
+        'fx' => false
     ];
 
     /**
@@ -172,7 +178,9 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         'external_id' => 'externalId',
         'active' => 'active',
         'sync_enabled' => 'syncEnabled',
-        'account' => 'account'
+        'account' => 'account',
+        'channel_currency' => 'channelCurrency',
+        'fx' => 'fx'
     ];
 
     /**
@@ -185,7 +193,9 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         'external_id' => 'setExternalId',
         'active' => 'setActive',
         'sync_enabled' => 'setSyncEnabled',
-        'account' => 'setAccount'
+        'account' => 'setAccount',
+        'channel_currency' => 'setChannelCurrency',
+        'fx' => 'setFx'
     ];
 
     /**
@@ -198,7 +208,9 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         'external_id' => 'getExternalId',
         'active' => 'getActive',
         'sync_enabled' => 'getSyncEnabled',
-        'account' => 'getAccount'
+        'account' => 'getAccount',
+        'channel_currency' => 'getChannelCurrency',
+        'fx' => 'getFx'
     ];
 
     /**
@@ -253,6 +265,8 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('sync_enabled', $data ?? [], null);
         $this->setIfExists('account', $data ?? [], null);
+        $this->setIfExists('channel_currency', $data ?? [], null);
+        $this->setIfExists('fx', $data ?? [], null);
     }
 
     /**
@@ -430,6 +444,67 @@ class ListingChannel implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['account'] = $account;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_currency
+     *
+     * @return string|null
+     */
+    public function getChannelCurrency(): ?string
+    {
+        return $this->container['channel_currency'];
+    }
+
+    /**
+     * Sets channel_currency
+     *
+     * @param string|null $channel_currency `GET /v1/listings/{id}` only. The channel's currency — the channel reads every price in it. When it differs from the listing's `currency`, prices reach this channel only with `fx.enabled` (otherwise `422 currency_mismatch`). `null` when the channel's currency is not known (e.g. Vrbo, PMS links). See https://repull.dev/docs/currencies.
+     *
+     * @return $this
+     */
+    public function setChannelCurrency(?string $channel_currency): static
+    {
+        if (is_null($channel_currency)) {
+            array_push($this->openAPINullablesSetToNull, 'channel_currency');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('channel_currency', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['channel_currency'] = $channel_currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets fx
+     *
+     * @return \Repull\Model\ListingChannelFx|null
+     */
+    public function getFx(): ?\Repull\Model\ListingChannelFx
+    {
+        return $this->container['fx'];
+    }
+
+    /**
+     * Sets fx
+     *
+     * @param \Repull\Model\ListingChannelFx|null $fx fx
+     *
+     * @return $this
+     */
+    public function setFx(?\Repull\Model\ListingChannelFx $fx): static
+    {
+        if (is_null($fx)) {
+            throw new InvalidArgumentException('non-nullable fx cannot be null');
+        }
+        $this->container['fx'] = $fx;
 
         return $this;
     }

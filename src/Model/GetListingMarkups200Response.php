@@ -59,6 +59,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $openAPITypes = [
         'id' => 'string',
+        'currency' => 'string',
         'airbnb' => '\Repull\Model\GetListingMarkups200ResponseAirbnbInner[]',
         'booking' => '\Repull\Model\GetListingMarkups200ResponseBookingInner[]',
         'vrbo' => '\Repull\Model\GetListingMarkups200ResponseVrboInner[]',
@@ -72,6 +73,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $openAPIFormats = [
         'id' => null,
+        'currency' => null,
         'airbnb' => null,
         'booking' => null,
         'vrbo' => null,
@@ -85,6 +87,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $openAPINullables = [
         'id' => false,
+        'currency' => true,
         'airbnb' => false,
         'booking' => false,
         'vrbo' => false,
@@ -168,6 +171,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $attributeMap = [
         'id' => 'id',
+        'currency' => 'currency',
         'airbnb' => 'airbnb',
         'booking' => 'booking',
         'vrbo' => 'vrbo',
@@ -181,6 +185,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $setters = [
         'id' => 'setId',
+        'currency' => 'setCurrency',
         'airbnb' => 'setAirbnb',
         'booking' => 'setBooking',
         'vrbo' => 'setVrbo',
@@ -194,6 +199,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $getters = [
         'id' => 'getId',
+        'currency' => 'getCurrency',
         'airbnb' => 'getAirbnb',
         'booking' => 'getBooking',
         'vrbo' => 'getVrbo',
@@ -248,6 +254,7 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('airbnb', $data ?? [], null);
         $this->setIfExists('booking', $data ?? [], null);
         $this->setIfExists('vrbo', $data ?? [], null);
@@ -314,6 +321,40 @@ class GetListingMarkups200Response implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency(): ?string
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency The listing's currency — what its calendar prices are in.
+     *
+     * @return $this
+     */
+    public function setCurrency(?string $currency): static
+    {
+        if (is_null($currency)) {
+            array_push($this->openAPINullablesSetToNull, 'currency');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('currency', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['currency'] = $currency;
 
         return $this;
     }

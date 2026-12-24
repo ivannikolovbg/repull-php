@@ -60,6 +60,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     protected static array $openAPITypes = [
         'property_id' => 'string',
         'markup_percent' => 'float',
+        'channel_currency' => 'string',
+        'fx' => '\Repull\Model\GetListingMarkups200ResponseAirbnbInnerFx',
         'listing_ids' => 'string[]'
     ];
 
@@ -71,6 +73,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     protected static array $openAPIFormats = [
         'property_id' => null,
         'markup_percent' => null,
+        'channel_currency' => null,
+        'fx' => null,
         'listing_ids' => null
     ];
 
@@ -82,6 +86,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     protected static array $openAPINullables = [
         'property_id' => false,
         'markup_percent' => true,
+        'channel_currency' => true,
+        'fx' => false,
         'listing_ids' => false
     ];
 
@@ -163,6 +169,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     protected static array $attributeMap = [
         'property_id' => 'propertyId',
         'markup_percent' => 'markupPercent',
+        'channel_currency' => 'channelCurrency',
+        'fx' => 'fx',
         'listing_ids' => 'listingIds'
     ];
 
@@ -174,6 +182,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     protected static array $setters = [
         'property_id' => 'setPropertyId',
         'markup_percent' => 'setMarkupPercent',
+        'channel_currency' => 'setChannelCurrency',
+        'fx' => 'setFx',
         'listing_ids' => 'setListingIds'
     ];
 
@@ -185,6 +195,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     protected static array $getters = [
         'property_id' => 'getPropertyId',
         'markup_percent' => 'getMarkupPercent',
+        'channel_currency' => 'getChannelCurrency',
+        'fx' => 'getFx',
         'listing_ids' => 'getListingIds'
     ];
 
@@ -237,6 +249,8 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
     {
         $this->setIfExists('property_id', $data ?? [], null);
         $this->setIfExists('markup_percent', $data ?? [], null);
+        $this->setIfExists('channel_currency', $data ?? [], null);
+        $this->setIfExists('fx', $data ?? [], null);
         $this->setIfExists('listing_ids', $data ?? [], null);
     }
 
@@ -334,6 +348,67 @@ class GetListingMarkups200ResponseExpediaInner implements ModelInterface, ArrayA
             }
         }
         $this->container['markup_percent'] = $markup_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_currency
+     *
+     * @return string|null
+     */
+    public function getChannelCurrency(): ?string
+    {
+        return $this->container['channel_currency'];
+    }
+
+    /**
+     * Sets channel_currency
+     *
+     * @param string|null $channel_currency The channel's currency — every price is read in it. `null` when not known (e.g. Vrbo).
+     *
+     * @return $this
+     */
+    public function setChannelCurrency(?string $channel_currency): static
+    {
+        if (is_null($channel_currency)) {
+            array_push($this->openAPINullablesSetToNull, 'channel_currency');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('channel_currency', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['channel_currency'] = $channel_currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets fx
+     *
+     * @return \Repull\Model\GetListingMarkups200ResponseAirbnbInnerFx|null
+     */
+    public function getFx(): ?\Repull\Model\GetListingMarkups200ResponseAirbnbInnerFx
+    {
+        return $this->container['fx'];
+    }
+
+    /**
+     * Sets fx
+     *
+     * @param \Repull\Model\GetListingMarkups200ResponseAirbnbInnerFx|null $fx fx
+     *
+     * @return $this
+     */
+    public function setFx(?\Repull\Model\GetListingMarkups200ResponseAirbnbInnerFx $fx): static
+    {
+        if (is_null($fx)) {
+            throw new InvalidArgumentException('non-nullable fx cannot be null');
+        }
+        $this->container['fx'] = $fx;
 
         return $this;
     }

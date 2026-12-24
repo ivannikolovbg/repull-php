@@ -69,6 +69,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => 'string',
         'public_name' => 'string',
         'address' => '\Repull\Model\ListingAddress',
+        'currency' => 'string',
         'latitude' => 'string',
         'longitude' => 'string',
         'thumbnail_url' => 'string',
@@ -105,6 +106,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => null,
         'public_name' => null,
         'address' => null,
+        'currency' => null,
         'latitude' => null,
         'longitude' => null,
         'thumbnail_url' => 'uri',
@@ -141,6 +143,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => false,
         'public_name' => true,
         'address' => false,
+        'currency' => true,
         'latitude' => true,
         'longitude' => true,
         'thumbnail_url' => true,
@@ -247,6 +250,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => 'name',
         'public_name' => 'publicName',
         'address' => 'address',
+        'currency' => 'currency',
         'latitude' => 'latitude',
         'longitude' => 'longitude',
         'thumbnail_url' => 'thumbnailUrl',
@@ -283,6 +287,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => 'setName',
         'public_name' => 'setPublicName',
         'address' => 'setAddress',
+        'currency' => 'setCurrency',
         'latitude' => 'setLatitude',
         'longitude' => 'setLongitude',
         'thumbnail_url' => 'setThumbnailUrl',
@@ -319,6 +324,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'name' => 'getName',
         'public_name' => 'getPublicName',
         'address' => 'getAddress',
+        'currency' => 'getCurrency',
         'latitude' => 'getLatitude',
         'longitude' => 'getLongitude',
         'thumbnail_url' => 'getThumbnailUrl',
@@ -428,6 +434,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('public_name', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('latitude', $data ?? [], null);
         $this->setIfExists('longitude', $data ?? [], null);
         $this->setIfExists('thumbnail_url', $data ?? [], null);
@@ -800,6 +807,40 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable address cannot be null');
         }
         $this->container['address'] = $address;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency(): ?string
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency `GET /v1/listings/{id}` only. The listing's currency — what its calendar prices are in. Each channel reads prices in its own `channels[].channelCurrency`; when they differ, prices reach that channel only with FX conversion on (`channels[].fx`). See https://repull.dev/docs/currencies.
+     *
+     * @return $this
+     */
+    public function setCurrency(?string $currency): static
+    {
+        if (is_null($currency)) {
+            array_push($this->openAPINullablesSetToNull, 'currency');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('currency', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['currency'] = $currency;
 
         return $this;
     }

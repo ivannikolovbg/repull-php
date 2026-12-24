@@ -60,6 +60,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $openAPITypes = [
         'channel' => 'string',
         'markup_percent' => 'float',
+        'fx' => '\Repull\Model\SetListingMarkupRequestFx',
         'hotel_id' => 'string',
         'account_id' => 'string',
         'property_id' => 'string'
@@ -73,6 +74,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $openAPIFormats = [
         'channel' => null,
         'markup_percent' => null,
+        'fx' => null,
         'hotel_id' => null,
         'account_id' => null,
         'property_id' => null
@@ -86,6 +88,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $openAPINullables = [
         'channel' => false,
         'markup_percent' => true,
+        'fx' => false,
         'hotel_id' => false,
         'account_id' => false,
         'property_id' => false
@@ -169,6 +172,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $attributeMap = [
         'channel' => 'channel',
         'markup_percent' => 'markupPercent',
+        'fx' => 'fx',
         'hotel_id' => 'hotelId',
         'account_id' => 'accountId',
         'property_id' => 'propertyId'
@@ -182,6 +186,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $setters = [
         'channel' => 'setChannel',
         'markup_percent' => 'setMarkupPercent',
+        'fx' => 'setFx',
         'hotel_id' => 'setHotelId',
         'account_id' => 'setAccountId',
         'property_id' => 'setPropertyId'
@@ -195,6 +200,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     protected static array $getters = [
         'channel' => 'getChannel',
         'markup_percent' => 'getMarkupPercent',
+        'fx' => 'getFx',
         'hotel_id' => 'getHotelId',
         'account_id' => 'getAccountId',
         'property_id' => 'getPropertyId'
@@ -268,6 +274,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     {
         $this->setIfExists('channel', $data ?? [], null);
         $this->setIfExists('markup_percent', $data ?? [], null);
+        $this->setIfExists('fx', $data ?? [], null);
         $this->setIfExists('hotel_id', $data ?? [], null);
         $this->setIfExists('account_id', $data ?? [], null);
         $this->setIfExists('property_id', $data ?? [], null);
@@ -310,9 +317,6 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
             );
         }
 
-        if ($this->container['markup_percent'] === null && !$this->isNullableSetToNull('markup_percent')) {
-            $invalidProperties[] = "'markup_percent' is required";
-        }
         if (!is_null($this->container['markup_percent']) && ($this->container['markup_percent'] >= 100)) {
             $invalidProperties[] = "invalid value for 'markup_percent', must be smaller than 100.";
         }
@@ -374,7 +378,7 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets markup_percent
      *
-     * @param float|null $markup_percent 15 = +15%; -2 = 2% below the listing's price. Above -100 and below 100. `null` removes the markup.
+     * @param float|null $markup_percent 15 = +15%; -2 = 2% below the listing's price. Above -100 and below 100. `null` removes the markup. Required unless `fx` is sent.
      *
      * @return $this
      */
@@ -399,6 +403,33 @@ class SetListingMarkupRequest implements ModelInterface, ArrayAccess, JsonSerial
         }
 
         $this->container['markup_percent'] = $markup_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets fx
+     *
+     * @return \Repull\Model\SetListingMarkupRequestFx|null
+     */
+    public function getFx(): ?\Repull\Model\SetListingMarkupRequestFx
+    {
+        return $this->container['fx'];
+    }
+
+    /**
+     * Sets fx
+     *
+     * @param \Repull\Model\SetListingMarkupRequestFx|null $fx fx
+     *
+     * @return $this
+     */
+    public function setFx(?\Repull\Model\SetListingMarkupRequestFx $fx): static
+    {
+        if (is_null($fx)) {
+            throw new InvalidArgumentException('non-nullable fx cannot be null');
+        }
+        $this->container['fx'] = $fx;
 
         return $this;
     }

@@ -72,6 +72,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'pricing_type' => 'string',
         'max_occupancy' => 'int',
         'accepted_payment_types' => 'int[]',
+        'currency' => 'string',
         'copy_fees' => 'bool',
         'leid' => 'int',
         'contacts' => 'array<string,mixed>[]'
@@ -97,6 +98,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'pricing_type' => null,
         'max_occupancy' => null,
         'accepted_payment_types' => null,
+        'currency' => null,
         'copy_fees' => null,
         'leid' => null,
         'contacts' => null
@@ -122,6 +124,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'pricing_type' => false,
         'max_occupancy' => false,
         'accepted_payment_types' => false,
+        'currency' => false,
         'copy_fees' => false,
         'leid' => false,
         'contacts' => false
@@ -217,6 +220,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'pricing_type' => 'pricing_type',
         'max_occupancy' => 'max_occupancy',
         'accepted_payment_types' => 'accepted_payment_types',
+        'currency' => 'currency',
         'copy_fees' => 'copy_fees',
         'leid' => 'leid',
         'contacts' => 'contacts'
@@ -242,6 +246,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'pricing_type' => 'setPricingType',
         'max_occupancy' => 'setMaxOccupancy',
         'accepted_payment_types' => 'setAcceptedPaymentTypes',
+        'currency' => 'setCurrency',
         'copy_fees' => 'setCopyFees',
         'leid' => 'setLeid',
         'contacts' => 'setContacts'
@@ -267,6 +272,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'pricing_type' => 'getPricingType',
         'max_occupancy' => 'getMaxOccupancy',
         'accepted_payment_types' => 'getAcceptedPaymentTypes',
+        'currency' => 'getCurrency',
         'copy_fees' => 'getCopyFees',
         'leid' => 'getLeid',
         'contacts' => 'getContacts'
@@ -383,6 +389,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('pricing_type', $data ?? [], null);
         $this->setIfExists('max_occupancy', $data ?? [], null);
         $this->setIfExists('accepted_payment_types', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('copy_fees', $data ?? [], null);
         $this->setIfExists('leid', $data ?? [], null);
         $this->setIfExists('contacts', $data ?? [], null);
@@ -440,6 +447,10 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->container['pricing_type'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['currency']) && !preg_match("/^[A-Za-z]{3}$/", $this->container['currency'])) {
+            $invalidProperties[] = "invalid value for 'currency', must be conform to the pattern /^[A-Za-z]{3}$/.";
         }
 
         return $invalidProperties;
@@ -837,6 +848,38 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable accepted_payment_types cannot be null');
         }
         $this->container['accepted_payment_types'] = $accepted_payment_types;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency(): ?string
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency `create-property` only. The currency the Booking.com property runs in (ISO 4217, e.g. `EUR`). Default: the listing's currency — never chosen for you. Booking.com allows only its listed currencies for the property's country (one, or two in its dual-currency countries, e.g. Tunisia: EUR or TND) and the currency can't be changed after the property is created, so it is checked before anything is created: one Booking.com doesn't allow is refused with `422 currency_not_allowed` naming the ones it does (`valid_values`). When it differs from the listing's currency, prices reach Booking.com only once FX conversion is on for this listing (`PUT /v1/listings/{id}/markups` with `fx`); see `nextSteps`.
+     *
+     * @return $this
+     */
+    public function setCurrency(?string $currency): static
+    {
+        if (is_null($currency)) {
+            throw new InvalidArgumentException('non-nullable currency cannot be null');
+        }
+
+        if ((!preg_match("/^[A-Za-z]{3}$/", ObjectSerializer::toString($currency)))) {
+            throw new InvalidArgumentException("invalid value for \$currency when calling BookingSetupRequest., must conform to the pattern /^[A-Za-z]{3}$/.");
+        }
+
+        $this->container['currency'] = $currency;
 
         return $this;
     }
