@@ -11,7 +11,7 @@
 /**
  * Repull API
  *
- * The unified API for vacation rental tech. Connect Airbnb, Booking.com, Vrbo and more channels, plus 15 PMS platforms, through one REST API.  ## Designed for AI agents Every error response on this API includes machine-parseable fields so an LLM (Claude in MCP, Cursor, Cline, GPT, etc.) can self-recover without escalating to a human: - `error.code` — stable string identifier (e.g. `invalid_params`, `rate_limit_exceeded`) - `error.message` — human-readable cause - `error.fix` — exact recovery steps (e.g. \"Pass `check_in_after` as ISO 8601: `?check_in_after=2026-01-15`\") - `error.docs_url` — link to the canonical write-up at `https://repull.dev/docs/errors/{code}` - `error.request_id` — id to correlate with server-side logs - `error.field` / `error.value_received` / `error.valid_values` / `error.did_you_mean` — when the error is parameter-specific - `error.retry_after` — seconds to wait before retrying (rate-limit + transient upstream)  `Access-Control-Expose-Headers` lists `x-request-id` and the `X-RateLimit-*` family so browsers can read them on cross-origin responses.  ## Quick Start 1. Get an API key at https://repull.dev/dashboard 2. Connect a PMS: `POST /v1/connect/{provider}` 3. List properties: `GET /v1/properties` 4. Get reservations: `GET /v1/reservations`  ## Authentication All requests require a Bearer token: ``` Authorization: Bearer sk_live_YOUR_API_KEY ```  ## Request Correlation (X-Request-ID) Every response carries an `X-Request-ID` header, e.g. `X-Request-ID: req_01HXY...`. Include this id in support tickets and bug reports — we can trace the full request lifecycle (auth, rate limit, handler, downstream calls, log row) from a single id.  You may set the header on the inbound request to forward your own trace id; we will echo it back instead of generating a new one. Accepted format: `^[\\\\w.-]{1,128}$`.  The id is also embedded in error envelopes as `request_id` so server-side log diffs work even when the response headers are stripped by an intermediate proxy.  ## Rate Limits The public API enforces a per-API-key sliding-window rate limit on top of the per-tier monthly + daily-AI quotas.  **Default policy:** 600 requests per 60 seconds, per API key. Sliding window — there is no fixed-minute boundary you can burst across.  Every response includes:  | Header | Meaning | |---|---| | `X-RateLimit-Limit` | Requests permitted in the current window. | | `X-RateLimit-Remaining` | Requests left in the current window after this call. | | `X-RateLimit-Reset` | Unix epoch (seconds) when the next slot opens. | | `X-RateLimit-Policy` | Machine-readable policy descriptor, e.g. `600;w=60`. | | `Retry-After` | Seconds to wait before retrying. **Only present on 429 responses.** |  **On 429 (rate_limit_exceeded):** the response body matches the standard error envelope with `code: \"rate_limit_exceeded\"`, plus `limit`, `window_seconds`, `retry_after`, and `request_id` fields. SDKs MUST honor `Retry-After` and use exponential backoff with jitter on subsequent retries — never a tight loop.  Recommended backoff: ``` sleep_ms = (Retry-After * 1000) + random(0..250) ```  Monthly + daily-AI tier quotas (`free`, `starter`, `custom`) are enforced separately and also surface as 429s; they include `tier`, `scope`, `limit`, `used` and `resets_at` fields.  **The way past a request quota.** The monthly quota refusal (`429 rate_limit_exceeded` with `scope: \"monthly\"`), `402 credits_exhausted` and `429 daily_limit_exceeded` also carry `upgrade` (the cheapest plan that covers your usage: its exact monthly price for your listings, its request quotas and a `checkout_url` that opens checkout for that price; `plan: \"custom\"` with a `contact_email` when no self-serve plan covers it), `credits` (pay-as-you-go: `usd_per_1000_requests`, `top_up_url`, your `balance_usd`), `resets_at` and `projected_monthly_requests`. The per-minute 429 (`scope: \"per_api_key\"`) carries none of these: wait `Retry-After`.  **Monthly spend cap.** You can cap what you spend each month on requests beyond your plan (`PUT /v1/usage/spend-cap`, or Dashboard → Billing). Once the cap is reached, requests past the quota get **`402 spend_cap_reached`** (with `spend_cap_usd`, `spent_usd` and `resets_at`) until you raise or remove the cap, or the month resets. Usage, billing, Connect and webhook deliveries are never blocked. `GET /v1/usage/summary` reports it as `spendCap`.  **Billing required.** An account can be marked as needing a paid plan for how it uses Repull. While its plan is Free, or its paid plan has an unpaid invoice, its API requests get **`402 billing_required`** with `billing_url` (where to pay), and its webhook deliveries are paused, until the plan is paid; requests resume within a minute of payment and the held webhook events are delivered then. Billing (`GET`/`POST /v1/billing`), usage, health and read-only Connect calls keep working, and connections keep syncing meanwhile.  ## Plan listing limits Each plan includes a number of **active listings**:  | Tier | Active listings | |---|---| | `free` | 3 | | `starter` | no cap: 10 included, then billed per listing | | `custom` | no cap |  Going over the plan never blocks your API calls. Listings beyond the plan are **held back**: they stay connected and keep syncing, but they are not served. A held-back listing answers `403 listing_inactive` with `reason: \"plan_limit\"`, and collection routes leave it out. Every JSON response then carries a `planNotice` and the `X-Repull-Listings-Held-Back` header, so you know there is more to see.  Choose which listings are active with `POST /v1/listings/status`. Upgrading at `https://repull.dev/dashboard/billing` lifts the cap but does not switch held-back listings on: you choose which to activate afterwards, with the same call or from the dashboard, and each one you switch on is billed from then.  Only a call that would itself take you over the plan is refused, with **`402 listings_limit_exceeded`**: activating listings (`PATCH /v1/listings/{id}` with `{ \"active\": true }`, `POST /v1/listings/status`) or creating one (`POST /v1/listings`). Nothing else changes. The envelope carries the tier, the limit, the active count and an upgrade link next to the standard `code` / `message` / `fix` / `docs_url` / `request_id`.  If an account has more active listings than its plan (for example after a downgrade), calls are still served and `planNotice` says so (code \"listings_over_plan\").  ## Failed payments If your plan's renewal payment fails, nothing is blocked: your API calls keep working while Stripe retries the card. Every successful JSON response then carries a `billingNotice` (code `payment_failed`) with the amount, when it failed, the next automatic retry (`nextRetryAt`) and `payUrl`, the invoice to pay. It disappears once the invoice is paid.
+ * The unified API for vacation rental tech. Connect Airbnb, Booking.com, Vrbo and more channels, plus 15 PMS platforms, through one REST API.  ## Designed for AI agents Every error response on this API includes machine-parseable fields so an LLM (Claude in MCP, Cursor, Cline, GPT, etc.) can self-recover without escalating to a human: - `error.code` — stable string identifier (e.g. `invalid_params`, `rate_limit_exceeded`) - `error.message` — human-readable cause - `error.fix` — exact recovery steps (e.g. \"Pass `check_in_after` as ISO 8601: `?check_in_after=2026-01-15`\") - `error.docs_url` — link to the canonical write-up at `https://repull.dev/docs/errors/{code}` - `error.request_id` — id to correlate with server-side logs - `error.field` / `error.value_received` / `error.valid_values` / `error.did_you_mean` — when the error is parameter-specific - `error.retry_after` — seconds to wait before retrying (rate-limit + transient upstream)  `Access-Control-Expose-Headers` lists `x-request-id` and the `X-RateLimit-*` family so browsers can read them on cross-origin responses.  ## Quick Start 1. Get an API key at https://repull.dev/dashboard 2. Connect a PMS: `POST /v1/connect/{provider}` 3. List properties: `GET /v1/properties` 4. Get reservations: `GET /v1/reservations`  ## Authentication All requests require a Bearer token: ``` Authorization: Bearer sk_live_YOUR_API_KEY ```  ## Request Correlation (X-Request-ID) Every response carries an `X-Request-ID` header, e.g. `X-Request-ID: req_01HXY...`. Include this id in support tickets and bug reports — we can trace the full request lifecycle (auth, rate limit, handler, downstream calls, log row) from a single id.  You may set the header on the inbound request to forward your own trace id; we will echo it back instead of generating a new one. Accepted format: `^[\\\\w.-]{1,128}$`.  The id is also embedded in error envelopes as `request_id` so server-side log diffs work even when the response headers are stripped by an intermediate proxy.  ## Rate Limits The public API enforces a per-API-key sliding-window rate limit on top of the per-tier monthly + daily-AI quotas.  **Default policy:** 600 requests per 60 seconds, per API key. Sliding window — there is no fixed-minute boundary you can burst across.  Every response includes:  | Header | Meaning | |---|---| | `X-RateLimit-Limit` | Requests permitted in the current window. | | `X-RateLimit-Remaining` | Requests left in the current window after this call. | | `X-RateLimit-Reset` | Unix epoch (seconds) when the next slot opens. | | `X-RateLimit-Policy` | Machine-readable policy descriptor, e.g. `600;w=60`. | | `Retry-After` | Seconds to wait before retrying. **Only present on 429 responses.** |  **On 429 (rate_limit_exceeded):** the response body matches the standard error envelope with `code: \"rate_limit_exceeded\"`, plus `limit`, `window_seconds`, `retry_after`, and `request_id` fields. SDKs MUST honor `Retry-After` and use exponential backoff with jitter on subsequent retries — never a tight loop.  Recommended backoff: ``` sleep_ms = (Retry-After * 1000) + random(0..250) ```  Monthly + daily-AI tier quotas (`free`, `starter`, `custom`) are enforced separately and also surface as 429s; they include `tier`, `scope`, `limit`, `used` and `resets_at` fields.  **The way past a request quota.** The monthly quota refusal (`429 rate_limit_exceeded` with `scope: \"monthly\"`), `402 credits_exhausted` and `429 daily_limit_exceeded` also carry `upgrade` (the cheapest plan that covers your usage: its exact monthly price for your listings, its request quotas and a `checkout_url` that opens checkout for that price; `plan: \"custom\"` with a `contact_email` when no self-serve plan covers it), `credits` (pay-as-you-go: `usd_per_1000_requests`, `top_up_url`, your `balance_usd`), `resets_at` and `projected_monthly_requests`. The per-minute 429 (`scope: \"per_api_key\"`) carries none of these: wait `Retry-After`.  **Monthly spend cap.** You can cap what you spend each month on requests beyond your plan (`PUT /v1/usage/spend-cap`, or Dashboard → Billing). Once the cap is reached, requests past the quota get **`402 spend_cap_reached`** (with `spend_cap_usd`, `spent_usd` and `resets_at`) until you raise or remove the cap, or the month resets. Usage, billing, Connect and webhook deliveries are never blocked. `GET /v1/usage/summary` reports it as `spendCap`.  **Billing required.** An account can be marked as needing a paid plan for how it uses Repull. While its plan is Free, or its paid plan has an unpaid invoice, its API requests get **`402 billing_required`** with `billing_url` (where to pay), and its webhook deliveries are paused, until the plan is paid; requests resume within a minute of payment and the held webhook events are delivered then. Billing (`GET`/`POST /v1/billing`), usage, health and read-only Connect calls keep working, and connections keep syncing meanwhile.  ## Plan listing limits Each plan includes a number of **active listings**:  | Tier | Active listings | |---|---| | `free` | 3 | | `starter` | no cap: 10 included, then billed per listing | | `custom` | no cap |  Going over the plan never blocks your API calls. Listings beyond the plan are **held back**: they stay connected and keep syncing, but they are not served: all their data (reservations, messages, calendar, transactions, payouts, reviews) is hidden until they are activated. A held-back listing answers `403 listing_inactive` with `reason: \"plan_limit\"`, and collection routes leave it out. Every JSON response then carries a `planNotice` and the `X-Repull-Listings-Held-Back` header, so you know there is more to see.  Choose which listings are active with `POST /v1/listings/status`. Upgrading at `https://repull.dev/dashboard/billing` lifts the cap but does not switch held-back listings on: you choose which to activate afterwards, with the same call or from the dashboard, and each one you switch on is billed from then.  Only a call that would itself take you over the plan is refused, with **`402 listings_limit_exceeded`**: activating listings (`PATCH /v1/listings/{id}` with `{ \"active\": true }`, `POST /v1/listings/status`) or creating one (`POST /v1/listings`). Nothing else changes. The envelope carries the tier, the limit, the active count and an upgrade link next to the standard `code` / `message` / `fix` / `docs_url` / `request_id`.  If an account has more active listings than its plan (for example after a downgrade), calls are still served and `planNotice` says so (code \"listings_over_plan\").  ## Imports in progress While a connected account is still being imported (right after connecting, a room mapping or a reconnect), every data read — reservations, conversations and messages, listings, calendar, transactions and payouts, reviews, guests, summaries — carries an `importNotice` saying which account, what is still importing and how far it is, and its `dataFreshness` says `reason: \"importing\"`. Lists and totals in those responses are not final. The notice disappears when the import completes (`account.import.completed`).  ## Failed payments If your plan's renewal payment fails, nothing is blocked: your API calls keep working while Stripe retries the card. Every successful JSON response then carries a `billingNotice` (code `payment_failed`) with the amount, when it failed, the next automatic retry (`nextRetryAt`) and `payUrl`, the invoice to pay. It disappears once the invoice is paid.
  *
  * The version of the OpenAPI document: 1.0.0
  * @generated Generated by: https://openapi-generator.tech
@@ -6488,13 +6488,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingAmenities(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingAmenities'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingAmenitiesWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -6511,7 +6511,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingAmenitiesWithHttpInfo(
         int $id,
@@ -6546,13 +6546,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -6603,7 +6603,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -6612,7 +6612,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6620,7 +6620,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6715,7 +6715,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingAmenities'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingAmenitiesRequest($id, $wait, $contentType);
 
         return $this->client
@@ -7264,13 +7264,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingBookingSettings(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingBookingSettings'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingBookingSettingsWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -7287,7 +7287,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingBookingSettingsWithHttpInfo(
         int $id,
@@ -7322,13 +7322,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -7379,7 +7379,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -7388,7 +7388,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7396,7 +7396,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7491,7 +7491,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingBookingSettings'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingBookingSettingsRequest($id, $wait, $contentType);
 
         return $this->client
@@ -7653,13 +7653,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingCheckinGuide(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingCheckinGuide'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingCheckinGuideWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -7676,7 +7676,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingCheckinGuideWithHttpInfo(
         int $id,
@@ -7711,13 +7711,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -7768,7 +7768,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -7777,7 +7777,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7785,7 +7785,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7880,7 +7880,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingCheckinGuide'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingCheckinGuideRequest($id, $wait, $contentType);
 
         return $this->client
@@ -8042,13 +8042,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingCheckoutGuide(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingCheckoutGuide'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingCheckoutGuideWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -8065,7 +8065,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingCheckoutGuideWithHttpInfo(
         int $id,
@@ -8100,13 +8100,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -8157,7 +8157,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -8166,7 +8166,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8174,7 +8174,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8269,7 +8269,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingCheckoutGuide'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingCheckoutGuideRequest($id, $wait, $contentType);
 
         return $this->client
@@ -8431,13 +8431,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingClosures(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingClosures'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingClosuresWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -8454,7 +8454,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingClosuresWithHttpInfo(
         int $id,
@@ -8489,13 +8489,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -8546,7 +8546,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -8555,7 +8555,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8563,7 +8563,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8658,7 +8658,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingClosures'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingClosuresRequest($id, $wait, $contentType);
 
         return $this->client
@@ -8820,13 +8820,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingConnectivity(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingConnectivity'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingConnectivityWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -8843,7 +8843,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingConnectivityWithHttpInfo(
         int $id,
@@ -8878,13 +8878,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -8935,7 +8935,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -8944,7 +8944,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8952,7 +8952,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9047,7 +9047,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingConnectivity'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingConnectivityRequest($id, $wait, $contentType);
 
         return $this->client
@@ -9209,13 +9209,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingContent(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingContent'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingContentWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -9232,7 +9232,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingContentWithHttpInfo(
         int $id,
@@ -9267,13 +9267,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -9324,7 +9324,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -9333,7 +9333,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9341,7 +9341,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9436,7 +9436,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingContent'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingContentRequest($id, $wait, $contentType);
 
         return $this->client
@@ -9597,12 +9597,12 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingDescriptions(
         int $id,
         string $contentType = self::contentTypes['getExpediaListingDescriptions'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingDescriptionsWithHttpInfo($id, $contentType);
         return $response;
@@ -9618,7 +9618,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingDescriptionsWithHttpInfo(
         int $id,
@@ -9652,13 +9652,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -9709,7 +9709,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -9718,7 +9718,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9726,7 +9726,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9817,7 +9817,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingDescriptions'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingDescriptionsRequest($id, $contentType);
 
         return $this->client
@@ -9965,12 +9965,12 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingDetails(
         int $id,
         string $contentType = self::contentTypes['getExpediaListingDetails'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingDetailsWithHttpInfo($id, $contentType);
         return $response;
@@ -9986,7 +9986,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingDetailsWithHttpInfo(
         int $id,
@@ -10020,13 +10020,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -10077,7 +10077,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -10086,7 +10086,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10094,7 +10094,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10185,7 +10185,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingDetails'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingDetailsRequest($id, $contentType);
 
         return $this->client
@@ -10334,13 +10334,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingFees(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingFees'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingFeesWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -10357,7 +10357,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingFeesWithHttpInfo(
         int $id,
@@ -10392,13 +10392,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -10449,7 +10449,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -10458,7 +10458,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10466,7 +10466,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10561,7 +10561,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingFees'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingFeesRequest($id, $wait, $contentType);
 
         return $this->client
@@ -10723,13 +10723,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingHouseRules(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingHouseRules'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingHouseRulesWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -10746,7 +10746,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingHouseRulesWithHttpInfo(
         int $id,
@@ -10781,13 +10781,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -10838,7 +10838,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -10847,7 +10847,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10855,7 +10855,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10950,7 +10950,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingHouseRules'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingHouseRulesRequest($id, $wait, $contentType);
 
         return $this->client
@@ -11111,12 +11111,12 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingLocation(
         int $id,
         string $contentType = self::contentTypes['getExpediaListingLocation'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingLocationWithHttpInfo($id, $contentType);
         return $response;
@@ -11132,7 +11132,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingLocationWithHttpInfo(
         int $id,
@@ -11166,13 +11166,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -11223,7 +11223,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -11232,7 +11232,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11240,7 +11240,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11331,7 +11331,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingLocation'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingLocationRequest($id, $contentType);
 
         return $this->client
@@ -11480,13 +11480,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingPaymentTerms(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingPaymentTerms'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingPaymentTermsWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -11503,7 +11503,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingPaymentTermsWithHttpInfo(
         int $id,
@@ -11538,13 +11538,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -11595,7 +11595,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -11604,7 +11604,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11612,7 +11612,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11707,7 +11707,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingPaymentTerms'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingPaymentTermsRequest($id, $wait, $contentType);
 
         return $this->client
@@ -11869,13 +11869,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingPermits(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingPermits'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingPermitsWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -11892,7 +11892,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingPermitsWithHttpInfo(
         int $id,
@@ -11927,13 +11927,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -11984,7 +11984,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -11993,7 +11993,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12001,7 +12001,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12096,7 +12096,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingPermits'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingPermitsRequest($id, $wait, $contentType);
 
         return $this->client
@@ -12258,13 +12258,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingPointsOfInterest(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingPointsOfInterest'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingPointsOfInterestWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -12281,7 +12281,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingPointsOfInterestWithHttpInfo(
         int $id,
@@ -12316,13 +12316,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -12373,7 +12373,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -12382,7 +12382,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12390,7 +12390,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -12485,7 +12485,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingPointsOfInterest'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingPointsOfInterestRequest($id, $wait, $contentType);
 
         return $this->client
@@ -13029,13 +13029,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingQuality(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingQuality'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingQualityWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -13052,7 +13052,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingQualityWithHttpInfo(
         int $id,
@@ -13087,13 +13087,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -13144,7 +13144,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -13153,7 +13153,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13161,7 +13161,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13256,7 +13256,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingQuality'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingQualityRequest($id, $wait, $contentType);
 
         return $this->client
@@ -13421,7 +13421,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingRateInsights(
         int $id,
@@ -13430,7 +13430,7 @@ class ExpediaApi
         ?string $country_code = null,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingRateInsights'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingRateInsightsWithHttpInfo($id, $adults, $length_of_stay, $country_code, $wait, $contentType);
         return $response;
@@ -13450,7 +13450,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingRateInsightsWithHttpInfo(
         int $id,
@@ -13488,13 +13488,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -13545,7 +13545,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -13554,7 +13554,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13562,7 +13562,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -13669,7 +13669,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingRateInsights'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingRateInsightsRequest($id, $adults, $length_of_stay, $country_code, $wait, $contentType);
 
         return $this->client
@@ -13871,7 +13871,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      * @deprecated
      */
     public function getExpediaListingRatePlan(
@@ -13879,7 +13879,7 @@ class ExpediaApi
         string $rate_plan_id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingRatePlan'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingRatePlanWithHttpInfo($id, $rate_plan_id, $wait, $contentType);
         return $response;
@@ -13897,7 +13897,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function getExpediaListingRatePlanWithHttpInfo(
@@ -13934,13 +13934,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -13991,7 +13991,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -14000,7 +14000,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14008,7 +14008,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14109,7 +14109,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingRatePlan'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingRatePlanRequest($id, $rate_plan_id, $wait, $contentType);
 
         return $this->client
@@ -14289,13 +14289,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingRoom(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingRoom'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingRoomWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -14312,7 +14312,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingRoomWithHttpInfo(
         int $id,
@@ -14347,13 +14347,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -14404,7 +14404,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -14413,7 +14413,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14421,7 +14421,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14516,7 +14516,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingRoom'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaListingRoomRequest($id, $wait, $contentType);
 
         return $this->client
@@ -14677,12 +14677,12 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ExpediaPropertyDetail|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaProperty200Response|\Repull\Model\Error
      */
     public function getExpediaProperty(
         string $property_id,
         string $contentType = self::contentTypes['getExpediaProperty'][0]
-    ): \Repull\Model\ExpediaPropertyDetail|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaProperty200Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaPropertyWithHttpInfo($property_id, $contentType);
         return $response;
@@ -14698,7 +14698,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ExpediaPropertyDetail|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaProperty200Response|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaPropertyWithHttpInfo(
         string $property_id,
@@ -14732,7 +14732,7 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ExpediaPropertyDetail',
+                        '\Repull\Model\GetExpediaProperty200Response',
                         $request,
                         $response,
                     );
@@ -14759,7 +14759,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ExpediaPropertyDetail',
+                '\Repull\Model\GetExpediaProperty200Response',
                 $request,
                 $response,
             );
@@ -14768,7 +14768,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ExpediaPropertyDetail',
+                        '\Repull\Model\GetExpediaProperty200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -14827,7 +14827,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaProperty'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ExpediaPropertyDetail';
+        $returnType = '\Repull\Model\GetExpediaProperty200Response';
         $request = $this->getExpediaPropertyRequest($property_id, $contentType);
 
         return $this->client
@@ -14980,14 +14980,14 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaReservation(
         string $code,
         ?string $options = null,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaReservation'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaReservationWithHttpInfo($code, $options, $wait, $contentType);
         return $response;
@@ -15005,7 +15005,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaReservationWithHttpInfo(
         string $code,
@@ -15041,13 +15041,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -15098,7 +15098,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -15107,7 +15107,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15115,7 +15115,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15214,7 +15214,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaReservation'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaReservationRequest($code, $options, $wait, $contentType);
 
         return $this->client
@@ -15389,13 +15389,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaReservationAccessInstructions(
         string $code,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaReservationAccessInstructions'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaReservationAccessInstructionsWithHttpInfo($code, $wait, $contentType);
         return $response;
@@ -15412,7 +15412,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaReservationAccessInstructionsWithHttpInfo(
         string $code,
@@ -15447,13 +15447,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -15504,7 +15504,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -15513,7 +15513,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15521,7 +15521,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15616,7 +15616,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaReservationAccessInstructions'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->getExpediaReservationAccessInstructionsRequest($code, $wait, $contentType);
 
         return $this->client
@@ -15778,13 +15778,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function listExpediaListingCancellationPolicies(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['listExpediaListingCancellationPolicies'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->listExpediaListingCancellationPoliciesWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -15801,7 +15801,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listExpediaListingCancellationPoliciesWithHttpInfo(
         int $id,
@@ -15836,13 +15836,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -15893,7 +15893,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -15902,7 +15902,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -15910,7 +15910,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16005,7 +16005,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['listExpediaListingCancellationPolicies'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->listExpediaListingCancellationPoliciesRequest($id, $wait, $contentType);
 
         return $this->client
@@ -16167,13 +16167,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListExpediaListingPhotos200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\ListExpediaListingPhotos200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function listExpediaListingPhotos(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['listExpediaListingPhotos'][0]
-    ): \Repull\Model\ListExpediaListingPhotos200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\ListExpediaListingPhotos200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->listExpediaListingPhotosWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -16190,7 +16190,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListExpediaListingPhotos200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListExpediaListingPhotos200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listExpediaListingPhotosWithHttpInfo(
         int $id,
@@ -16231,7 +16231,7 @@ class ExpediaApi
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -16299,7 +16299,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16557,7 +16557,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      * @deprecated
      */
     public function listExpediaListingRatePlans(
@@ -16565,7 +16565,7 @@ class ExpediaApi
         ?bool $with_forms = null,
         ?bool $wait = null,
         string $contentType = self::contentTypes['listExpediaListingRatePlans'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->listExpediaListingRatePlansWithHttpInfo($id, $with_forms, $wait, $contentType);
         return $response;
@@ -16583,7 +16583,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function listExpediaListingRatePlansWithHttpInfo(
@@ -16620,13 +16620,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -16677,7 +16677,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -16686,7 +16686,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16694,7 +16694,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16795,7 +16795,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['listExpediaListingRatePlans'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->listExpediaListingRatePlansRequest($id, $with_forms, $wait, $contentType);
 
         return $this->client
@@ -16971,13 +16971,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function listExpediaListingVideos(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['listExpediaListingVideos'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->listExpediaListingVideosWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -16994,7 +16994,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listExpediaListingVideosWithHttpInfo(
         int $id,
@@ -17029,13 +17029,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -17086,7 +17086,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -17095,7 +17095,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17103,7 +17103,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17198,7 +17198,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['listExpediaListingVideos'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->listExpediaListingVideosRequest($id, $wait, $contentType);
 
         return $this->client
@@ -17621,7 +17621,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      * @deprecated
      */
     public function listExpediaTransactions(
@@ -17630,7 +17630,7 @@ class ExpediaApi
         ?\DateTime $end_date = null,
         ?bool $wait = null,
         string $contentType = self::contentTypes['listExpediaTransactions'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->listExpediaTransactionsWithHttpInfo($property_id, $start_date, $end_date, $wait, $contentType);
         return $response;
@@ -17649,7 +17649,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function listExpediaTransactionsWithHttpInfo(
@@ -17687,13 +17687,13 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $request,
                         $response,
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $request,
                         $response,
                     );
@@ -17744,7 +17744,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\GetExpediaListingAmenities200Response',
                 $request,
                 $response,
             );
@@ -17753,7 +17753,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\GetExpediaListingAmenities200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17761,7 +17761,7 @@ class ExpediaApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        '\Repull\Model\GetExpediaListingAmenities202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17866,7 +17866,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['listExpediaTransactions'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
         $request = $this->listExpediaTransactionsRequest($property_id, $start_date, $end_date, $wait, $contentType);
 
         return $this->client
