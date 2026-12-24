@@ -634,7 +634,7 @@ class AccountImportFinishedPayload implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets reason
      *
-     * @param string|null $reason `account.import.failed`: why it stopped. `account.import.completed` with `outcome: partial`: why it is not complete (`units_failed`, `needs_mapping`).
+     * @param string|null $reason `account.import.failed`: why it stopped. `account.import.completed` with `outcome: partial`: why it is not complete (`units_failed`, `needs_mapping`, `unplaced_reservations`).
      *
      * @return $this
      */

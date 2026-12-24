@@ -76,6 +76,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         'airbnb_listing_id' => 'string',
         'sync_category' => 'string',
         'retry_after' => 'int',
+        'upstream' => '\Repull\Model\ErrorErrorUpstream',
         'tier' => 'string',
         'scope' => 'string',
         'limit' => 'int',
@@ -114,6 +115,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         'airbnb_listing_id' => null,
         'sync_category' => null,
         'retry_after' => null,
+        'upstream' => null,
         'tier' => null,
         'scope' => null,
         'limit' => null,
@@ -152,6 +154,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         'airbnb_listing_id' => false,
         'sync_category' => false,
         'retry_after' => false,
+        'upstream' => false,
         'tier' => false,
         'scope' => false,
         'limit' => false,
@@ -260,6 +263,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         'airbnb_listing_id' => 'airbnb_listing_id',
         'sync_category' => 'sync_category',
         'retry_after' => 'retry_after',
+        'upstream' => 'upstream',
         'tier' => 'tier',
         'scope' => 'scope',
         'limit' => 'limit',
@@ -298,6 +302,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         'airbnb_listing_id' => 'setAirbnbListingId',
         'sync_category' => 'setSyncCategory',
         'retry_after' => 'setRetryAfter',
+        'upstream' => 'setUpstream',
         'tier' => 'setTier',
         'scope' => 'setScope',
         'limit' => 'setLimit',
@@ -336,6 +341,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         'airbnb_listing_id' => 'getAirbnbListingId',
         'sync_category' => 'getSyncCategory',
         'retry_after' => 'getRetryAfter',
+        'upstream' => 'getUpstream',
         'tier' => 'getTier',
         'scope' => 'getScope',
         'limit' => 'getLimit',
@@ -415,6 +421,7 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('airbnb_listing_id', $data ?? [], null);
         $this->setIfExists('sync_category', $data ?? [], null);
         $this->setIfExists('retry_after', $data ?? [], null);
+        $this->setIfExists('upstream', $data ?? [], null);
         $this->setIfExists('tier', $data ?? [], null);
         $this->setIfExists('scope', $data ?? [], null);
         $this->setIfExists('limit', $data ?? [], null);
@@ -972,6 +979,33 @@ class ErrorError implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable retry_after cannot be null');
         }
         $this->container['retry_after'] = $retry_after;
+
+        return $this;
+    }
+
+    /**
+     * Gets upstream
+     *
+     * @return \Repull\Model\ErrorErrorUpstream|null
+     */
+    public function getUpstream(): ?\Repull\Model\ErrorErrorUpstream
+    {
+        return $this->container['upstream'];
+    }
+
+    /**
+     * Sets upstream
+     *
+     * @param \Repull\Model\ErrorErrorUpstream|null $upstream upstream
+     *
+     * @return $this
+     */
+    public function setUpstream(?\Repull\Model\ErrorErrorUpstream $upstream): static
+    {
+        if (is_null($upstream)) {
+            throw new InvalidArgumentException('non-nullable upstream cannot be null');
+        }
+        $this->container['upstream'] = $upstream;
 
         return $this;
     }
