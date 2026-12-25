@@ -5,6 +5,15 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.114 — 2026-12-25
+
+- New: `GET /v1/listings/{id}/settings`
+- New: `PATCH /v1/listings/{id}/settings`
+- Listing settings: `getListingSettings` and `updateListingSettings` on `ListingsApi` with the `GetListingSettings200Response*` / `UpdateListingSettings*` models.
+- Expedia: `calendar` on Expedia property summaries (`ExpediaPropertyCalendarAccess`) and per-property `properties` on the `account.calendar_access_changed` payload.
+- Updated description of `policies.booking.advanceBooking` on `PUT /v1/listings/{id}/content`.
+- Regenerated from the live spec.
+
 ## 0.2.113 — 2026-12-25
 
 - New: `DELETE /v1/channels/airbnb/listings/{id}/seamless-entry`
