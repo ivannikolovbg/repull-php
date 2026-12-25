@@ -93,6 +93,12 @@ enum WebhookEventType: string
 
     case LISTING_CONTRACT_STATUS_CHANGED = 'listing.contract.status_changed';
 
+    case AIRBNB_OPTIMIZE_OPPORTUNITIES_REFRESHED = 'airbnb.optimize.opportunities_refreshed';
+
+    case AIRBNB_OPTIMIZE_WINDOW_STARTED = 'airbnb.optimize.window_started';
+
+    case AIRBNB_OPTIMIZE_WINDOW_ENDED = 'airbnb.optimize.window_ended';
+
     case ACCOUNT_CREATED = 'account.created';
 
     case CONNECT_SESSION_COMPLETED = 'connect.session.completed';

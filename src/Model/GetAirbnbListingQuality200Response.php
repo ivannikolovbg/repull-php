@@ -59,6 +59,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
      */
     protected static array $openAPITypes = [
         'data' => 'mixed',
+        'host' => '\Repull\Model\GetAirbnbListingQuality200ResponseHost',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness',
         'import_notice' => '\Repull\Model\ImportNotice'
     ];
@@ -70,6 +71,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
      */
     protected static array $openAPIFormats = [
         'data' => null,
+        'host' => null,
         'data_freshness' => null,
         'import_notice' => null
     ];
@@ -81,6 +83,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
      */
     protected static array $openAPINullables = [
         'data' => true,
+        'host' => true,
         'data_freshness' => false,
         'import_notice' => false
     ];
@@ -162,6 +165,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
      */
     protected static array $attributeMap = [
         'data' => 'data',
+        'host' => 'host',
         'data_freshness' => 'dataFreshness',
         'import_notice' => 'importNotice'
     ];
@@ -173,6 +177,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
      */
     protected static array $setters = [
         'data' => 'setData',
+        'host' => 'setHost',
         'data_freshness' => 'setDataFreshness',
         'import_notice' => 'setImportNotice'
     ];
@@ -184,6 +189,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
      */
     protected static array $getters = [
         'data' => 'getData',
+        'host' => 'getHost',
         'data_freshness' => 'getDataFreshness',
         'import_notice' => 'getImportNotice'
     ];
@@ -236,6 +242,7 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
     public function __construct(?array $data = null)
     {
         $this->setIfExists('data', $data ?? [], null);
+        $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('data_freshness', $data ?? [], null);
         $this->setIfExists('import_notice', $data ?? [], null);
     }
@@ -313,6 +320,40 @@ class GetAirbnbListingQuality200Response implements ModelInterface, ArrayAccess,
             }
         }
         $this->container['data'] = $data;
+
+        return $this;
+    }
+
+    /**
+     * Gets host
+     *
+     * @return \Repull\Model\GetAirbnbListingQuality200ResponseHost|null
+     */
+    public function getHost(): ?\Repull\Model\GetAirbnbListingQuality200ResponseHost
+    {
+        return $this->container['host'];
+    }
+
+    /**
+     * Sets host
+     *
+     * @param \Repull\Model\GetAirbnbListingQuality200ResponseHost|null $host host
+     *
+     * @return $this
+     */
+    public function setHost(?\Repull\Model\GetAirbnbListingQuality200ResponseHost $host): static
+    {
+        if (is_null($host)) {
+            array_push($this->openAPINullablesSetToNull, 'host');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('host', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['host'] = $host;
 
         return $this;
     }

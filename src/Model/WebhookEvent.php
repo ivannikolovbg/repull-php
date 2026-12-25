@@ -255,6 +255,9 @@ class WebhookEvent implements ModelInterface, ArrayAccess, JsonSerializable
     public const EVENT_ACCOUNT_UNITS_ADDED = 'account.units.added';
     public const EVENT_AI_OPERATION_COMPLETED = 'ai.operation.completed';
     public const EVENT_AI_OPERATION_FAILED = 'ai.operation.failed';
+    public const EVENT_AIRBNB_OPTIMIZE_OPPORTUNITIES_REFRESHED = 'airbnb.optimize.opportunities_refreshed';
+    public const EVENT_AIRBNB_OPTIMIZE_WINDOW_ENDED = 'airbnb.optimize.window_ended';
+    public const EVENT_AIRBNB_OPTIMIZE_WINDOW_STARTED = 'airbnb.optimize.window_started';
     public const EVENT_BOOKING_UNACKNOWLEDGED = 'booking.unacknowledged';
     public const EVENT_CHANNEL_DEGRADED = 'channel.degraded';
     public const EVENT_CHANNEL_SYNC_FAILED = 'channel.sync.failed';
@@ -313,6 +316,9 @@ class WebhookEvent implements ModelInterface, ArrayAccess, JsonSerializable
             self::EVENT_ACCOUNT_UNITS_ADDED,
             self::EVENT_AI_OPERATION_COMPLETED,
             self::EVENT_AI_OPERATION_FAILED,
+            self::EVENT_AIRBNB_OPTIMIZE_OPPORTUNITIES_REFRESHED,
+            self::EVENT_AIRBNB_OPTIMIZE_WINDOW_ENDED,
+            self::EVENT_AIRBNB_OPTIMIZE_WINDOW_STARTED,
             self::EVENT_BOOKING_UNACKNOWLEDGED,
             self::EVENT_CHANNEL_DEGRADED,
             self::EVENT_CHANNEL_SYNC_FAILED,

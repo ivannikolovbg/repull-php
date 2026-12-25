@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * GetListingQuality200ResponseChannelsAirbnb Class Doc Comment
  *
- * @description Airbnb: the answer of &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60; (quality standards and reservation issues, from Repull&#39;s copy).
+ * @description Airbnb: the answer of &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60; (quality standards, reservation issues and monthly quality stats, from Repull&#39;s copy). With &#x60;type&#x3D;stats|all&#x60; it carries &#x60;host&#x60;, the host account&#39;s monthly quality stats.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,6 +61,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     protected static array $openAPITypes = [
         'status' => 'string',
         'data' => 'mixed',
+        'host' => '\Repull\Model\GetAirbnbListingQuality200ResponseHost',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness',
         'http_status' => 'int',
         'error' => '\Repull\Model\GetListingQuality200ResponseChannelsAirbnbError'
@@ -74,6 +75,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     protected static array $openAPIFormats = [
         'status' => null,
         'data' => null,
+        'host' => null,
         'data_freshness' => null,
         'http_status' => null,
         'error' => null
@@ -87,6 +89,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     protected static array $openAPINullables = [
         'status' => false,
         'data' => true,
+        'host' => true,
         'data_freshness' => false,
         'http_status' => false,
         'error' => false
@@ -170,6 +173,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     protected static array $attributeMap = [
         'status' => 'status',
         'data' => 'data',
+        'host' => 'host',
         'data_freshness' => 'dataFreshness',
         'http_status' => 'httpStatus',
         'error' => 'error'
@@ -183,6 +187,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     protected static array $setters = [
         'status' => 'setStatus',
         'data' => 'setData',
+        'host' => 'setHost',
         'data_freshness' => 'setDataFreshness',
         'http_status' => 'setHttpStatus',
         'error' => 'setError'
@@ -196,6 +201,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     protected static array $getters = [
         'status' => 'getStatus',
         'data' => 'getData',
+        'host' => 'getHost',
         'data_freshness' => 'getDataFreshness',
         'http_status' => 'getHttpStatus',
         'error' => 'getError'
@@ -267,6 +273,7 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
     {
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('data', $data ?? [], null);
+        $this->setIfExists('host', $data ?? [], null);
         $this->setIfExists('data_freshness', $data ?? [], null);
         $this->setIfExists('http_status', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
@@ -379,6 +386,40 @@ class GetListingQuality200ResponseChannelsAirbnb implements ModelInterface, Arra
             }
         }
         $this->container['data'] = $data;
+
+        return $this;
+    }
+
+    /**
+     * Gets host
+     *
+     * @return \Repull\Model\GetAirbnbListingQuality200ResponseHost|null
+     */
+    public function getHost(): ?\Repull\Model\GetAirbnbListingQuality200ResponseHost
+    {
+        return $this->container['host'];
+    }
+
+    /**
+     * Sets host
+     *
+     * @param \Repull\Model\GetAirbnbListingQuality200ResponseHost|null $host host
+     *
+     * @return $this
+     */
+    public function setHost(?\Repull\Model\GetAirbnbListingQuality200ResponseHost $host): static
+    {
+        if (is_null($host)) {
+            array_push($this->openAPINullablesSetToNull, 'host');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('host', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['host'] = $host;
 
         return $this;
     }

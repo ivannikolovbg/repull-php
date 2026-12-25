@@ -4339,7 +4339,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id. (required)
      * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one Booking.com property. (optional)
-     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. (optional, default to 'all')
+     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. &#x60;stats&#x60; and &#x60;all&#x60; add the Airbnb entry&#39;s &#x60;host&#x60; (host-account monthly quality stats). (optional, default to 'all')
      * @param  bool|null $wait &#x60;false&#x60;: queue Expedia&#39;s Partner Central read and answer at once (its entry is then &#x60;pending&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingQuality'] to see the possible values for this operation
      *
@@ -4366,7 +4366,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id. (required)
      * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one Booking.com property. (optional)
-     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. (optional, default to 'all')
+     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. &#x60;stats&#x60; and &#x60;all&#x60; add the Airbnb entry&#39;s &#x60;host&#x60; (host-account monthly quality stats). (optional, default to 'all')
      * @param  bool|null $wait &#x60;false&#x60;: queue Expedia&#39;s Partner Central read and answer at once (its entry is then &#x60;pending&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingQuality'] to see the possible values for this operation
      *
@@ -4499,7 +4499,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id. (required)
      * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one Booking.com property. (optional)
-     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. (optional, default to 'all')
+     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. &#x60;stats&#x60; and &#x60;all&#x60; add the Airbnb entry&#39;s &#x60;host&#x60; (host-account monthly quality stats). (optional, default to 'all')
      * @param  bool|null $wait &#x60;false&#x60;: queue Expedia&#39;s Partner Central read and answer at once (its entry is then &#x60;pending&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingQuality'] to see the possible values for this operation
      *
@@ -4529,7 +4529,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id. (required)
      * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one Booking.com property. (optional)
-     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. (optional, default to 'all')
+     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. &#x60;stats&#x60; and &#x60;all&#x60; add the Airbnb entry&#39;s &#x60;host&#x60; (host-account monthly quality stats). (optional, default to 'all')
      * @param  bool|null $wait &#x60;false&#x60;: queue Expedia&#39;s Partner Central read and answer at once (its entry is then &#x60;pending&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingQuality'] to see the possible values for this operation
      *
@@ -4588,7 +4588,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id. (required)
      * @param  string|null $hotel_id Booking.com hotel id, when the listing is published under more than one Booking.com property. (optional)
-     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. (optional, default to 'all')
+     * @param  string|null $type Airbnb&#39;s slice, as on &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60;. &#x60;stats&#x60; and &#x60;all&#x60; add the Airbnb entry&#39;s &#x60;host&#x60; (host-account monthly quality stats). (optional, default to 'all')
      * @param  bool|null $wait &#x60;false&#x60;: queue Expedia&#39;s Partner Central read and answer at once (its entry is then &#x60;pending&#x60;). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingQuality'] to see the possible values for this operation
      *

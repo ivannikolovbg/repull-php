@@ -84,6 +84,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         'pms_reservation_id' => 'string',
         'access_codes' => '\Repull\Model\ReservationAccessCode[]',
         'suggested_door_code' => 'string',
+        'channel_details' => '\Repull\Model\ReservationChannelDetails',
         'primary_guest' => '\Repull\Model\ReservationPrimaryGuest',
         'occupancy' => '\Repull\Model\ReservationOccupancy',
         'financials' => '\Repull\Model\ReservationFinancials',
@@ -136,6 +137,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         'pms_reservation_id' => null,
         'access_codes' => null,
         'suggested_door_code' => null,
+        'channel_details' => null,
         'primary_guest' => null,
         'occupancy' => null,
         'financials' => null,
@@ -188,6 +190,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         'pms_reservation_id' => true,
         'access_codes' => true,
         'suggested_door_code' => false,
+        'channel_details' => false,
         'primary_guest' => false,
         'occupancy' => false,
         'financials' => false,
@@ -310,6 +313,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         'pms_reservation_id' => 'pmsReservationId',
         'access_codes' => 'accessCodes',
         'suggested_door_code' => 'suggestedDoorCode',
+        'channel_details' => 'channelDetails',
         'primary_guest' => 'primaryGuest',
         'occupancy' => 'occupancy',
         'financials' => 'financials',
@@ -362,6 +366,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         'pms_reservation_id' => 'setPmsReservationId',
         'access_codes' => 'setAccessCodes',
         'suggested_door_code' => 'setSuggestedDoorCode',
+        'channel_details' => 'setChannelDetails',
         'primary_guest' => 'setPrimaryGuest',
         'occupancy' => 'setOccupancy',
         'financials' => 'setFinancials',
@@ -414,6 +419,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         'pms_reservation_id' => 'getPmsReservationId',
         'access_codes' => 'getAccessCodes',
         'suggested_door_code' => 'getSuggestedDoorCode',
+        'channel_details' => 'getChannelDetails',
         'primary_guest' => 'getPrimaryGuest',
         'occupancy' => 'getOccupancy',
         'financials' => 'getFinancials',
@@ -628,6 +634,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('pms_reservation_id', $data ?? [], null);
         $this->setIfExists('access_codes', $data ?? [], null);
         $this->setIfExists('suggested_door_code', $data ?? [], null);
+        $this->setIfExists('channel_details', $data ?? [], null);
         $this->setIfExists('primary_guest', $data ?? [], null);
         $this->setIfExists('occupancy', $data ?? [], null);
         $this->setIfExists('financials', $data ?? [], null);
@@ -1559,6 +1566,33 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable suggested_door_code cannot be null');
         }
         $this->container['suggested_door_code'] = $suggested_door_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_details
+     *
+     * @return \Repull\Model\ReservationChannelDetails|null
+     */
+    public function getChannelDetails(): ?\Repull\Model\ReservationChannelDetails
+    {
+        return $this->container['channel_details'];
+    }
+
+    /**
+     * Sets channel_details
+     *
+     * @param \Repull\Model\ReservationChannelDetails|null $channel_details channel_details
+     *
+     * @return $this
+     */
+    public function setChannelDetails(?\Repull\Model\ReservationChannelDetails $channel_details): static
+    {
+        if (is_null($channel_details)) {
+            throw new InvalidArgumentException('non-nullable channel_details cannot be null');
+        }
+        $this->container['channel_details'] = $channel_details;
 
         return $this;
     }

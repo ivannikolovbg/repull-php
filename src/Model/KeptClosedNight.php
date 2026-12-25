@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * KeptClosedNight Class Doc Comment
  *
- * @description A night an availability write asked to open that Repull&#39;s calendar keeps closed, because a reservation holds it — opening it could let a second guest book the same night. To release a booked night, cancel the reservation: &#x60;POST /v1/reservations/{id}/cancel&#x60; (with &#x60;scope: \&quot;repull\&quot;&#x60; for a channel booking).
+ * @description A night a write asked to open that stays closed. &#x60;reservation_holds_night&#x60;: Repull&#39;s calendar keeps it closed because a reservation holds it — opening it could let a second guest book the same night. To release a booked night, cancel the reservation: &#x60;POST /v1/reservations/{id}/cancel&#x60; (with &#x60;scope: \&quot;repull\&quot;&#x60; for a channel booking). &#x60;airbnb_exclusive&#x60;: the night opened in Repull&#39;s calendar and on Airbnb, but it is held for Airbnb by Optimize for Airbnb, so it was sent closed to &#x60;channel&#x60; until the booking period ends (https://repull.dev/docs/channels/airbnb-optimize). &#x60;channel_close_out&#x60;: the night opened, but &#x60;channel&#x60; keeps it closed by a close-out set for that channel.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,6 +62,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'string',
         'date' => '\DateTime',
         'reason' => 'string',
+        'channel' => 'string',
         'reservation' => '\Repull\Model\KeptClosedNightReservation'
     ];
 
@@ -74,6 +75,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => null,
         'date' => 'date',
         'reason' => null,
+        'channel' => null,
         'reservation' => null
     ];
 
@@ -86,6 +88,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => false,
         'date' => false,
         'reason' => false,
+        'channel' => false,
         'reservation' => true
     ];
 
@@ -168,6 +171,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'listingId',
         'date' => 'date',
         'reason' => 'reason',
+        'channel' => 'channel',
         'reservation' => 'reservation'
     ];
 
@@ -180,6 +184,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'setListingId',
         'date' => 'setDate',
         'reason' => 'setReason',
+        'channel' => 'setChannel',
         'reservation' => 'setReservation'
     ];
 
@@ -192,6 +197,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         'listing_id' => 'getListingId',
         'date' => 'getDate',
         'reason' => 'getReason',
+        'channel' => 'getChannel',
         'reservation' => 'getReservation'
     ];
 
@@ -228,6 +234,8 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
     }
 
     public const REASON_RESERVATION_HOLDS_NIGHT = 'reservation_holds_night';
+    public const REASON_AIRBNB_EXCLUSIVE = 'airbnb_exclusive';
+    public const REASON_CHANNEL_CLOSE_OUT = 'channel_close_out';
 
     /**
      * Gets allowable values of the enum
@@ -238,6 +246,8 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
     {
         return [
             self::REASON_RESERVATION_HOLDS_NIGHT,
+            self::REASON_AIRBNB_EXCLUSIVE,
+            self::REASON_CHANNEL_CLOSE_OUT,
         ];
     }
 
@@ -258,6 +268,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('date', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
+        $this->setIfExists('channel', $data ?? [], null);
         $this->setIfExists('reservation', $data ?? [], null);
     }
 
@@ -386,7 +397,7 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets reason
      *
-     * @param string $reason `reservation_holds_night`: a reservation sits on this night (its check-out day is not held).
+     * @param string $reason `reservation_holds_night`: a reservation sits on this night (its check-out day is not held). `airbnb_exclusive`: held for Airbnb by Optimize for Airbnb, so closed on `channel`. `channel_close_out`: closed on `channel` by a close-out for that channel.
      *
      * @return $this
      */
@@ -397,6 +408,33 @@ class KeptClosedNight implements ModelInterface, ArrayAccess, JsonSerializable
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['reason'] = $reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel
+     *
+     * @return string|null
+     */
+    public function getChannel(): ?string
+    {
+        return $this->container['channel'];
+    }
+
+    /**
+     * Sets channel
+     *
+     * @param string|null $channel On `airbnb_exclusive` and `channel_close_out`: the channel the night was sent closed to. Absent on `reservation_holds_night` (closed everywhere).
+     *
+     * @return $this
+     */
+    public function setChannel(?string $channel): static
+    {
+        if (is_null($channel)) {
+            throw new InvalidArgumentException('non-nullable channel cannot be null');
+        }
+        $this->container['channel'] = $channel;
 
         return $this;
     }

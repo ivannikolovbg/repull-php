@@ -70,7 +70,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'availability_type' => 'string',
         'notes' => 'string',
         'full_stay_required' => 'bool',
-        'units' => '\Repull\Model\PropertyAvailabilityUnit[]'
+        'units' => '\Repull\Model\PropertyAvailabilityUnit[]',
+        'channel_closures' => '\Repull\Model\ChannelClosure[]'
     ];
 
     /**
@@ -90,7 +91,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'availability_type' => null,
         'notes' => null,
         'full_stay_required' => null,
-        'units' => null
+        'units' => null,
+        'channel_closures' => null
     ];
 
     /**
@@ -110,7 +112,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'availability_type' => true,
         'notes' => true,
         'full_stay_required' => false,
-        'units' => false
+        'units' => false,
+        'channel_closures' => false
     ];
 
     /**
@@ -200,7 +203,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'availability_type' => 'availabilityType',
         'notes' => 'notes',
         'full_stay_required' => 'fullStayRequired',
-        'units' => 'units'
+        'units' => 'units',
+        'channel_closures' => 'channelClosures'
     ];
 
     /**
@@ -220,7 +224,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'availability_type' => 'setAvailabilityType',
         'notes' => 'setNotes',
         'full_stay_required' => 'setFullStayRequired',
-        'units' => 'setUnits'
+        'units' => 'setUnits',
+        'channel_closures' => 'setChannelClosures'
     ];
 
     /**
@@ -240,7 +245,8 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         'availability_type' => 'getAvailabilityType',
         'notes' => 'getNotes',
         'full_stay_required' => 'getFullStayRequired',
-        'units' => 'getUnits'
+        'units' => 'getUnits',
+        'channel_closures' => 'getChannelClosures'
     ];
 
     /**
@@ -302,6 +308,7 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('full_stay_required', $data ?? [], null);
         $this->setIfExists('units', $data ?? [], null);
+        $this->setIfExists('channel_closures', $data ?? [], null);
     }
 
     /**
@@ -706,6 +713,33 @@ class PropertyAvailabilityDay implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable units cannot be null');
         }
         $this->container['units'] = $units;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_closures
+     *
+     * @return \Repull\Model\ChannelClosure[]|null
+     */
+    public function getChannelClosures(): ?array
+    {
+        return $this->container['channel_closures'];
+    }
+
+    /**
+     * Sets channel_closures
+     *
+     * @param \Repull\Model\ChannelClosure[]|null $channel_closures Only on nights closed on some channels while staying open on others: one entry per channel the night is closed on. Today: the night is held for Airbnb by Optimize for Airbnb (`reason: airbnb_exclusive`) — it sells on Airbnb only, and is closed on every other connected channel until `until`, the last day of the booking period. After that the night reopens there if it is still free. Absent on every other night. See https://repull.dev/docs/channels/airbnb-optimize.
+     *
+     * @return $this
+     */
+    public function setChannelClosures(?array $channel_closures): static
+    {
+        if (is_null($channel_closures)) {
+            throw new InvalidArgumentException('non-nullable channel_closures cannot be null');
+        }
+        $this->container['channel_closures'] = $channel_closures;
 
         return $this;
     }

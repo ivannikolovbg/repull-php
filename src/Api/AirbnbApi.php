@@ -89,6 +89,9 @@ class AirbnbApi
         'airbnbSetup' => [
             'application/json',
         ],
+        'bulkDecideAirbnbOptimizeOpportunities' => [
+            'application/json',
+        ],
         'cancelAirbnbAlteration' => [
             'application/json',
         ],
@@ -99,6 +102,9 @@ class AirbnbApi
             'application/json',
         ],
         'createAirbnbOffer' => [
+            'application/json',
+        ],
+        'decideAirbnbOptimizeOpportunity' => [
             'application/json',
         ],
         'declineAirbnbAlteration' => [
@@ -158,6 +164,9 @@ class AirbnbApi
         'getAirbnbListingFees' => [
             'application/json',
         ],
+        'getAirbnbListingOptimize' => [
+            'application/json',
+        ],
         'getAirbnbListingPricing' => [
             'application/json',
         ],
@@ -207,6 +216,9 @@ class AirbnbApi
             'application/json',
         ],
         'listAirbnbListings' => [
+            'application/json',
+        ],
+        'listAirbnbOptimizeOpportunities' => [
             'application/json',
         ],
         'listAirbnbPropertyPhotos' => [
@@ -2324,6 +2336,345 @@ class AirbnbApi
     }
 
     /**
+     * Operation bulkDecideAirbnbOptimizeOpportunities
+     *
+     * Opt in or out of many Optimize for Airbnb opportunities
+     *
+     * @param  \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request airbnb_optimize_bulk_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbOptimizeBulkResponse|\Repull\Model\Error|null
+     */
+    public function bulkDecideAirbnbOptimizeOpportunities(
+        \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request,
+        string $contentType = self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'][0]
+    ): \Repull\Model\AirbnbOptimizeBulkResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->bulkDecideAirbnbOptimizeOpportunitiesWithHttpInfo($airbnb_optimize_bulk_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bulkDecideAirbnbOptimizeOpportunitiesWithHttpInfo
+     *
+     * Opt in or out of many Optimize for Airbnb opportunities
+     *
+     * @param  \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbOptimizeBulkResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bulkDecideAirbnbOptimizeOpportunitiesWithHttpInfo(
+        \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request,
+        string $contentType = self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'][0]
+    ): array
+    {
+        $request = $this->bulkDecideAirbnbOptimizeOpportunitiesRequest($airbnb_optimize_bulk_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbOptimizeBulkResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbOptimizeBulkResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbOptimizeBulkResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bulkDecideAirbnbOptimizeOpportunitiesAsync
+     *
+     * Opt in or out of many Optimize for Airbnb opportunities
+     *
+     * @param  \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function bulkDecideAirbnbOptimizeOpportunitiesAsync(
+        \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request,
+        string $contentType = self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'][0]
+    ): PromiseInterface
+    {
+        return $this->bulkDecideAirbnbOptimizeOpportunitiesAsyncWithHttpInfo($airbnb_optimize_bulk_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bulkDecideAirbnbOptimizeOpportunitiesAsyncWithHttpInfo
+     *
+     * Opt in or out of many Optimize for Airbnb opportunities
+     *
+     * @param  \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function bulkDecideAirbnbOptimizeOpportunitiesAsyncWithHttpInfo(
+        \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request,
+        string $contentType = self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbOptimizeBulkResponse';
+        $request = $this->bulkDecideAirbnbOptimizeOpportunitiesRequest($airbnb_optimize_bulk_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bulkDecideAirbnbOptimizeOpportunities'
+     *
+     * @param  \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bulkDecideAirbnbOptimizeOpportunitiesRequest(
+        \Repull\Model\AirbnbOptimizeBulkRequest $airbnb_optimize_bulk_request,
+        string $contentType = self::contentTypes['bulkDecideAirbnbOptimizeOpportunities'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'airbnb_optimize_bulk_request' is set
+        if ($airbnb_optimize_bulk_request === null || (is_array($airbnb_optimize_bulk_request) && count($airbnb_optimize_bulk_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $airbnb_optimize_bulk_request when calling bulkDecideAirbnbOptimizeOpportunities'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/optimize/bulk';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($airbnb_optimize_bulk_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($airbnb_optimize_bulk_request));
+            } else {
+                $httpBody = $airbnb_optimize_bulk_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation cancelAirbnbAlteration
      *
      * Cancel Airbnb alteration
@@ -3656,6 +4007,437 @@ class AirbnbApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_airbnb_offer_request));
             } else {
                 $httpBody = $create_airbnb_offer_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation decideAirbnbOptimizeOpportunity
+     *
+     * Opt in or out of an Optimize for Airbnb opportunity
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $opportunity_id The opportunity&#39;s &#x60;id&#x60; from &#x60;GET /v1/channels/airbnb/listings/{id}/optimize&#x60;. (required)
+     * @param  \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request airbnb_optimize_decision_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['decideAirbnbOptimizeOpportunity'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbOptimizeDecisionResponse|\Repull\Model\Error|null
+     */
+    public function decideAirbnbOptimizeOpportunity(
+        int $id,
+        string $opportunity_id,
+        \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request,
+        string $contentType = self::contentTypes['decideAirbnbOptimizeOpportunity'][0]
+    ): \Repull\Model\AirbnbOptimizeDecisionResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->decideAirbnbOptimizeOpportunityWithHttpInfo($id, $opportunity_id, $airbnb_optimize_decision_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation decideAirbnbOptimizeOpportunityWithHttpInfo
+     *
+     * Opt in or out of an Optimize for Airbnb opportunity
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $opportunity_id The opportunity&#39;s &#x60;id&#x60; from &#x60;GET /v1/channels/airbnb/listings/{id}/optimize&#x60;. (required)
+     * @param  \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['decideAirbnbOptimizeOpportunity'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbOptimizeDecisionResponse|\Repull\Model\AirbnbOptimizeDecisionResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function decideAirbnbOptimizeOpportunityWithHttpInfo(
+        int $id,
+        string $opportunity_id,
+        \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request,
+        string $contentType = self::contentTypes['decideAirbnbOptimizeOpportunity'][0]
+    ): array
+    {
+        $request = $this->decideAirbnbOptimizeOpportunityRequest($id, $opportunity_id, $airbnb_optimize_decision_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbOptimizeDecisionResponse',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbOptimizeDecisionResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbOptimizeDecisionResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbOptimizeDecisionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbOptimizeDecisionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation decideAirbnbOptimizeOpportunityAsync
+     *
+     * Opt in or out of an Optimize for Airbnb opportunity
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $opportunity_id The opportunity&#39;s &#x60;id&#x60; from &#x60;GET /v1/channels/airbnb/listings/{id}/optimize&#x60;. (required)
+     * @param  \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['decideAirbnbOptimizeOpportunity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function decideAirbnbOptimizeOpportunityAsync(
+        int $id,
+        string $opportunity_id,
+        \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request,
+        string $contentType = self::contentTypes['decideAirbnbOptimizeOpportunity'][0]
+    ): PromiseInterface
+    {
+        return $this->decideAirbnbOptimizeOpportunityAsyncWithHttpInfo($id, $opportunity_id, $airbnb_optimize_decision_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation decideAirbnbOptimizeOpportunityAsyncWithHttpInfo
+     *
+     * Opt in or out of an Optimize for Airbnb opportunity
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $opportunity_id The opportunity&#39;s &#x60;id&#x60; from &#x60;GET /v1/channels/airbnb/listings/{id}/optimize&#x60;. (required)
+     * @param  \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['decideAirbnbOptimizeOpportunity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function decideAirbnbOptimizeOpportunityAsyncWithHttpInfo(
+        int $id,
+        string $opportunity_id,
+        \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request,
+        string $contentType = self::contentTypes['decideAirbnbOptimizeOpportunity'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbOptimizeDecisionResponse';
+        $request = $this->decideAirbnbOptimizeOpportunityRequest($id, $opportunity_id, $airbnb_optimize_decision_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'decideAirbnbOptimizeOpportunity'
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $opportunity_id The opportunity&#39;s &#x60;id&#x60; from &#x60;GET /v1/channels/airbnb/listings/{id}/optimize&#x60;. (required)
+     * @param  \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['decideAirbnbOptimizeOpportunity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function decideAirbnbOptimizeOpportunityRequest(
+        int $id,
+        string $opportunity_id,
+        \Repull\Model\AirbnbOptimizeDecisionRequest $airbnb_optimize_decision_request,
+        string $contentType = self::contentTypes['decideAirbnbOptimizeOpportunity'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling decideAirbnbOptimizeOpportunity'
+            );
+        }
+
+        // verify the required parameter 'opportunity_id' is set
+        if ($opportunity_id === null || (is_array($opportunity_id) && count($opportunity_id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $opportunity_id when calling decideAirbnbOptimizeOpportunity'
+            );
+        }
+
+        // verify the required parameter 'airbnb_optimize_decision_request' is set
+        if ($airbnb_optimize_decision_request === null || (is_array($airbnb_optimize_decision_request) && count($airbnb_optimize_decision_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $airbnb_optimize_decision_request when calling decideAirbnbOptimizeOpportunity'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/listings/{id}/optimize/{opportunityId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($opportunity_id !== null) {
+            $resourcePath = str_replace(
+                '{opportunityId}',
+                ObjectSerializer::toPathValue($opportunity_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($airbnb_optimize_decision_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($airbnb_optimize_decision_request));
+            } else {
+                $httpBody = $airbnb_optimize_decision_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -10515,6 +11297,346 @@ class AirbnbApi
     }
 
     /**
+     * Operation getAirbnbListingOptimize
+     *
+     * Get Optimize for Airbnb for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingOptimize'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbOptimizeListingResponse|\Repull\Model\Error|null
+     */
+    public function getAirbnbListingOptimize(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingOptimize'][0]
+    ): \Repull\Model\AirbnbOptimizeListingResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->getAirbnbListingOptimizeWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getAirbnbListingOptimizeWithHttpInfo
+     *
+     * Get Optimize for Airbnb for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingOptimize'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbOptimizeListingResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAirbnbListingOptimizeWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingOptimize'][0]
+    ): array
+    {
+        $request = $this->getAirbnbListingOptimizeRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbOptimizeListingResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbOptimizeListingResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbOptimizeListingResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAirbnbListingOptimizeAsync
+     *
+     * Get Optimize for Airbnb for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingOptimize'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAirbnbListingOptimizeAsync(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingOptimize'][0]
+    ): PromiseInterface
+    {
+        return $this->getAirbnbListingOptimizeAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAirbnbListingOptimizeAsyncWithHttpInfo
+     *
+     * Get Optimize for Airbnb for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingOptimize'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAirbnbListingOptimizeAsyncWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingOptimize'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbOptimizeListingResponse';
+        $request = $this->getAirbnbListingOptimizeRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAirbnbListingOptimize'
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingOptimize'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAirbnbListingOptimizeRequest(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingOptimize'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getAirbnbListingOptimize'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/listings/{id}/optimize';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getAirbnbListingPricing
      *
      * Get Airbnb pricing
@@ -10765,7 +11887,7 @@ class AirbnbApi
      * Get Airbnb listing quality
      *
      * @param  string $id Repull listing id (numeric string). (required)
-     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60;. (optional, default to 'all')
+     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60; plus &#x60;host&#x60;; &#x60;stats&#x60; returns the listing&#39;s monthly stats plus &#x60;host&#x60;. (optional, default to 'all')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingQuality'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -10788,7 +11910,7 @@ class AirbnbApi
      * Get Airbnb listing quality
      *
      * @param  string $id Repull listing id (numeric string). (required)
-     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60;. (optional, default to 'all')
+     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60; plus &#x60;host&#x60;; &#x60;stats&#x60; returns the listing&#39;s monthly stats plus &#x60;host&#x60;. (optional, default to 'all')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingQuality'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -10945,7 +12067,7 @@ class AirbnbApi
      * Get Airbnb listing quality
      *
      * @param  string $id Repull listing id (numeric string). (required)
-     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60;. (optional, default to 'all')
+     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60; plus &#x60;host&#x60;; &#x60;stats&#x60; returns the listing&#39;s monthly stats plus &#x60;host&#x60;. (optional, default to 'all')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingQuality'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -10971,7 +12093,7 @@ class AirbnbApi
      * Get Airbnb listing quality
      *
      * @param  string $id Repull listing id (numeric string). (required)
-     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60;. (optional, default to 'all')
+     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60; plus &#x60;host&#x60;; &#x60;stats&#x60; returns the listing&#39;s monthly stats plus &#x60;host&#x60;. (optional, default to 'all')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingQuality'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -11026,7 +12148,7 @@ class AirbnbApi
      * Create request for operation 'getAirbnbListingQuality'
      *
      * @param  string $id Repull listing id (numeric string). (required)
-     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60;. (optional, default to 'all')
+     * @param  string|null $type Which quality slice to return. &#x60;all&#x60; returns &#x60;{ standards, issues }&#x60; plus &#x60;host&#x60;; &#x60;stats&#x60; returns the listing&#39;s monthly stats plus &#x60;host&#x60;. (optional, default to 'all')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingQuality'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -16313,6 +17435,439 @@ class AirbnbApi
             $include,
             'include', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listAirbnbOptimizeOpportunities
+     *
+     * List Optimize for Airbnb opportunities across the workspace
+     *
+     * @param  string|null $state Only opportunities in this state; listings left with none are left out. (optional)
+     * @param  int|null $listing_id Only this listing. (optional)
+     * @param  int|null $limit Listings per page. (optional, default to 50)
+     * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
+     * @param  int|null $offset Alternative to &#x60;cursor&#x60;: listings to skip. (optional)
+     * @param  bool|null $include_total Include &#x60;pagination.total&#x60;. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbOptimizeWorkspaceResponse|\Repull\Model\Error|null
+     */
+    public function listAirbnbOptimizeOpportunities(
+        ?string $state = null,
+        ?int $listing_id = null,
+        ?int $limit = 50,
+        ?string $cursor = null,
+        ?int $offset = null,
+        ?bool $include_total = true,
+        string $contentType = self::contentTypes['listAirbnbOptimizeOpportunities'][0]
+    ): \Repull\Model\AirbnbOptimizeWorkspaceResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->listAirbnbOptimizeOpportunitiesWithHttpInfo($state, $listing_id, $limit, $cursor, $offset, $include_total, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listAirbnbOptimizeOpportunitiesWithHttpInfo
+     *
+     * List Optimize for Airbnb opportunities across the workspace
+     *
+     * @param  string|null $state Only opportunities in this state; listings left with none are left out. (optional)
+     * @param  int|null $listing_id Only this listing. (optional)
+     * @param  int|null $limit Listings per page. (optional, default to 50)
+     * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
+     * @param  int|null $offset Alternative to &#x60;cursor&#x60;: listings to skip. (optional)
+     * @param  bool|null $include_total Include &#x60;pagination.total&#x60;. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbOptimizeWorkspaceResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listAirbnbOptimizeOpportunitiesWithHttpInfo(
+        ?string $state = null,
+        ?int $listing_id = null,
+        ?int $limit = 50,
+        ?string $cursor = null,
+        ?int $offset = null,
+        ?bool $include_total = true,
+        string $contentType = self::contentTypes['listAirbnbOptimizeOpportunities'][0]
+    ): array
+    {
+        $request = $this->listAirbnbOptimizeOpportunitiesRequest($state, $listing_id, $limit, $cursor, $offset, $include_total, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbOptimizeWorkspaceResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbOptimizeWorkspaceResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbOptimizeWorkspaceResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listAirbnbOptimizeOpportunitiesAsync
+     *
+     * List Optimize for Airbnb opportunities across the workspace
+     *
+     * @param  string|null $state Only opportunities in this state; listings left with none are left out. (optional)
+     * @param  int|null $listing_id Only this listing. (optional)
+     * @param  int|null $limit Listings per page. (optional, default to 50)
+     * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
+     * @param  int|null $offset Alternative to &#x60;cursor&#x60;: listings to skip. (optional)
+     * @param  bool|null $include_total Include &#x60;pagination.total&#x60;. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listAirbnbOptimizeOpportunitiesAsync(
+        ?string $state = null,
+        ?int $listing_id = null,
+        ?int $limit = 50,
+        ?string $cursor = null,
+        ?int $offset = null,
+        ?bool $include_total = true,
+        string $contentType = self::contentTypes['listAirbnbOptimizeOpportunities'][0]
+    ): PromiseInterface
+    {
+        return $this->listAirbnbOptimizeOpportunitiesAsyncWithHttpInfo($state, $listing_id, $limit, $cursor, $offset, $include_total, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listAirbnbOptimizeOpportunitiesAsyncWithHttpInfo
+     *
+     * List Optimize for Airbnb opportunities across the workspace
+     *
+     * @param  string|null $state Only opportunities in this state; listings left with none are left out. (optional)
+     * @param  int|null $listing_id Only this listing. (optional)
+     * @param  int|null $limit Listings per page. (optional, default to 50)
+     * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
+     * @param  int|null $offset Alternative to &#x60;cursor&#x60;: listings to skip. (optional)
+     * @param  bool|null $include_total Include &#x60;pagination.total&#x60;. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listAirbnbOptimizeOpportunitiesAsyncWithHttpInfo(
+        ?string $state = null,
+        ?int $listing_id = null,
+        ?int $limit = 50,
+        ?string $cursor = null,
+        ?int $offset = null,
+        ?bool $include_total = true,
+        string $contentType = self::contentTypes['listAirbnbOptimizeOpportunities'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbOptimizeWorkspaceResponse';
+        $request = $this->listAirbnbOptimizeOpportunitiesRequest($state, $listing_id, $limit, $cursor, $offset, $include_total, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listAirbnbOptimizeOpportunities'
+     *
+     * @param  string|null $state Only opportunities in this state; listings left with none are left out. (optional)
+     * @param  int|null $listing_id Only this listing. (optional)
+     * @param  int|null $limit Listings per page. (optional, default to 50)
+     * @param  string|null $cursor &#x60;pagination.nextCursor&#x60; from the previous page. (optional)
+     * @param  int|null $offset Alternative to &#x60;cursor&#x60;: listings to skip. (optional)
+     * @param  bool|null $include_total Include &#x60;pagination.total&#x60;. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAirbnbOptimizeOpportunities'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listAirbnbOptimizeOpportunitiesRequest(
+        ?string $state = null,
+        ?int $listing_id = null,
+        ?int $limit = 50,
+        ?string $cursor = null,
+        ?int $offset = null,
+        ?bool $include_total = true,
+        string $contentType = self::contentTypes['listAirbnbOptimizeOpportunities'][0]
+    ): Request
+    {
+
+
+
+        if ($limit !== null && $limit > 100) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling AirbnbApi.listAirbnbOptimizeOpportunities, must be smaller than or equal to 100.');
+        }
+        
+
+        if ($offset !== null && $offset < 0) {
+            throw new InvalidArgumentException('invalid value for "$offset" when calling AirbnbApi.listAirbnbOptimizeOpportunities, must be bigger than or equal to 0.');
+        }
+        
+
+
+        $resourcePath = '/v1/channels/airbnb/optimize';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $state,
+            'state', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $listing_id,
+            'listing_id', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cursor,
+            'cursor', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $offset,
+            'offset', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include_total,
+            'include_total', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false, // required
