@@ -66,7 +66,7 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'height' => 'int',
         'sort_order' => 'int',
         'source_url' => 'string',
-        'room_id' => 'int',
+        'room_id' => 'string',
         'tags' => 'string[]'
     ];
 
@@ -690,9 +690,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
     /**
      * Gets room_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getRoomId(): ?int
+    public function getRoomId(): ?string
     {
         return $this->container['room_id'];
     }
@@ -700,11 +700,11 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
     /**
      * Sets room_id
      *
-     * @param int|null $room_id One of the listing's rooms (`rooms[].id` of `GET /v1/listings/{id}?include=rooms`); `null` or omitted = no room. A room this same request adds has no id yet: add it first, then assign photos. An id that is not one of the listing's rooms is refused with `422 invalid_params` naming `photos[i].roomId`. On publish: Airbnb puts the photo in that room (the photo tour); Booking.com puts it in the listing's room gallery and adds the room type's tag; Expedia puts it on the room type. See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
+     * @param string|null $room_id A string, like every Repull id (a number is accepted too). One of the listing's rooms (`rooms[].id` of `GET /v1/listings/{id}?include=rooms`); `null` or omitted = no room. A room this same request adds has no id yet: add it first, then assign photos. An id that is not one of the listing's rooms is refused with `422 invalid_params` naming `photos[i].roomId`. On publish: Airbnb puts the photo in that room (the photo tour); Booking.com puts it in the listing's room gallery and adds the room type's tag; Expedia puts it on the room type. See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
      *
      * @return $this
      */
-    public function setRoomId(?int $room_id): static
+    public function setRoomId(?string $room_id): static
     {
         if (is_null($room_id)) {
             array_push($this->openAPINullablesSetToNull, 'room_id');

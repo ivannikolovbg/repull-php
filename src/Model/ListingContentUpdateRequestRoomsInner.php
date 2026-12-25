@@ -58,7 +58,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'id' => 'int',
+        'id' => 'string',
         'room_type' => 'string',
         'room_name' => 'string',
         'room_number' => 'int',
@@ -308,9 +308,9 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
     /**
      * Gets id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getId(): ?int
+    public function getId(): ?string
     {
         return $this->container['id'];
     }
@@ -318,11 +318,11 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
     /**
      * Sets id
      *
-     * @param int|null $id Keep this existing room (`rooms[].id` from a read) and the photos assigned to it. A room sent without `id` keeps the id of an existing room with the same `roomType` and `roomNumber`; any other room is new. A room left out is deleted and its photos lose their `roomId`. An id that is not one of the listing's rooms is refused with `422 invalid_params` naming `rooms[i].id`.
+     * @param string|null $id A string, like every Repull id (a number is accepted too). Keep this existing room (`rooms[].id` from a read) and the photos assigned to it. A room sent without `id` keeps the id of an existing room with the same `roomType` and `roomNumber`; any other room is new. A room left out is deleted and its photos lose their `roomId`. An id that is not one of the listing's rooms is refused with `422 invalid_params` naming `rooms[i].id`.
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(?string $id): static
     {
         if (is_null($id)) {
             array_push($this->openAPINullablesSetToNull, 'id');

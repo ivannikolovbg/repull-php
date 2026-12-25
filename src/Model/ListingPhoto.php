@@ -61,7 +61,7 @@ class ListingPhoto implements ModelInterface, ArrayAccess, JsonSerializable
         'url' => 'string',
         'path' => 'string',
         'size' => 'int',
-        'room_id' => 'int',
+        'room_id' => 'string',
         'tags' => 'string[]',
         'created_at' => '\DateTime'
     ];
@@ -471,9 +471,9 @@ class ListingPhoto implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets room_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getRoomId(): ?int
+    public function getRoomId(): ?string
     {
         return $this->container['room_id'];
     }
@@ -481,11 +481,11 @@ class ListingPhoto implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets room_id
      *
-     * @param int|null $room_id The listing room this photo is in, when the file is one of the listing's photos (`PUT /v1/listings/{id}/content` `photos`); else `null`.
+     * @param string|null $room_id The listing room this photo is in, when the file is one of the listing's photos (`PUT /v1/listings/{id}/content` `photos`); else `null`.
      *
      * @return $this
      */
-    public function setRoomId(?int $room_id): static
+    public function setRoomId(?string $room_id): static
     {
         if (is_null($room_id)) {
             array_push($this->openAPINullablesSetToNull, 'room_id');

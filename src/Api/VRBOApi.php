@@ -17470,12 +17470,12 @@ class VRBOApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListVrboListings200Response
+     * @return \Repull\Model\VrboListing[]
      */
     public function listVrboListings(
         ?string $status = 'active',
         string $contentType = self::contentTypes['listVrboListings'][0]
-    ): \Repull\Model\ListVrboListings200Response
+    ): array
     {
         list($response) = $this->listVrboListingsWithHttpInfo($status, $contentType);
         return $response;
@@ -17491,7 +17491,7 @@ class VRBOApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListVrboListings200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\VrboListing[], HTTP status code, HTTP response headers (array of strings)
      */
     public function listVrboListingsWithHttpInfo(
         ?string $status = 'active',
@@ -17525,7 +17525,7 @@ class VRBOApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ListVrboListings200Response',
+                        '\Repull\Model\VrboListing[]',
                         $request,
                         $response,
                     );
@@ -17546,7 +17546,7 @@ class VRBOApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ListVrboListings200Response',
+                '\Repull\Model\VrboListing[]',
                 $request,
                 $response,
             );
@@ -17555,7 +17555,7 @@ class VRBOApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ListVrboListings200Response',
+                        '\Repull\Model\VrboListing[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17606,7 +17606,7 @@ class VRBOApi
         string $contentType = self::contentTypes['listVrboListings'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ListVrboListings200Response';
+        $returnType = '\Repull\Model\VrboListing[]';
         $request = $this->listVrboListingsRequest($status, $contentType);
 
         return $this->client

@@ -7386,11 +7386,11 @@ class BookingComApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListBookingConversations200Response|\Repull\Model\Error
+     * @return \Repull\Model\BookingConversation[]|\Repull\Model\Error
      */
     public function listBookingConversations(
         string $contentType = self::contentTypes['listBookingConversations'][0]
-    ): \Repull\Model\ListBookingConversations200Response|\Repull\Model\Error
+    ): array|\Repull\Model\Error
     {
         list($response) = $this->listBookingConversationsWithHttpInfo($contentType);
         return $response;
@@ -7405,7 +7405,7 @@ class BookingComApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListBookingConversations200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\BookingConversation[]|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBookingConversationsWithHttpInfo(
         string $contentType = self::contentTypes['listBookingConversations'][0]
@@ -7438,7 +7438,7 @@ class BookingComApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ListBookingConversations200Response',
+                        '\Repull\Model\BookingConversation[]',
                         $request,
                         $response,
                     );
@@ -7477,7 +7477,7 @@ class BookingComApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ListBookingConversations200Response',
+                '\Repull\Model\BookingConversation[]',
                 $request,
                 $response,
             );
@@ -7486,7 +7486,7 @@ class BookingComApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ListBookingConversations200Response',
+                        '\Repull\Model\BookingConversation[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7557,7 +7557,7 @@ class BookingComApi
         string $contentType = self::contentTypes['listBookingConversations'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ListBookingConversations200Response';
+        $returnType = '\Repull\Model\BookingConversation[]';
         $request = $this->listBookingConversationsRequest($contentType);
 
         return $this->client
@@ -8105,12 +8105,12 @@ class BookingComApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListBookingProperties200Response
+     * @return \Repull\Model\BookingProperty[]
      */
     public function listBookingProperties(
         ?string $status = 'active',
         string $contentType = self::contentTypes['listBookingProperties'][0]
-    ): \Repull\Model\ListBookingProperties200Response
+    ): array
     {
         list($response) = $this->listBookingPropertiesWithHttpInfo($status, $contentType);
         return $response;
@@ -8126,7 +8126,7 @@ class BookingComApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListBookingProperties200Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\BookingProperty[], HTTP status code, HTTP response headers (array of strings)
      */
     public function listBookingPropertiesWithHttpInfo(
         ?string $status = 'active',
@@ -8160,7 +8160,7 @@ class BookingComApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ListBookingProperties200Response',
+                        '\Repull\Model\BookingProperty[]',
                         $request,
                         $response,
                     );
@@ -8181,7 +8181,7 @@ class BookingComApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ListBookingProperties200Response',
+                '\Repull\Model\BookingProperty[]',
                 $request,
                 $response,
             );
@@ -8190,7 +8190,7 @@ class BookingComApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ListBookingProperties200Response',
+                        '\Repull\Model\BookingProperty[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8241,7 +8241,7 @@ class BookingComApi
         string $contentType = self::contentTypes['listBookingProperties'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ListBookingProperties200Response';
+        $returnType = '\Repull\Model\BookingProperty[]';
         $request = $this->listBookingPropertiesRequest($status, $contentType);
 
         return $this->client

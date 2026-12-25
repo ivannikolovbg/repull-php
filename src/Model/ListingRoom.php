@@ -60,7 +60,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'type' => 'string',
         'name' => 'string',
-        'id' => 'int',
+        'id' => 'string',
         'number' => 'int',
         'is_private' => 'bool',
         'beds' => '\Repull\Model\ListingRoomBedsInner[]'
@@ -362,9 +362,9 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getId(): ?int
+    public function getId(): ?string
     {
         return $this->container['id'];
     }
@@ -372,11 +372,11 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id The room's id: what a photo's `roomId` refers to.
+     * @param string|null $id The room's id: what a photo's `roomId` refers to.
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(?string $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');

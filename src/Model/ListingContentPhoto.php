@@ -65,7 +65,7 @@ class ListingContentPhoto implements ModelInterface, ArrayAccess, JsonSerializab
         'width' => 'int',
         'height' => 'int',
         'sort_order' => 'int',
-        'room_id' => 'int',
+        'room_id' => 'string',
         'tags' => 'string[]'
     ];
 
@@ -635,9 +635,9 @@ class ListingContentPhoto implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets room_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getRoomId(): ?int
+    public function getRoomId(): ?string
     {
         return $this->container['room_id'];
     }
@@ -645,11 +645,11 @@ class ListingContentPhoto implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets room_id
      *
-     * @param int|null $room_id The listing room the photo is in (`rooms[].id`), or `null`.
+     * @param string|null $room_id The listing room the photo is in (`rooms[].id`), or `null`.
      *
      * @return $this
      */
-    public function setRoomId(?int $room_id): static
+    public function setRoomId(?string $room_id): static
     {
         if (is_null($room_id)) {
             array_push($this->openAPINullablesSetToNull, 'room_id');
