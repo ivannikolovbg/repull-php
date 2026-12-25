@@ -5,6 +5,14 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.113 — 2026-12-25
+
+- New: `DELETE /v1/channels/airbnb/listings/{id}/seamless-entry`
+- New: `GET /v1/channels/airbnb/listings/{id}/seamless-entry`
+- New: `PUT /v1/channels/airbnb/listings/{id}/seamless-entry`
+- Seamless Entry: `getAirbnbListingSeamlessEntry`, `updateAirbnbListingSeamlessEntry`, `disableAirbnbListingSeamlessEntry` and the `AirbnbSeamlessEntry*` models; `channelDetails.airbnb.seamlessEntry` on reservations; webhook event `airbnb.seamless_entry.disconnected`.
+- Regenerated from the live spec.
+
 ## 0.2.112 — 2026-12-25
 
 - New: `GET /v1/channels/airbnb/listings/{id}/optimize`
