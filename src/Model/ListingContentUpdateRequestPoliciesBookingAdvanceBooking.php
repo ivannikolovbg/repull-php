@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingContentUpdateRequestPoliciesBookingAdvanceBooking Class Doc Comment
  *
- * @description How far ahead guests can book on Booking.com. &#x60;minHours&#x60;: at least this many hours before arrival (0 to 8640). &#x60;maxDays&#x60;: at most this many days ahead (1 to 360, Booking.com&#39;s limit). A field you leave out keeps its value; &#x60;null&#x60; in a field clears it; &#x60;advanceBooking: null&#x60; clears both, so Booking.com follows the listing&#39;s Airbnb settings again. Sent by the next &#x60;POST /v1/listings/{id}/publish/booking&#x60; and kept by every calendar push after it.
+ * @description How far ahead guests can book on Booking.com. &#x60;minHours&#x60;: at least this many hours before arrival (0 to 8640). &#x60;maxDays&#x60;: at most this many days ahead (1 to 360, Booking.com&#39;s limit). A field you leave out keeps its value; &#x60;null&#x60; in a field clears it; &#x60;advanceBooking: null&#x60; clears both, so Booking.com follows the listing&#39;s Airbnb settings again. Sent by the next &#x60;POST /v1/listings/{id}/publish/booking&#x60; and kept by every calendar push after it. To change it on Booking.com right away without a publish, use &#x60;PATCH /v1/listings/{id}/settings&#x60; with &#x60;channels.booking.advanceNotice&#x60; / &#x60;bookingWindow&#x60;: same stored value, pushed on its own.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AccountCalendarAccessChangedEvent Class Doc Comment
  *
- * @description Another tool (such as a PMS) started or stopped managing a Vrbo account&#39;s calendar. Started: calendar sync is now off for every unit of the account. Stopped: nothing is switched back on; turn it on with &#x60;POST /v1/connections/{id}/mappings&#x60; (&#x60;calendarSync: true&#x60;).
+ * @description Another tool (such as a PMS) started or stopped managing a Vrbo account&#39;s calendar, or another channel manager started or stopped holding an Expedia property&#39;s Availability and Rates. Started: calendar sync is now off for every unit of the Vrbo account, or of that Expedia property only (&#x60;data.properties&#x60; names it). Stopped: nothing is switched back on; turn it on with &#x60;POST /v1/connections/{id}/mappings&#x60; (&#x60;calendarSync: true&#x60;).
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

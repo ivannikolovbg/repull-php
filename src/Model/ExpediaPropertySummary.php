@@ -67,7 +67,8 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         'business_model' => 'string',
         'status' => 'string',
         'sync_enabled' => 'bool',
-        'last_synced_at' => '\DateTime'
+        'last_synced_at' => '\DateTime',
+        'calendar' => '\Repull\Model\ExpediaPropertyCalendarAccess'
     ];
 
     /**
@@ -85,7 +86,8 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         'business_model' => null,
         'status' => null,
         'sync_enabled' => null,
-        'last_synced_at' => 'date-time'
+        'last_synced_at' => 'date-time',
+        'calendar' => null
     ];
 
     /**
@@ -103,7 +105,8 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         'business_model' => true,
         'status' => true,
         'sync_enabled' => false,
-        'last_synced_at' => true
+        'last_synced_at' => true,
+        'calendar' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         'business_model' => 'businessModel',
         'status' => 'status',
         'sync_enabled' => 'syncEnabled',
-        'last_synced_at' => 'lastSyncedAt'
+        'last_synced_at' => 'lastSyncedAt',
+        'calendar' => 'calendar'
     ];
 
     /**
@@ -209,7 +213,8 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         'business_model' => 'setBusinessModel',
         'status' => 'setStatus',
         'sync_enabled' => 'setSyncEnabled',
-        'last_synced_at' => 'setLastSyncedAt'
+        'last_synced_at' => 'setLastSyncedAt',
+        'calendar' => 'setCalendar'
     ];
 
     /**
@@ -227,7 +232,8 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         'business_model' => 'getBusinessModel',
         'status' => 'getStatus',
         'sync_enabled' => 'getSyncEnabled',
-        'last_synced_at' => 'getLastSyncedAt'
+        'last_synced_at' => 'getLastSyncedAt',
+        'calendar' => 'getCalendar'
     ];
 
     /**
@@ -287,6 +293,7 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('sync_enabled', $data ?? [], null);
         $this->setIfExists('last_synced_at', $data ?? [], null);
+        $this->setIfExists('calendar', $data ?? [], null);
     }
 
     /**
@@ -641,6 +648,33 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
             }
         }
         $this->container['last_synced_at'] = $last_synced_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets calendar
+     *
+     * @return \Repull\Model\ExpediaPropertyCalendarAccess|null
+     */
+    public function getCalendar(): ?\Repull\Model\ExpediaPropertyCalendarAccess
+    {
+        return $this->container['calendar'];
+    }
+
+    /**
+     * Sets calendar
+     *
+     * @param \Repull\Model\ExpediaPropertyCalendarAccess|null $calendar calendar
+     *
+     * @return $this
+     */
+    public function setCalendar(?\Repull\Model\ExpediaPropertyCalendarAccess $calendar): static
+    {
+        if (is_null($calendar)) {
+            throw new InvalidArgumentException('non-nullable calendar cannot be null');
+        }
+        $this->container['calendar'] = $calendar;
 
         return $this;
     }

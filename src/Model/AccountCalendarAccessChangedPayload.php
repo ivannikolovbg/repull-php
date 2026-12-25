@@ -63,7 +63,8 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         'account_id' => 'string',
         'connection_id' => 'int',
         'calendar' => '\Repull\Model\VrboCalendarAccess',
-        'changed_at' => '\DateTime'
+        'changed_at' => '\DateTime',
+        'properties' => '\Repull\Model\AccountCalendarAccessChangedPayloadPropertiesInner[]'
     ];
 
     /**
@@ -77,7 +78,8 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         'account_id' => null,
         'connection_id' => null,
         'calendar' => null,
-        'changed_at' => 'date-time'
+        'changed_at' => 'date-time',
+        'properties' => null
     ];
 
     /**
@@ -91,7 +93,8 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         'account_id' => true,
         'connection_id' => true,
         'calendar' => false,
-        'changed_at' => false
+        'changed_at' => false,
+        'properties' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         'account_id' => 'accountId',
         'connection_id' => 'connectionId',
         'calendar' => 'calendar',
-        'changed_at' => 'changedAt'
+        'changed_at' => 'changedAt',
+        'properties' => 'properties'
     ];
 
     /**
@@ -189,7 +193,8 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         'account_id' => 'setAccountId',
         'connection_id' => 'setConnectionId',
         'calendar' => 'setCalendar',
-        'changed_at' => 'setChangedAt'
+        'changed_at' => 'setChangedAt',
+        'properties' => 'setProperties'
     ];
 
     /**
@@ -203,7 +208,8 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         'account_id' => 'getAccountId',
         'connection_id' => 'getConnectionId',
         'calendar' => 'getCalendar',
-        'changed_at' => 'getChangedAt'
+        'changed_at' => 'getChangedAt',
+        'properties' => 'getProperties'
     ];
 
     /**
@@ -274,6 +280,7 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
         $this->setIfExists('connection_id', $data ?? [], null);
         $this->setIfExists('calendar', $data ?? [], null);
         $this->setIfExists('changed_at', $data ?? [], null);
+        $this->setIfExists('properties', $data ?? [], null);
     }
 
     /**
@@ -408,7 +415,7 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
     /**
      * Sets account_id
      *
-     * @param string|null $account_id Vrbo's account number (`accounts[].externalAccountId` on `GET /v1/connect/vrbo-login`).
+     * @param string|null $account_id Vrbo's account number (`accounts[].externalAccountId` on `GET /v1/connect/vrbo-login`). Expedia: the account id in the connection handle `expedia:<accountId>`.
      *
      * @return $this
      */
@@ -513,6 +520,33 @@ class AccountCalendarAccessChangedPayload implements ModelInterface, ArrayAccess
             throw new InvalidArgumentException('non-nullable changed_at cannot be null');
         }
         $this->container['changed_at'] = $changed_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets properties
+     *
+     * @return \Repull\Model\AccountCalendarAccessChangedPayloadPropertiesInner[]|null
+     */
+    public function getProperties(): ?array
+    {
+        return $this->container['properties'];
+    }
+
+    /**
+     * Sets properties
+     *
+     * @param \Repull\Model\AccountCalendarAccessChangedPayloadPropertiesInner[]|null $properties Expedia only: each property whose own state changed, with that state. Expedia reports it per property, so `calendar` is the account's summary (managed while at least one property is) and this says which properties changed. Absent for Vrbo.
+     *
+     * @return $this
+     */
+    public function setProperties(?array $properties): static
+    {
+        if (is_null($properties)) {
+            throw new InvalidArgumentException('non-nullable properties cannot be null');
+        }
+        $this->container['properties'] = $properties;
 
         return $this;
     }
