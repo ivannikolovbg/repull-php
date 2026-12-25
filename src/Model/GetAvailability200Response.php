@@ -573,7 +573,7 @@ class GetAvailability200Response implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets data_freshness
      *
-     * @param \Repull\Model\AirbnbDataFreshness|null $data_freshness How recently the Airbnb calendar was synced into Repull's copy, as on every Airbnb read. `null` when the property is not on Airbnb.
+     * @param \Repull\Model\AirbnbDataFreshness|null $data_freshness How recently the Airbnb calendar was synced into Repull's copy, as on every Airbnb read. `null` when the property is not on Airbnb. When this listing's calendar was never imported from Airbnb (for example, it was connected while unlisted on Airbnb), it reads `stale: true`, `reason: 'never_synced'` and `lastSyncedAt: null` whatever the account's own last sync — Repull holds only the nights written since. Activating the listing, or `POST /v1/connections/{id}/imports` with `scope: \"listings\"`, imports the missing nights.
      *
      * @return $this
      */

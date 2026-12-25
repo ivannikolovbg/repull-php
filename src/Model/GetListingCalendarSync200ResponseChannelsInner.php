@@ -265,6 +265,7 @@ class GetListingCalendarSync200ResponseChannelsInner implements ModelInterface, 
     public const STATUS_IN_SYNC = 'in_sync';
     public const STATUS_PROBLEMS = 'problems';
     public const STATUS_OFF = 'off';
+    public const STATUS_NEVER_SYNCED = 'never_synced';
     public const OFF_REASON_CALENDAR_MANAGED_ELSEWHERE = 'calendar_managed_elsewhere';
 
     /**
@@ -278,6 +279,7 @@ class GetListingCalendarSync200ResponseChannelsInner implements ModelInterface, 
             self::STATUS_IN_SYNC,
             self::STATUS_PROBLEMS,
             self::STATUS_OFF,
+            self::STATUS_NEVER_SYNCED,
         ];
     }
 
@@ -496,7 +498,7 @@ class GetListingCalendarSync200ResponseChannelsInner implements ModelInterface, 
     /**
      * Sets status
      *
-     * @param string $status `in_sync` — no future night has a problem; `problems` — see `problems`; `off` — calendar sync is off for this channel.
+     * @param string $status `in_sync` — no future night has a problem; `problems` — see `problems`; `off` — calendar sync is off for this channel; `never_synced` — Airbnb only: this listing's calendar was never imported from Airbnb (for example, it was connected while unlisted on Airbnb), so Repull holds only the nights written since and `lastSyncAt` is null. Activating the listing, or `POST /v1/connections/{id}/imports` with `scope: \"listings\"`, imports the missing nights.
      *
      * @return $this
      */
