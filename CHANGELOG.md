@@ -5,6 +5,16 @@ All notable changes to the Repull PHP SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.112 — 2026-12-25
+
+- New: `GET /v1/channels/airbnb/listings/{id}/optimize`
+- New: `GET /v1/channels/airbnb/optimize`
+- New: `POST /v1/channels/airbnb/listings/{id}/optimize/{opportunityId}`
+- New: `POST /v1/channels/airbnb/optimize/bulk`
+- Optimize for Airbnb: `getAirbnbListingOptimize`, `decideAirbnbOptimizeOpportunity`, `listAirbnbOptimizeOpportunities`, `bulkDecideAirbnbOptimizeOpportunities` and the `AirbnbOptimize*` models; webhook events `airbnb.optimize.opportunities_refreshed`, `airbnb.optimize.window_started`, `airbnb.optimize.window_ended`.
+- New fields: `channelClosures` (`ChannelClosure`) on availability days, `channelDetails.airbnb.exclusiveForAirbnb` on reservations, new `keptClosed` reasons, `host` on the Airbnb and unified listing quality responses.
+- Regenerated from the live spec.
+
 ## 0.2.111 — 2026-12-25
 
 - New: `DELETE /v1/channels/booking/listings/{id}/photos`
