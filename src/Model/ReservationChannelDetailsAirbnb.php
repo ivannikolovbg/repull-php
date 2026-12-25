@@ -58,7 +58,8 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'exclusive_for_airbnb' => 'bool'
+        'exclusive_for_airbnb' => 'bool',
+        'seamless_entry' => '\Repull\Model\ReservationAirbnbSeamlessEntry'
     ];
 
     /**
@@ -67,7 +68,8 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'exclusive_for_airbnb' => null
+        'exclusive_for_airbnb' => null,
+        'seamless_entry' => null
     ];
 
     /**
@@ -76,7 +78,8 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'exclusive_for_airbnb' => true
+        'exclusive_for_airbnb' => true,
+        'seamless_entry' => true
     ];
 
     /**
@@ -155,7 +158,8 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'exclusive_for_airbnb' => 'exclusiveForAirbnb'
+        'exclusive_for_airbnb' => 'exclusiveForAirbnb',
+        'seamless_entry' => 'seamlessEntry'
     ];
 
     /**
@@ -164,7 +168,8 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $setters = [
-        'exclusive_for_airbnb' => 'setExclusiveForAirbnb'
+        'exclusive_for_airbnb' => 'setExclusiveForAirbnb',
+        'seamless_entry' => 'setSeamlessEntry'
     ];
 
     /**
@@ -173,7 +178,8 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $getters = [
-        'exclusive_for_airbnb' => 'getExclusiveForAirbnb'
+        'exclusive_for_airbnb' => 'getExclusiveForAirbnb',
+        'seamless_entry' => 'getSeamlessEntry'
     ];
 
     /**
@@ -224,6 +230,7 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
     public function __construct(?array $data = null)
     {
         $this->setIfExists('exclusive_for_airbnb', $data ?? [], null);
+        $this->setIfExists('seamless_entry', $data ?? [], null);
     }
 
     /**
@@ -253,6 +260,9 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
 
         if ($this->container['exclusive_for_airbnb'] === null && !$this->isNullableSetToNull('exclusive_for_airbnb')) {
             $invalidProperties[] = "'exclusive_for_airbnb' is required";
+        }
+        if ($this->container['seamless_entry'] === null && !$this->isNullableSetToNull('seamless_entry')) {
+            $invalidProperties[] = "'seamless_entry' is required";
         }
         return $invalidProperties;
     }
@@ -296,6 +306,40 @@ class ReservationChannelDetailsAirbnb implements ModelInterface, ArrayAccess, Js
             }
         }
         $this->container['exclusive_for_airbnb'] = $exclusive_for_airbnb;
+
+        return $this;
+    }
+
+    /**
+     * Gets seamless_entry
+     *
+     * @return \Repull\Model\ReservationAirbnbSeamlessEntry|null
+     */
+    public function getSeamlessEntry(): ?\Repull\Model\ReservationAirbnbSeamlessEntry
+    {
+        return $this->container['seamless_entry'];
+    }
+
+    /**
+     * Sets seamless_entry
+     *
+     * @param \Repull\Model\ReservationAirbnbSeamlessEntry|null $seamless_entry Airbnb Seamless Entry for this stay: whether Repull sent the stay's door-code access window to Airbnb, so Airbnb shows the guest their code. `null` when Seamless Entry was not used for the stay. Never contains a code. See https://repull.dev/docs/channels/airbnb-seamless-entry.
+     *
+     * @return $this
+     */
+    public function setSeamlessEntry(?\Repull\Model\ReservationAirbnbSeamlessEntry $seamless_entry): static
+    {
+        if (is_null($seamless_entry)) {
+            array_push($this->openAPINullablesSetToNull, 'seamless_entry');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seamless_entry', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seamless_entry'] = $seamless_entry;
 
         return $this;
     }

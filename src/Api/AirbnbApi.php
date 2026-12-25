@@ -122,6 +122,9 @@ class AirbnbApi
         'deleteAirbnbPropertyPhoto' => [
             'application/json',
         ],
+        'disableAirbnbListingSeamlessEntry' => [
+            'application/json',
+        ],
         'editAirbnbReview' => [
             'application/json',
         ],
@@ -171,6 +174,9 @@ class AirbnbApi
             'application/json',
         ],
         'getAirbnbListingQuality' => [
+            'application/json',
+        ],
+        'getAirbnbListingSeamlessEntry' => [
             'application/json',
         ],
         'getAirbnbListingSettings' => [
@@ -306,6 +312,9 @@ class AirbnbApi
             'application/json',
         ],
         'updateAirbnbListingSafetyDisclosures' => [
+            'application/json',
+        ],
+        'updateAirbnbListingSeamlessEntry' => [
             'application/json',
         ],
         'updateAirbnbMessage' => [
@@ -6348,6 +6357,360 @@ class AirbnbApi
     }
 
     /**
+     * Operation disableAirbnbListingSeamlessEntry
+     *
+     * Turn Airbnb Seamless Entry off
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|null
+     */
+    public function disableAirbnbListingSeamlessEntry(
+        int $id,
+        string $contentType = self::contentTypes['disableAirbnbListingSeamlessEntry'][0]
+    ): \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->disableAirbnbListingSeamlessEntryWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation disableAirbnbListingSeamlessEntryWithHttpInfo
+     *
+     * Turn Airbnb Seamless Entry off
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function disableAirbnbListingSeamlessEntryWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['disableAirbnbListingSeamlessEntry'][0]
+    ): array
+    {
+        $request = $this->disableAirbnbListingSeamlessEntryRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbSeamlessEntryResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbSeamlessEntryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbSeamlessEntryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation disableAirbnbListingSeamlessEntryAsync
+     *
+     * Turn Airbnb Seamless Entry off
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function disableAirbnbListingSeamlessEntryAsync(
+        int $id,
+        string $contentType = self::contentTypes['disableAirbnbListingSeamlessEntry'][0]
+    ): PromiseInterface
+    {
+        return $this->disableAirbnbListingSeamlessEntryAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation disableAirbnbListingSeamlessEntryAsyncWithHttpInfo
+     *
+     * Turn Airbnb Seamless Entry off
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function disableAirbnbListingSeamlessEntryAsyncWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['disableAirbnbListingSeamlessEntry'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbSeamlessEntryResponse';
+        $request = $this->disableAirbnbListingSeamlessEntryRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'disableAirbnbListingSeamlessEntry'
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function disableAirbnbListingSeamlessEntryRequest(
+        int $id,
+        string $contentType = self::contentTypes['disableAirbnbListingSeamlessEntry'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling disableAirbnbListingSeamlessEntry'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/listings/{id}/seamless-entry';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation editAirbnbReview
      *
      * Submit your review of a guest (publishes, final)
@@ -12187,6 +12550,346 @@ class AirbnbApi
             false, // required
             null // openApiFormat
         ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getAirbnbListingSeamlessEntry
+     *
+     * Get Airbnb Seamless Entry for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|null
+     */
+    public function getAirbnbListingSeamlessEntry(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingSeamlessEntry'][0]
+    ): \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->getAirbnbListingSeamlessEntryWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getAirbnbListingSeamlessEntryWithHttpInfo
+     *
+     * Get Airbnb Seamless Entry for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAirbnbListingSeamlessEntryWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingSeamlessEntry'][0]
+    ): array
+    {
+        $request = $this->getAirbnbListingSeamlessEntryRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbSeamlessEntryResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbSeamlessEntryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbSeamlessEntryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAirbnbListingSeamlessEntryAsync
+     *
+     * Get Airbnb Seamless Entry for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAirbnbListingSeamlessEntryAsync(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingSeamlessEntry'][0]
+    ): PromiseInterface
+    {
+        return $this->getAirbnbListingSeamlessEntryAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAirbnbListingSeamlessEntryAsyncWithHttpInfo
+     *
+     * Get Airbnb Seamless Entry for a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getAirbnbListingSeamlessEntryAsyncWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingSeamlessEntry'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbSeamlessEntryResponse';
+        $request = $this->getAirbnbListingSeamlessEntryRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAirbnbListingSeamlessEntry'
+     *
+     * @param  int $id Listing ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAirbnbListingSeamlessEntryRequest(
+        int $id,
+        string $contentType = self::contentTypes['getAirbnbListingSeamlessEntry'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getAirbnbListingSeamlessEntry'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/listings/{id}/seamless-entry';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
 
 
         // path params
@@ -29347,6 +30050,398 @@ class AirbnbApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($airbnb_safety_disclosures_write_request));
             } else {
                 $httpBody = $airbnb_safety_disclosures_write_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAirbnbListingSeamlessEntry
+     *
+     * Turn Airbnb Seamless Entry on or off, or set the backup instruction
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request airbnb_seamless_entry_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|null
+     */
+    public function updateAirbnbListingSeamlessEntry(
+        int $id,
+        \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request,
+        string $contentType = self::contentTypes['updateAirbnbListingSeamlessEntry'][0]
+    ): \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|null
+    {
+        list($response) = $this->updateAirbnbListingSeamlessEntryWithHttpInfo($id, $airbnb_seamless_entry_update_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAirbnbListingSeamlessEntryWithHttpInfo
+     *
+     * Turn Airbnb Seamless Entry on or off, or set the backup instruction
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\AirbnbSeamlessEntryResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAirbnbListingSeamlessEntryWithHttpInfo(
+        int $id,
+        \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request,
+        string $contentType = self::contentTypes['updateAirbnbListingSeamlessEntry'][0]
+    ): array
+    {
+        $request = $this->updateAirbnbListingSeamlessEntryRequest($id, $airbnb_seamless_entry_update_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AirbnbSeamlessEntryResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AirbnbSeamlessEntryResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AirbnbSeamlessEntryResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAirbnbListingSeamlessEntryAsync
+     *
+     * Turn Airbnb Seamless Entry on or off, or set the backup instruction
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateAirbnbListingSeamlessEntryAsync(
+        int $id,
+        \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request,
+        string $contentType = self::contentTypes['updateAirbnbListingSeamlessEntry'][0]
+    ): PromiseInterface
+    {
+        return $this->updateAirbnbListingSeamlessEntryAsyncWithHttpInfo($id, $airbnb_seamless_entry_update_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAirbnbListingSeamlessEntryAsyncWithHttpInfo
+     *
+     * Turn Airbnb Seamless Entry on or off, or set the backup instruction
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateAirbnbListingSeamlessEntryAsyncWithHttpInfo(
+        int $id,
+        \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request,
+        string $contentType = self::contentTypes['updateAirbnbListingSeamlessEntry'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\AirbnbSeamlessEntryResponse';
+        $request = $this->updateAirbnbListingSeamlessEntryRequest($id, $airbnb_seamless_entry_update_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAirbnbListingSeamlessEntry'
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAirbnbListingSeamlessEntry'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAirbnbListingSeamlessEntryRequest(
+        int $id,
+        \Repull\Model\AirbnbSeamlessEntryUpdateRequest $airbnb_seamless_entry_update_request,
+        string $contentType = self::contentTypes['updateAirbnbListingSeamlessEntry'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateAirbnbListingSeamlessEntry'
+            );
+        }
+
+        // verify the required parameter 'airbnb_seamless_entry_update_request' is set
+        if ($airbnb_seamless_entry_update_request === null || (is_array($airbnb_seamless_entry_update_request) && count($airbnb_seamless_entry_update_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $airbnb_seamless_entry_update_request when calling updateAirbnbListingSeamlessEntry'
+            );
+        }
+
+
+        $resourcePath = '/v1/channels/airbnb/listings/{id}/seamless-entry';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($airbnb_seamless_entry_update_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($airbnb_seamless_entry_update_request));
+            } else {
+                $httpBody = $airbnb_seamless_entry_update_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

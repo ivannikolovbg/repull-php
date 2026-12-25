@@ -99,6 +99,8 @@ enum WebhookEventType: string
 
     case AIRBNB_OPTIMIZE_WINDOW_ENDED = 'airbnb.optimize.window_ended';
 
+    case AIRBNB_SEAMLESS_ENTRY_DISCONNECTED = 'airbnb.seamless_entry.disconnected';
+
     case ACCOUNT_CREATED = 'account.created';
 
     case CONNECT_SESSION_COMPLETED = 'connect.session.completed';
