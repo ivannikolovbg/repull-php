@@ -7710,21 +7710,23 @@ class ListingsApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
      * @param  string|null $hotel_id Booking.com property to publish into, for a listing mapped to more than one. The query-string spelling of the body&#39;s &#x60;hotelId&#x60;, accepted so this route reads the same as every other Booking listing-addressed route. The body wins when both are sent. (optional)
+     * @param  bool|null $wait &#x60;false&#x60; answers &#x60;202&#x60; as soon as the publish has started, without waiting for it. Same as &#x60;wait: false&#x60; in the body. (optional, default to true)
      * @param  \Repull\Model\ListingPublishBookingRequest|null $listing_publish_booking_request listing_publish_booking_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingToBooking'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListingPublishBookingResponse|\Repull\Model\Error
+     * @return \Repull\Model\ListingPublishBookingResponse|\Repull\Model\ListingPublishBookingAccepted|\Repull\Model\Error
      */
     public function publishListingToBooking(
         int $id,
         ?string $hotel_id = null,
+        ?bool $wait = true,
         ?\Repull\Model\ListingPublishBookingRequest $listing_publish_booking_request = null,
         string $contentType = self::contentTypes['publishListingToBooking'][0]
-    ): \Repull\Model\ListingPublishBookingResponse|\Repull\Model\Error
+    ): \Repull\Model\ListingPublishBookingResponse|\Repull\Model\ListingPublishBookingAccepted|\Repull\Model\Error
     {
-        list($response) = $this->publishListingToBookingWithHttpInfo($id, $hotel_id, $listing_publish_booking_request, $contentType);
+        list($response) = $this->publishListingToBookingWithHttpInfo($id, $hotel_id, $wait, $listing_publish_booking_request, $contentType);
         return $response;
     }
 
@@ -7735,21 +7737,23 @@ class ListingsApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
      * @param  string|null $hotel_id Booking.com property to publish into, for a listing mapped to more than one. The query-string spelling of the body&#39;s &#x60;hotelId&#x60;, accepted so this route reads the same as every other Booking listing-addressed route. The body wins when both are sent. (optional)
+     * @param  bool|null $wait &#x60;false&#x60; answers &#x60;202&#x60; as soon as the publish has started, without waiting for it. Same as &#x60;wait: false&#x60; in the body. (optional, default to true)
      * @param  \Repull\Model\ListingPublishBookingRequest|null $listing_publish_booking_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingToBooking'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListingPublishBookingResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListingPublishBookingResponse|\Repull\Model\ListingPublishBookingAccepted|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function publishListingToBookingWithHttpInfo(
         int $id,
         ?string $hotel_id = null,
+        ?bool $wait = true,
         ?\Repull\Model\ListingPublishBookingRequest $listing_publish_booking_request = null,
         string $contentType = self::contentTypes['publishListingToBooking'][0]
     ): array
     {
-        $request = $this->publishListingToBookingRequest($id, $hotel_id, $listing_publish_booking_request, $contentType);
+        $request = $this->publishListingToBookingRequest($id, $hotel_id, $wait, $listing_publish_booking_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7777,6 +7781,12 @@ class ListingsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\ListingPublishBookingResponse',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListingPublishBookingAccepted',
                         $request,
                         $response,
                     );
@@ -7841,6 +7851,14 @@ class ListingsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListingPublishBookingAccepted',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -7894,6 +7912,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
      * @param  string|null $hotel_id Booking.com property to publish into, for a listing mapped to more than one. The query-string spelling of the body&#39;s &#x60;hotelId&#x60;, accepted so this route reads the same as every other Booking listing-addressed route. The body wins when both are sent. (optional)
+     * @param  bool|null $wait &#x60;false&#x60; answers &#x60;202&#x60; as soon as the publish has started, without waiting for it. Same as &#x60;wait: false&#x60; in the body. (optional, default to true)
      * @param  \Repull\Model\ListingPublishBookingRequest|null $listing_publish_booking_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingToBooking'] to see the possible values for this operation
      *
@@ -7903,11 +7922,12 @@ class ListingsApi
     public function publishListingToBookingAsync(
         int $id,
         ?string $hotel_id = null,
+        ?bool $wait = true,
         ?\Repull\Model\ListingPublishBookingRequest $listing_publish_booking_request = null,
         string $contentType = self::contentTypes['publishListingToBooking'][0]
     ): PromiseInterface
     {
-        return $this->publishListingToBookingAsyncWithHttpInfo($id, $hotel_id, $listing_publish_booking_request, $contentType)
+        return $this->publishListingToBookingAsyncWithHttpInfo($id, $hotel_id, $wait, $listing_publish_booking_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7922,6 +7942,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
      * @param  string|null $hotel_id Booking.com property to publish into, for a listing mapped to more than one. The query-string spelling of the body&#39;s &#x60;hotelId&#x60;, accepted so this route reads the same as every other Booking listing-addressed route. The body wins when both are sent. (optional)
+     * @param  bool|null $wait &#x60;false&#x60; answers &#x60;202&#x60; as soon as the publish has started, without waiting for it. Same as &#x60;wait: false&#x60; in the body. (optional, default to true)
      * @param  \Repull\Model\ListingPublishBookingRequest|null $listing_publish_booking_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingToBooking'] to see the possible values for this operation
      *
@@ -7931,12 +7952,13 @@ class ListingsApi
     public function publishListingToBookingAsyncWithHttpInfo(
         int $id,
         ?string $hotel_id = null,
+        ?bool $wait = true,
         ?\Repull\Model\ListingPublishBookingRequest $listing_publish_booking_request = null,
         string $contentType = self::contentTypes['publishListingToBooking'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\ListingPublishBookingResponse';
-        $request = $this->publishListingToBookingRequest($id, $hotel_id, $listing_publish_booking_request, $contentType);
+        $request = $this->publishListingToBookingRequest($id, $hotel_id, $wait, $listing_publish_booking_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7979,6 +8001,7 @@ class ListingsApi
      *
      * @param  int $id Repull listing id — NOT a Booking.com hotel id. (required)
      * @param  string|null $hotel_id Booking.com property to publish into, for a listing mapped to more than one. The query-string spelling of the body&#39;s &#x60;hotelId&#x60;, accepted so this route reads the same as every other Booking listing-addressed route. The body wins when both are sent. (optional)
+     * @param  bool|null $wait &#x60;false&#x60; answers &#x60;202&#x60; as soon as the publish has started, without waiting for it. Same as &#x60;wait: false&#x60; in the body. (optional, default to true)
      * @param  \Repull\Model\ListingPublishBookingRequest|null $listing_publish_booking_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['publishListingToBooking'] to see the possible values for this operation
      *
@@ -7988,6 +8011,7 @@ class ListingsApi
     public function publishListingToBookingRequest(
         int $id,
         ?string $hotel_id = null,
+        ?bool $wait = true,
         ?\Repull\Model\ListingPublishBookingRequest $listing_publish_booking_request = null,
         string $contentType = self::contentTypes['publishListingToBooking'][0]
     ): Request
@@ -7999,6 +8023,7 @@ class ListingsApi
                 'Missing the required parameter $id when calling publishListingToBooking'
             );
         }
+
 
 
 
@@ -8015,6 +8040,16 @@ class ListingsApi
             $hotel_id,
             'hotel_id', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $wait,
+            'wait', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false, // required

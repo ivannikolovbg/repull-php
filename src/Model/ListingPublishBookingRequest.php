@@ -59,7 +59,8 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'hotel_id' => 'string'
+        'hotel_id' => 'string',
+        'wait' => 'bool'
     ];
 
     /**
@@ -68,7 +69,8 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'hotel_id' => null
+        'hotel_id' => null,
+        'wait' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'hotel_id' => false
+        'hotel_id' => false,
+        'wait' => false
     ];
 
     /**
@@ -156,7 +159,8 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'hotel_id' => 'hotelId'
+        'hotel_id' => 'hotelId',
+        'wait' => 'wait'
     ];
 
     /**
@@ -165,7 +169,8 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, string>
      */
     protected static array $setters = [
-        'hotel_id' => 'setHotelId'
+        'hotel_id' => 'setHotelId',
+        'wait' => 'setWait'
     ];
 
     /**
@@ -174,7 +179,8 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, string>
      */
     protected static array $getters = [
-        'hotel_id' => 'getHotelId'
+        'hotel_id' => 'getHotelId',
+        'wait' => 'getWait'
     ];
 
     /**
@@ -225,6 +231,7 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
     public function __construct(?array $data = null)
     {
         $this->setIfExists('hotel_id', $data ?? [], null);
+        $this->setIfExists('wait', $data ?? [], true);
     }
 
     /**
@@ -287,6 +294,33 @@ class ListingPublishBookingRequest implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable hotel_id cannot be null');
         }
         $this->container['hotel_id'] = $hotel_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets wait
+     *
+     * @return bool|null
+     */
+    public function getWait(): ?bool
+    {
+        return $this->container['wait'];
+    }
+
+    /**
+     * Sets wait
+     *
+     * @param bool|null $wait `false` answers `202` with `publishId` as soon as the publish has started. By default the call waits about 12 seconds and answers `200` with the result when the publish finished by then, `202` otherwise.
+     *
+     * @return $this
+     */
+    public function setWait(?bool $wait): static
+    {
+        if (is_null($wait)) {
+            throw new InvalidArgumentException('non-nullable wait cannot be null');
+        }
+        $this->container['wait'] = $wait;
 
         return $this;
     }

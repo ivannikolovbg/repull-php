@@ -65,7 +65,10 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         'last_pushed_at' => '\DateTime',
         'last_pulled_at' => '\DateTime',
         'dirty_fields' => 'string[]',
-        'platform_has_changes' => 'bool'
+        'platform_has_changes' => 'bool',
+        'publish_id' => 'string',
+        'publish_started_at' => '\DateTime',
+        'last_publish' => '\Repull\Model\BookingLastPublish'
     ];
 
     /**
@@ -80,7 +83,10 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         'last_pushed_at' => 'date-time',
         'last_pulled_at' => 'date-time',
         'dirty_fields' => null,
-        'platform_has_changes' => null
+        'platform_has_changes' => null,
+        'publish_id' => null,
+        'publish_started_at' => 'date-time',
+        'last_publish' => null
     ];
 
     /**
@@ -95,7 +101,10 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         'last_pushed_at' => true,
         'last_pulled_at' => true,
         'dirty_fields' => false,
-        'platform_has_changes' => false
+        'platform_has_changes' => false,
+        'publish_id' => true,
+        'publish_started_at' => true,
+        'last_publish' => true
     ];
 
     /**
@@ -180,7 +189,10 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         'last_pushed_at' => 'lastPushedAt',
         'last_pulled_at' => 'lastPulledAt',
         'dirty_fields' => 'dirtyFields',
-        'platform_has_changes' => 'platformHasChanges'
+        'platform_has_changes' => 'platformHasChanges',
+        'publish_id' => 'publishId',
+        'publish_started_at' => 'publishStartedAt',
+        'last_publish' => 'lastPublish'
     ];
 
     /**
@@ -195,7 +207,10 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         'last_pushed_at' => 'setLastPushedAt',
         'last_pulled_at' => 'setLastPulledAt',
         'dirty_fields' => 'setDirtyFields',
-        'platform_has_changes' => 'setPlatformHasChanges'
+        'platform_has_changes' => 'setPlatformHasChanges',
+        'publish_id' => 'setPublishId',
+        'publish_started_at' => 'setPublishStartedAt',
+        'last_publish' => 'setLastPublish'
     ];
 
     /**
@@ -210,7 +225,10 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         'last_pushed_at' => 'getLastPushedAt',
         'last_pulled_at' => 'getLastPulledAt',
         'dirty_fields' => 'getDirtyFields',
-        'platform_has_changes' => 'getPlatformHasChanges'
+        'platform_has_changes' => 'getPlatformHasChanges',
+        'publish_id' => 'getPublishId',
+        'publish_started_at' => 'getPublishStartedAt',
+        'last_publish' => 'getLastPublish'
     ];
 
     /**
@@ -286,6 +304,9 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
         $this->setIfExists('last_pulled_at', $data ?? [], null);
         $this->setIfExists('dirty_fields', $data ?? [], null);
         $this->setIfExists('platform_has_changes', $data ?? [], null);
+        $this->setIfExists('publish_id', $data ?? [], null);
+        $this->setIfExists('publish_started_at', $data ?? [], null);
+        $this->setIfExists('last_publish', $data ?? [], null);
     }
 
     /**
@@ -554,6 +575,108 @@ class ListingPublishStatusChannel implements ModelInterface, ArrayAccess, JsonSe
             throw new InvalidArgumentException('non-nullable platform_has_changes cannot be null');
         }
         $this->container['platform_has_changes'] = $platform_has_changes;
+
+        return $this;
+    }
+
+    /**
+     * Gets publish_id
+     *
+     * @return string|null
+     */
+    public function getPublishId(): ?string
+    {
+        return $this->container['publish_id'];
+    }
+
+    /**
+     * Sets publish_id
+     *
+     * @param string|null $publish_id Booking.com only: the publish running now (while `pushStatus` is `pushing`) or run last.
+     *
+     * @return $this
+     */
+    public function setPublishId(?string $publish_id): static
+    {
+        if (is_null($publish_id)) {
+            array_push($this->openAPINullablesSetToNull, 'publish_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('publish_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['publish_id'] = $publish_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets publish_started_at
+     *
+     * @return \DateTime|null
+     */
+    public function getPublishStartedAt(): ?\DateTime
+    {
+        return $this->container['publish_started_at'];
+    }
+
+    /**
+     * Sets publish_started_at
+     *
+     * @param \DateTime|null $publish_started_at Booking.com only: when that publish started.
+     *
+     * @return $this
+     */
+    public function setPublishStartedAt(?\DateTime $publish_started_at): static
+    {
+        if (is_null($publish_started_at)) {
+            array_push($this->openAPINullablesSetToNull, 'publish_started_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('publish_started_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['publish_started_at'] = $publish_started_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_publish
+     *
+     * @return \Repull\Model\BookingLastPublish|null
+     */
+    public function getLastPublish(): ?\Repull\Model\BookingLastPublish
+    {
+        return $this->container['last_publish'];
+    }
+
+    /**
+     * Sets last_publish
+     *
+     * @param \Repull\Model\BookingLastPublish|null $last_publish Booking.com only: the last publish section by section. Null before the first publish that recorded one. A publish that did not finish within its time limit shows `pushStatus: \"error\"` with a `pushError` saying so.
+     *
+     * @return $this
+     */
+    public function setLastPublish(?\Repull\Model\BookingLastPublish $last_publish): static
+    {
+        if (is_null($last_publish)) {
+            array_push($this->openAPINullablesSetToNull, 'last_publish');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_publish', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_publish'] = $last_publish;
 
         return $this;
     }

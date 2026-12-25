@@ -60,6 +60,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     protected static array $openAPITypes = [
         'listing_id' => 'string',
         'channel' => 'string',
+        'publish_id' => 'string',
         'result' => '\Repull\Model\BookingPublishResult'
     ];
 
@@ -71,6 +72,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     protected static array $openAPIFormats = [
         'listing_id' => null,
         'channel' => null,
+        'publish_id' => null,
         'result' => null
     ];
 
@@ -82,6 +84,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     protected static array $openAPINullables = [
         'listing_id' => false,
         'channel' => false,
+        'publish_id' => false,
         'result' => false
     ];
 
@@ -163,6 +166,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     protected static array $attributeMap = [
         'listing_id' => 'listingId',
         'channel' => 'channel',
+        'publish_id' => 'publishId',
         'result' => 'result'
     ];
 
@@ -174,6 +178,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     protected static array $setters = [
         'listing_id' => 'setListingId',
         'channel' => 'setChannel',
+        'publish_id' => 'setPublishId',
         'result' => 'setResult'
     ];
 
@@ -185,6 +190,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     protected static array $getters = [
         'listing_id' => 'getListingId',
         'channel' => 'getChannel',
+        'publish_id' => 'getPublishId',
         'result' => 'getResult'
     ];
 
@@ -250,6 +256,7 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
     {
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('channel', $data ?? [], null);
+        $this->setIfExists('publish_id', $data ?? [], null);
         $this->setIfExists('result', $data ?? [], null);
     }
 
@@ -350,6 +357,33 @@ class ListingPublishBookingResponse implements ModelInterface, ArrayAccess, Json
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['channel'] = $channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets publish_id
+     *
+     * @return string|null
+     */
+    public function getPublishId(): ?string
+    {
+        return $this->container['publish_id'];
+    }
+
+    /**
+     * Sets publish_id
+     *
+     * @param string|null $publish_id This publish's id — the same id `GET /v1/listings/{id}/publish-status` shows on the booking channel's `lastPublish`.
+     *
+     * @return $this
+     */
+    public function setPublishId(?string $publish_id): static
+    {
+        if (is_null($publish_id)) {
+            throw new InvalidArgumentException('non-nullable publish_id cannot be null');
+        }
+        $this->container['publish_id'] = $publish_id;
 
         return $this;
     }

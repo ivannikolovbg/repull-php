@@ -65,7 +65,8 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'string',
         'hotel_id' => 'string',
         'warnings' => 'string[]',
-        'photos' => '\Repull\Model\PublishPhotoSync'
+        'photos' => '\Repull\Model\PublishPhotoSync',
+        'skipped' => '\Repull\Model\BookingPublishResultSkippedInner[]'
     ];
 
     /**
@@ -80,7 +81,8 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => null,
         'hotel_id' => null,
         'warnings' => null,
-        'photos' => null
+        'photos' => null,
+        'skipped' => null
     ];
 
     /**
@@ -95,7 +97,8 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => false,
         'hotel_id' => true,
         'warnings' => false,
-        'photos' => false
+        'photos' => false,
+        'skipped' => false
     ];
 
     /**
@@ -180,7 +183,8 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'reason',
         'hotel_id' => 'hotelId',
         'warnings' => 'warnings',
-        'photos' => 'photos'
+        'photos' => 'photos',
+        'skipped' => 'skipped'
     ];
 
     /**
@@ -195,7 +199,8 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'setReason',
         'hotel_id' => 'setHotelId',
         'warnings' => 'setWarnings',
-        'photos' => 'setPhotos'
+        'photos' => 'setPhotos',
+        'skipped' => 'setSkipped'
     ];
 
     /**
@@ -210,7 +215,8 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         'reason' => 'getReason',
         'hotel_id' => 'getHotelId',
         'warnings' => 'getWarnings',
-        'photos' => 'getPhotos'
+        'photos' => 'getPhotos',
+        'skipped' => 'getSkipped'
     ];
 
     /**
@@ -267,6 +273,7 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('hotel_id', $data ?? [], null);
         $this->setIfExists('warnings', $data ?? [], null);
         $this->setIfExists('photos', $data ?? [], null);
+        $this->setIfExists('skipped', $data ?? [], null);
     }
 
     /**
@@ -507,6 +514,33 @@ class BookingPublishResult implements ModelInterface, ArrayAccess, JsonSerializa
             throw new InvalidArgumentException('non-nullable photos cannot be null');
         }
         $this->container['photos'] = $photos;
+
+        return $this;
+    }
+
+    /**
+     * Gets skipped
+     *
+     * @return \Repull\Model\BookingPublishResultSkippedInner[]|null
+     */
+    public function getSkipped(): ?array
+    {
+        return $this->container['skipped'];
+    }
+
+    /**
+     * Sets skipped
+     *
+     * @param \Repull\Model\BookingPublishResultSkippedInner[]|null $skipped Sections the publish deliberately left as Booking.com has them, with the reason — neither landed nor failed. E.g. a property description the host set in the Extranet, kept because the listing's description was not changed since the last publish; the facilities Booking.com holds, kept because the listing's amenities were not changed; a derived rate plan's cancellation policy. Change the content through `PUT /v1/listings/{id}/content` and publish again to send it. Empty when nothing was left alone.
+     *
+     * @return $this
+     */
+    public function setSkipped(?array $skipped): static
+    {
+        if (is_null($skipped)) {
+            throw new InvalidArgumentException('non-nullable skipped cannot be null');
+        }
+        $this->container['skipped'] = $skipped;
 
         return $this;
     }
