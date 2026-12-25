@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * GetAirbnbListingQuality200ResponseHost Class Doc Comment
  *
- * @description Airbnb&#39;s quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host&#39;s listings), month by month for up to the last 12 months, newest first. Returned with &#x60;type&#x3D;stats&#x60; and &#x60;type&#x3D;all&#x60;. &#x60;monthly&#x60; is empty until Repull&#39;s monthly sync has read the host; &#x60;host&#x60; is &#x60;null&#x60; when the listing&#39;s Airbnb connection has no host account.
+ * @description Quality statistics for the Airbnb HOST ACCOUNT the listing is connected through, month by month, newest first. Returned with &#x60;type&#x3D;stats&#x60; and &#x60;type&#x3D;all&#x60;. &#x60;source&#x60; says where the months come from: &#x60;airbnb&#x60; &#x3D; Airbnb&#39;s own numbers for the host account (used whenever Repull has them); &#x60;listings_aggregate&#x60; &#x3D; summed by Repull from the stats of that host&#39;s listings in your workspace that your API key can read (inactive listings and listings in other workspaces are left out). Airbnb&#39;s quality statistics API currently returns listing rows only, so &#x60;listings_aggregate&#x60; is what you get today: the two counts are summed, the two rates are &#x60;null&#x60;, and &#x60;listingsCovered&#x60; gives the basis of each month. &#x60;monthly&#x60; is empty when no month is stored yet; &#x60;host&#x60; is &#x60;null&#x60; when the listing&#39;s Airbnb connection has no host account.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
      */
     protected static array $openAPITypes = [
         'airbnb_host_id' => 'string',
+        'source' => 'string',
         'monthly' => '\Repull\Model\GetAirbnbListingQuality200ResponseHostMonthlyInner[]'
     ];
 
@@ -70,6 +71,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
      */
     protected static array $openAPIFormats = [
         'airbnb_host_id' => null,
+        'source' => null,
         'monthly' => null
     ];
 
@@ -80,6 +82,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
      */
     protected static array $openAPINullables = [
         'airbnb_host_id' => false,
+        'source' => false,
         'monthly' => false
     ];
 
@@ -160,6 +163,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
      */
     protected static array $attributeMap = [
         'airbnb_host_id' => 'airbnbHostId',
+        'source' => 'source',
         'monthly' => 'monthly'
     ];
 
@@ -170,6 +174,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
      */
     protected static array $setters = [
         'airbnb_host_id' => 'setAirbnbHostId',
+        'source' => 'setSource',
         'monthly' => 'setMonthly'
     ];
 
@@ -180,6 +185,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
      */
     protected static array $getters = [
         'airbnb_host_id' => 'getAirbnbHostId',
+        'source' => 'getSource',
         'monthly' => 'getMonthly'
     ];
 
@@ -215,6 +221,21 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
         return self::$openAPIModelName;
     }
 
+    public const SOURCE_AIRBNB = 'airbnb';
+    public const SOURCE_LISTINGS_AGGREGATE = 'listings_aggregate';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getSourceAllowableValues()
+    {
+        return [
+            self::SOURCE_AIRBNB,
+            self::SOURCE_LISTINGS_AGGREGATE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -231,6 +252,7 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
     public function __construct(?array $data = null)
     {
         $this->setIfExists('airbnb_host_id', $data ?? [], null);
+        $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('monthly', $data ?? [], null);
     }
 
@@ -262,6 +284,18 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
         if ($this->container['airbnb_host_id'] === null) {
             $invalidProperties[] = "'airbnb_host_id' can't be null";
         }
+        if ($this->container['source'] === null) {
+            $invalidProperties[] = "'source' can't be null";
+        }
+        $allowedValues = self::getSourceAllowableValues();
+        if (!is_null($this->container['source']) && !in_array($this->container['source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'source', must be one of '%s'",
+                $this->container['source'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['monthly'] === null) {
             $invalidProperties[] = "'monthly' can't be null";
         }
@@ -300,6 +334,34 @@ class GetAirbnbListingQuality200ResponseHost implements ModelInterface, ArrayAcc
             throw new InvalidArgumentException('non-nullable airbnb_host_id cannot be null');
         }
         $this->container['airbnb_host_id'] = $airbnb_host_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets source
+     *
+     * @return string
+     */
+    public function getSource(): string
+    {
+        return $this->container['source'];
+    }
+
+    /**
+     * Sets source
+     *
+     * @param string $source `airbnb`: Airbnb's own host-account numbers. `listings_aggregate`: summed by Repull from the host's listings in your workspace (counts summed, rates `null`).
+     *
+     * @return $this
+     */
+    public function setSource(string $source): static
+    {
+        if (is_null($source)) {
+            throw new InvalidArgumentException('non-nullable source cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['source'] = $source;
 
         return $this;
     }

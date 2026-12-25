@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * GetListingQuality200ResponseChannelsAirbnb Class Doc Comment
  *
- * @description Airbnb: the answer of &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60; (quality standards, reservation issues and monthly quality stats, from Repull&#39;s copy). With &#x60;type&#x3D;stats|all&#x60; it carries &#x60;host&#x60;, the host account&#39;s monthly quality stats.
+ * @description Airbnb: the answer of &#x60;GET /v1/channels/airbnb/listings/{id}/quality&#x60; (quality standards, reservation issues and monthly quality stats, from Repull&#39;s copy). With &#x60;type&#x3D;stats|all&#x60; it carries &#x60;host&#x60;, the host account&#39;s monthly quality stats (&#x60;source&#x60; says whether they are Airbnb&#39;s own numbers or summed from the host&#39;s listings in your workspace).
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

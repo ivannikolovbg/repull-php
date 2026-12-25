@@ -63,6 +63,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         'host_cancellation_rate' => 'string',
         'cancellations_by_host' => 'int',
         'trips_cs_report_high_severity' => 'int',
+        'listings_covered' => 'int',
         'synced_at' => '\DateTime'
     ];
 
@@ -77,6 +78,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         'host_cancellation_rate' => null,
         'cancellations_by_host' => null,
         'trips_cs_report_high_severity' => null,
+        'listings_covered' => null,
         'synced_at' => 'date-time'
     ];
 
@@ -91,6 +93,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         'host_cancellation_rate' => true,
         'cancellations_by_host' => true,
         'trips_cs_report_high_severity' => true,
+        'listings_covered' => true,
         'synced_at' => true
     ];
 
@@ -175,6 +178,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         'host_cancellation_rate' => 'hostCancellationRate',
         'cancellations_by_host' => 'cancellationsByHost',
         'trips_cs_report_high_severity' => 'tripsCsReportHighSeverity',
+        'listings_covered' => 'listingsCovered',
         'synced_at' => 'syncedAt'
     ];
 
@@ -189,6 +193,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         'host_cancellation_rate' => 'setHostCancellationRate',
         'cancellations_by_host' => 'setCancellationsByHost',
         'trips_cs_report_high_severity' => 'setTripsCsReportHighSeverity',
+        'listings_covered' => 'setListingsCovered',
         'synced_at' => 'setSyncedAt'
     ];
 
@@ -203,6 +208,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         'host_cancellation_rate' => 'getHostCancellationRate',
         'cancellations_by_host' => 'getCancellationsByHost',
         'trips_cs_report_high_severity' => 'getTripsCsReportHighSeverity',
+        'listings_covered' => 'getListingsCovered',
         'synced_at' => 'getSyncedAt'
     ];
 
@@ -258,6 +264,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
         $this->setIfExists('host_cancellation_rate', $data ?? [], null);
         $this->setIfExists('cancellations_by_host', $data ?? [], null);
         $this->setIfExists('trips_cs_report_high_severity', $data ?? [], null);
+        $this->setIfExists('listings_covered', $data ?? [], null);
         $this->setIfExists('synced_at', $data ?? [], null);
     }
 
@@ -338,7 +345,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
     /**
      * Sets overall_issue_trip_rate
      *
-     * @param string|null $overall_issue_trip_rate Share of the host's trips that had an issue (reservation issue, low rating or customer-service report) that month. Fraction 0–1 as a decimal string.
+     * @param string|null $overall_issue_trip_rate Share of the host's trips that had an issue (reservation issue, low rating or customer-service report) that month. Fraction 0–1 as a decimal string. Always `null` when `source` is `listings_aggregate`: rates cannot be combined across listings without each listing's trip count, which Airbnb does not return.
      *
      * @return $this
      */
@@ -372,7 +379,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
     /**
      * Sets host_cancellation_rate
      *
-     * @param string|null $host_cancellation_rate Share of the host's reservations the host cancelled that month. Fraction 0–1 as a decimal string.
+     * @param string|null $host_cancellation_rate Share of the host's reservations the host cancelled that month. Fraction 0–1 as a decimal string. Always `null` when `source` is `listings_aggregate`, for the same reason.
      *
      * @return $this
      */
@@ -406,7 +413,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
     /**
      * Sets cancellations_by_host
      *
-     * @param int|null $cancellations_by_host Number of reservations the host cancelled that month.
+     * @param int|null $cancellations_by_host Number of reservations the host cancelled that month. With `listings_aggregate`, the sum over the covered listings; `null` when none of them has a count that month.
      *
      * @return $this
      */
@@ -440,7 +447,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
     /**
      * Sets trips_cs_report_high_severity
      *
-     * @param int|null $trips_cs_report_high_severity Number of the host's trips with a high-severity customer-service report that month.
+     * @param int|null $trips_cs_report_high_severity Number of the host's trips with a high-severity customer-service report that month. With `listings_aggregate`, the sum over the covered listings; `null` when none of them has a count that month.
      *
      * @return $this
      */
@@ -462,6 +469,40 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
     }
 
     /**
+     * Gets listings_covered
+     *
+     * @return int|null
+     */
+    public function getListingsCovered(): ?int
+    {
+        return $this->container['listings_covered'];
+    }
+
+    /**
+     * Sets listings_covered
+     *
+     * @param int|null $listings_covered With `listings_aggregate`: how many of the host's listings in your workspace had stats for that month (the basis of the sums). `null` when `source` is `airbnb`.
+     *
+     * @return $this
+     */
+    public function setListingsCovered(?int $listings_covered): static
+    {
+        if (is_null($listings_covered)) {
+            array_push($this->openAPINullablesSetToNull, 'listings_covered');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('listings_covered', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['listings_covered'] = $listings_covered;
+
+        return $this;
+    }
+
+    /**
      * Gets synced_at
      *
      * @return \DateTime|null
@@ -474,7 +515,7 @@ class GetAirbnbListingQuality200ResponseHostMonthlyInner implements ModelInterfa
     /**
      * Sets synced_at
      *
-     * @param \DateTime|null $synced_at When Repull last read this month from Airbnb.
+     * @param \DateTime|null $synced_at When Repull last read this month from Airbnb (with `listings_aggregate`, the newest read among the covered listings).
      *
      * @return $this
      */
