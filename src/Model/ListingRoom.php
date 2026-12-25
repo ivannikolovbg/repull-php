@@ -60,6 +60,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'type' => 'string',
         'name' => 'string',
+        'id' => 'int',
         'number' => 'int',
         'is_private' => 'bool',
         'beds' => '\Repull\Model\ListingRoomBedsInner[]'
@@ -73,6 +74,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPIFormats = [
         'type' => null,
         'name' => null,
+        'id' => null,
         'number' => null,
         'is_private' => null,
         'beds' => null
@@ -86,6 +88,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPINullables = [
         'type' => false,
         'name' => true,
+        'id' => false,
         'number' => true,
         'is_private' => true,
         'beds' => false
@@ -169,6 +172,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $attributeMap = [
         'type' => 'type',
         'name' => 'name',
+        'id' => 'id',
         'number' => 'number',
         'is_private' => 'isPrivate',
         'beds' => 'beds'
@@ -182,6 +186,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $setters = [
         'type' => 'setType',
         'name' => 'setName',
+        'id' => 'setId',
         'number' => 'setNumber',
         'is_private' => 'setIsPrivate',
         'beds' => 'setBeds'
@@ -195,6 +200,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $getters = [
         'type' => 'getType',
         'name' => 'getName',
+        'id' => 'getId',
         'number' => 'getNumber',
         'is_private' => 'getIsPrivate',
         'beds' => 'getBeds'
@@ -249,6 +255,7 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('is_private', $data ?? [], null);
         $this->setIfExists('beds', $data ?? [], null);
@@ -348,6 +355,33 @@ class ListingRoom implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return int|null
+     */
+    public function getId(): ?int
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param int|null $id The room's id: what a photo's `roomId` refers to.
+     *
+     * @return $this
+     */
+    public function setId(?int $id): static
+    {
+        if (is_null($id)) {
+            throw new InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
 
         return $this;
     }

@@ -65,7 +65,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'width' => 'int',
         'height' => 'int',
         'sort_order' => 'int',
-        'source_url' => 'string'
+        'source_url' => 'string',
+        'room_id' => 'int',
+        'tags' => 'string[]'
     ];
 
     /**
@@ -81,7 +83,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'width' => null,
         'height' => null,
         'sort_order' => null,
-        'source_url' => 'uri'
+        'source_url' => 'uri',
+        'room_id' => null,
+        'tags' => null
     ];
 
     /**
@@ -97,7 +101,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'width' => true,
         'height' => true,
         'sort_order' => true,
-        'source_url' => true
+        'source_url' => true,
+        'room_id' => true,
+        'tags' => true
     ];
 
     /**
@@ -183,7 +189,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'width' => 'width',
         'height' => 'height',
         'sort_order' => 'sortOrder',
-        'source_url' => 'sourceUrl'
+        'source_url' => 'sourceUrl',
+        'room_id' => 'roomId',
+        'tags' => 'tags'
     ];
 
     /**
@@ -199,7 +207,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'width' => 'setWidth',
         'height' => 'setHeight',
         'sort_order' => 'setSortOrder',
-        'source_url' => 'setSourceUrl'
+        'source_url' => 'setSourceUrl',
+        'room_id' => 'setRoomId',
+        'tags' => 'setTags'
     ];
 
     /**
@@ -215,7 +225,9 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         'width' => 'getWidth',
         'height' => 'getHeight',
         'sort_order' => 'getSortOrder',
-        'source_url' => 'getSourceUrl'
+        'source_url' => 'getSourceUrl',
+        'room_id' => 'getRoomId',
+        'tags' => 'getTags'
     ];
 
     /**
@@ -250,6 +262,95 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         return self::$openAPIModelName;
     }
 
+    public const TAGS_EXTERIOR = 'exterior';
+    public const TAGS_ENTRANCE = 'entrance';
+    public const TAGS_BEDROOM = 'bedroom';
+    public const TAGS_BED = 'bed';
+    public const TAGS_BATHROOM = 'bathroom';
+    public const TAGS_SHOWER = 'shower';
+    public const TAGS_TOILET = 'toilet';
+    public const TAGS_BATH = 'bath';
+    public const TAGS_KITCHEN = 'kitchen';
+    public const TAGS_DINING_AREA = 'dining_area';
+    public const TAGS_LIVING_ROOM = 'living_room';
+    public const TAGS_SEATING_AREA = 'seating_area';
+    public const TAGS_BALCONY = 'balcony';
+    public const TAGS_PATIO = 'patio';
+    public const TAGS_GARDEN = 'garden';
+    public const TAGS_VIEW = 'view';
+    public const TAGS_CITY_VIEW = 'city_view';
+    public const TAGS_SEA_VIEW = 'sea_view';
+    public const TAGS_MOUNTAIN_VIEW = 'mountain_view';
+    public const TAGS_LAKE_VIEW = 'lake_view';
+    public const TAGS_GARDEN_VIEW = 'garden_view';
+    public const TAGS_POOL_VIEW = 'pool_view';
+    public const TAGS_RIVER_VIEW = 'river_view';
+    public const TAGS_POOL = 'pool';
+    public const TAGS_HOT_TUB = 'hot_tub';
+    public const TAGS_SAUNA = 'sauna';
+    public const TAGS_FITNESS = 'fitness';
+    public const TAGS_BBQ = 'bbq';
+    public const TAGS_GAME_ROOM = 'game_room';
+    public const TAGS_PARKING = 'parking';
+    public const TAGS_BEACH = 'beach';
+    public const TAGS_NEIGHBORHOOD = 'neighborhood';
+    public const TAGS_LANDMARK = 'landmark';
+    public const TAGS_FLOOR_PLAN = 'floor_plan';
+    public const TAGS_LAUNDRY = 'laundry';
+    public const TAGS_FIREPLACE = 'fireplace';
+    public const TAGS_TV = 'tv';
+    public const TAGS_COFFEE_TEA = 'coffee_tea';
+    public const TAGS_OTHER = 'other';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getTagsAllowableValues()
+    {
+        return [
+            self::TAGS_EXTERIOR,
+            self::TAGS_ENTRANCE,
+            self::TAGS_BEDROOM,
+            self::TAGS_BED,
+            self::TAGS_BATHROOM,
+            self::TAGS_SHOWER,
+            self::TAGS_TOILET,
+            self::TAGS_BATH,
+            self::TAGS_KITCHEN,
+            self::TAGS_DINING_AREA,
+            self::TAGS_LIVING_ROOM,
+            self::TAGS_SEATING_AREA,
+            self::TAGS_BALCONY,
+            self::TAGS_PATIO,
+            self::TAGS_GARDEN,
+            self::TAGS_VIEW,
+            self::TAGS_CITY_VIEW,
+            self::TAGS_SEA_VIEW,
+            self::TAGS_MOUNTAIN_VIEW,
+            self::TAGS_LAKE_VIEW,
+            self::TAGS_GARDEN_VIEW,
+            self::TAGS_POOL_VIEW,
+            self::TAGS_RIVER_VIEW,
+            self::TAGS_POOL,
+            self::TAGS_HOT_TUB,
+            self::TAGS_SAUNA,
+            self::TAGS_FITNESS,
+            self::TAGS_BBQ,
+            self::TAGS_GAME_ROOM,
+            self::TAGS_PARKING,
+            self::TAGS_BEACH,
+            self::TAGS_NEIGHBORHOOD,
+            self::TAGS_LANDMARK,
+            self::TAGS_FLOOR_PLAN,
+            self::TAGS_LAUNDRY,
+            self::TAGS_FIREPLACE,
+            self::TAGS_TV,
+            self::TAGS_COFFEE_TEA,
+            self::TAGS_OTHER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -273,6 +374,8 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         $this->setIfExists('height', $data ?? [], null);
         $this->setIfExists('sort_order', $data ?? [], null);
         $this->setIfExists('source_url', $data ?? [], null);
+        $this->setIfExists('room_id', $data ?? [], null);
+        $this->setIfExists('tags', $data ?? [], null);
     }
 
     /**
@@ -303,6 +406,10 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
         }
+        if (!is_null($this->container['tags']) && (count($this->container['tags']) > 20)) {
+            $invalidProperties[] = "invalid value for 'tags', number of items must be less than or equal to 20.";
+        }
+
         return $invalidProperties;
     }
 
@@ -576,6 +683,87 @@ class ListingContentUpdateRequestPhotosInnerOneOf implements ModelInterface, Arr
             }
         }
         $this->container['source_url'] = $source_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets room_id
+     *
+     * @return int|null
+     */
+    public function getRoomId(): ?int
+    {
+        return $this->container['room_id'];
+    }
+
+    /**
+     * Sets room_id
+     *
+     * @param int|null $room_id One of the listing's rooms (`rooms[].id` of `GET /v1/listings/{id}?include=rooms`); `null` or omitted = no room. A room this same request adds has no id yet: add it first, then assign photos. An id that is not one of the listing's rooms is refused with `422 invalid_params` naming `photos[i].roomId`. On publish: Airbnb puts the photo in that room (the photo tour); Booking.com puts it in the listing's room gallery and adds the room type's tag; Expedia puts it on the room type. See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
+     *
+     * @return $this
+     */
+    public function setRoomId(?int $room_id): static
+    {
+        if (is_null($room_id)) {
+            array_push($this->openAPINullablesSetToNull, 'room_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('room_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['room_id'] = $room_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return string[]|null
+     */
+    public function getTags(): ?array
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param string[]|null $tags What the photo shows, in channel-neutral tags. `null` or omitted = none set (each channel keeps its own tags); `[]` = none. An unknown tag is refused with `422 invalid_params` naming `photos[i].tags[j]`. On publish: Booking.com gets the matching photo tag ids (sending `tags` replaces the photo's Booking.com tags); Expedia puts property-level tags (exterior, pool, view…) on the property; tiket.com picks the image category; Airbnb and Vrbo have no photo tags, which the publish result says in `warnings`. See https://repull.dev/docs/create-a-listing#photo-rooms-tags.
+     *
+     * @return $this
+     */
+    public function setTags(?array $tags): static
+    {
+        if (is_null($tags)) {
+            array_push($this->openAPINullablesSetToNull, 'tags');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('tags', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = self::getTagsAllowableValues();
+        if (!is_null($tags) && array_diff($tags, $allowedValues)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'tags', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+
+        if (!is_null($tags) && (count($tags) > 20)) {
+            throw new InvalidArgumentException('invalid value for $tags when calling ListingContentUpdateRequestPhotosInnerOneOf., number of items must be less than or equal to 20.');
+        }
+        $this->container['tags'] = $tags;
 
         return $this;
     }

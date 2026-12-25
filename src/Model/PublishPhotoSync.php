@@ -60,6 +60,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'uploaded' => 'int',
+        'updated' => 'int',
         'deleted' => 'string[]',
         'reordered' => 'bool',
         'cover_photo_id' => 'string',
@@ -76,6 +77,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPIFormats = [
         'uploaded' => null,
+        'updated' => null,
         'deleted' => null,
         'reordered' => null,
         'cover_photo_id' => null,
@@ -92,6 +94,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPINullables = [
         'uploaded' => false,
+        'updated' => false,
         'deleted' => false,
         'reordered' => false,
         'cover_photo_id' => true,
@@ -178,6 +181,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $attributeMap = [
         'uploaded' => 'uploaded',
+        'updated' => 'updated',
         'deleted' => 'deleted',
         'reordered' => 'reordered',
         'cover_photo_id' => 'coverPhotoId',
@@ -194,6 +198,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $setters = [
         'uploaded' => 'setUploaded',
+        'updated' => 'setUpdated',
         'deleted' => 'setDeleted',
         'reordered' => 'setReordered',
         'cover_photo_id' => 'setCoverPhotoId',
@@ -210,6 +215,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $getters = [
         'uploaded' => 'getUploaded',
+        'updated' => 'getUpdated',
         'deleted' => 'getDeleted',
         'reordered' => 'getReordered',
         'cover_photo_id' => 'getCoverPhotoId',
@@ -267,6 +273,7 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('uploaded', $data ?? [], null);
+        $this->setIfExists('updated', $data ?? [], null);
         $this->setIfExists('deleted', $data ?? [], null);
         $this->setIfExists('reordered', $data ?? [], null);
         $this->setIfExists('cover_photo_id', $data ?? [], null);
@@ -360,6 +367,33 @@ class PublishPhotoSync implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable uploaded cannot be null');
         }
         $this->container['uploaded'] = $uploaded;
+
+        return $this;
+    }
+
+    /**
+     * Gets updated
+     *
+     * @return int|null
+     */
+    public function getUpdated(): ?int
+    {
+        return $this->container['updated'];
+    }
+
+    /**
+     * Sets updated
+     *
+     * @param int|null $updated Photos already on the channel whose room (Airbnb), tags (Booking.com) or caption (Airbnb) were changed in place to follow the listing — not uploaded again. A photo's room or tags a channel cannot take are listed in the publish result's `warnings`.
+     *
+     * @return $this
+     */
+    public function setUpdated(?int $updated): static
+    {
+        if (is_null($updated)) {
+            throw new InvalidArgumentException('non-nullable updated cannot be null');
+        }
+        $this->container['updated'] = $updated;
 
         return $this;
     }

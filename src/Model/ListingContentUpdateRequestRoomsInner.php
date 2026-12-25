@@ -58,6 +58,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
+        'id' => 'int',
         'room_type' => 'string',
         'room_name' => 'string',
         'room_number' => 'int',
@@ -71,6 +72,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
+        'id' => null,
         'room_type' => null,
         'room_name' => null,
         'room_number' => null,
@@ -84,6 +86,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
+        'id' => true,
         'room_type' => false,
         'room_name' => true,
         'room_number' => true,
@@ -167,6 +170,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, string>
      */
     protected static array $attributeMap = [
+        'id' => 'id',
         'room_type' => 'roomType',
         'room_name' => 'roomName',
         'room_number' => 'roomNumber',
@@ -180,6 +184,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, string>
      */
     protected static array $setters = [
+        'id' => 'setId',
         'room_type' => 'setRoomType',
         'room_name' => 'setRoomName',
         'room_number' => 'setRoomNumber',
@@ -193,6 +198,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      * @var array<string, string>
      */
     protected static array $getters = [
+        'id' => 'getId',
         'room_type' => 'getRoomType',
         'room_name' => 'getRoomName',
         'room_number' => 'getRoomNumber',
@@ -247,6 +253,7 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('room_type', $data ?? [], null);
         $this->setIfExists('room_name', $data ?? [], null);
         $this->setIfExists('room_number', $data ?? [], null);
@@ -297,6 +304,40 @@ class ListingContentUpdateRequestRoomsInner implements ModelInterface, ArrayAcce
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets id
+     *
+     * @return int|null
+     */
+    public function getId(): ?int
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param int|null $id Keep this existing room (`rooms[].id` from a read) and the photos assigned to it. A room sent without `id` keeps the id of an existing room with the same `roomType` and `roomNumber`; any other room is new. A room left out is deleted and its photos lose their `roomId`. An id that is not one of the listing's rooms is refused with `422 invalid_params` naming `rooms[i].id`.
+     *
+     * @return $this
+     */
+    public function setId(?int $id): static
+    {
+        if (is_null($id)) {
+            array_push($this->openAPINullablesSetToNull, 'id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
 
     /**
      * Gets room_type
