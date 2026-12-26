@@ -467,7 +467,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
     /**
      * Sets status
      *
-     * @param string|null $status `accepted`: the channel took the write in this request. `queued` (Vrbo): sent within minutes and read back; `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused it; see `error`.
+     * @param string|null $status `accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`.
      *
      * @return $this
      */

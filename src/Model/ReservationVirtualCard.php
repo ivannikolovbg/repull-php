@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ReservationVirtualCard Class Doc Comment
  *
- * @description Summary of the virtual card the channel issued to pay the property. The full card number and security code are never returned. A field is &#x60;null&#x60; when the channel did not share it — a card can be known to exist while its details are not.
+ * @description Summary of the virtual card the channel issued to pay the property. The reservation never carries the full card number or security code: when Repull holds them, &#x60;detailsAvailable&#x60; is &#x60;true&#x60; and &#x60;GET /v1/reservations/{id}/virtual-card&#x60; (&#x60;detailsUrl&#x60;) returns the full card. A field is &#x60;null&#x60; when the channel did not share it — a card can be known to exist while its details are not.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,7 +62,9 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         'last4' => 'string',
         'brand' => 'string',
         'activates_on' => '\DateTime',
-        'expires_on' => '\DateTime'
+        'expires_on' => '\DateTime',
+        'details_available' => 'bool',
+        'details_url' => 'string'
     ];
 
     /**
@@ -74,7 +76,9 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         'last4' => null,
         'brand' => null,
         'activates_on' => 'date',
-        'expires_on' => 'date'
+        'expires_on' => 'date',
+        'details_available' => null,
+        'details_url' => null
     ];
 
     /**
@@ -86,7 +90,9 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         'last4' => true,
         'brand' => true,
         'activates_on' => true,
-        'expires_on' => true
+        'expires_on' => true,
+        'details_available' => false,
+        'details_url' => true
     ];
 
     /**
@@ -168,7 +174,9 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         'last4' => 'last4',
         'brand' => 'brand',
         'activates_on' => 'activatesOn',
-        'expires_on' => 'expiresOn'
+        'expires_on' => 'expiresOn',
+        'details_available' => 'detailsAvailable',
+        'details_url' => 'detailsUrl'
     ];
 
     /**
@@ -180,7 +188,9 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         'last4' => 'setLast4',
         'brand' => 'setBrand',
         'activates_on' => 'setActivatesOn',
-        'expires_on' => 'setExpiresOn'
+        'expires_on' => 'setExpiresOn',
+        'details_available' => 'setDetailsAvailable',
+        'details_url' => 'setDetailsUrl'
     ];
 
     /**
@@ -192,7 +202,9 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         'last4' => 'getLast4',
         'brand' => 'getBrand',
         'activates_on' => 'getActivatesOn',
-        'expires_on' => 'getExpiresOn'
+        'expires_on' => 'getExpiresOn',
+        'details_available' => 'getDetailsAvailable',
+        'details_url' => 'getDetailsUrl'
     ];
 
     /**
@@ -246,6 +258,8 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('brand', $data ?? [], null);
         $this->setIfExists('activates_on', $data ?? [], null);
         $this->setIfExists('expires_on', $data ?? [], null);
+        $this->setIfExists('details_available', $data ?? [], null);
+        $this->setIfExists('details_url', $data ?? [], null);
     }
 
     /**
@@ -284,6 +298,12 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
         }
         if ($this->container['expires_on'] === null && !$this->isNullableSetToNull('expires_on')) {
             $invalidProperties[] = "'expires_on' is required";
+        }
+        if ($this->container['details_available'] === null) {
+            $invalidProperties[] = "'details_available' can't be null";
+        }
+        if ($this->container['details_url'] === null && !$this->isNullableSetToNull('details_url')) {
+            $invalidProperties[] = "'details_url' is required";
         }
         return $invalidProperties;
     }
@@ -429,6 +449,67 @@ class ReservationVirtualCard implements ModelInterface, ArrayAccess, JsonSeriali
             }
         }
         $this->container['expires_on'] = $expires_on;
+
+        return $this;
+    }
+
+    /**
+     * Gets details_available
+     *
+     * @return bool
+     */
+    public function getDetailsAvailable(): bool
+    {
+        return $this->container['details_available'];
+    }
+
+    /**
+     * Sets details_available
+     *
+     * @param bool $details_available `true` when the full card (number, expiry, security code) can be read with `GET /v1/reservations/{id}/virtual-card`.
+     *
+     * @return $this
+     */
+    public function setDetailsAvailable(bool $details_available): static
+    {
+        if (is_null($details_available)) {
+            throw new InvalidArgumentException('non-nullable details_available cannot be null');
+        }
+        $this->container['details_available'] = $details_available;
+
+        return $this;
+    }
+
+    /**
+     * Gets details_url
+     *
+     * @return string|null
+     */
+    public function getDetailsUrl(): ?string
+    {
+        return $this->container['details_url'];
+    }
+
+    /**
+     * Sets details_url
+     *
+     * @param string|null $details_url The path that returns the full card, when `detailsAvailable`. `null` otherwise.
+     *
+     * @return $this
+     */
+    public function setDetailsUrl(?string $details_url): static
+    {
+        if (is_null($details_url)) {
+            array_push($this->openAPINullablesSetToNull, 'details_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('details_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['details_url'] = $details_url;
 
         return $this;
     }

@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AvailabilityWriteResultSynced Class Doc Comment
  *
- * @description Per-channel push outcome. A partial failure is surfaced, not swallowed: \&quot;saved locally but the channel rejected it\&quot; is precisely the state a caller must know about.
+ * @description Per-channel push outcome, always present. The counts cover only the channels the write was sent to. A partial failure is surfaced, not swallowed: \&quot;saved locally but the channel rejected it\&quot; is precisely the state a caller must know about. A channel with sync off is not listed; &#x60;attempted: 0&#x60; with an empty &#x60;channels&#x60; list means the change was saved in Repull but not sent to any channel.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -413,7 +413,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
     /**
      * Sets channels
      *
-     * @param \Repull\Model\AvailabilityWriteResultSyncedChannelsInner[]|null $channels One entry per listing per connected channel: which channel took the write and which refused it.
+     * @param \Repull\Model\AvailabilityWriteResultSyncedChannelsInner[]|null $channels One entry per listing per channel the write was sent to: which channel took the write and which refused it. A channel whose sync is off is not listed, and neither is an Expedia property whose availability and rates another channel manager holds.
      *
      * @return $this
      */

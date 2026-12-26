@@ -2056,7 +2056,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets payment_collection
      *
-     * @param \Repull\Model\ReservationPaymentCollection|null $payment_collection Who collects the guest's payment, and the virtual card the channel pays with. Filled for Booking.com reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; Booking.com does not share the card's details, so a virtual card's fields are `null`). `null` when the channel did not state it.
+     * @param \Repull\Model\ReservationPaymentCollection|null $payment_collection Who collects the guest's payment, and the virtual card the channel pays with. Filled for Expedia reservations paid by an Expedia virtual card (Expedia Collect → `channel` with the card's summary; the full card is at `virtualCard.detailsUrl`) and Booking.com reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; a virtual card's fields are `null` when Booking.com did not share its details). `null` when the channel did not state it.
      *
      * @return $this
      */
