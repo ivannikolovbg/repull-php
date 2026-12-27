@@ -64,6 +64,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'status' => 'string',
         'error' => 'string',
         'auth_error' => 'bool',
+        'skip_reason' => 'string',
         'currency' => 'string',
         'source_currency' => 'string',
         'fx_rate' => 'float',
@@ -84,6 +85,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'status' => null,
         'error' => null,
         'auth_error' => null,
+        'skip_reason' => null,
         'currency' => null,
         'source_currency' => null,
         'fx_rate' => null,
@@ -104,6 +106,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'status' => false,
         'error' => true,
         'auth_error' => false,
+        'skip_reason' => false,
         'currency' => false,
         'source_currency' => false,
         'fx_rate' => false,
@@ -194,6 +197,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'status' => 'status',
         'error' => 'error',
         'auth_error' => 'authError',
+        'skip_reason' => 'skipReason',
         'currency' => 'currency',
         'source_currency' => 'sourceCurrency',
         'fx_rate' => 'fxRate',
@@ -214,6 +218,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'status' => 'setStatus',
         'error' => 'setError',
         'auth_error' => 'setAuthError',
+        'skip_reason' => 'setSkipReason',
         'currency' => 'setCurrency',
         'source_currency' => 'setSourceCurrency',
         'fx_rate' => 'setFxRate',
@@ -234,6 +239,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         'status' => 'getStatus',
         'error' => 'getError',
         'auth_error' => 'getAuthError',
+        'skip_reason' => 'getSkipReason',
         'currency' => 'getCurrency',
         'source_currency' => 'getSourceCurrency',
         'fx_rate' => 'getFxRate',
@@ -277,6 +283,10 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
     public const STATUS_ACCEPTED = 'accepted';
     public const STATUS_QUEUED = 'queued';
     public const STATUS_FAILED = 'failed';
+    public const STATUS_SKIPPED = 'skipped';
+    public const SKIP_REASON_PMS_WRITE_POLICY_OFF = 'pms_write_policy_off';
+    public const SKIP_REASON_PMS_CALENDAR_WRITE_UNSUPPORTED = 'pms_calendar_write_unsupported';
+    public const SKIP_REASON_PMS_LINK_INACTIVE = 'pms_link_inactive';
 
     /**
      * Gets allowable values of the enum
@@ -289,6 +299,21 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
             self::STATUS_ACCEPTED,
             self::STATUS_QUEUED,
             self::STATUS_FAILED,
+            self::STATUS_SKIPPED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getSkipReasonAllowableValues()
+    {
+        return [
+            self::SKIP_REASON_PMS_WRITE_POLICY_OFF,
+            self::SKIP_REASON_PMS_CALENDAR_WRITE_UNSUPPORTED,
+            self::SKIP_REASON_PMS_LINK_INACTIVE,
         ];
     }
 
@@ -312,6 +337,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('auth_error', $data ?? [], null);
+        $this->setIfExists('skip_reason', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('source_currency', $data ?? [], null);
         $this->setIfExists('fx_rate', $data ?? [], null);
@@ -350,6 +376,15 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getSkipReasonAllowableValues();
+        if (!is_null($this->container['skip_reason']) && !in_array($this->container['skip_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'skip_reason', must be one of '%s'",
+                $this->container['skip_reason'],
                 implode("', '", $allowedValues)
             );
         }
@@ -467,7 +502,7 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
     /**
      * Sets status
      *
-     * @param string|null $status `accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`.
+     * @param string|null $status `accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`. `skipped`: a connected PMS (Guesty, Hostaway, …) the write was not sent to; `skipReason` and `error` say why. Not counted in `attempted` or `failed`.
      *
      * @return $this
      */
@@ -539,6 +574,34 @@ class AvailabilityWriteResultSyncedChannelsInner implements ModelInterface, Arra
             throw new InvalidArgumentException('non-nullable auth_error cannot be null');
         }
         $this->container['auth_error'] = $auth_error;
+
+        return $this;
+    }
+
+    /**
+     * Gets skip_reason
+     *
+     * @return string|null
+     */
+    public function getSkipReason(): ?string
+    {
+        return $this->container['skip_reason'];
+    }
+
+    /**
+     * Sets skip_reason
+     *
+     * @param string|null $skip_reason `skipped` only. `pms_write_policy_off`: the PMS connection's calendar write policy is off for what the write set (turn it on with `PATCH /v1/connect/{provider}/write-policy`). `pms_calendar_write_unsupported`: the PMS's API takes no calendar changes. `pms_link_inactive`: the listing is inactive (archived or unlisted) in the PMS.
+     *
+     * @return $this
+     */
+    public function setSkipReason(?string $skip_reason): static
+    {
+        if (is_null($skip_reason)) {
+            throw new InvalidArgumentException('non-nullable skip_reason cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['skip_reason'] = $skip_reason;
 
         return $this;
     }

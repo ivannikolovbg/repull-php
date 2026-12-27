@@ -267,6 +267,9 @@ class GetListingCalendarSync200ResponseChannelsInner implements ModelInterface, 
     public const STATUS_OFF = 'off';
     public const STATUS_NEVER_SYNCED = 'never_synced';
     public const OFF_REASON_CALENDAR_MANAGED_ELSEWHERE = 'calendar_managed_elsewhere';
+    public const OFF_REASON_PMS_WRITE_POLICY_OFF = 'pms_write_policy_off';
+    public const OFF_REASON_PMS_CALENDAR_WRITE_UNSUPPORTED = 'pms_calendar_write_unsupported';
+    public const OFF_REASON_PMS_LINK_INACTIVE = 'pms_link_inactive';
 
     /**
      * Gets allowable values of the enum
@@ -292,6 +295,9 @@ class GetListingCalendarSync200ResponseChannelsInner implements ModelInterface, 
     {
         return [
             self::OFF_REASON_CALENDAR_MANAGED_ELSEWHERE,
+            self::OFF_REASON_PMS_WRITE_POLICY_OFF,
+            self::OFF_REASON_PMS_CALENDAR_WRITE_UNSUPPORTED,
+            self::OFF_REASON_PMS_LINK_INACTIVE,
         ];
     }
 
@@ -526,7 +532,7 @@ class GetListingCalendarSync200ResponseChannelsInner implements ModelInterface, 
     /**
      * Sets off_reason
      *
-     * @param string|null $off_reason Vrbo only, when Repull turned calendar sync off: Vrbo says another tool (such as a PMS) manages the account's calendar. Absent when the host turned it off.
+     * @param string|null $off_reason Why the channel is `off` when the host did not switch it off. `calendar_managed_elsewhere` (Vrbo): Vrbo says another tool (such as a PMS) manages the account's calendar. For a connected PMS (Guesty, Hostaway, …), Repull sends it no calendar changes: `pms_write_policy_off` — every calendar switch of the connection's write policy is off (turn them on with `PATCH /v1/connect/{provider}/write-policy`); `pms_calendar_write_unsupported` — the PMS's API takes no calendar changes; `pms_link_inactive` — the listing is inactive (archived or unlisted) in the PMS. Absent when the host turned sync off.
      *
      * @return $this
      */

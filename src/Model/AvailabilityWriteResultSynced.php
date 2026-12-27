@@ -62,6 +62,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         'attempted' => 'int',
         'succeeded' => 'int',
         'failed' => 'int',
+        'skipped' => 'int',
         'auth_errors' => 'int',
         'channels' => '\Repull\Model\AvailabilityWriteResultSyncedChannelsInner[]'
     ];
@@ -75,6 +76,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         'attempted' => null,
         'succeeded' => null,
         'failed' => null,
+        'skipped' => null,
         'auth_errors' => null,
         'channels' => null
     ];
@@ -88,6 +90,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         'attempted' => false,
         'succeeded' => false,
         'failed' => false,
+        'skipped' => false,
         'auth_errors' => false,
         'channels' => false
     ];
@@ -171,6 +174,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         'attempted' => 'attempted',
         'succeeded' => 'succeeded',
         'failed' => 'failed',
+        'skipped' => 'skipped',
         'auth_errors' => 'authErrors',
         'channels' => 'channels'
     ];
@@ -184,6 +188,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         'attempted' => 'setAttempted',
         'succeeded' => 'setSucceeded',
         'failed' => 'setFailed',
+        'skipped' => 'setSkipped',
         'auth_errors' => 'setAuthErrors',
         'channels' => 'setChannels'
     ];
@@ -197,6 +202,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         'attempted' => 'getAttempted',
         'succeeded' => 'getSucceeded',
         'failed' => 'getFailed',
+        'skipped' => 'getSkipped',
         'auth_errors' => 'getAuthErrors',
         'channels' => 'getChannels'
     ];
@@ -251,6 +257,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('attempted', $data ?? [], null);
         $this->setIfExists('succeeded', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
+        $this->setIfExists('skipped', $data ?? [], null);
         $this->setIfExists('auth_errors', $data ?? [], null);
         $this->setIfExists('channels', $data ?? [], null);
     }
@@ -374,6 +381,33 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
     }
 
     /**
+     * Gets skipped
+     *
+     * @return int|null
+     */
+    public function getSkipped(): ?int
+    {
+        return $this->container['skipped'];
+    }
+
+    /**
+     * Sets skipped
+     *
+     * @param int|null $skipped Connected PMSs the write was not sent to (listed in `channels` with `status: \"skipped\"` and the reason).
+     *
+     * @return $this
+     */
+    public function setSkipped(?int $skipped): static
+    {
+        if (is_null($skipped)) {
+            throw new InvalidArgumentException('non-nullable skipped cannot be null');
+        }
+        $this->container['skipped'] = $skipped;
+
+        return $this;
+    }
+
+    /**
      * Gets auth_errors
      *
      * @return int|null
@@ -413,7 +447,7 @@ class AvailabilityWriteResultSynced implements ModelInterface, ArrayAccess, Json
     /**
      * Sets channels
      *
-     * @param \Repull\Model\AvailabilityWriteResultSyncedChannelsInner[]|null $channels One entry per listing per channel the write was sent to: which channel took the write and which refused it. A channel whose sync is off is not listed, and neither is an Expedia property whose availability and rates another channel manager holds.
+     * @param \Repull\Model\AvailabilityWriteResultSyncedChannelsInner[]|null $channels One entry per listing per channel the write was sent to: which channel took the write and which refused it — plus each connected PMS the write was not sent to, as `skipped` with the reason. A channel whose sync is off is not listed, and neither is an Expedia property whose availability and rates another channel manager holds.
      *
      * @return $this
      */
