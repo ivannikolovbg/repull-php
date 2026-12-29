@@ -65,7 +65,8 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         'advance_notice' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataAdvanceNotice',
         'preparation_time' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataPreparationTime',
         'booking_window' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataBookingWindow',
-        'cancellation' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation'
+        'cancellation' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation',
+        'guest_controls' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls'
     ];
 
     /**
@@ -81,7 +82,8 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         'advance_notice' => null,
         'preparation_time' => null,
         'booking_window' => null,
-        'cancellation' => null
+        'cancellation' => null,
+        'guest_controls' => null
     ];
 
     /**
@@ -97,7 +99,8 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         'advance_notice' => false,
         'preparation_time' => false,
         'booking_window' => false,
-        'cancellation' => false
+        'cancellation' => false,
+        'guest_controls' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         'advance_notice' => 'advanceNotice',
         'preparation_time' => 'preparationTime',
         'booking_window' => 'bookingWindow',
-        'cancellation' => 'cancellation'
+        'cancellation' => 'cancellation',
+        'guest_controls' => 'guestControls'
     ];
 
     /**
@@ -199,7 +203,8 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         'advance_notice' => 'setAdvanceNotice',
         'preparation_time' => 'setPreparationTime',
         'booking_window' => 'setBookingWindow',
-        'cancellation' => 'setCancellation'
+        'cancellation' => 'setCancellation',
+        'guest_controls' => 'setGuestControls'
     ];
 
     /**
@@ -215,7 +220,8 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         'advance_notice' => 'getAdvanceNotice',
         'preparation_time' => 'getPreparationTime',
         'booking_window' => 'getBookingWindow',
-        'cancellation' => 'getCancellation'
+        'cancellation' => 'getCancellation',
+        'guest_controls' => 'getGuestControls'
     ];
 
     /**
@@ -288,6 +294,7 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
         $this->setIfExists('preparation_time', $data ?? [], null);
         $this->setIfExists('booking_window', $data ?? [], null);
         $this->setIfExists('cancellation', $data ?? [], null);
+        $this->setIfExists('guest_controls', $data ?? [], null);
     }
 
     /**
@@ -556,6 +563,33 @@ class UpdateAirbnbBookingSettings200ResponseDataSettings implements ModelInterfa
             throw new InvalidArgumentException('non-nullable cancellation cannot be null');
         }
         $this->container['cancellation'] = $cancellation;
+
+        return $this;
+    }
+
+    /**
+     * Gets guest_controls
+     *
+     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls|null
+     */
+    public function getGuestControls(): ?\Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls
+    {
+        return $this->container['guest_controls'];
+    }
+
+    /**
+     * Sets guest_controls
+     *
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls|null $guest_controls guest_controls
+     *
+     * @return $this
+     */
+    public function setGuestControls(?\Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls $guest_controls): static
+    {
+        if (is_null($guest_controls)) {
+            throw new InvalidArgumentException('non-nullable guest_controls cannot be null');
+        }
+        $this->container['guest_controls'] = $guest_controls;
 
         return $this;
     }

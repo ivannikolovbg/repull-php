@@ -59,7 +59,9 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $openAPITypes = [
         'reason' => 'string',
-        'scope' => 'string'
+        'scope' => 'string',
+        'reason_code' => 'string',
+        'dry_run' => 'bool'
     ];
 
     /**
@@ -69,7 +71,9 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $openAPIFormats = [
         'reason' => null,
-        'scope' => null
+        'scope' => null,
+        'reason_code' => null,
+        'dry_run' => null
     ];
 
     /**
@@ -79,7 +83,9 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $openAPINullables = [
         'reason' => false,
-        'scope' => false
+        'scope' => false,
+        'reason_code' => false,
+        'dry_run' => false
     ];
 
     /**
@@ -159,7 +165,9 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $attributeMap = [
         'reason' => 'reason',
-        'scope' => 'scope'
+        'scope' => 'scope',
+        'reason_code' => 'reasonCode',
+        'dry_run' => 'dryRun'
     ];
 
     /**
@@ -169,7 +177,9 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $setters = [
         'reason' => 'setReason',
-        'scope' => 'setScope'
+        'scope' => 'setScope',
+        'reason_code' => 'setReasonCode',
+        'dry_run' => 'setDryRun'
     ];
 
     /**
@@ -179,7 +189,9 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
      */
     protected static array $getters = [
         'reason' => 'getReason',
-        'scope' => 'getScope'
+        'scope' => 'getScope',
+        'reason_code' => 'getReasonCode',
+        'dry_run' => 'getDryRun'
     ];
 
     /**
@@ -215,6 +227,10 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
     }
 
     public const SCOPE_REPULL = 'repull';
+    public const REASON_CODE_CALENDAR_CONFLICT = 'calendar_conflict';
+    public const REASON_CODE_MAINTENANCE_ISSUE = 'maintenance_issue';
+    public const REASON_CODE_UNABLE_TO_HOST = 'unable_to_host';
+    public const REASON_CODE_OTHER = 'other';
 
     /**
      * Gets allowable values of the enum
@@ -225,6 +241,21 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
     {
         return [
             self::SCOPE_REPULL,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getReasonCodeAllowableValues()
+    {
+        return [
+            self::REASON_CODE_CALENDAR_CONFLICT,
+            self::REASON_CODE_MAINTENANCE_ISSUE,
+            self::REASON_CODE_UNABLE_TO_HOST,
+            self::REASON_CODE_OTHER,
         ];
     }
 
@@ -244,6 +275,8 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
     {
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('scope', $data ?? [], null);
+        $this->setIfExists('reason_code', $data ?? [], null);
+        $this->setIfExists('dry_run', $data ?? [], null);
     }
 
     /**
@@ -276,6 +309,15 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'scope', must be one of '%s'",
                 $this->container['scope'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getReasonCodeAllowableValues();
+        if (!is_null($this->container['reason_code']) && !in_array($this->container['reason_code'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'reason_code', must be one of '%s'",
+                $this->container['reason_code'],
                 implode("', '", $allowedValues)
             );
         }
@@ -332,7 +374,7 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets scope
      *
-     * @param string|null $scope `repull`: cancel a channel booking (any channel connected directly: Airbnb, Booking.com, Vrbo, tiket.com and every other channel) in Repull only, while the channel processes the guest's cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).
+     * @param string|null $scope `repull`: cancel a channel booking (any channel connected directly: Airbnb, Booking.com, Vrbo, tiket.com and every other channel) in Repull only, while the channel processes the guest's cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`). Not with `reasonCode`.
      *
      * @return $this
      */
@@ -343,6 +385,61 @@ class CancelReservationRequest implements ModelInterface, ArrayAccess, JsonSeria
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['scope'] = $scope;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason_code
+     *
+     * @return string|null
+     */
+    public function getReasonCode(): ?string
+    {
+        return $this->container['reason_code'];
+    }
+
+    /**
+     * Sets reason_code
+     *
+     * @param string|null $reason_code Airbnb only: cancel this confirmed Airbnb booking **on Airbnb, as the host**, with Airbnb’s own reason. Airbnb’s host cancellation penalties apply — preview with `dryRun` first. Without it an Airbnb booking is refused with `409 reservation_owned_by_channel`, as before. Other channels: `422 channel_not_supported`. On a PMS or direct booking it is recorded as the reason.
+     *
+     * @return $this
+     */
+    public function setReasonCode(?string $reason_code): static
+    {
+        if (is_null($reason_code)) {
+            throw new InvalidArgumentException('non-nullable reason_code cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['reason_code'] = $reason_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets dry_run
+     *
+     * @return bool|null
+     */
+    public function getDryRun(): ?bool
+    {
+        return $this->container['dry_run'];
+    }
+
+    /**
+     * Sets dry_run
+     *
+     * @param bool|null $dry_run `true`: change nothing anywhere and answer what would happen — where it would be cancelled (or the refusal it would get), the policy and the payout at stake. `hostPenalty` is always `null` (Airbnb does not preview the host penalty).
+     *
+     * @return $this
+     */
+    public function setDryRun(?bool $dry_run): static
+    {
+        if (is_null($dry_run)) {
+            throw new InvalidArgumentException('non-nullable dry_run cannot be null');
+        }
+        $this->container['dry_run'] = $dry_run;
 
         return $this;
     }

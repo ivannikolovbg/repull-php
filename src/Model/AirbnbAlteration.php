@@ -77,6 +77,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         'new_check_out' => '\DateTime',
         'new_guest_count' => 'int',
         'new_total_price' => 'string',
+        'original_host_payout' => 'float',
+        'new_host_payout' => 'float',
         'new_listing_id' => 'string',
         'new_airbnb_listing_id' => 'string',
         'created_at' => '\DateTime',
@@ -107,6 +109,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         'new_check_out' => 'date-time',
         'new_guest_count' => null,
         'new_total_price' => null,
+        'original_host_payout' => null,
+        'new_host_payout' => null,
         'new_listing_id' => null,
         'new_airbnb_listing_id' => null,
         'created_at' => 'date-time',
@@ -137,6 +141,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         'new_check_out' => true,
         'new_guest_count' => true,
         'new_total_price' => true,
+        'original_host_payout' => true,
+        'new_host_payout' => true,
         'new_listing_id' => true,
         'new_airbnb_listing_id' => true,
         'created_at' => true,
@@ -237,6 +243,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         'new_check_out' => 'newCheckOut',
         'new_guest_count' => 'newGuestCount',
         'new_total_price' => 'newTotalPrice',
+        'original_host_payout' => 'originalHostPayout',
+        'new_host_payout' => 'newHostPayout',
         'new_listing_id' => 'newListingId',
         'new_airbnb_listing_id' => 'newAirbnbListingId',
         'created_at' => 'createdAt',
@@ -267,6 +275,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         'new_check_out' => 'setNewCheckOut',
         'new_guest_count' => 'setNewGuestCount',
         'new_total_price' => 'setNewTotalPrice',
+        'original_host_payout' => 'setOriginalHostPayout',
+        'new_host_payout' => 'setNewHostPayout',
         'new_listing_id' => 'setNewListingId',
         'new_airbnb_listing_id' => 'setNewAirbnbListingId',
         'created_at' => 'setCreatedAt',
@@ -297,6 +307,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         'new_check_out' => 'getNewCheckOut',
         'new_guest_count' => 'getNewGuestCount',
         'new_total_price' => 'getNewTotalPrice',
+        'original_host_payout' => 'getOriginalHostPayout',
+        'new_host_payout' => 'getNewHostPayout',
         'new_listing_id' => 'getNewListingId',
         'new_airbnb_listing_id' => 'getNewAirbnbListingId',
         'created_at' => 'getCreatedAt',
@@ -368,6 +380,8 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('new_check_out', $data ?? [], null);
         $this->setIfExists('new_guest_count', $data ?? [], null);
         $this->setIfExists('new_total_price', $data ?? [], null);
+        $this->setIfExists('original_host_payout', $data ?? [], null);
+        $this->setIfExists('new_host_payout', $data ?? [], null);
         $this->setIfExists('new_listing_id', $data ?? [], null);
         $this->setIfExists('new_airbnb_listing_id', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
@@ -1005,6 +1019,74 @@ class AirbnbAlteration implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['new_total_price'] = $new_total_price;
+
+        return $this;
+    }
+
+    /**
+     * Gets original_host_payout
+     *
+     * @return float|null
+     */
+    public function getOriginalHostPayout(): ?float
+    {
+        return $this->container['original_host_payout'];
+    }
+
+    /**
+     * Sets original_host_payout
+     *
+     * @param float|null $original_host_payout Your payout on the reservation as it stands, in the listing's currency — from Airbnb's pricing snapshot of the booking (the highest version). Set on a pending alteration; `null` when Airbnb's snapshots do not state it.
+     *
+     * @return $this
+     */
+    public function setOriginalHostPayout(?float $original_host_payout): static
+    {
+        if (is_null($original_host_payout)) {
+            array_push($this->openAPINullablesSetToNull, 'original_host_payout');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('original_host_payout', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['original_host_payout'] = $original_host_payout;
+
+        return $this;
+    }
+
+    /**
+     * Gets new_host_payout
+     *
+     * @return float|null
+     */
+    public function getNewHostPayout(): ?float
+    {
+        return $this->container['new_host_payout'];
+    }
+
+    /**
+     * Sets new_host_payout
+     *
+     * @param float|null $new_host_payout Your payout if you accept, in the listing's currency — from Airbnb's pricing snapshot of this alteration (an ALTERATION snapshot without a version: not applied yet). Set while the alteration is pending; `null` once Airbnb has settled it, or when Airbnb states none. Compare it with `originalHostPayout` before accepting.
+     *
+     * @return $this
+     */
+    public function setNewHostPayout(?float $new_host_payout): static
+    {
+        if (is_null($new_host_payout)) {
+            array_push($this->openAPINullablesSetToNull, 'new_host_payout');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('new_host_payout', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['new_host_payout'] = $new_host_payout;
 
         return $this;
     }

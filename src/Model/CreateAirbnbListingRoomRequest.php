@@ -245,15 +245,46 @@ class CreateAirbnbListingRoomRequest implements ModelInterface, ArrayAccess, Jso
     }
 
     public const ROOM_TYPE_BEDROOM = 'bedroom';
-    public const ROOM_TYPE_BATHROOM = 'bathroom';
+    public const ROOM_TYPE_FULL_BATHROOM = 'full_bathroom';
+    public const ROOM_TYPE_HALF_BATHROOM = 'half_bathroom';
     public const ROOM_TYPE_LIVING_ROOM = 'living_room';
     public const ROOM_TYPE_KITCHEN = 'kitchen';
-    public const ROOM_TYPE_STUDIO = 'studio';
+    public const ROOM_TYPE_KITCHENETTE = 'kitchenette';
+    public const ROOM_TYPE_EXTERIOR = 'exterior';
     public const ROOM_TYPE_DINING_ROOM = 'dining_room';
-    public const ROOM_TYPE_FAMILY_ROOM = 'family_room';
-    public const ROOM_TYPE_OFFICE = 'office';
-    public const ROOM_TYPE_GARAGE = 'garage';
     public const ROOM_TYPE_LAUNDRY_ROOM = 'laundry_room';
+    public const ROOM_TYPE_BALCONY = 'balcony';
+    public const ROOM_TYPE_POOL = 'pool';
+    public const ROOM_TYPE_PATIO = 'patio';
+    public const ROOM_TYPE_BACKYARD = 'backyard';
+    public const ROOM_TYPE_GYM = 'gym';
+    public const ROOM_TYPE_HOT_TUB = 'hot_tub';
+    public const ROOM_TYPE_COMMON_SPACES = 'common_spaces';
+    public const ROOM_TYPE_WORKSPACE = 'workspace';
+    public const ROOM_TYPE_GARAGE = 'garage';
+    public const ROOM_TYPE_STUDIO = 'studio';
+    public const ROOM_TYPE_TERRACE = 'terrace';
+    public const ROOM_TYPE_GAME_ROOM = 'game_room';
+    public const ROOM_TYPE_ROOFTOP = 'rooftop';
+    public const ROOM_TYPE_OFFICE = 'office';
+    public const ROOM_TYPE_PORCH = 'porch';
+    public const ROOM_TYPE_DECK = 'deck';
+    public const ROOM_TYPE_COURTYARD = 'courtyard';
+    public const ROOM_TYPE_GARDEN = 'garden';
+    public const ROOM_TYPE_EVENT_ROOM = 'event_room';
+    public const ROOM_TYPE_CHILDRENS_PLAYROOM = 'childrens_playroom';
+    public const ROOM_TYPE_MOVIE_THEATER = 'movie_theater';
+    public const ROOM_TYPE_FRONT_YARD = 'front_yard';
+    public const ROOM_TYPE_SUNROOM = 'sunroom';
+    public const ROOM_TYPE_THEME_ROOM = 'theme_room';
+    public const ROOM_TYPE_LIBRARY = 'library';
+    public const ROOM_TYPE_WINE_CELLAR = 'wine_cellar';
+    public const ROOM_TYPE_WORKSHOP = 'workshop';
+    public const ROOM_TYPE_MUSIC_STUDIO = 'music_studio';
+    public const ROOM_TYPE_PHOTOGRAPHY_STUDIO = 'photography_studio';
+    public const ROOM_TYPE_BOWLING_ALLEY = 'bowling_alley';
+    public const ROOM_TYPE_BATHROOM = 'bathroom';
+    public const ROOM_TYPE_FAMILY_ROOM = 'family_room';
     public const ROOM_TYPE_ENTRANCE_TO_HOME = 'entrance_to_home';
     public const ROOM_TYPE_RECREATION_AREA = 'recreation_area';
     public const ROOM_TYPE_OUTDOOR_SPACE = 'outdoor_space';
@@ -267,15 +298,46 @@ class CreateAirbnbListingRoomRequest implements ModelInterface, ArrayAccess, Jso
     {
         return [
             self::ROOM_TYPE_BEDROOM,
-            self::ROOM_TYPE_BATHROOM,
+            self::ROOM_TYPE_FULL_BATHROOM,
+            self::ROOM_TYPE_HALF_BATHROOM,
             self::ROOM_TYPE_LIVING_ROOM,
             self::ROOM_TYPE_KITCHEN,
-            self::ROOM_TYPE_STUDIO,
+            self::ROOM_TYPE_KITCHENETTE,
+            self::ROOM_TYPE_EXTERIOR,
             self::ROOM_TYPE_DINING_ROOM,
-            self::ROOM_TYPE_FAMILY_ROOM,
-            self::ROOM_TYPE_OFFICE,
-            self::ROOM_TYPE_GARAGE,
             self::ROOM_TYPE_LAUNDRY_ROOM,
+            self::ROOM_TYPE_BALCONY,
+            self::ROOM_TYPE_POOL,
+            self::ROOM_TYPE_PATIO,
+            self::ROOM_TYPE_BACKYARD,
+            self::ROOM_TYPE_GYM,
+            self::ROOM_TYPE_HOT_TUB,
+            self::ROOM_TYPE_COMMON_SPACES,
+            self::ROOM_TYPE_WORKSPACE,
+            self::ROOM_TYPE_GARAGE,
+            self::ROOM_TYPE_STUDIO,
+            self::ROOM_TYPE_TERRACE,
+            self::ROOM_TYPE_GAME_ROOM,
+            self::ROOM_TYPE_ROOFTOP,
+            self::ROOM_TYPE_OFFICE,
+            self::ROOM_TYPE_PORCH,
+            self::ROOM_TYPE_DECK,
+            self::ROOM_TYPE_COURTYARD,
+            self::ROOM_TYPE_GARDEN,
+            self::ROOM_TYPE_EVENT_ROOM,
+            self::ROOM_TYPE_CHILDRENS_PLAYROOM,
+            self::ROOM_TYPE_MOVIE_THEATER,
+            self::ROOM_TYPE_FRONT_YARD,
+            self::ROOM_TYPE_SUNROOM,
+            self::ROOM_TYPE_THEME_ROOM,
+            self::ROOM_TYPE_LIBRARY,
+            self::ROOM_TYPE_WINE_CELLAR,
+            self::ROOM_TYPE_WORKSHOP,
+            self::ROOM_TYPE_MUSIC_STUDIO,
+            self::ROOM_TYPE_PHOTOGRAPHY_STUDIO,
+            self::ROOM_TYPE_BOWLING_ALLEY,
+            self::ROOM_TYPE_BATHROOM,
+            self::ROOM_TYPE_FAMILY_ROOM,
             self::ROOM_TYPE_ENTRANCE_TO_HOME,
             self::ROOM_TYPE_RECREATION_AREA,
             self::ROOM_TYPE_OUTDOOR_SPACE,
@@ -414,7 +476,7 @@ class CreateAirbnbListingRoomRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets room_type
      *
-     * @param string $room_type room_type
+     * @param string $room_type Airbnb room type. Every type Airbnb returns on synced listings is accepted, e.g. `full_bathroom`, `half_bathroom`, `exterior`, `kitchenette`, `pool`.
      *
      * @return $this
      */
@@ -473,7 +535,7 @@ class CreateAirbnbListingRoomRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets room_amenities
      *
-     * @param \Repull\Model\UpdateAirbnbListingRoomRequestRoomAmenitiesInner[]|null $room_amenities Amenities attached to this room, not to the listing.
+     * @param \Repull\Model\UpdateAirbnbListingRoomRequestRoomAmenitiesInner[]|null $room_amenities Amenities attached to this room, not to the listing. Once Airbnb accepts them they are kept in Repull's copy and returned as `roomAmenities` on `GET …/rooms`.
      *
      * @return $this
      */

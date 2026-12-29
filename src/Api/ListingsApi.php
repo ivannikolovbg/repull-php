@@ -6078,6 +6078,7 @@ class ListingsApi
      * @param  string|null $q Case-insensitive substring search on name, street, or city. (optional)
      * @param  string|null $status Filter by listing status. Defaults to &#x60;active&#x60;. Pass &#x60;inactive&#x60; to list the listings you can activate, &#x60;archived&#x60; for archived ones, or &#x60;all&#x60; for every status. Inactive listings are returned with identity fields only — &#x60;id&#x60;, &#x60;name&#x60;, &#x60;status&#x60;, &#x60;inactiveReason&#x60; (&#x60;plan_limit&#x60;, &#x60;unlisted_on_airbnb&#x60; or &#x60;deactivated&#x60;), &#x60;address.city&#x60; and &#x60;channels&#x60; — and never with the street, &#x60;content&#x60; or &#x60;details&#x60;; activate one to see the rest. The only field you can add to an inactive row is &#x60;thumbnailUrl&#x60;, via &#x60;?include&#x3D;thumbnail&#x60;. (optional, default to 'active')
      * @param  string|null $channel Restrict to listings published on the given channel (&#x60;airbnb&#x60;, &#x60;booking&#x60;, &#x60;vrbo&#x60;, etc.). Joins through &#x60;listing_platform_links&#x60; and matches active links only. (optional)
+     * @param  bool|null $guest_favorite Airbnb Guest Favorite: &#x60;true&#x60; returns only listings Airbnb marks as a Guest Favorite (&#x60;airbnbStanding.isGuestFavorite: true&#x60;), &#x60;false&#x60; only those Airbnb says are not. Listings Airbnb has not rated (&#x60;null&#x60;) and listings without Airbnb match neither. Pagination and &#x60;total&#x60; count the filtered set. (optional)
      * @param  string|null $include Comma-separated optional expansions. Currently supported: &#x60;content&#x60;, &#x60;details&#x60;, &#x60;thumbnail&#x60;, &#x60;rooms&#x60;, &#x60;policies&#x60;, &#x60;rules&#x60;, &#x60;pricing&#x60;, &#x60;fees&#x60;, &#x60;taxes&#x60;, &#x60;photos&#x60; (the last seven are described on &#x60;GET /v1/listings/{id}&#x60;; read for the whole page at once). &#x60;thumbnail&#x60; guarantees &#x60;thumbnailUrl&#x60; on every row and is the only expansion that applies to inactive listings. Unknown values return 422 with a &#x60;valid_values&#x60; envelope. (Note: &#x60;amenities&#x60; is not yet supported on the list endpoint — use the detail endpoint to fetch amenity rows for a single listing.) (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListings'] to see the possible values for this operation
      *
@@ -6093,11 +6094,12 @@ class ListingsApi
         ?string $q = null,
         ?string $status = 'active',
         ?string $channel = null,
+        ?bool $guest_favorite = null,
         ?string $include = null,
         string $contentType = self::contentTypes['listListings'][0]
     ): \Repull\Model\ListingListResponse|\Repull\Model\Error
     {
-        list($response) = $this->listListingsWithHttpInfo($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $include, $contentType);
+        list($response) = $this->listListingsWithHttpInfo($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $guest_favorite, $include, $contentType);
         return $response;
     }
 
@@ -6113,6 +6115,7 @@ class ListingsApi
      * @param  string|null $q Case-insensitive substring search on name, street, or city. (optional)
      * @param  string|null $status Filter by listing status. Defaults to &#x60;active&#x60;. Pass &#x60;inactive&#x60; to list the listings you can activate, &#x60;archived&#x60; for archived ones, or &#x60;all&#x60; for every status. Inactive listings are returned with identity fields only — &#x60;id&#x60;, &#x60;name&#x60;, &#x60;status&#x60;, &#x60;inactiveReason&#x60; (&#x60;plan_limit&#x60;, &#x60;unlisted_on_airbnb&#x60; or &#x60;deactivated&#x60;), &#x60;address.city&#x60; and &#x60;channels&#x60; — and never with the street, &#x60;content&#x60; or &#x60;details&#x60;; activate one to see the rest. The only field you can add to an inactive row is &#x60;thumbnailUrl&#x60;, via &#x60;?include&#x3D;thumbnail&#x60;. (optional, default to 'active')
      * @param  string|null $channel Restrict to listings published on the given channel (&#x60;airbnb&#x60;, &#x60;booking&#x60;, &#x60;vrbo&#x60;, etc.). Joins through &#x60;listing_platform_links&#x60; and matches active links only. (optional)
+     * @param  bool|null $guest_favorite Airbnb Guest Favorite: &#x60;true&#x60; returns only listings Airbnb marks as a Guest Favorite (&#x60;airbnbStanding.isGuestFavorite: true&#x60;), &#x60;false&#x60; only those Airbnb says are not. Listings Airbnb has not rated (&#x60;null&#x60;) and listings without Airbnb match neither. Pagination and &#x60;total&#x60; count the filtered set. (optional)
      * @param  string|null $include Comma-separated optional expansions. Currently supported: &#x60;content&#x60;, &#x60;details&#x60;, &#x60;thumbnail&#x60;, &#x60;rooms&#x60;, &#x60;policies&#x60;, &#x60;rules&#x60;, &#x60;pricing&#x60;, &#x60;fees&#x60;, &#x60;taxes&#x60;, &#x60;photos&#x60; (the last seven are described on &#x60;GET /v1/listings/{id}&#x60;; read for the whole page at once). &#x60;thumbnail&#x60; guarantees &#x60;thumbnailUrl&#x60; on every row and is the only expansion that applies to inactive listings. Unknown values return 422 with a &#x60;valid_values&#x60; envelope. (Note: &#x60;amenities&#x60; is not yet supported on the list endpoint — use the detail endpoint to fetch amenity rows for a single listing.) (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListings'] to see the possible values for this operation
      *
@@ -6128,11 +6131,12 @@ class ListingsApi
         ?string $q = null,
         ?string $status = 'active',
         ?string $channel = null,
+        ?bool $guest_favorite = null,
         ?string $include = null,
         string $contentType = self::contentTypes['listListings'][0]
     ): array
     {
-        $request = $this->listListingsRequest($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $include, $contentType);
+        $request = $this->listListingsRequest($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $guest_favorite, $include, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6240,6 +6244,7 @@ class ListingsApi
      * @param  string|null $q Case-insensitive substring search on name, street, or city. (optional)
      * @param  string|null $status Filter by listing status. Defaults to &#x60;active&#x60;. Pass &#x60;inactive&#x60; to list the listings you can activate, &#x60;archived&#x60; for archived ones, or &#x60;all&#x60; for every status. Inactive listings are returned with identity fields only — &#x60;id&#x60;, &#x60;name&#x60;, &#x60;status&#x60;, &#x60;inactiveReason&#x60; (&#x60;plan_limit&#x60;, &#x60;unlisted_on_airbnb&#x60; or &#x60;deactivated&#x60;), &#x60;address.city&#x60; and &#x60;channels&#x60; — and never with the street, &#x60;content&#x60; or &#x60;details&#x60;; activate one to see the rest. The only field you can add to an inactive row is &#x60;thumbnailUrl&#x60;, via &#x60;?include&#x3D;thumbnail&#x60;. (optional, default to 'active')
      * @param  string|null $channel Restrict to listings published on the given channel (&#x60;airbnb&#x60;, &#x60;booking&#x60;, &#x60;vrbo&#x60;, etc.). Joins through &#x60;listing_platform_links&#x60; and matches active links only. (optional)
+     * @param  bool|null $guest_favorite Airbnb Guest Favorite: &#x60;true&#x60; returns only listings Airbnb marks as a Guest Favorite (&#x60;airbnbStanding.isGuestFavorite: true&#x60;), &#x60;false&#x60; only those Airbnb says are not. Listings Airbnb has not rated (&#x60;null&#x60;) and listings without Airbnb match neither. Pagination and &#x60;total&#x60; count the filtered set. (optional)
      * @param  string|null $include Comma-separated optional expansions. Currently supported: &#x60;content&#x60;, &#x60;details&#x60;, &#x60;thumbnail&#x60;, &#x60;rooms&#x60;, &#x60;policies&#x60;, &#x60;rules&#x60;, &#x60;pricing&#x60;, &#x60;fees&#x60;, &#x60;taxes&#x60;, &#x60;photos&#x60; (the last seven are described on &#x60;GET /v1/listings/{id}&#x60;; read for the whole page at once). &#x60;thumbnail&#x60; guarantees &#x60;thumbnailUrl&#x60; on every row and is the only expansion that applies to inactive listings. Unknown values return 422 with a &#x60;valid_values&#x60; envelope. (Note: &#x60;amenities&#x60; is not yet supported on the list endpoint — use the detail endpoint to fetch amenity rows for a single listing.) (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListings'] to see the possible values for this operation
      *
@@ -6254,11 +6259,12 @@ class ListingsApi
         ?string $q = null,
         ?string $status = 'active',
         ?string $channel = null,
+        ?bool $guest_favorite = null,
         ?string $include = null,
         string $contentType = self::contentTypes['listListings'][0]
     ): PromiseInterface
     {
-        return $this->listListingsAsyncWithHttpInfo($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $include, $contentType)
+        return $this->listListingsAsyncWithHttpInfo($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $guest_favorite, $include, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6278,6 +6284,7 @@ class ListingsApi
      * @param  string|null $q Case-insensitive substring search on name, street, or city. (optional)
      * @param  string|null $status Filter by listing status. Defaults to &#x60;active&#x60;. Pass &#x60;inactive&#x60; to list the listings you can activate, &#x60;archived&#x60; for archived ones, or &#x60;all&#x60; for every status. Inactive listings are returned with identity fields only — &#x60;id&#x60;, &#x60;name&#x60;, &#x60;status&#x60;, &#x60;inactiveReason&#x60; (&#x60;plan_limit&#x60;, &#x60;unlisted_on_airbnb&#x60; or &#x60;deactivated&#x60;), &#x60;address.city&#x60; and &#x60;channels&#x60; — and never with the street, &#x60;content&#x60; or &#x60;details&#x60;; activate one to see the rest. The only field you can add to an inactive row is &#x60;thumbnailUrl&#x60;, via &#x60;?include&#x3D;thumbnail&#x60;. (optional, default to 'active')
      * @param  string|null $channel Restrict to listings published on the given channel (&#x60;airbnb&#x60;, &#x60;booking&#x60;, &#x60;vrbo&#x60;, etc.). Joins through &#x60;listing_platform_links&#x60; and matches active links only. (optional)
+     * @param  bool|null $guest_favorite Airbnb Guest Favorite: &#x60;true&#x60; returns only listings Airbnb marks as a Guest Favorite (&#x60;airbnbStanding.isGuestFavorite: true&#x60;), &#x60;false&#x60; only those Airbnb says are not. Listings Airbnb has not rated (&#x60;null&#x60;) and listings without Airbnb match neither. Pagination and &#x60;total&#x60; count the filtered set. (optional)
      * @param  string|null $include Comma-separated optional expansions. Currently supported: &#x60;content&#x60;, &#x60;details&#x60;, &#x60;thumbnail&#x60;, &#x60;rooms&#x60;, &#x60;policies&#x60;, &#x60;rules&#x60;, &#x60;pricing&#x60;, &#x60;fees&#x60;, &#x60;taxes&#x60;, &#x60;photos&#x60; (the last seven are described on &#x60;GET /v1/listings/{id}&#x60;; read for the whole page at once). &#x60;thumbnail&#x60; guarantees &#x60;thumbnailUrl&#x60; on every row and is the only expansion that applies to inactive listings. Unknown values return 422 with a &#x60;valid_values&#x60; envelope. (Note: &#x60;amenities&#x60; is not yet supported on the list endpoint — use the detail endpoint to fetch amenity rows for a single listing.) (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListings'] to see the possible values for this operation
      *
@@ -6292,12 +6299,13 @@ class ListingsApi
         ?string $q = null,
         ?string $status = 'active',
         ?string $channel = null,
+        ?bool $guest_favorite = null,
         ?string $include = null,
         string $contentType = self::contentTypes['listListings'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\ListingListResponse';
-        $request = $this->listListingsRequest($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $include, $contentType);
+        $request = $this->listListingsRequest($x_schema, $cursor, $offset, $limit, $q, $status, $channel, $guest_favorite, $include, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6345,6 +6353,7 @@ class ListingsApi
      * @param  string|null $q Case-insensitive substring search on name, street, or city. (optional)
      * @param  string|null $status Filter by listing status. Defaults to &#x60;active&#x60;. Pass &#x60;inactive&#x60; to list the listings you can activate, &#x60;archived&#x60; for archived ones, or &#x60;all&#x60; for every status. Inactive listings are returned with identity fields only — &#x60;id&#x60;, &#x60;name&#x60;, &#x60;status&#x60;, &#x60;inactiveReason&#x60; (&#x60;plan_limit&#x60;, &#x60;unlisted_on_airbnb&#x60; or &#x60;deactivated&#x60;), &#x60;address.city&#x60; and &#x60;channels&#x60; — and never with the street, &#x60;content&#x60; or &#x60;details&#x60;; activate one to see the rest. The only field you can add to an inactive row is &#x60;thumbnailUrl&#x60;, via &#x60;?include&#x3D;thumbnail&#x60;. (optional, default to 'active')
      * @param  string|null $channel Restrict to listings published on the given channel (&#x60;airbnb&#x60;, &#x60;booking&#x60;, &#x60;vrbo&#x60;, etc.). Joins through &#x60;listing_platform_links&#x60; and matches active links only. (optional)
+     * @param  bool|null $guest_favorite Airbnb Guest Favorite: &#x60;true&#x60; returns only listings Airbnb marks as a Guest Favorite (&#x60;airbnbStanding.isGuestFavorite: true&#x60;), &#x60;false&#x60; only those Airbnb says are not. Listings Airbnb has not rated (&#x60;null&#x60;) and listings without Airbnb match neither. Pagination and &#x60;total&#x60; count the filtered set. (optional)
      * @param  string|null $include Comma-separated optional expansions. Currently supported: &#x60;content&#x60;, &#x60;details&#x60;, &#x60;thumbnail&#x60;, &#x60;rooms&#x60;, &#x60;policies&#x60;, &#x60;rules&#x60;, &#x60;pricing&#x60;, &#x60;fees&#x60;, &#x60;taxes&#x60;, &#x60;photos&#x60; (the last seven are described on &#x60;GET /v1/listings/{id}&#x60;; read for the whole page at once). &#x60;thumbnail&#x60; guarantees &#x60;thumbnailUrl&#x60; on every row and is the only expansion that applies to inactive listings. Unknown values return 422 with a &#x60;valid_values&#x60; envelope. (Note: &#x60;amenities&#x60; is not yet supported on the list endpoint — use the detail endpoint to fetch amenity rows for a single listing.) (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListings'] to see the possible values for this operation
      *
@@ -6359,6 +6368,7 @@ class ListingsApi
         ?string $q = null,
         ?string $status = 'active',
         ?string $channel = null,
+        ?bool $guest_favorite = null,
         ?string $include = null,
         string $contentType = self::contentTypes['listListings'][0]
     ): Request
@@ -6380,6 +6390,7 @@ class ListingsApi
             throw new InvalidArgumentException('invalid value for "$limit" when calling ListingsApi.listListings, must be bigger than or equal to 1.');
         }
         
+
 
 
 
@@ -6447,6 +6458,16 @@ class ListingsApi
             $channel,
             'channel', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $guest_favorite,
+            'guest_favorite', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false, // required

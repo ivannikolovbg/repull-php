@@ -62,8 +62,7 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         'date_range' => '\Repull\Model\ListingPricingResponseDateRange',
         'recommendations' => '\Repull\Model\ListingPricingRecommendation[]',
         'listing' => '\Repull\Model\ListingPricingResponseListing',
-        'comp_summary' => '\Repull\Model\ListingPricingResponseCompSummary',
-        'import_notice' => '\Repull\Model\ImportNotice'
+        'comp_summary' => '\Repull\Model\ListingPricingResponseCompSummary'
     ];
 
     /**
@@ -76,8 +75,7 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         'date_range' => null,
         'recommendations' => null,
         'listing' => null,
-        'comp_summary' => null,
-        'import_notice' => null
+        'comp_summary' => null
     ];
 
     /**
@@ -90,8 +88,7 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         'date_range' => false,
         'recommendations' => false,
         'listing' => true,
-        'comp_summary' => true,
-        'import_notice' => false
+        'comp_summary' => true
     ];
 
     /**
@@ -174,8 +171,7 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         'date_range' => 'dateRange',
         'recommendations' => 'recommendations',
         'listing' => 'listing',
-        'comp_summary' => 'compSummary',
-        'import_notice' => 'importNotice'
+        'comp_summary' => 'compSummary'
     ];
 
     /**
@@ -188,8 +184,7 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         'date_range' => 'setDateRange',
         'recommendations' => 'setRecommendations',
         'listing' => 'setListing',
-        'comp_summary' => 'setCompSummary',
-        'import_notice' => 'setImportNotice'
+        'comp_summary' => 'setCompSummary'
     ];
 
     /**
@@ -202,8 +197,7 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         'date_range' => 'getDateRange',
         'recommendations' => 'getRecommendations',
         'listing' => 'getListing',
-        'comp_summary' => 'getCompSummary',
-        'import_notice' => 'getImportNotice'
+        'comp_summary' => 'getCompSummary'
     ];
 
     /**
@@ -258,7 +252,6 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('recommendations', $data ?? [], null);
         $this->setIfExists('listing', $data ?? [], null);
         $this->setIfExists('comp_summary', $data ?? [], null);
-        $this->setIfExists('import_notice', $data ?? [], null);
     }
 
     /**
@@ -443,33 +436,6 @@ class ListingPricingResponse implements ModelInterface, ArrayAccess, JsonSeriali
             }
         }
         $this->container['comp_summary'] = $comp_summary;
-
-        return $this;
-    }
-
-    /**
-     * Gets import_notice
-     *
-     * @return \Repull\Model\ImportNotice|null
-     */
-    public function getImportNotice(): ?\Repull\Model\ImportNotice
-    {
-        return $this->container['import_notice'];
-    }
-
-    /**
-     * Sets import_notice
-     *
-     * @param \Repull\Model\ImportNotice|null $import_notice import_notice
-     *
-     * @return $this
-     */
-    public function setImportNotice(?\Repull\Model\ImportNotice $import_notice): static
-    {
-        if (is_null($import_notice)) {
-            throw new InvalidArgumentException('non-nullable import_notice cannot be null');
-        }
-        $this->container['import_notice'] = $import_notice;
 
         return $this;
     }

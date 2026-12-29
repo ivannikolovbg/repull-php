@@ -228,6 +228,8 @@ class AirbnbReservationActionRequest implements ModelInterface, ArrayAccess, Jso
     public const REASON_LISTING_NOT_READY = 'listing_not_ready';
     public const REASON_DIFFERENT_DATES_NEEDED = 'different_dates_needed';
     public const REASON_SPAM = 'spam';
+    public const REASON_NOT_A_GOOD_FIT = 'not_a_good_fit';
+    public const REASON_WAITING_FOR_BETTER_RESERVATION = 'waiting_for_better_reservation';
     public const REASON_CALENDAR_CONFLICT = 'calendar_conflict';
     public const REASON_MAINTENANCE_ISSUE = 'maintenance_issue';
     public const REASON_UNABLE_TO_HOST = 'unable_to_host';
@@ -260,6 +262,8 @@ class AirbnbReservationActionRequest implements ModelInterface, ArrayAccess, Jso
             self::REASON_LISTING_NOT_READY,
             self::REASON_DIFFERENT_DATES_NEEDED,
             self::REASON_SPAM,
+            self::REASON_NOT_A_GOOD_FIT,
+            self::REASON_WAITING_FOR_BETTER_RESERVATION,
             self::REASON_CALENDAR_CONFLICT,
             self::REASON_MAINTENANCE_ISSUE,
             self::REASON_UNABLE_TO_HOST,
@@ -393,7 +397,7 @@ class AirbnbReservationActionRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets reason
      *
-     * @param string|null $reason Required for `decline` and `cancel`; not accepted for `accept`. `decline` takes `dates_not_available`, `not_comfortable`, `listing_not_ready`, `different_dates_needed`, `spam` or `other`. `cancel` takes `calendar_conflict`, `maintenance_issue`, `unable_to_host` or `other`.
+     * @param string|null $reason Required for `decline` and `cancel`; not accepted for `accept`. `decline` takes Airbnb's `dates_not_available`, `not_a_good_fit`, `waiting_for_better_reservation` or `not_comfortable`, or the older `listing_not_ready`, `different_dates_needed`, `spam` or `other` (sent as the nearest of Airbnb's). `cancel` takes `calendar_conflict`, `maintenance_issue`, `unable_to_host` or `other`.
      *
      * @return $this
      */

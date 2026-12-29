@@ -62,11 +62,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'confirmation_code' => 'string',
         'listing_id' => 'string',
         'status' => 'string',
+        'channel_cancelled' => 'bool',
         'check_in' => '\DateTime',
         'check_out' => '\DateTime',
         'updated_at' => 'string',
         'already_cancelled' => 'bool',
         'cancelled_in' => 'string',
+        'reason_code' => 'string',
+        'channel_status' => 'string',
+        'dry_run' => 'bool',
+        'would_cancel_in' => 'string',
+        'refusal' => '\Repull\Model\CancelReservation200ResponseRefusal',
+        'channel' => 'string',
+        'cancellation_policy' => 'string',
+        'payout_at_stake' => '\Repull\Model\CancelReservation200ResponsePayoutAtStake',
+        'host_penalty' => 'object',
+        'note' => 'string',
         'channel_booking' => '\Repull\Model\CancelReservation200ResponseChannelBooking',
         'pms' => '\Repull\Model\ReservationPmsOutcome'
     ];
@@ -81,11 +92,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'confirmation_code' => null,
         'listing_id' => null,
         'status' => null,
+        'channel_cancelled' => null,
         'check_in' => 'date',
         'check_out' => 'date',
         'updated_at' => null,
         'already_cancelled' => null,
         'cancelled_in' => null,
+        'reason_code' => null,
+        'channel_status' => null,
+        'dry_run' => null,
+        'would_cancel_in' => null,
+        'refusal' => null,
+        'channel' => null,
+        'cancellation_policy' => null,
+        'payout_at_stake' => null,
+        'host_penalty' => null,
+        'note' => null,
         'channel_booking' => null,
         'pms' => null
     ];
@@ -100,11 +122,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'confirmation_code' => true,
         'listing_id' => true,
         'status' => false,
+        'channel_cancelled' => false,
         'check_in' => true,
         'check_out' => true,
         'updated_at' => true,
         'already_cancelled' => false,
         'cancelled_in' => false,
+        'reason_code' => false,
+        'channel_status' => true,
+        'dry_run' => false,
+        'would_cancel_in' => true,
+        'refusal' => true,
+        'channel' => true,
+        'cancellation_policy' => true,
+        'payout_at_stake' => false,
+        'host_penalty' => true,
+        'note' => false,
         'channel_booking' => false,
         'pms' => false
     ];
@@ -189,11 +222,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'confirmation_code' => 'confirmationCode',
         'listing_id' => 'listingId',
         'status' => 'status',
+        'channel_cancelled' => 'channelCancelled',
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
         'updated_at' => 'updatedAt',
         'already_cancelled' => 'alreadyCancelled',
         'cancelled_in' => 'cancelledIn',
+        'reason_code' => 'reasonCode',
+        'channel_status' => 'channelStatus',
+        'dry_run' => 'dryRun',
+        'would_cancel_in' => 'wouldCancelIn',
+        'refusal' => 'refusal',
+        'channel' => 'channel',
+        'cancellation_policy' => 'cancellationPolicy',
+        'payout_at_stake' => 'payoutAtStake',
+        'host_penalty' => 'hostPenalty',
+        'note' => 'note',
         'channel_booking' => 'channelBooking',
         'pms' => 'pms'
     ];
@@ -208,11 +252,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'confirmation_code' => 'setConfirmationCode',
         'listing_id' => 'setListingId',
         'status' => 'setStatus',
+        'channel_cancelled' => 'setChannelCancelled',
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
         'updated_at' => 'setUpdatedAt',
         'already_cancelled' => 'setAlreadyCancelled',
         'cancelled_in' => 'setCancelledIn',
+        'reason_code' => 'setReasonCode',
+        'channel_status' => 'setChannelStatus',
+        'dry_run' => 'setDryRun',
+        'would_cancel_in' => 'setWouldCancelIn',
+        'refusal' => 'setRefusal',
+        'channel' => 'setChannel',
+        'cancellation_policy' => 'setCancellationPolicy',
+        'payout_at_stake' => 'setPayoutAtStake',
+        'host_penalty' => 'setHostPenalty',
+        'note' => 'setNote',
         'channel_booking' => 'setChannelBooking',
         'pms' => 'setPms'
     ];
@@ -227,11 +282,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         'confirmation_code' => 'getConfirmationCode',
         'listing_id' => 'getListingId',
         'status' => 'getStatus',
+        'channel_cancelled' => 'getChannelCancelled',
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
         'updated_at' => 'getUpdatedAt',
         'already_cancelled' => 'getAlreadyCancelled',
         'cancelled_in' => 'getCancelledIn',
+        'reason_code' => 'getReasonCode',
+        'channel_status' => 'getChannelStatus',
+        'dry_run' => 'getDryRun',
+        'would_cancel_in' => 'getWouldCancelIn',
+        'refusal' => 'getRefusal',
+        'channel' => 'getChannel',
+        'cancellation_policy' => 'getCancellationPolicy',
+        'payout_at_stake' => 'getPayoutAtStake',
+        'host_penalty' => 'getHostPenalty',
+        'note' => 'getNote',
         'channel_booking' => 'getChannelBooking',
         'pms' => 'getPms'
     ];
@@ -269,7 +335,16 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     }
 
     public const STATUS_CANCELLED = 'cancelled';
+    public const STATUS_CANCELLATION_REQUESTED = 'cancellation_requested';
     public const CANCELLED_IN_REPULL = 'repull';
+    public const CANCELLED_IN_AIRBNB = 'airbnb';
+    public const REASON_CODE_CALENDAR_CONFLICT = 'calendar_conflict';
+    public const REASON_CODE_MAINTENANCE_ISSUE = 'maintenance_issue';
+    public const REASON_CODE_UNABLE_TO_HOST = 'unable_to_host';
+    public const REASON_CODE_OTHER = 'other';
+    public const WOULD_CANCEL_IN_AIRBNB = 'airbnb';
+    public const WOULD_CANCEL_IN_PMS = 'pms';
+    public const WOULD_CANCEL_IN_REPULL = 'repull';
 
     /**
      * Gets allowable values of the enum
@@ -280,6 +355,7 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     {
         return [
             self::STATUS_CANCELLED,
+            self::STATUS_CANCELLATION_REQUESTED,
         ];
     }
 
@@ -292,6 +368,36 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     {
         return [
             self::CANCELLED_IN_REPULL,
+            self::CANCELLED_IN_AIRBNB,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getReasonCodeAllowableValues()
+    {
+        return [
+            self::REASON_CODE_CALENDAR_CONFLICT,
+            self::REASON_CODE_MAINTENANCE_ISSUE,
+            self::REASON_CODE_UNABLE_TO_HOST,
+            self::REASON_CODE_OTHER,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getWouldCancelInAllowableValues()
+    {
+        return [
+            self::WOULD_CANCEL_IN_AIRBNB,
+            self::WOULD_CANCEL_IN_PMS,
+            self::WOULD_CANCEL_IN_REPULL,
         ];
     }
 
@@ -313,11 +419,22 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('confirmation_code', $data ?? [], null);
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('channel_cancelled', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('already_cancelled', $data ?? [], null);
         $this->setIfExists('cancelled_in', $data ?? [], null);
+        $this->setIfExists('reason_code', $data ?? [], null);
+        $this->setIfExists('channel_status', $data ?? [], null);
+        $this->setIfExists('dry_run', $data ?? [], null);
+        $this->setIfExists('would_cancel_in', $data ?? [], null);
+        $this->setIfExists('refusal', $data ?? [], null);
+        $this->setIfExists('channel', $data ?? [], null);
+        $this->setIfExists('cancellation_policy', $data ?? [], null);
+        $this->setIfExists('payout_at_stake', $data ?? [], null);
+        $this->setIfExists('host_penalty', $data ?? [], null);
+        $this->setIfExists('note', $data ?? [], null);
         $this->setIfExists('channel_booking', $data ?? [], null);
         $this->setIfExists('pms', $data ?? [], null);
     }
@@ -361,6 +478,24 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'cancelled_in', must be one of '%s'",
                 $this->container['cancelled_in'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getReasonCodeAllowableValues();
+        if (!is_null($this->container['reason_code']) && !in_array($this->container['reason_code'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'reason_code', must be one of '%s'",
+                $this->container['reason_code'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getWouldCancelInAllowableValues();
+        if (!is_null($this->container['would_cancel_in']) && !in_array($this->container['would_cancel_in'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'would_cancel_in', must be one of '%s'",
+                $this->container['would_cancel_in'],
                 implode("', '", $allowedValues)
             );
         }
@@ -485,7 +620,7 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets status
      *
-     * @param string|null $status status
+     * @param string|null $status `cancelled`, or — on a host cancellation on Airbnb (`cancelledIn: \"airbnb\"`) — `cancellation_requested`: Airbnb took it and the reservation reads `cancelled` once Airbnb's notification lands.
      *
      * @return $this
      */
@@ -496,6 +631,33 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_cancelled
+     *
+     * @return bool|null
+     */
+    public function getChannelCancelled(): ?bool
+    {
+        return $this->container['channel_cancelled'];
+    }
+
+    /**
+     * Sets channel_cancelled
+     *
+     * @param bool|null $channel_cancelled With `cancelledIn: \"airbnb\"`: the channel accepted the cancellation.
+     *
+     * @return $this
+     */
+    public function setChannelCancelled(?bool $channel_cancelled): static
+    {
+        if (is_null($channel_cancelled)) {
+            throw new InvalidArgumentException('non-nullable channel_cancelled cannot be null');
+        }
+        $this->container['channel_cancelled'] = $channel_cancelled;
 
         return $this;
     }
@@ -642,7 +804,7 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets cancelled_in
      *
-     * @param string|null $cancelled_in Present when the booking was cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: \"repull\"`). Absent when it was cancelled in a PMS (`pms`).
+     * @param string|null $cancelled_in `repull`: cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: \"repull\"`). `airbnb`: cancelled on Airbnb as the host (`reasonCode`); the reservation reads `cancelled` once Airbnb's notification lands. Absent when it was cancelled in a PMS (`pms`).
      *
      * @return $this
      */
@@ -653,6 +815,320 @@ class CancelReservation200Response implements ModelInterface, ArrayAccess, JsonS
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['cancelled_in'] = $cancelled_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason_code
+     *
+     * @return string|null
+     */
+    public function getReasonCode(): ?string
+    {
+        return $this->container['reason_code'];
+    }
+
+    /**
+     * Sets reason_code
+     *
+     * @param string|null $reason_code With `cancelledIn: \"airbnb\"`, and on a dry run that sent one: the reason sent to Airbnb.
+     *
+     * @return $this
+     */
+    public function setReasonCode(?string $reason_code): static
+    {
+        if (is_null($reason_code)) {
+            throw new InvalidArgumentException('non-nullable reason_code cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['reason_code'] = $reason_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_status
+     *
+     * @return string|null
+     */
+    public function getChannelStatus(): ?string
+    {
+        return $this->container['channel_status'];
+    }
+
+    /**
+     * Sets channel_status
+     *
+     * @param string|null $channel_status With `cancelledIn: \"airbnb\"`: the status Airbnb gave in its answer (e.g. `cancelled_by_host`), or null when it gave none.
+     *
+     * @return $this
+     */
+    public function setChannelStatus(?string $channel_status): static
+    {
+        if (is_null($channel_status)) {
+            array_push($this->openAPINullablesSetToNull, 'channel_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('channel_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['channel_status'] = $channel_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets dry_run
+     *
+     * @return bool|null
+     */
+    public function getDryRun(): ?bool
+    {
+        return $this->container['dry_run'];
+    }
+
+    /**
+     * Sets dry_run
+     *
+     * @param bool|null $dry_run Present (true) on a dry run: nothing was changed. The fields below then describe what would happen; `status`, `listingId`, `checkIn`, `checkOut` and `updatedAt` are absent.
+     *
+     * @return $this
+     */
+    public function setDryRun(?bool $dry_run): static
+    {
+        if (is_null($dry_run)) {
+            throw new InvalidArgumentException('non-nullable dry_run cannot be null');
+        }
+        $this->container['dry_run'] = $dry_run;
+
+        return $this;
+    }
+
+    /**
+     * Gets would_cancel_in
+     *
+     * @return string|null
+     */
+    public function getWouldCancelIn(): ?string
+    {
+        return $this->container['would_cancel_in'];
+    }
+
+    /**
+     * Sets would_cancel_in
+     *
+     * @param string|null $would_cancel_in Dry run: where it would be cancelled; null when it would be refused (`refusal`) or is already cancelled.
+     *
+     * @return $this
+     */
+    public function setWouldCancelIn(?string $would_cancel_in): static
+    {
+        if (is_null($would_cancel_in)) {
+            array_push($this->openAPINullablesSetToNull, 'would_cancel_in');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('would_cancel_in', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['would_cancel_in'] = $would_cancel_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets refusal
+     *
+     * @return \Repull\Model\CancelReservation200ResponseRefusal|null
+     */
+    public function getRefusal(): ?\Repull\Model\CancelReservation200ResponseRefusal
+    {
+        return $this->container['refusal'];
+    }
+
+    /**
+     * Sets refusal
+     *
+     * @param \Repull\Model\CancelReservation200ResponseRefusal|null $refusal refusal
+     *
+     * @return $this
+     */
+    public function setRefusal(?\Repull\Model\CancelReservation200ResponseRefusal $refusal): static
+    {
+        if (is_null($refusal)) {
+            array_push($this->openAPINullablesSetToNull, 'refusal');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('refusal', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['refusal'] = $refusal;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel
+     *
+     * @return string|null
+     */
+    public function getChannel(): ?string
+    {
+        return $this->container['channel'];
+    }
+
+    /**
+     * Sets channel
+     *
+     * @param string|null $channel Dry run: the reservation's channel (`airbnb`, `booking`, `vrbo`, `direct`, …).
+     *
+     * @return $this
+     */
+    public function setChannel(?string $channel): static
+    {
+        if (is_null($channel)) {
+            array_push($this->openAPINullablesSetToNull, 'channel');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('channel', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['channel'] = $channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets cancellation_policy
+     *
+     * @return string|null
+     */
+    public function getCancellationPolicy(): ?string
+    {
+        return $this->container['cancellation_policy'];
+    }
+
+    /**
+     * Sets cancellation_policy
+     *
+     * @param string|null $cancellation_policy Dry run: the booking's cancellation policy as the channel stated it.
+     *
+     * @return $this
+     */
+    public function setCancellationPolicy(?string $cancellation_policy): static
+    {
+        if (is_null($cancellation_policy)) {
+            array_push($this->openAPINullablesSetToNull, 'cancellation_policy');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('cancellation_policy', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['cancellation_policy'] = $cancellation_policy;
+
+        return $this;
+    }
+
+    /**
+     * Gets payout_at_stake
+     *
+     * @return \Repull\Model\CancelReservation200ResponsePayoutAtStake|null
+     */
+    public function getPayoutAtStake(): ?\Repull\Model\CancelReservation200ResponsePayoutAtStake
+    {
+        return $this->container['payout_at_stake'];
+    }
+
+    /**
+     * Sets payout_at_stake
+     *
+     * @param \Repull\Model\CancelReservation200ResponsePayoutAtStake|null $payout_at_stake payout_at_stake
+     *
+     * @return $this
+     */
+    public function setPayoutAtStake(?\Repull\Model\CancelReservation200ResponsePayoutAtStake $payout_at_stake): static
+    {
+        if (is_null($payout_at_stake)) {
+            throw new InvalidArgumentException('non-nullable payout_at_stake cannot be null');
+        }
+        $this->container['payout_at_stake'] = $payout_at_stake;
+
+        return $this;
+    }
+
+    /**
+     * Gets host_penalty
+     *
+     * @return object|null
+     */
+    public function getHostPenalty(): ?object
+    {
+        return $this->container['host_penalty'];
+    }
+
+    /**
+     * Sets host_penalty
+     *
+     * @param object|null $host_penalty Dry run: always null. Airbnb does not preview the host cancellation penalty.
+     *
+     * @return $this
+     */
+    public function setHostPenalty(?object $host_penalty): static
+    {
+        if (is_null($host_penalty)) {
+            array_push($this->openAPINullablesSetToNull, 'host_penalty');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('host_penalty', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['host_penalty'] = $host_penalty;
+
+        return $this;
+    }
+
+    /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote(): ?string
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note Dry run: what the preview means, in words.
+     *
+     * @return $this
+     */
+    public function setNote(?string $note): static
+    {
+        if (is_null($note)) {
+            throw new InvalidArgumentException('non-nullable note cannot be null');
+        }
+        $this->container['note'] = $note;
 
         return $this;
     }

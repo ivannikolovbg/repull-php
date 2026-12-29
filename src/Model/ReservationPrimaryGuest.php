@@ -68,7 +68,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone_expires_at' => '\DateTime',
         'language' => 'string',
         'country' => 'string',
-        'address' => '\Repull\Model\PostalAddress'
+        'address' => '\Repull\Model\PostalAddress',
+        'reputation' => '\Repull\Model\GuestReputation',
+        'reputation_at_booking' => '\Repull\Model\GuestReputation'
     ];
 
     /**
@@ -86,7 +88,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone_expires_at' => 'date-time',
         'language' => null,
         'country' => null,
-        'address' => null
+        'address' => null,
+        'reputation' => null,
+        'reputation_at_booking' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone_expires_at' => true,
         'language' => true,
         'country' => true,
-        'address' => true
+        'address' => true,
+        'reputation' => true,
+        'reputation_at_booking' => true
     ];
 
     /**
@@ -192,7 +198,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone_expires_at' => 'phoneExpiresAt',
         'language' => 'language',
         'country' => 'country',
-        'address' => 'address'
+        'address' => 'address',
+        'reputation' => 'reputation',
+        'reputation_at_booking' => 'reputationAtBooking'
     ];
 
     /**
@@ -210,7 +218,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone_expires_at' => 'setPhoneExpiresAt',
         'language' => 'setLanguage',
         'country' => 'setCountry',
-        'address' => 'setAddress'
+        'address' => 'setAddress',
+        'reputation' => 'setReputation',
+        'reputation_at_booking' => 'setReputationAtBooking'
     ];
 
     /**
@@ -228,7 +238,9 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         'phone_expires_at' => 'getPhoneExpiresAt',
         'language' => 'getLanguage',
         'country' => 'getCountry',
-        'address' => 'getAddress'
+        'address' => 'getAddress',
+        'reputation' => 'getReputation',
+        'reputation_at_booking' => 'getReputationAtBooking'
     ];
 
     /**
@@ -288,6 +300,8 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
         $this->setIfExists('language', $data ?? [], null);
         $this->setIfExists('country', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
+        $this->setIfExists('reputation', $data ?? [], null);
+        $this->setIfExists('reputation_at_booking', $data ?? [], null);
     }
 
     /**
@@ -649,6 +663,74 @@ class ReservationPrimaryGuest implements ModelInterface, ArrayAccess, JsonSerial
             }
         }
         $this->container['address'] = $address;
+
+        return $this;
+    }
+
+    /**
+     * Gets reputation
+     *
+     * @return \Repull\Model\GuestReputation|null
+     */
+    public function getReputation(): ?\Repull\Model\GuestReputation
+    {
+        return $this->container['reputation'];
+    }
+
+    /**
+     * Sets reputation
+     *
+     * @param \Repull\Model\GuestReputation|null $reputation Airbnb reservations only: the guest's Airbnb reputation as Airbnb last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb shares guest details only for reservations that end after the host connected). Absent on other channels.
+     *
+     * @return $this
+     */
+    public function setReputation(?\Repull\Model\GuestReputation $reputation): static
+    {
+        if (is_null($reputation)) {
+            array_push($this->openAPINullablesSetToNull, 'reputation');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reputation', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reputation'] = $reputation;
+
+        return $this;
+    }
+
+    /**
+     * Gets reputation_at_booking
+     *
+     * @return \Repull\Model\GuestReputation|null
+     */
+    public function getReputationAtBooking(): ?\Repull\Model\GuestReputation
+    {
+        return $this->container['reputation_at_booking'];
+    }
+
+    /**
+     * Sets reputation_at_booking
+     *
+     * @param \Repull\Model\GuestReputation|null $reputation_at_booking Airbnb reservations only: the same, as it was when this reservation first came in with it (kept, not refreshed). `null` when unknown. Absent on other channels.
+     *
+     * @return $this
+     */
+    public function setReputationAtBooking(?\Repull\Model\GuestReputation $reputation_at_booking): static
+    {
+        if (is_null($reputation_at_booking)) {
+            array_push($this->openAPINullablesSetToNull, 'reputation_at_booking');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reputation_at_booking', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reputation_at_booking'] = $reputation_at_booking;
 
         return $this;
     }

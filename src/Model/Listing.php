@@ -76,6 +76,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'status' => 'string',
         'channels' => '\Repull\Model\ListingChannel[]',
         'airbnb_access' => '\Repull\Model\AirbnbAccess',
+        'airbnb_standing' => '\Repull\Model\AirbnbListingStanding',
         'amenities' => '\Repull\Model\ListingAmenity[]',
         'content' => '\Repull\Model\ListingContent',
         'details' => '\Repull\Model\ListingDetails',
@@ -113,6 +114,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'status' => null,
         'channels' => null,
         'airbnb_access' => null,
+        'airbnb_standing' => null,
         'amenities' => null,
         'content' => null,
         'details' => null,
@@ -150,6 +152,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'status' => false,
         'channels' => false,
         'airbnb_access' => false,
+        'airbnb_standing' => false,
         'amenities' => false,
         'content' => true,
         'details' => true,
@@ -257,6 +260,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'status' => 'status',
         'channels' => 'channels',
         'airbnb_access' => 'airbnbAccess',
+        'airbnb_standing' => 'airbnbStanding',
         'amenities' => 'amenities',
         'content' => 'content',
         'details' => 'details',
@@ -294,6 +298,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'status' => 'setStatus',
         'channels' => 'setChannels',
         'airbnb_access' => 'setAirbnbAccess',
+        'airbnb_standing' => 'setAirbnbStanding',
         'amenities' => 'setAmenities',
         'content' => 'setContent',
         'details' => 'setDetails',
@@ -331,6 +336,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         'status' => 'getStatus',
         'channels' => 'getChannels',
         'airbnb_access' => 'getAirbnbAccess',
+        'airbnb_standing' => 'getAirbnbStanding',
         'amenities' => 'getAmenities',
         'content' => 'getContent',
         'details' => 'getDetails',
@@ -441,6 +447,7 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('channels', $data ?? [], null);
         $this->setIfExists('airbnb_access', $data ?? [], null);
+        $this->setIfExists('airbnb_standing', $data ?? [], null);
         $this->setIfExists('amenities', $data ?? [], null);
         $this->setIfExists('content', $data ?? [], null);
         $this->setIfExists('details', $data ?? [], null);
@@ -1025,6 +1032,33 @@ class Listing implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable airbnb_access cannot be null');
         }
         $this->container['airbnb_access'] = $airbnb_access;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_standing
+     *
+     * @return \Repull\Model\AirbnbListingStanding|null
+     */
+    public function getAirbnbStanding(): ?\Repull\Model\AirbnbListingStanding
+    {
+        return $this->container['airbnb_standing'];
+    }
+
+    /**
+     * Sets airbnb_standing
+     *
+     * @param \Repull\Model\AirbnbListingStanding|null $airbnb_standing Airbnb listings: Guest Favorite, quality score and Superhost. Absent on a listing with no Airbnb connection.
+     *
+     * @return $this
+     */
+    public function setAirbnbStanding(?\Repull\Model\AirbnbListingStanding $airbnb_standing): static
+    {
+        if (is_null($airbnb_standing)) {
+            throw new InvalidArgumentException('non-nullable airbnb_standing cannot be null');
+        }
+        $this->container['airbnb_standing'] = $airbnb_standing;
 
         return $this;
     }

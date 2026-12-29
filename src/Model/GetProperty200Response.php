@@ -58,6 +58,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
+        'airbnb_standing' => '\Repull\Model\AirbnbListingStanding',
         'accounts' => '\Repull\Model\RecordAccount[]',
         'id' => 'string',
         'name' => 'string',
@@ -83,6 +84,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
+        'airbnb_standing' => null,
         'accounts' => null,
         'id' => null,
         'name' => null,
@@ -108,6 +110,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
+        'airbnb_standing' => false,
         'accounts' => false,
         'id' => false,
         'name' => false,
@@ -203,6 +206,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $attributeMap = [
+        'airbnb_standing' => 'airbnbStanding',
         'accounts' => 'accounts',
         'id' => 'id',
         'name' => 'name',
@@ -228,6 +232,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $setters = [
+        'airbnb_standing' => 'setAirbnbStanding',
         'accounts' => 'setAccounts',
         'id' => 'setId',
         'name' => 'setName',
@@ -253,6 +258,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $getters = [
+        'airbnb_standing' => 'getAirbnbStanding',
         'accounts' => 'getAccounts',
         'id' => 'getId',
         'name' => 'getName',
@@ -334,6 +340,7 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('airbnb_standing', $data ?? [], null);
         $this->setIfExists('accounts', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -398,6 +405,33 @@ class GetProperty200Response implements ModelInterface, ArrayAccess, JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets airbnb_standing
+     *
+     * @return \Repull\Model\AirbnbListingStanding|null
+     */
+    public function getAirbnbStanding(): ?\Repull\Model\AirbnbListingStanding
+    {
+        return $this->container['airbnb_standing'];
+    }
+
+    /**
+     * Sets airbnb_standing
+     *
+     * @param \Repull\Model\AirbnbListingStanding|null $airbnb_standing Active Airbnb properties: Guest Favorite, quality score and Superhost. Absent when the property has no Airbnb connection.
+     *
+     * @return $this
+     */
+    public function setAirbnbStanding(?\Repull\Model\AirbnbListingStanding $airbnb_standing): static
+    {
+        if (is_null($airbnb_standing)) {
+            throw new InvalidArgumentException('non-nullable airbnb_standing cannot be null');
+        }
+        $this->container['airbnb_standing'] = $airbnb_standing;
+
+        return $this;
+    }
 
     /**
      * Gets accounts

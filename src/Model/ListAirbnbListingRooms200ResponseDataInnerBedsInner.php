@@ -1,6 +1,6 @@
 <?php
 /**
- * GetAirbnbListingCancellation200ResponseData
+ * ListAirbnbListingRooms200ResponseDataInnerBedsInner
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * GetAirbnbListingCancellation200ResponseData Class Doc Comment
+ * ListAirbnbListingRooms200ResponseDataInnerBedsInner Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class GetAirbnbListingCancellation200ResponseData implements ModelInterface, ArrayAccess, JsonSerializable
+class ListAirbnbListingRooms200ResponseDataInnerBedsInner implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'get_airbnb_listing_cancellation_200_response_data';
+    protected static string $openAPIModelName = 'list_airbnb_listing_rooms_200_response_data_inner_beds_inner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,9 +58,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'short_stay_policy' => 'string',
-        'long_stay_policy' => 'string',
-        'non_refundable' => '\Repull\Model\GetAirbnbListingCancellation200ResponseDataNonRefundable'
+        'type' => 'string',
+        'quantity' => 'int'
     ];
 
     /**
@@ -69,9 +68,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'short_stay_policy' => null,
-        'long_stay_policy' => null,
-        'non_refundable' => null
+        'type' => null,
+        'quantity' => null
     ];
 
     /**
@@ -80,9 +78,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'short_stay_policy' => true,
-        'long_stay_policy' => true,
-        'non_refundable' => false
+        'type' => true,
+        'quantity' => true
     ];
 
     /**
@@ -161,9 +158,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'short_stay_policy' => 'shortStayPolicy',
-        'long_stay_policy' => 'longStayPolicy',
-        'non_refundable' => 'nonRefundable'
+        'type' => 'type',
+        'quantity' => 'quantity'
     ];
 
     /**
@@ -172,9 +168,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      * @var array<string, string>
      */
     protected static array $setters = [
-        'short_stay_policy' => 'setShortStayPolicy',
-        'long_stay_policy' => 'setLongStayPolicy',
-        'non_refundable' => 'setNonRefundable'
+        'type' => 'setType',
+        'quantity' => 'setQuantity'
     ];
 
     /**
@@ -183,9 +178,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      * @var array<string, string>
      */
     protected static array $getters = [
-        'short_stay_policy' => 'getShortStayPolicy',
-        'long_stay_policy' => 'getLongStayPolicy',
-        'non_refundable' => 'getNonRefundable'
+        'type' => 'getType',
+        'quantity' => 'getQuantity'
     ];
 
     /**
@@ -220,27 +214,6 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
         return self::$openAPIModelName;
     }
 
-    public const SHORT_STAY_POLICY_FLEXIBLE = 'flexible';
-    public const SHORT_STAY_POLICY_MODERATE = 'moderate';
-    public const SHORT_STAY_POLICY_FIRM = 'firm';
-    public const SHORT_STAY_POLICY_STRICT = 'strict';
-    public const SHORT_STAY_POLICY_SUPER_STRICT = 'super_strict';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getShortStayPolicyAllowableValues()
-    {
-        return [
-            self::SHORT_STAY_POLICY_FLEXIBLE,
-            self::SHORT_STAY_POLICY_MODERATE,
-            self::SHORT_STAY_POLICY_FIRM,
-            self::SHORT_STAY_POLICY_STRICT,
-            self::SHORT_STAY_POLICY_SUPER_STRICT,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -256,9 +229,8 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('short_stay_policy', $data ?? [], null);
-        $this->setIfExists('long_stay_policy', $data ?? [], null);
-        $this->setIfExists('non_refundable', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('quantity', $data ?? [], null);
     }
 
     /**
@@ -286,15 +258,6 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
     {
         $invalidProperties = [];
 
-        $allowedValues = self::getShortStayPolicyAllowableValues();
-        if (!is_null($this->container['short_stay_policy']) && !in_array($this->container['short_stay_policy'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'short_stay_policy', must be one of '%s'",
-                $this->container['short_stay_policy'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         return $invalidProperties;
     }
 
@@ -308,97 +271,69 @@ class GetAirbnbListingCancellation200ResponseData implements ModelInterface, Arr
 
 
     /**
-     * Gets short_stay_policy
+     * Gets type
      *
      * @return string|null
      */
-    public function getShortStayPolicy(): ?string
+    public function getType(): ?string
     {
-        return $this->container['short_stay_policy'];
+        return $this->container['type'];
     }
 
     /**
-     * Sets short_stay_policy
+     * Sets type
      *
-     * @param string|null $short_stay_policy Policy for stays under 28 nights.
+     * @param string|null $type type
      *
      * @return $this
      */
-    public function setShortStayPolicy(?string $short_stay_policy): static
+    public function setType(?string $type): static
     {
-        if (is_null($short_stay_policy)) {
-            array_push($this->openAPINullablesSetToNull, 'short_stay_policy');
+        if (is_null($type)) {
+            array_push($this->openAPINullablesSetToNull, 'type');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('short_stay_policy', $nullablesSetToNull);
+            $index = array_search('type', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['short_stay_policy'] = $short_stay_policy;
+        $this->container['type'] = $type;
 
         return $this;
     }
 
     /**
-     * Gets long_stay_policy
+     * Gets quantity
      *
-     * @return string|null
+     * @return int|null
      */
-    public function getLongStayPolicy(): ?string
+    public function getQuantity(): ?int
     {
-        return $this->container['long_stay_policy'];
+        return $this->container['quantity'];
     }
 
     /**
-     * Sets long_stay_policy
+     * Sets quantity
      *
-     * @param string|null $long_stay_policy Airbnb's long-term-stay policy id (28+ nights).
+     * @param int|null $quantity quantity
      *
      * @return $this
      */
-    public function setLongStayPolicy(?string $long_stay_policy): static
+    public function setQuantity(?int $quantity): static
     {
-        if (is_null($long_stay_policy)) {
-            array_push($this->openAPINullablesSetToNull, 'long_stay_policy');
+        if (is_null($quantity)) {
+            array_push($this->openAPINullablesSetToNull, 'quantity');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('long_stay_policy', $nullablesSetToNull);
+            $index = array_search('quantity', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['long_stay_policy'] = $long_stay_policy;
-
-        return $this;
-    }
-
-    /**
-     * Gets non_refundable
-     *
-     * @return \Repull\Model\GetAirbnbListingCancellation200ResponseDataNonRefundable|null
-     */
-    public function getNonRefundable(): ?\Repull\Model\GetAirbnbListingCancellation200ResponseDataNonRefundable
-    {
-        return $this->container['non_refundable'];
-    }
-
-    /**
-     * Sets non_refundable
-     *
-     * @param \Repull\Model\GetAirbnbListingCancellation200ResponseDataNonRefundable|null $non_refundable non_refundable
-     *
-     * @return $this
-     */
-    public function setNonRefundable(?\Repull\Model\GetAirbnbListingCancellation200ResponseDataNonRefundable $non_refundable): static
-    {
-        if (is_null($non_refundable)) {
-            throw new InvalidArgumentException('non-nullable non_refundable cannot be null');
-        }
-        $this->container['non_refundable'] = $non_refundable;
+        $this->container['quantity'] = $quantity;
 
         return $this;
     }

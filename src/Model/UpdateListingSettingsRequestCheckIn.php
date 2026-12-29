@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * UpdateListingSettingsRequestCheckIn Class Doc Comment
  *
- * @description Airbnb only: the check-in window, hours of the day (0-23) or &#x60;FLEXIBLE&#x60;. &#x60;start&#x60; must be earlier than &#x60;end&#x60;.
+ * @description Airbnb and Expedia: the check-in window, hours of the day (0-23), or &#x60;FLEXIBLE&#x60; (Airbnb only). &#x60;start&#x60; must be earlier than &#x60;end&#x60;. On Expedia it is the property&#39;s check-in time, shared by every unit.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

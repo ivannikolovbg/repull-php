@@ -483,7 +483,7 @@ class UpdateListingSettings200ResponseChannelsAirbnb implements ModelInterface, 
     /**
      * Sets detail
      *
-     * @param array<string,mixed>|null $detail Booking.com: `targets` — each Booking.com property and room the window was written to, with `pushed` and Booking.com's `reason` when refused — and the values sent (`minAdvanceRes`, `maxAdvanceRes`, e.g. `24H`, `360D`). Airbnb: `groups` written (`bookingSettings`, `availabilityRules`, `propertyAttributes`).
+     * @param array<string,mixed>|null $detail Booking.com: `targets` — each Booking.com property and room the window was written to, with `pushed` and Booking.com's `reason` when refused — and the values sent (`minAdvanceRes`, `maxAdvanceRes`, e.g. `24H`, `360D`). Airbnb: `groups` written (`bookingSettings`, `availabilityRules`, `propertyAttributes`). Expedia: `propertyId`, `roomTypeId`, `propertyWide: true` and `unitListingIds` (every listing that shares the times), and the Partner Central `jobId`.
      *
      * @return $this
      */

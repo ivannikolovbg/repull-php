@@ -58,7 +58,7 @@ class GetAirbnbListingFees200Response implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\Repull\Model\GetAirbnbListingFees200ResponseDataInner[]',
+        'data' => '\Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[]',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness',
         'import_notice' => '\Repull\Model\ImportNotice'
     ];
@@ -286,7 +286,7 @@ class GetAirbnbListingFees200Response implements ModelInterface, ArrayAccess, Js
     /**
      * Gets data
      *
-     * @return \Repull\Model\GetAirbnbListingFees200ResponseDataInner[]
+     * @return \Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[]
      */
     public function getData(): array
     {
@@ -296,7 +296,7 @@ class GetAirbnbListingFees200Response implements ModelInterface, ArrayAccess, Js
     /**
      * Sets data
      *
-     * @param \Repull\Model\GetAirbnbListingFees200ResponseDataInner[] $data data
+     * @param \Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[] $data data
      *
      * @return $this
      */

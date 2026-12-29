@@ -570,7 +570,7 @@ class ExpediaPropertySummary implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets status
      *
-     * @param string|null $status `in_review` until Expedia approves a new property, then `live`.
+     * @param string|null $status `in_review` until Expedia approves a new property, then `active`.
      *
      * @return $this
      */

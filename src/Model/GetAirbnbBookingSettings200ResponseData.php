@@ -66,6 +66,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         'preparation_time' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataPreparationTime',
         'booking_window' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataBookingWindow',
         'cancellation' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation',
+        'guest_controls' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls',
         'airbnb_property_id' => 'string',
         'property_fields' => 'string[]'
     ];
@@ -84,6 +85,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         'preparation_time' => null,
         'booking_window' => null,
         'cancellation' => null,
+        'guest_controls' => null,
         'airbnb_property_id' => null,
         'property_fields' => null
     ];
@@ -102,6 +104,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         'preparation_time' => false,
         'booking_window' => false,
         'cancellation' => false,
+        'guest_controls' => false,
         'airbnb_property_id' => true,
         'property_fields' => false
     ];
@@ -190,6 +193,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         'preparation_time' => 'preparationTime',
         'booking_window' => 'bookingWindow',
         'cancellation' => 'cancellation',
+        'guest_controls' => 'guestControls',
         'airbnb_property_id' => 'airbnbPropertyId',
         'property_fields' => 'propertyFields'
     ];
@@ -208,6 +212,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         'preparation_time' => 'setPreparationTime',
         'booking_window' => 'setBookingWindow',
         'cancellation' => 'setCancellation',
+        'guest_controls' => 'setGuestControls',
         'airbnb_property_id' => 'setAirbnbPropertyId',
         'property_fields' => 'setPropertyFields'
     ];
@@ -226,6 +231,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         'preparation_time' => 'getPreparationTime',
         'booking_window' => 'getBookingWindow',
         'cancellation' => 'getCancellation',
+        'guest_controls' => 'getGuestControls',
         'airbnb_property_id' => 'getAirbnbPropertyId',
         'property_fields' => 'getPropertyFields'
     ];
@@ -300,6 +306,7 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
         $this->setIfExists('preparation_time', $data ?? [], null);
         $this->setIfExists('booking_window', $data ?? [], null);
         $this->setIfExists('cancellation', $data ?? [], null);
+        $this->setIfExists('guest_controls', $data ?? [], null);
         $this->setIfExists('airbnb_property_id', $data ?? [], null);
         $this->setIfExists('property_fields', $data ?? [], null);
     }
@@ -570,6 +577,33 @@ class GetAirbnbBookingSettings200ResponseData implements ModelInterface, ArrayAc
             throw new InvalidArgumentException('non-nullable cancellation cannot be null');
         }
         $this->container['cancellation'] = $cancellation;
+
+        return $this;
+    }
+
+    /**
+     * Gets guest_controls
+     *
+     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls|null
+     */
+    public function getGuestControls(): ?\Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls
+    {
+        return $this->container['guest_controls'];
+    }
+
+    /**
+     * Sets guest_controls
+     *
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls|null $guest_controls guest_controls
+     *
+     * @return $this
+     */
+    public function setGuestControls(?\Repull\Model\GetAirbnbBookingSettings200ResponseDataGuestControls $guest_controls): static
+    {
+        if (is_null($guest_controls)) {
+            throw new InvalidArgumentException('non-nullable guest_controls cannot be null');
+        }
+        $this->container['guest_controls'] = $guest_controls;
 
         return $this;
     }

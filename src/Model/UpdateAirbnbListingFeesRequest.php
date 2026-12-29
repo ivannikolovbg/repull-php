@@ -58,7 +58,7 @@ class UpdateAirbnbListingFeesRequest implements ModelInterface, ArrayAccess, Jso
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'fees' => '\Repull\Model\GetAirbnbListingFees200ResponseDataInner[]'
+        'fees' => '\Repull\Model\UpdateAirbnbListingFeesRequestFeesInner[]'
     ];
 
     /**
@@ -273,7 +273,7 @@ class UpdateAirbnbListingFeesRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets fees
      *
-     * @return \Repull\Model\GetAirbnbListingFees200ResponseDataInner[]
+     * @return \Repull\Model\UpdateAirbnbListingFeesRequestFeesInner[]
      */
     public function getFees(): array
     {
@@ -283,7 +283,7 @@ class UpdateAirbnbListingFeesRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets fees
      *
-     * @param \Repull\Model\GetAirbnbListingFees200ResponseDataInner[] $fees fees
+     * @param \Repull\Model\UpdateAirbnbListingFeesRequestFeesInner[] $fees fees
      *
      * @return $this
      */

@@ -62,7 +62,8 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         'name' => 'string',
         'role' => 'string',
         'state' => 'string',
-        'disconnected_at' => '\DateTime'
+        'disconnected_at' => '\DateTime',
+        'is_superhost' => 'bool'
     ];
 
     /**
@@ -75,7 +76,8 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         'name' => null,
         'role' => null,
         'state' => null,
-        'disconnected_at' => 'date-time'
+        'disconnected_at' => 'date-time',
+        'is_superhost' => null
     ];
 
     /**
@@ -88,7 +90,8 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         'name' => true,
         'role' => false,
         'state' => false,
-        'disconnected_at' => true
+        'disconnected_at' => true,
+        'is_superhost' => true
     ];
 
     /**
@@ -171,7 +174,8 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         'name' => 'name',
         'role' => 'role',
         'state' => 'state',
-        'disconnected_at' => 'disconnectedAt'
+        'disconnected_at' => 'disconnectedAt',
+        'is_superhost' => 'isSuperhost'
     ];
 
     /**
@@ -184,7 +188,8 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         'name' => 'setName',
         'role' => 'setRole',
         'state' => 'setState',
-        'disconnected_at' => 'setDisconnectedAt'
+        'disconnected_at' => 'setDisconnectedAt',
+        'is_superhost' => 'setIsSuperhost'
     ];
 
     /**
@@ -197,7 +202,8 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         'name' => 'getName',
         'role' => 'getRole',
         'state' => 'getState',
-        'disconnected_at' => 'getDisconnectedAt'
+        'disconnected_at' => 'getDisconnectedAt',
+        'is_superhost' => 'getIsSuperhost'
     ];
 
     /**
@@ -286,6 +292,7 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('role', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('disconnected_at', $data ?? [], null);
+        $this->setIfExists('is_superhost', $data ?? [], null);
     }
 
     /**
@@ -505,6 +512,40 @@ class AirbnbAccessAccountsInner implements ModelInterface, ArrayAccess, JsonSeri
             }
         }
         $this->container['disconnected_at'] = $disconnected_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_superhost
+     *
+     * @return bool|null
+     */
+    public function getIsSuperhost(): ?bool
+    {
+        return $this->container['is_superhost'];
+    }
+
+    /**
+     * Sets is_superhost
+     *
+     * @param bool|null $is_superhost Whether Airbnb lists this host as a Superhost on the listing. `null` when Airbnb did not say. Kept current on import, refresh and the listing webhook.
+     *
+     * @return $this
+     */
+    public function setIsSuperhost(?bool $is_superhost): static
+    {
+        if (is_null($is_superhost)) {
+            array_push($this->openAPINullablesSetToNull, 'is_superhost');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('is_superhost', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['is_superhost'] = $is_superhost;
 
         return $this;
     }

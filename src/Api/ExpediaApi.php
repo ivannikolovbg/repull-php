@@ -778,14 +778,14 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @return \Repull\Model\AddExpediaListingPhotos201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
      */
     public function addExpediaListingPhotos(
         int $id,
         \Repull\Model\AddExpediaListingPhotosRequest $add_expedia_listing_photos_request,
         ?bool $wait = null,
         string $contentType = self::contentTypes['addExpediaListingPhotos'][0]
-    ): \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    ): \Repull\Model\AddExpediaListingPhotos201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
     {
         list($response) = $this->addExpediaListingPhotosWithHttpInfo($id, $add_expedia_listing_photos_request, $wait, $contentType);
         return $response;
@@ -803,7 +803,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\AddExpediaListingPhotos201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function addExpediaListingPhotosWithHttpInfo(
         int $id,
@@ -839,7 +839,7 @@ class ExpediaApi
             switch($statusCode) {
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\AddExpediaListingPhotos201Response',
                         $request,
                         $response,
                     );
@@ -896,7 +896,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\CreateExpediaAlteration201Response',
+                '\Repull\Model\AddExpediaListingPhotos201Response',
                 $request,
                 $response,
             );
@@ -905,7 +905,7 @@ class ExpediaApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\CreateExpediaAlteration201Response',
+                        '\Repull\Model\AddExpediaListingPhotos201Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1012,7 +1012,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['addExpediaListingPhotos'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\CreateExpediaAlteration201Response';
+        $returnType = '\Repull\Model\AddExpediaListingPhotos201Response';
         $request = $this->addExpediaListingPhotosRequest($id, $add_expedia_listing_photos_request, $wait, $contentType);
 
         return $this->client
@@ -17369,7 +17369,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ExpediaPropertySummary[]
+     * @return \Repull\Model\ExpediaPropertyListItem[]
      */
     public function listExpediaProperties(
         string $contentType = self::contentTypes['listExpediaProperties'][0]
@@ -17388,7 +17388,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ExpediaPropertySummary[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ExpediaPropertyListItem[], HTTP status code, HTTP response headers (array of strings)
      */
     public function listExpediaPropertiesWithHttpInfo(
         string $contentType = self::contentTypes['listExpediaProperties'][0]
@@ -17421,7 +17421,7 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ExpediaPropertySummary[]',
+                        '\Repull\Model\ExpediaPropertyListItem[]',
                         $request,
                         $response,
                     );
@@ -17442,7 +17442,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ExpediaPropertySummary[]',
+                '\Repull\Model\ExpediaPropertyListItem[]',
                 $request,
                 $response,
             );
@@ -17451,7 +17451,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ExpediaPropertySummary[]',
+                        '\Repull\Model\ExpediaPropertyListItem[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17498,7 +17498,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['listExpediaProperties'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ExpediaPropertySummary[]';
+        $returnType = '\Repull\Model\ExpediaPropertyListItem[]';
         $request = $this->listExpediaPropertiesRequest($contentType);
 
         return $this->client

@@ -63,6 +63,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         'check_in' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestCheckIn',
         'check_out' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestCheckOut',
         'cancellation' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestCancellation',
+        'guest_controls' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestGuestControls',
         'advance_notice' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestAdvanceNotice',
         'preparation_time' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestPreparationTime',
         'booking_window' => '\Repull\Model\UpdateAirbnbBookingSettingsRequestBookingWindow'
@@ -78,6 +79,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         'check_in' => null,
         'check_out' => null,
         'cancellation' => null,
+        'guest_controls' => null,
         'advance_notice' => null,
         'preparation_time' => null,
         'booking_window' => null
@@ -93,6 +95,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         'check_in' => false,
         'check_out' => false,
         'cancellation' => false,
+        'guest_controls' => false,
         'advance_notice' => false,
         'preparation_time' => false,
         'booking_window' => false
@@ -178,6 +181,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
         'cancellation' => 'cancellation',
+        'guest_controls' => 'guestControls',
         'advance_notice' => 'advanceNotice',
         'preparation_time' => 'preparationTime',
         'booking_window' => 'bookingWindow'
@@ -193,6 +197,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
         'cancellation' => 'setCancellation',
+        'guest_controls' => 'setGuestControls',
         'advance_notice' => 'setAdvanceNotice',
         'preparation_time' => 'setPreparationTime',
         'booking_window' => 'setBookingWindow'
@@ -208,6 +213,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
         'cancellation' => 'getCancellation',
+        'guest_controls' => 'getGuestControls',
         'advance_notice' => 'getAdvanceNotice',
         'preparation_time' => 'getPreparationTime',
         'booking_window' => 'getBookingWindow'
@@ -264,6 +270,7 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
         $this->setIfExists('cancellation', $data ?? [], null);
+        $this->setIfExists('guest_controls', $data ?? [], null);
         $this->setIfExists('advance_notice', $data ?? [], null);
         $this->setIfExists('preparation_time', $data ?? [], null);
         $this->setIfExists('booking_window', $data ?? [], null);
@@ -410,6 +417,33 @@ class UpdateAirbnbBookingSettingsRequest implements ModelInterface, ArrayAccess,
             throw new InvalidArgumentException('non-nullable cancellation cannot be null');
         }
         $this->container['cancellation'] = $cancellation;
+
+        return $this;
+    }
+
+    /**
+     * Gets guest_controls
+     *
+     * @return \Repull\Model\UpdateAirbnbBookingSettingsRequestGuestControls|null
+     */
+    public function getGuestControls(): ?\Repull\Model\UpdateAirbnbBookingSettingsRequestGuestControls
+    {
+        return $this->container['guest_controls'];
+    }
+
+    /**
+     * Sets guest_controls
+     *
+     * @param \Repull\Model\UpdateAirbnbBookingSettingsRequestGuestControls|null $guest_controls guest_controls
+     *
+     * @return $this
+     */
+    public function setGuestControls(?\Repull\Model\UpdateAirbnbBookingSettingsRequestGuestControls $guest_controls): static
+    {
+        if (is_null($guest_controls)) {
+            throw new InvalidArgumentException('non-nullable guest_controls cannot be null');
+        }
+        $this->container['guest_controls'] = $guest_controls;
 
         return $this;
     }

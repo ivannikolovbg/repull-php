@@ -394,13 +394,13 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\Error|null
+     * @return \Repull\Model\AcceptAirbnbAlteration200Response|\Repull\Model\Error|null
      */
     public function acceptAirbnbAlteration(
         string $id,
         ?array $body = null,
         string $contentType = self::contentTypes['acceptAirbnbAlteration'][0]
-    ): ?\Repull\Model\Error
+    ): \Repull\Model\AcceptAirbnbAlteration200Response|\Repull\Model\Error|null
     {
         list($response) = $this->acceptAirbnbAlterationWithHttpInfo($id, $body, $contentType);
         return $response;
@@ -417,7 +417,7 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\AcceptAirbnbAlteration200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function acceptAirbnbAlterationWithHttpInfo(
         string $id,
@@ -449,10 +449,80 @@ class AirbnbApi
 
             $statusCode = $response->getStatusCode();
 
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\AcceptAirbnbAlteration200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
 
-            return [null, $statusCode, $response->getHeaders()];
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\AcceptAirbnbAlteration200Response',
+                $request,
+                $response,
+            );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\AcceptAirbnbAlteration200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -470,14 +540,6 @@ class AirbnbApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Repull\Model\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\Error',
@@ -559,14 +621,27 @@ class AirbnbApi
         string $contentType = self::contentTypes['acceptAirbnbAlteration'][0]
     ): PromiseInterface
     {
-        $returnType = '';
+        $returnType = '\Repull\Model\AcceptAirbnbAlteration200Response';
         $request = $this->acceptAirbnbAlterationRequest($id, $body, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
@@ -1092,7 +1167,7 @@ class AirbnbApi
     /**
      * Operation airbnbListingAction
      *
-     * Listing action (delete/push/publish/unlist/relist)
+     * Listing action (delete/push/publish/unlist/relist/set_sync_category)
      *
      * @param  string $id id (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
@@ -1117,7 +1192,7 @@ class AirbnbApi
     /**
      * Operation airbnbListingActionWithHttpInfo
      *
-     * Listing action (delete/push/publish/unlist/relist)
+     * Listing action (delete/push/publish/unlist/relist/set_sync_category)
      *
      * @param  string $id (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
@@ -1290,7 +1365,7 @@ class AirbnbApi
     /**
      * Operation airbnbListingActionAsync
      *
-     * Listing action (delete/push/publish/unlist/relist)
+     * Listing action (delete/push/publish/unlist/relist/set_sync_category)
      *
      * @param  string $id (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
@@ -1318,7 +1393,7 @@ class AirbnbApi
     /**
      * Operation airbnbListingActionAsyncWithHttpInfo
      *
-     * Listing action (delete/push/publish/unlist/relist)
+     * Listing action (delete/push/publish/unlist/relist/set_sync_category)
      *
      * @param  string $id (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
@@ -2694,13 +2769,13 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\Error|null
+     * @return \Repull\Model\CancelAirbnbAlteration200Response|\Repull\Model\Error|null
      */
     public function cancelAirbnbAlteration(
         string $id,
         ?array $body = null,
         string $contentType = self::contentTypes['cancelAirbnbAlteration'][0]
-    ): ?\Repull\Model\Error
+    ): \Repull\Model\CancelAirbnbAlteration200Response|\Repull\Model\Error|null
     {
         list($response) = $this->cancelAirbnbAlterationWithHttpInfo($id, $body, $contentType);
         return $response;
@@ -2717,7 +2792,7 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\CancelAirbnbAlteration200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelAirbnbAlterationWithHttpInfo(
         string $id,
@@ -2749,10 +2824,80 @@ class AirbnbApi
 
             $statusCode = $response->getStatusCode();
 
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\CancelAirbnbAlteration200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
 
-            return [null, $statusCode, $response->getHeaders()];
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\CancelAirbnbAlteration200Response',
+                $request,
+                $response,
+            );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\CancelAirbnbAlteration200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2770,14 +2915,6 @@ class AirbnbApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Repull\Model\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\Error',
@@ -2859,14 +2996,27 @@ class AirbnbApi
         string $contentType = self::contentTypes['cancelAirbnbAlteration'][0]
     ): PromiseInterface
     {
-        $returnType = '';
+        $returnType = '\Repull\Model\CancelAirbnbAlteration200Response';
         $request = $this->cancelAirbnbAlterationRequest($id, $body, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
@@ -4509,13 +4659,13 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\Error|null
+     * @return \Repull\Model\DeclineAirbnbAlteration200Response|\Repull\Model\Error|null
      */
     public function declineAirbnbAlteration(
         string $id,
         ?array $body = null,
         string $contentType = self::contentTypes['declineAirbnbAlteration'][0]
-    ): ?\Repull\Model\Error
+    ): \Repull\Model\DeclineAirbnbAlteration200Response|\Repull\Model\Error|null
     {
         list($response) = $this->declineAirbnbAlterationWithHttpInfo($id, $body, $contentType);
         return $response;
@@ -4532,7 +4682,7 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\DeclineAirbnbAlteration200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function declineAirbnbAlterationWithHttpInfo(
         string $id,
@@ -4564,10 +4714,80 @@ class AirbnbApi
 
             $statusCode = $response->getStatusCode();
 
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\DeclineAirbnbAlteration200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
 
-            return [null, $statusCode, $response->getHeaders()];
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\DeclineAirbnbAlteration200Response',
+                $request,
+                $response,
+            );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\DeclineAirbnbAlteration200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -4585,14 +4805,6 @@ class AirbnbApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Repull\Model\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\Error',
@@ -4674,14 +4886,27 @@ class AirbnbApi
         string $contentType = self::contentTypes['declineAirbnbAlteration'][0]
     ): PromiseInterface
     {
-        $returnType = '';
+        $returnType = '\Repull\Model\DeclineAirbnbAlteration200Response';
         $request = $this->declineAirbnbAlterationRequest($id, $body, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
@@ -12009,12 +12234,12 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\Error|null
+     * @return \Repull\Model\GetAirbnbListingPricing200Response|\Repull\Model\Error
      */
     public function getAirbnbListingPricing(
         string $id,
         string $contentType = self::contentTypes['getAirbnbListingPricing'][0]
-    ): ?\Repull\Model\Error
+    ): \Repull\Model\GetAirbnbListingPricing200Response|\Repull\Model\Error
     {
         list($response) = $this->getAirbnbListingPricingWithHttpInfo($id, $contentType);
         return $response;
@@ -12030,7 +12255,7 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetAirbnbListingPricing200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getAirbnbListingPricingWithHttpInfo(
         string $id,
@@ -12061,11 +12286,93 @@ class AirbnbApi
 
             $statusCode = $response->getStatusCode();
 
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\GetAirbnbListingPricing200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
 
-            return [null, $statusCode, $response->getHeaders()];
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\GetAirbnbListingPricing200Response',
+                $request,
+                $response,
+            );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\GetAirbnbListingPricing200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\Error',
@@ -12119,14 +12426,27 @@ class AirbnbApi
         string $contentType = self::contentTypes['getAirbnbListingPricing'][0]
     ): PromiseInterface
     {
-        $returnType = '';
+        $returnType = '\Repull\Model\GetAirbnbListingPricing200Response';
         $request = $this->getAirbnbListingPricingRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
@@ -17156,12 +17476,12 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\GetAirbnbCheckinGuide200Response|\Repull\Model\Error
+     * @return \Repull\Model\ListAirbnbListingRooms200Response|\Repull\Model\Error
      */
     public function listAirbnbListingRooms(
         string $id,
         string $contentType = self::contentTypes['listAirbnbListingRooms'][0]
-    ): \Repull\Model\GetAirbnbCheckinGuide200Response|\Repull\Model\Error
+    ): \Repull\Model\ListAirbnbListingRooms200Response|\Repull\Model\Error
     {
         list($response) = $this->listAirbnbListingRoomsWithHttpInfo($id, $contentType);
         return $response;
@@ -17177,7 +17497,7 @@ class AirbnbApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\GetAirbnbCheckinGuide200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListAirbnbListingRooms200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listAirbnbListingRoomsWithHttpInfo(
         string $id,
@@ -17211,7 +17531,7 @@ class AirbnbApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\GetAirbnbCheckinGuide200Response',
+                        '\Repull\Model\ListAirbnbListingRooms200Response',
                         $request,
                         $response,
                     );
@@ -17262,7 +17582,7 @@ class AirbnbApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\GetAirbnbCheckinGuide200Response',
+                '\Repull\Model\ListAirbnbListingRooms200Response',
                 $request,
                 $response,
             );
@@ -17271,7 +17591,7 @@ class AirbnbApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\GetAirbnbCheckinGuide200Response',
+                        '\Repull\Model\ListAirbnbListingRooms200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -17362,7 +17682,7 @@ class AirbnbApi
         string $contentType = self::contentTypes['listAirbnbListingRooms'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\GetAirbnbCheckinGuide200Response';
+        $returnType = '\Repull\Model\ListAirbnbListingRooms200Response';
         $request = $this->listAirbnbListingRoomsRequest($id, $contentType);
 
         return $this->client
@@ -27265,7 +27585,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetails
      *
-     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+     * Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request airbnb_listing_details_write_request (required)
@@ -27290,7 +27610,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetailsWithHttpInfo
      *
-     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+     * Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request (required)
@@ -27477,7 +27797,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetailsAsync
      *
-     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+     * Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request (required)
@@ -27505,7 +27825,7 @@ class AirbnbApi
     /**
      * Operation updateAirbnbListingDetailsAsyncWithHttpInfo
      *
-     * Update property type, quiet hours, check-in method, house manual, directions, Wi-Fi or nickname
+     * Update property type, quiet hours, check-in method, capacity, bedrooms, beds, bathrooms, house manual, directions, Wi-Fi or nickname
      *
      * @param  string $id Repull listing id (numeric string). (required)
      * @param  \Repull\Model\AirbnbListingDetailsWriteRequest $airbnb_listing_details_write_request (required)

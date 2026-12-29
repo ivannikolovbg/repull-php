@@ -59,8 +59,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
      */
     protected static array $openAPITypes = [
         'short_stay_policy' => 'string',
+        'short_stay_policy_id' => 'string',
         'long_stay_policy' => 'string',
-        'non_refundable' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable'
+        'non_refundable' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable',
+        'eligible_policies' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationEligiblePoliciesInner[]'
     ];
 
     /**
@@ -70,8 +72,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
      */
     protected static array $openAPIFormats = [
         'short_stay_policy' => null,
+        'short_stay_policy_id' => null,
         'long_stay_policy' => null,
-        'non_refundable' => null
+        'non_refundable' => null,
+        'eligible_policies' => null
     ];
 
     /**
@@ -81,8 +85,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
      */
     protected static array $openAPINullables = [
         'short_stay_policy' => true,
+        'short_stay_policy_id' => true,
         'long_stay_policy' => true,
-        'non_refundable' => false
+        'non_refundable' => false,
+        'eligible_policies' => true
     ];
 
     /**
@@ -162,8 +168,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
      */
     protected static array $attributeMap = [
         'short_stay_policy' => 'shortStayPolicy',
+        'short_stay_policy_id' => 'shortStayPolicyId',
         'long_stay_policy' => 'longStayPolicy',
-        'non_refundable' => 'nonRefundable'
+        'non_refundable' => 'nonRefundable',
+        'eligible_policies' => 'eligiblePolicies'
     ];
 
     /**
@@ -173,8 +181,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
      */
     protected static array $setters = [
         'short_stay_policy' => 'setShortStayPolicy',
+        'short_stay_policy_id' => 'setShortStayPolicyId',
         'long_stay_policy' => 'setLongStayPolicy',
-        'non_refundable' => 'setNonRefundable'
+        'non_refundable' => 'setNonRefundable',
+        'eligible_policies' => 'setEligiblePolicies'
     ];
 
     /**
@@ -184,8 +194,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
      */
     protected static array $getters = [
         'short_stay_policy' => 'getShortStayPolicy',
+        'short_stay_policy_id' => 'getShortStayPolicyId',
         'long_stay_policy' => 'getLongStayPolicy',
-        'non_refundable' => 'getNonRefundable'
+        'non_refundable' => 'getNonRefundable',
+        'eligible_policies' => 'getEligiblePolicies'
     ];
 
     /**
@@ -222,6 +234,7 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
 
     public const SHORT_STAY_POLICY_FLEXIBLE = 'flexible';
     public const SHORT_STAY_POLICY_MODERATE = 'moderate';
+    public const SHORT_STAY_POLICY_LIMITED = 'limited';
     public const SHORT_STAY_POLICY_FIRM = 'firm';
     public const SHORT_STAY_POLICY_STRICT = 'strict';
     public const SHORT_STAY_POLICY_SUPER_STRICT = 'super_strict';
@@ -236,6 +249,7 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
         return [
             self::SHORT_STAY_POLICY_FLEXIBLE,
             self::SHORT_STAY_POLICY_MODERATE,
+            self::SHORT_STAY_POLICY_LIMITED,
             self::SHORT_STAY_POLICY_FIRM,
             self::SHORT_STAY_POLICY_STRICT,
             self::SHORT_STAY_POLICY_SUPER_STRICT,
@@ -257,8 +271,10 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     public function __construct(?array $data = null)
     {
         $this->setIfExists('short_stay_policy', $data ?? [], null);
+        $this->setIfExists('short_stay_policy_id', $data ?? [], null);
         $this->setIfExists('long_stay_policy', $data ?? [], null);
         $this->setIfExists('non_refundable', $data ?? [], null);
+        $this->setIfExists('eligible_policies', $data ?? [], null);
     }
 
     /**
@@ -286,6 +302,9 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     {
         $invalidProperties = [];
 
+        if ($this->container['short_stay_policy'] === null && !$this->isNullableSetToNull('short_stay_policy')) {
+            $invalidProperties[] = "'short_stay_policy' is required";
+        }
         $allowedValues = self::getShortStayPolicyAllowableValues();
         if (!is_null($this->container['short_stay_policy']) && !in_array($this->container['short_stay_policy'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -295,6 +314,18 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
             );
         }
 
+        if ($this->container['short_stay_policy_id'] === null && !$this->isNullableSetToNull('short_stay_policy_id')) {
+            $invalidProperties[] = "'short_stay_policy_id' is required";
+        }
+        if ($this->container['long_stay_policy'] === null && !$this->isNullableSetToNull('long_stay_policy')) {
+            $invalidProperties[] = "'long_stay_policy' is required";
+        }
+        if ($this->container['non_refundable'] === null) {
+            $invalidProperties[] = "'non_refundable' can't be null";
+        }
+        if ($this->container['eligible_policies'] === null && !$this->isNullableSetToNull('eligible_policies')) {
+            $invalidProperties[] = "'eligible_policies' is required";
+        }
         return $invalidProperties;
     }
 
@@ -320,7 +351,7 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     /**
      * Sets short_stay_policy
      *
-     * @param string|null $short_stay_policy Policy for stays under 28 nights.
+     * @param string|null $short_stay_policy Policy for stays under 28 nights, by Repull's short name: `flexible` (CANCEL_FLEXIBLE), `moderate` (CANCEL_MODERATE), `limited` (CANCEL_FIRM_14, Airbnb's Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb's Firm), `strict` (CANCEL_STRICT_14_WITH_GRACE_PERIOD) and `super_strict` (CANCEL_SUPER_STRICT_30/60) — the last two only where already in use. `null` for an id Repull has no name for; `shortStayPolicyId` still carries it.
      *
      * @return $this
      */
@@ -343,6 +374,40 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     }
 
     /**
+     * Gets short_stay_policy_id
+     *
+     * @return string|null
+     */
+    public function getShortStayPolicyId(): ?string
+    {
+        return $this->container['short_stay_policy_id'];
+    }
+
+    /**
+     * Sets short_stay_policy_id
+     *
+     * @param string|null $short_stay_policy_id Airbnb's id for the short-stay policy.
+     *
+     * @return $this
+     */
+    public function setShortStayPolicyId(?string $short_stay_policy_id): static
+    {
+        if (is_null($short_stay_policy_id)) {
+            array_push($this->openAPINullablesSetToNull, 'short_stay_policy_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('short_stay_policy_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['short_stay_policy_id'] = $short_stay_policy_id;
+
+        return $this;
+    }
+
+    /**
      * Gets long_stay_policy
      *
      * @return string|null
@@ -355,7 +420,7 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     /**
      * Sets long_stay_policy
      *
-     * @param string|null $long_stay_policy Airbnb's long-term-stay policy id, for stays of 28+ nights. Opaque.
+     * @param string|null $long_stay_policy Airbnb's long-term-stay policy id, for stays of 28+ nights: `CANCEL_LONG_TERM_FAIR` or `CANCEL_LONG_TERM_WITH_GRACE_PERIOD`.
      *
      * @return $this
      */
@@ -379,9 +444,9 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     /**
      * Gets non_refundable
      *
-     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable|null
+     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable
      */
-    public function getNonRefundable(): ?\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable
+    public function getNonRefundable(): \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable
     {
         return $this->container['non_refundable'];
     }
@@ -389,16 +454,50 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     /**
      * Sets non_refundable
      *
-     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable|null $non_refundable non_refundable
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable $non_refundable non_refundable
      *
      * @return $this
      */
-    public function setNonRefundable(?\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable $non_refundable): static
+    public function setNonRefundable(\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable $non_refundable): static
     {
         if (is_null($non_refundable)) {
             throw new InvalidArgumentException('non-nullable non_refundable cannot be null');
         }
         $this->container['non_refundable'] = $non_refundable;
+
+        return $this;
+    }
+
+    /**
+     * Gets eligible_policies
+     *
+     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationEligiblePoliciesInner[]|null
+     */
+    public function getEligiblePolicies(): ?array
+    {
+        return $this->container['eligible_policies'];
+    }
+
+    /**
+     * Sets eligible_policies
+     *
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationEligiblePoliciesInner[]|null $eligible_policies The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb live.
+     *
+     * @return $this
+     */
+    public function setEligiblePolicies(?array $eligible_policies): static
+    {
+        if (is_null($eligible_policies)) {
+            array_push($this->openAPINullablesSetToNull, 'eligible_policies');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('eligible_policies', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['eligible_policies'] = $eligible_policies;
 
         return $this;
     }

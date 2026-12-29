@@ -1,6 +1,6 @@
 <?php
 /**
- * GetAirbnbListingFees200ResponseDataInner
+ * ListAirbnbListingRooms200Response
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * GetAirbnbListingFees200ResponseDataInner Class Doc Comment
+ * ListAirbnbListingRooms200Response Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayAccess, JsonSerializable
+class ListAirbnbListingRooms200Response implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'get_airbnb_listing_fees_200_response_data_inner';
+    protected static string $openAPIModelName = 'list_airbnb_listing_rooms_200_response';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,12 +58,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'fee_type' => 'string',
-        'amount' => 'float',
-        'amount_type' => 'string',
-        'charge_type' => 'string',
-        'charge_period' => 'string',
-        'offline' => 'bool'
+        'data' => '\Repull\Model\ListAirbnbListingRooms200ResponseDataInner[]',
+        'data_freshness' => '\Repull\Model\AirbnbDataFreshness',
+        'import_notice' => '\Repull\Model\ImportNotice'
     ];
 
     /**
@@ -72,12 +69,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'fee_type' => null,
-        'amount' => null,
-        'amount_type' => null,
-        'charge_type' => null,
-        'charge_period' => null,
-        'offline' => null
+        'data' => null,
+        'data_freshness' => null,
+        'import_notice' => null
     ];
 
     /**
@@ -86,12 +80,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'fee_type' => false,
-        'amount' => true,
-        'amount_type' => false,
-        'charge_type' => false,
-        'charge_period' => false,
-        'offline' => false
+        'data' => false,
+        'data_freshness' => false,
+        'import_notice' => false
     ];
 
     /**
@@ -170,12 +161,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'fee_type' => 'fee_type',
-        'amount' => 'amount',
-        'amount_type' => 'amount_type',
-        'charge_type' => 'charge_type',
-        'charge_period' => 'charge_period',
-        'offline' => 'offline'
+        'data' => 'data',
+        'data_freshness' => 'dataFreshness',
+        'import_notice' => 'importNotice'
     ];
 
     /**
@@ -184,12 +172,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      * @var array<string, string>
      */
     protected static array $setters = [
-        'fee_type' => 'setFeeType',
-        'amount' => 'setAmount',
-        'amount_type' => 'setAmountType',
-        'charge_type' => 'setChargeType',
-        'charge_period' => 'setChargePeriod',
-        'offline' => 'setOffline'
+        'data' => 'setData',
+        'data_freshness' => 'setDataFreshness',
+        'import_notice' => 'setImportNotice'
     ];
 
     /**
@@ -198,12 +183,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      * @var array<string, string>
      */
     protected static array $getters = [
-        'fee_type' => 'getFeeType',
-        'amount' => 'getAmount',
-        'amount_type' => 'getAmountType',
-        'charge_type' => 'getChargeType',
-        'charge_period' => 'getChargePeriod',
-        'offline' => 'getOffline'
+        'data' => 'getData',
+        'data_freshness' => 'getDataFreshness',
+        'import_notice' => 'getImportNotice'
     ];
 
     /**
@@ -238,53 +220,6 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
         return self::$openAPIModelName;
     }
 
-    public const AMOUNT_TYPE_FLAT = 'flat';
-    public const AMOUNT_TYPE_PERCENT = 'percent';
-    public const CHARGE_TYPE_PER_GROUP = 'PER_GROUP';
-    public const CHARGE_TYPE_PER_PERSON = 'PER_PERSON';
-    public const CHARGE_TYPE_PER_PET = 'PER_PET';
-    public const CHARGE_PERIOD_PER_BOOKING = 'PER_BOOKING';
-    public const CHARGE_PERIOD_PER_NIGHT = 'PER_NIGHT';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getAmountTypeAllowableValues()
-    {
-        return [
-            self::AMOUNT_TYPE_FLAT,
-            self::AMOUNT_TYPE_PERCENT,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getChargeTypeAllowableValues()
-    {
-        return [
-            self::CHARGE_TYPE_PER_GROUP,
-            self::CHARGE_TYPE_PER_PERSON,
-            self::CHARGE_TYPE_PER_PET,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getChargePeriodAllowableValues()
-    {
-        return [
-            self::CHARGE_PERIOD_PER_BOOKING,
-            self::CHARGE_PERIOD_PER_NIGHT,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -300,12 +235,9 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('fee_type', $data ?? [], null);
-        $this->setIfExists('amount', $data ?? [], null);
-        $this->setIfExists('amount_type', $data ?? [], null);
-        $this->setIfExists('charge_type', $data ?? [], null);
-        $this->setIfExists('charge_period', $data ?? [], null);
-        $this->setIfExists('offline', $data ?? [], null);
+        $this->setIfExists('data', $data ?? [], null);
+        $this->setIfExists('data_freshness', $data ?? [], null);
+        $this->setIfExists('import_notice', $data ?? [], null);
     }
 
     /**
@@ -333,33 +265,12 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
     {
         $invalidProperties = [];
 
-        $allowedValues = self::getAmountTypeAllowableValues();
-        if (!is_null($this->container['amount_type']) && !in_array($this->container['amount_type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'amount_type', must be one of '%s'",
-                $this->container['amount_type'],
-                implode("', '", $allowedValues)
-            );
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
         }
-
-        $allowedValues = self::getChargeTypeAllowableValues();
-        if (!is_null($this->container['charge_type']) && !in_array($this->container['charge_type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'charge_type', must be one of '%s'",
-                $this->container['charge_type'],
-                implode("', '", $allowedValues)
-            );
+        if ($this->container['data_freshness'] === null) {
+            $invalidProperties[] = "'data_freshness' can't be null";
         }
-
-        $allowedValues = self::getChargePeriodAllowableValues();
-        if (!is_null($this->container['charge_period']) && !in_array($this->container['charge_period'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'charge_period', must be one of '%s'",
-                $this->container['charge_period'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         return $invalidProperties;
     }
 
@@ -373,173 +284,82 @@ class GetAirbnbListingFees200ResponseDataInner implements ModelInterface, ArrayA
 
 
     /**
-     * Gets fee_type
+     * Gets data
      *
-     * @return string|null
+     * @return \Repull\Model\ListAirbnbListingRooms200ResponseDataInner[]
      */
-    public function getFeeType(): ?string
+    public function getData(): array
     {
-        return $this->container['fee_type'];
+        return $this->container['data'];
     }
 
     /**
-     * Sets fee_type
+     * Sets data
      *
-     * @param string|null $fee_type fee_type
+     * @param \Repull\Model\ListAirbnbListingRooms200ResponseDataInner[] $data data
      *
      * @return $this
      */
-    public function setFeeType(?string $fee_type): static
+    public function setData(array $data): static
     {
-        if (is_null($fee_type)) {
-            throw new InvalidArgumentException('non-nullable fee_type cannot be null');
+        if (is_null($data)) {
+            throw new InvalidArgumentException('non-nullable data cannot be null');
         }
-        $this->container['fee_type'] = $fee_type;
+        $this->container['data'] = $data;
 
         return $this;
     }
 
     /**
-     * Gets amount
+     * Gets data_freshness
      *
-     * @return float|null
+     * @return \Repull\Model\AirbnbDataFreshness
      */
-    public function getAmount(): ?float
+    public function getDataFreshness(): \Repull\Model\AirbnbDataFreshness
     {
-        return $this->container['amount'];
+        return $this->container['data_freshness'];
     }
 
     /**
-     * Sets amount
+     * Sets data_freshness
      *
-     * @param float|null $amount amount
+     * @param \Repull\Model\AirbnbDataFreshness $data_freshness data_freshness
      *
      * @return $this
      */
-    public function setAmount(?float $amount): static
+    public function setDataFreshness(\Repull\Model\AirbnbDataFreshness $data_freshness): static
     {
-        if (is_null($amount)) {
-            array_push($this->openAPINullablesSetToNull, 'amount');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('amount', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($data_freshness)) {
+            throw new InvalidArgumentException('non-nullable data_freshness cannot be null');
         }
-        $this->container['amount'] = $amount;
+        $this->container['data_freshness'] = $data_freshness;
 
         return $this;
     }
 
     /**
-     * Gets amount_type
+     * Gets import_notice
      *
-     * @return string|null
+     * @return \Repull\Model\ImportNotice|null
      */
-    public function getAmountType(): ?string
+    public function getImportNotice(): ?\Repull\Model\ImportNotice
     {
-        return $this->container['amount_type'];
+        return $this->container['import_notice'];
     }
 
     /**
-     * Sets amount_type
+     * Sets import_notice
      *
-     * @param string|null $amount_type amount_type
+     * @param \Repull\Model\ImportNotice|null $import_notice import_notice
      *
      * @return $this
      */
-    public function setAmountType(?string $amount_type): static
+    public function setImportNotice(?\Repull\Model\ImportNotice $import_notice): static
     {
-        if (is_null($amount_type)) {
-            throw new InvalidArgumentException('non-nullable amount_type cannot be null');
+        if (is_null($import_notice)) {
+            throw new InvalidArgumentException('non-nullable import_notice cannot be null');
         }
-        // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['amount_type'] = $amount_type;
-
-        return $this;
-    }
-
-    /**
-     * Gets charge_type
-     *
-     * @return string|null
-     */
-    public function getChargeType(): ?string
-    {
-        return $this->container['charge_type'];
-    }
-
-    /**
-     * Sets charge_type
-     *
-     * @param string|null $charge_type charge_type
-     *
-     * @return $this
-     */
-    public function setChargeType(?string $charge_type): static
-    {
-        if (is_null($charge_type)) {
-            throw new InvalidArgumentException('non-nullable charge_type cannot be null');
-        }
-        // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['charge_type'] = $charge_type;
-
-        return $this;
-    }
-
-    /**
-     * Gets charge_period
-     *
-     * @return string|null
-     */
-    public function getChargePeriod(): ?string
-    {
-        return $this->container['charge_period'];
-    }
-
-    /**
-     * Sets charge_period
-     *
-     * @param string|null $charge_period charge_period
-     *
-     * @return $this
-     */
-    public function setChargePeriod(?string $charge_period): static
-    {
-        if (is_null($charge_period)) {
-            throw new InvalidArgumentException('non-nullable charge_period cannot be null');
-        }
-        // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['charge_period'] = $charge_period;
-
-        return $this;
-    }
-
-    /**
-     * Gets offline
-     *
-     * @return bool|null
-     */
-    public function getOffline(): ?bool
-    {
-        return $this->container['offline'];
-    }
-
-    /**
-     * Sets offline
-     *
-     * @param bool|null $offline offline
-     *
-     * @return $this
-     */
-    public function setOffline(?bool $offline): static
-    {
-        if (is_null($offline)) {
-            throw new InvalidArgumentException('non-nullable offline cannot be null');
-        }
-        $this->container['offline'] = $offline;
+        $this->container['import_notice'] = $import_notice;
 
         return $this;
     }

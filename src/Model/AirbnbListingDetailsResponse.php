@@ -71,6 +71,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         'has_availability' => 'bool',
         'check_in_option' => 'array<string,mixed>',
         'listing_nickname' => 'string',
+        'wifi_network' => 'string',
+        'wifi_password' => 'string',
+        'house_manual' => 'string',
         'locked_fields' => 'string[]',
         'updated_at' => '\DateTime'
     ];
@@ -93,6 +96,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         'has_availability' => null,
         'check_in_option' => null,
         'listing_nickname' => null,
+        'wifi_network' => null,
+        'wifi_password' => null,
+        'house_manual' => null,
         'locked_fields' => null,
         'updated_at' => 'date-time'
     ];
@@ -115,6 +121,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         'has_availability' => true,
         'check_in_option' => true,
         'listing_nickname' => true,
+        'wifi_network' => true,
+        'wifi_password' => true,
+        'house_manual' => true,
         'locked_fields' => false,
         'updated_at' => true
     ];
@@ -207,6 +216,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         'has_availability' => 'hasAvailability',
         'check_in_option' => 'checkInOption',
         'listing_nickname' => 'listingNickname',
+        'wifi_network' => 'wifiNetwork',
+        'wifi_password' => 'wifiPassword',
+        'house_manual' => 'houseManual',
         'locked_fields' => 'lockedFields',
         'updated_at' => 'updatedAt'
     ];
@@ -229,6 +241,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         'has_availability' => 'setHasAvailability',
         'check_in_option' => 'setCheckInOption',
         'listing_nickname' => 'setListingNickname',
+        'wifi_network' => 'setWifiNetwork',
+        'wifi_password' => 'setWifiPassword',
+        'house_manual' => 'setHouseManual',
         'locked_fields' => 'setLockedFields',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -251,6 +266,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         'has_availability' => 'getHasAvailability',
         'check_in_option' => 'getCheckInOption',
         'listing_nickname' => 'getListingNickname',
+        'wifi_network' => 'getWifiNetwork',
+        'wifi_password' => 'getWifiPassword',
+        'house_manual' => 'getHouseManual',
         'locked_fields' => 'getLockedFields',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -314,6 +332,9 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('has_availability', $data ?? [], null);
         $this->setIfExists('check_in_option', $data ?? [], null);
         $this->setIfExists('listing_nickname', $data ?? [], null);
+        $this->setIfExists('wifi_network', $data ?? [], null);
+        $this->setIfExists('wifi_password', $data ?? [], null);
+        $this->setIfExists('house_manual', $data ?? [], null);
         $this->setIfExists('locked_fields', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -752,6 +773,108 @@ class AirbnbListingDetailsResponse implements ModelInterface, ArrayAccess, JsonS
             }
         }
         $this->container['listing_nickname'] = $listing_nickname;
+
+        return $this;
+    }
+
+    /**
+     * Gets wifi_network
+     *
+     * @return string|null
+     */
+    public function getWifiNetwork(): ?string
+    {
+        return $this->container['wifi_network'];
+    }
+
+    /**
+     * Sets wifi_network
+     *
+     * @param string|null $wifi_network The Wi-Fi network name guests see. Set it with `PUT …/details` and `wifi_network`.
+     *
+     * @return $this
+     */
+    public function setWifiNetwork(?string $wifi_network): static
+    {
+        if (is_null($wifi_network)) {
+            array_push($this->openAPINullablesSetToNull, 'wifi_network');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wifi_network', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['wifi_network'] = $wifi_network;
+
+        return $this;
+    }
+
+    /**
+     * Gets wifi_password
+     *
+     * @return string|null
+     */
+    public function getWifiPassword(): ?string
+    {
+        return $this->container['wifi_password'];
+    }
+
+    /**
+     * Sets wifi_password
+     *
+     * @param string|null $wifi_password The Wi-Fi password guests see. Set it with `PUT …/details` and `wifi_password`.
+     *
+     * @return $this
+     */
+    public function setWifiPassword(?string $wifi_password): static
+    {
+        if (is_null($wifi_password)) {
+            array_push($this->openAPINullablesSetToNull, 'wifi_password');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wifi_password', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['wifi_password'] = $wifi_password;
+
+        return $this;
+    }
+
+    /**
+     * Gets house_manual
+     *
+     * @return string|null
+     */
+    public function getHouseManual(): ?string
+    {
+        return $this->container['house_manual'];
+    }
+
+    /**
+     * Sets house_manual
+     *
+     * @param string|null $house_manual The house manual guests get after booking. Set it with `PUT …/details` and `house_manual`.
+     *
+     * @return $this
+     */
+    public function setHouseManual(?string $house_manual): static
+    {
+        if (is_null($house_manual)) {
+            array_push($this->openAPINullablesSetToNull, 'house_manual');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('house_manual', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['house_manual'] = $house_manual;
 
         return $this;
     }

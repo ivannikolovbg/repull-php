@@ -65,7 +65,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         'result' => '\Repull\Model\AirbnbPublishResult',
         'airbnb_connection_id' => 'string',
         'live' => 'bool',
-        'verified' => 'bool'
+        'verified' => 'bool',
+        'airbnb_listing_id' => 'string',
+        'previous_sync_category' => 'string',
+        'sync_category' => 'string',
+        'writable' => 'bool'
     ];
 
     /**
@@ -81,7 +85,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         'result' => null,
         'airbnb_connection_id' => null,
         'live' => null,
-        'verified' => null
+        'verified' => null,
+        'airbnb_listing_id' => null,
+        'previous_sync_category' => null,
+        'sync_category' => null,
+        'writable' => null
     ];
 
     /**
@@ -97,7 +105,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         'result' => false,
         'airbnb_connection_id' => false,
         'live' => false,
-        'verified' => false
+        'verified' => false,
+        'airbnb_listing_id' => false,
+        'previous_sync_category' => true,
+        'sync_category' => false,
+        'writable' => false
     ];
 
     /**
@@ -183,7 +195,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         'result' => 'result',
         'airbnb_connection_id' => 'airbnbConnectionId',
         'live' => 'live',
-        'verified' => 'verified'
+        'verified' => 'verified',
+        'airbnb_listing_id' => 'airbnbListingId',
+        'previous_sync_category' => 'previousSyncCategory',
+        'sync_category' => 'syncCategory',
+        'writable' => 'writable'
     ];
 
     /**
@@ -199,7 +215,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         'result' => 'setResult',
         'airbnb_connection_id' => 'setAirbnbConnectionId',
         'live' => 'setLive',
-        'verified' => 'setVerified'
+        'verified' => 'setVerified',
+        'airbnb_listing_id' => 'setAirbnbListingId',
+        'previous_sync_category' => 'setPreviousSyncCategory',
+        'sync_category' => 'setSyncCategory',
+        'writable' => 'setWritable'
     ];
 
     /**
@@ -215,7 +235,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         'result' => 'getResult',
         'airbnb_connection_id' => 'getAirbnbConnectionId',
         'live' => 'getLive',
-        'verified' => 'getVerified'
+        'verified' => 'getVerified',
+        'airbnb_listing_id' => 'getAirbnbListingId',
+        'previous_sync_category' => 'getPreviousSyncCategory',
+        'sync_category' => 'getSyncCategory',
+        'writable' => 'getWritable'
     ];
 
     /**
@@ -250,9 +274,10 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         return self::$openAPIModelName;
     }
 
-    public const ACTION_UNLIST = 'unlist';
-    public const ACTION_RELIST = 'relist';
+    public const ACTION_SET_SYNC_CATEGORY = 'set_sync_category';
     public const CHANNEL_AIRBNB = 'airbnb';
+    public const SYNC_CATEGORY_SYNC_ALL = 'sync_all';
+    public const SYNC_CATEGORY_SYNC_RATES_AND_AVAILABILITY = 'sync_rates_and_availability';
 
     /**
      * Gets allowable values of the enum
@@ -262,8 +287,7 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     public static function getActionAllowableValues()
     {
         return [
-            self::ACTION_UNLIST,
-            self::ACTION_RELIST,
+            self::ACTION_SET_SYNC_CATEGORY,
         ];
     }
 
@@ -276,6 +300,19 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     {
         return [
             self::CHANNEL_AIRBNB,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getSyncCategoryAllowableValues()
+    {
+        return [
+            self::SYNC_CATEGORY_SYNC_ALL,
+            self::SYNC_CATEGORY_SYNC_RATES_AND_AVAILABILITY,
         ];
     }
 
@@ -301,6 +338,10 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
         $this->setIfExists('airbnb_connection_id', $data ?? [], null);
         $this->setIfExists('live', $data ?? [], null);
         $this->setIfExists('verified', $data ?? [], null);
+        $this->setIfExists('airbnb_listing_id', $data ?? [], null);
+        $this->setIfExists('previous_sync_category', $data ?? [], null);
+        $this->setIfExists('sync_category', $data ?? [], null);
+        $this->setIfExists('writable', $data ?? [], null);
     }
 
     /**
@@ -328,6 +369,12 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['action'] === null) {
+            $invalidProperties[] = "'action' can't be null";
+        }
         $allowedValues = self::getActionAllowableValues();
         if (!is_null($this->container['action']) && !in_array($this->container['action'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -337,6 +384,9 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
             );
         }
 
+        if ($this->container['channel'] === null) {
+            $invalidProperties[] = "'channel' can't be null";
+        }
         $allowedValues = self::getChannelAllowableValues();
         if (!is_null($this->container['channel']) && !in_array($this->container['channel'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -346,6 +396,33 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
             );
         }
 
+        if ($this->container['airbnb_connection_id'] === null) {
+            $invalidProperties[] = "'airbnb_connection_id' can't be null";
+        }
+        if ($this->container['verified'] === null) {
+            $invalidProperties[] = "'verified' can't be null";
+        }
+        if ($this->container['airbnb_listing_id'] === null) {
+            $invalidProperties[] = "'airbnb_listing_id' can't be null";
+        }
+        if ($this->container['previous_sync_category'] === null && !$this->isNullableSetToNull('previous_sync_category')) {
+            $invalidProperties[] = "'previous_sync_category' is required";
+        }
+        if ($this->container['sync_category'] === null) {
+            $invalidProperties[] = "'sync_category' can't be null";
+        }
+        $allowedValues = self::getSyncCategoryAllowableValues();
+        if (!is_null($this->container['sync_category']) && !in_array($this->container['sync_category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'sync_category', must be one of '%s'",
+                $this->container['sync_category'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['writable'] === null) {
+            $invalidProperties[] = "'writable' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -361,9 +438,9 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets id
      *
-     * @return string|null
+     * @return string
      */
-    public function getId(): ?string
+    public function getId(): string
     {
         return $this->container['id'];
     }
@@ -371,11 +448,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id
      *
-     * @param string|null $id Repull listing id.
+     * @param string $id Repull listing id.
      *
      * @return $this
      */
-    public function setId(?string $id): static
+    public function setId(string $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -415,9 +492,9 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets action
      *
-     * @return string|null
+     * @return string
      */
-    public function getAction(): ?string
+    public function getAction(): string
     {
         return $this->container['action'];
     }
@@ -425,11 +502,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets action
      *
-     * @param string|null $action action
+     * @param string $action action
      *
      * @return $this
      */
-    public function setAction(?string $action): static
+    public function setAction(string $action): static
     {
         if (is_null($action)) {
             throw new InvalidArgumentException('non-nullable action cannot be null');
@@ -443,9 +520,9 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets channel
      *
-     * @return string|null
+     * @return string
      */
-    public function getChannel(): ?string
+    public function getChannel(): string
     {
         return $this->container['channel'];
     }
@@ -453,11 +530,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets channel
      *
-     * @param string|null $channel channel
+     * @param string $channel channel
      *
      * @return $this
      */
-    public function setChannel(?string $channel): static
+    public function setChannel(string $channel): static
     {
         if (is_null($channel)) {
             throw new InvalidArgumentException('non-nullable channel cannot be null');
@@ -498,9 +575,9 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets airbnb_connection_id
      *
-     * @return string|null
+     * @return string
      */
-    public function getAirbnbConnectionId(): ?string
+    public function getAirbnbConnectionId(): string
     {
         return $this->container['airbnb_connection_id'];
     }
@@ -508,11 +585,11 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets airbnb_connection_id
      *
-     * @param string|null $airbnb_connection_id airbnb_connection_id
+     * @param string $airbnb_connection_id The connection switched (`GET /v1/channels/airbnb/listings/{id}` row `id`).
      *
      * @return $this
      */
-    public function setAirbnbConnectionId(?string $airbnb_connection_id): static
+    public function setAirbnbConnectionId(string $airbnb_connection_id): static
     {
         if (is_null($airbnb_connection_id)) {
             throw new InvalidArgumentException('non-nullable airbnb_connection_id cannot be null');
@@ -552,9 +629,9 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets verified
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getVerified(): ?bool
+    public function getVerified(): bool
     {
         return $this->container['verified'];
     }
@@ -562,16 +639,132 @@ class AirbnbListingAction200Response implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets verified
      *
-     * @param bool|null $verified True when the result was confirmed by reading the listing back from Airbnb, on `unlist` and `relist` alike: Airbnb accepting the call is not proof the listing came down or went live. `false` means the read-back could not run — an unknown, not a success. A read-back that shows the wrong state is returned as an error, not as `verified: false`.
+     * @param bool $verified True when `syncCategory` was read back from Airbnb after the write. `false` means the read-back could not run — Airbnb accepted the write, but it is unconfirmed. A read-back showing a different category is returned as `422 airbnb_rejected`, not as `verified: false`.
      *
      * @return $this
      */
-    public function setVerified(?bool $verified): static
+    public function setVerified(bool $verified): static
     {
         if (is_null($verified)) {
             throw new InvalidArgumentException('non-nullable verified cannot be null');
         }
         $this->container['verified'] = $verified;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_listing_id
+     *
+     * @return string
+     */
+    public function getAirbnbListingId(): string
+    {
+        return $this->container['airbnb_listing_id'];
+    }
+
+    /**
+     * Sets airbnb_listing_id
+     *
+     * @param string $airbnb_listing_id Airbnb's listing id.
+     *
+     * @return $this
+     */
+    public function setAirbnbListingId(string $airbnb_listing_id): static
+    {
+        if (is_null($airbnb_listing_id)) {
+            throw new InvalidArgumentException('non-nullable airbnb_listing_id cannot be null');
+        }
+        $this->container['airbnb_listing_id'] = $airbnb_listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets previous_sync_category
+     *
+     * @return string|null
+     */
+    public function getPreviousSyncCategory(): ?string
+    {
+        return $this->container['previous_sync_category'];
+    }
+
+    /**
+     * Sets previous_sync_category
+     *
+     * @param string|null $previous_sync_category The category Repull held for the listing before the call: `sync_all`, `sync_rates_and_availability`, `none`, or null when never recorded.
+     *
+     * @return $this
+     */
+    public function setPreviousSyncCategory(?string $previous_sync_category): static
+    {
+        if (is_null($previous_sync_category)) {
+            array_push($this->openAPINullablesSetToNull, 'previous_sync_category');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('previous_sync_category', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['previous_sync_category'] = $previous_sync_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets sync_category
+     *
+     * @return string
+     */
+    public function getSyncCategory(): string
+    {
+        return $this->container['sync_category'];
+    }
+
+    /**
+     * Sets sync_category
+     *
+     * @param string $sync_category The category after the switch.
+     *
+     * @return $this
+     */
+    public function setSyncCategory(string $sync_category): static
+    {
+        if (is_null($sync_category)) {
+            throw new InvalidArgumentException('non-nullable sync_category cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['sync_category'] = $sync_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets writable
+     *
+     * @return bool
+     */
+    public function getWritable(): bool
+    {
+        return $this->container['writable'];
+    }
+
+    /**
+     * Sets writable
+     *
+     * @param bool $writable Whether Repull sends writes for the listing in this category (always `true` for the two categories this action sets).
+     *
+     * @return $this
+     */
+    public function setWritable(bool $writable): static
+    {
+        if (is_null($writable)) {
+            throw new InvalidArgumentException('non-nullable writable cannot be null');
+        }
+        $this->container['writable'] = $writable;
 
         return $this;
     }

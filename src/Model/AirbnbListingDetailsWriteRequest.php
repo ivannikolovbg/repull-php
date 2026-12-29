@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * AirbnbListingDetailsWriteRequest Class Doc Comment
  *
- * @description Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb locks on established listings — see &#x60;blockedFields&#x60; on the response.
+ * @description Update what kind of property this is, how many guests it sleeps and its bedrooms, beds and bathrooms, when the quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb locks on established listings — see &#x60;blockedFields&#x60; on the response.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -68,6 +68,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'directions' => 'string',
         'wifi_network' => 'string',
         'wifi_password' => 'string',
+        'person_capacity' => 'int',
+        'bedrooms' => 'int',
+        'beds' => 'int',
+        'bathrooms' => 'float',
         'listing_nickname' => 'string'
     ];
 
@@ -86,6 +90,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'directions' => null,
         'wifi_network' => null,
         'wifi_password' => null,
+        'person_capacity' => null,
+        'bedrooms' => null,
+        'beds' => null,
+        'bathrooms' => null,
         'listing_nickname' => null
     ];
 
@@ -104,6 +112,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'directions' => true,
         'wifi_network' => true,
         'wifi_password' => true,
+        'person_capacity' => false,
+        'bedrooms' => false,
+        'beds' => false,
+        'bathrooms' => false,
         'listing_nickname' => false
     ];
 
@@ -192,6 +204,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'directions' => 'directions',
         'wifi_network' => 'wifi_network',
         'wifi_password' => 'wifi_password',
+        'person_capacity' => 'person_capacity',
+        'bedrooms' => 'bedrooms',
+        'beds' => 'beds',
+        'bathrooms' => 'bathrooms',
         'listing_nickname' => 'listing_nickname'
     ];
 
@@ -210,6 +226,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'directions' => 'setDirections',
         'wifi_network' => 'setWifiNetwork',
         'wifi_password' => 'setWifiPassword',
+        'person_capacity' => 'setPersonCapacity',
+        'bedrooms' => 'setBedrooms',
+        'beds' => 'setBeds',
+        'bathrooms' => 'setBathrooms',
         'listing_nickname' => 'setListingNickname'
     ];
 
@@ -228,6 +248,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         'directions' => 'getDirections',
         'wifi_network' => 'getWifiNetwork',
         'wifi_password' => 'getWifiPassword',
+        'person_capacity' => 'getPersonCapacity',
+        'bedrooms' => 'getBedrooms',
+        'beds' => 'getBeds',
+        'bathrooms' => 'getBathrooms',
         'listing_nickname' => 'getListingNickname'
     ];
 
@@ -329,6 +353,10 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         $this->setIfExists('directions', $data ?? [], null);
         $this->setIfExists('wifi_network', $data ?? [], null);
         $this->setIfExists('wifi_password', $data ?? [], null);
+        $this->setIfExists('person_capacity', $data ?? [], null);
+        $this->setIfExists('bedrooms', $data ?? [], null);
+        $this->setIfExists('beds', $data ?? [], null);
+        $this->setIfExists('bathrooms', $data ?? [], null);
         $this->setIfExists('listing_nickname', $data ?? [], null);
     }
 
@@ -393,6 +421,38 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
 
         if (!is_null($this->container['wifi_password']) && (mb_strlen($this->container['wifi_password']) > 255)) {
             $invalidProperties[] = "invalid value for 'wifi_password', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['person_capacity']) && ($this->container['person_capacity'] > 50)) {
+            $invalidProperties[] = "invalid value for 'person_capacity', must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['person_capacity']) && ($this->container['person_capacity'] < 1)) {
+            $invalidProperties[] = "invalid value for 'person_capacity', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['bedrooms']) && ($this->container['bedrooms'] > 50)) {
+            $invalidProperties[] = "invalid value for 'bedrooms', must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['bedrooms']) && ($this->container['bedrooms'] < 0)) {
+            $invalidProperties[] = "invalid value for 'bedrooms', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['beds']) && ($this->container['beds'] > 100)) {
+            $invalidProperties[] = "invalid value for 'beds', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['beds']) && ($this->container['beds'] < 0)) {
+            $invalidProperties[] = "invalid value for 'beds', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['bathrooms']) && ($this->container['bathrooms'] > 50)) {
+            $invalidProperties[] = "invalid value for 'bathrooms', must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['bathrooms']) && ($this->container['bathrooms'] < 0)) {
+            $invalidProperties[] = "invalid value for 'bathrooms', must be bigger than or equal to 0.";
         }
 
         if (!is_null($this->container['listing_nickname']) && (mb_strlen($this->container['listing_nickname']) > 40)) {
@@ -705,6 +765,146 @@ class AirbnbListingDetailsWriteRequest implements ModelInterface, ArrayAccess, J
         }
 
         $this->container['wifi_password'] = $wifi_password;
+
+        return $this;
+    }
+
+    /**
+     * Gets person_capacity
+     *
+     * @return int|null
+     */
+    public function getPersonCapacity(): ?int
+    {
+        return $this->container['person_capacity'];
+    }
+
+    /**
+     * Sets person_capacity
+     *
+     * @param int|null $person_capacity The most guests the place sleeps. Read back as `personCapacity`.
+     *
+     * @return $this
+     */
+    public function setPersonCapacity(?int $person_capacity): static
+    {
+        if (is_null($person_capacity)) {
+            throw new InvalidArgumentException('non-nullable person_capacity cannot be null');
+        }
+
+        if (($person_capacity > 50)) {
+            throw new InvalidArgumentException('invalid value for $person_capacity when calling AirbnbListingDetailsWriteRequest., must be smaller than or equal to 50.');
+        }
+        if (($person_capacity < 1)) {
+            throw new InvalidArgumentException('invalid value for $person_capacity when calling AirbnbListingDetailsWriteRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['person_capacity'] = $person_capacity;
+
+        return $this;
+    }
+
+    /**
+     * Gets bedrooms
+     *
+     * @return int|null
+     */
+    public function getBedrooms(): ?int
+    {
+        return $this->container['bedrooms'];
+    }
+
+    /**
+     * Sets bedrooms
+     *
+     * @param int|null $bedrooms Number of bedrooms (0 for a studio). Read back as `bedrooms`.
+     *
+     * @return $this
+     */
+    public function setBedrooms(?int $bedrooms): static
+    {
+        if (is_null($bedrooms)) {
+            throw new InvalidArgumentException('non-nullable bedrooms cannot be null');
+        }
+
+        if (($bedrooms > 50)) {
+            throw new InvalidArgumentException('invalid value for $bedrooms when calling AirbnbListingDetailsWriteRequest., must be smaller than or equal to 50.');
+        }
+        if (($bedrooms < 0)) {
+            throw new InvalidArgumentException('invalid value for $bedrooms when calling AirbnbListingDetailsWriteRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['bedrooms'] = $bedrooms;
+
+        return $this;
+    }
+
+    /**
+     * Gets beds
+     *
+     * @return int|null
+     */
+    public function getBeds(): ?int
+    {
+        return $this->container['beds'];
+    }
+
+    /**
+     * Sets beds
+     *
+     * @param int|null $beds Number of beds. Read back as `beds`.
+     *
+     * @return $this
+     */
+    public function setBeds(?int $beds): static
+    {
+        if (is_null($beds)) {
+            throw new InvalidArgumentException('non-nullable beds cannot be null');
+        }
+
+        if (($beds > 100)) {
+            throw new InvalidArgumentException('invalid value for $beds when calling AirbnbListingDetailsWriteRequest., must be smaller than or equal to 100.');
+        }
+        if (($beds < 0)) {
+            throw new InvalidArgumentException('invalid value for $beds when calling AirbnbListingDetailsWriteRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['beds'] = $beds;
+
+        return $this;
+    }
+
+    /**
+     * Gets bathrooms
+     *
+     * @return float|null
+     */
+    public function getBathrooms(): ?float
+    {
+        return $this->container['bathrooms'];
+    }
+
+    /**
+     * Sets bathrooms
+     *
+     * @param float|null $bathrooms Number of bathrooms, in halves (1.5 = one full and one half bathroom). Read back as `bathrooms` (a string, e.g. `\"2.5\"`).
+     *
+     * @return $this
+     */
+    public function setBathrooms(?float $bathrooms): static
+    {
+        if (is_null($bathrooms)) {
+            throw new InvalidArgumentException('non-nullable bathrooms cannot be null');
+        }
+
+        if (($bathrooms > 50)) {
+            throw new InvalidArgumentException('invalid value for $bathrooms when calling AirbnbListingDetailsWriteRequest., must be smaller than or equal to 50.');
+        }
+        if (($bathrooms < 0)) {
+            throw new InvalidArgumentException('invalid value for $bathrooms when calling AirbnbListingDetailsWriteRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['bathrooms'] = $bathrooms;
 
         return $this;
     }

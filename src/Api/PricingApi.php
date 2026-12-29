@@ -80,6 +80,12 @@ class PricingApi
         'bulkApplyPricing' => [
             'application/json',
         ],
+        'createSeasonalRuleGroup' => [
+            'application/json',
+        ],
+        'deleteSeasonalRuleGroup' => [
+            'application/json',
+        ],
         'getLengthOfStayDiscounts' => [
             'application/json',
         ],
@@ -92,10 +98,22 @@ class PricingApi
         'getListingPricingStrategy' => [
             'application/json',
         ],
+        'getSeasonalRuleGroup' => [
+            'application/json',
+        ],
+        'listSeasonalRuleGroups' => [
+            'application/json',
+        ],
+        'replaceSeasonalRuleGroup' => [
+            'application/json',
+        ],
         'setLengthOfStayDiscounts' => [
             'application/json',
         ],
         'setLengthOfStayPrices' => [
+            'application/json',
+        ],
+        'updateListingPricing' => [
             'application/json',
         ],
         'updateListingPricingStrategy' => [
@@ -839,6 +857,825 @@ class PricingApi
     }
 
     /**
+     * Operation createSeasonalRuleGroup
+     *
+     * Create a seasonal rule group
+     *
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+     */
+    public function createSeasonalRuleGroup(
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['createSeasonalRuleGroup'][0]
+    ): \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+    {
+        list($response) = $this->createSeasonalRuleGroupWithHttpInfo($create_seasonal_rule_group_request, $account, $pricing_model, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation createSeasonalRuleGroupWithHttpInfo
+     *
+     * Create a seasonal rule group
+     *
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createSeasonalRuleGroupWithHttpInfo(
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['createSeasonalRuleGroup'][0]
+    ): array
+    {
+        $request = $this->createSeasonalRuleGroupRequest($create_seasonal_rule_group_request, $account, $pricing_model, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListSeasonalRuleGroups200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createSeasonalRuleGroupAsync
+     *
+     * Create a seasonal rule group
+     *
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function createSeasonalRuleGroupAsync(
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['createSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        return $this->createSeasonalRuleGroupAsyncWithHttpInfo($create_seasonal_rule_group_request, $account, $pricing_model, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createSeasonalRuleGroupAsyncWithHttpInfo
+     *
+     * Create a seasonal rule group
+     *
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function createSeasonalRuleGroupAsyncWithHttpInfo(
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['createSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListSeasonalRuleGroups200Response';
+        $request = $this->createSeasonalRuleGroupRequest($create_seasonal_rule_group_request, $account, $pricing_model, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createSeasonalRuleGroup'
+     *
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createSeasonalRuleGroupRequest(
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['createSeasonalRuleGroup'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'create_seasonal_rule_group_request' is set
+        if ($create_seasonal_rule_group_request === null || (is_array($create_seasonal_rule_group_request) && count($create_seasonal_rule_group_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $create_seasonal_rule_group_request when calling createSeasonalRuleGroup'
+            );
+        }
+
+
+
+
+        $resourcePath = '/v1/pricing/seasonal-rule-groups';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account,
+            'account', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pricing_model,
+            'pricingModel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($create_seasonal_rule_group_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_seasonal_rule_group_request));
+            } else {
+                $httpBody = $create_seasonal_rule_group_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteSeasonalRuleGroup
+     *
+     * Delete a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\DeleteSeasonalRuleGroup200Response|\Repull\Model\Error
+     */
+    public function deleteSeasonalRuleGroup(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['deleteSeasonalRuleGroup'][0]
+    ): \Repull\Model\DeleteSeasonalRuleGroup200Response|\Repull\Model\Error
+    {
+        list($response) = $this->deleteSeasonalRuleGroupWithHttpInfo($id, $account, $pricing_model, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation deleteSeasonalRuleGroupWithHttpInfo
+     *
+     * Delete a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\DeleteSeasonalRuleGroup200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteSeasonalRuleGroupWithHttpInfo(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['deleteSeasonalRuleGroup'][0]
+    ): array
+    {
+        $request = $this->deleteSeasonalRuleGroupRequest($id, $account, $pricing_model, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\DeleteSeasonalRuleGroup200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\DeleteSeasonalRuleGroup200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\DeleteSeasonalRuleGroup200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteSeasonalRuleGroupAsync
+     *
+     * Delete a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function deleteSeasonalRuleGroupAsync(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['deleteSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        return $this->deleteSeasonalRuleGroupAsyncWithHttpInfo($id, $account, $pricing_model, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteSeasonalRuleGroupAsyncWithHttpInfo
+     *
+     * Delete a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function deleteSeasonalRuleGroupAsyncWithHttpInfo(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['deleteSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\DeleteSeasonalRuleGroup200Response';
+        $request = $this->deleteSeasonalRuleGroupRequest($id, $account, $pricing_model, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteSeasonalRuleGroup'
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteSeasonalRuleGroupRequest(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['deleteSeasonalRuleGroup'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling deleteSeasonalRuleGroup'
+            );
+        }
+
+
+
+
+        $resourcePath = '/v1/pricing/seasonal-rule-groups/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account,
+            'account', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pricing_model,
+            'pricingModel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getLengthOfStayDiscounts
      *
      * Get length-of-stay discounts
@@ -1158,20 +1995,22 @@ class PricingApi
      * @param  int $id Listing ID (required)
      * @param  \DateTime|null $start_date Inclusive start of the calendar window. Defaults to today. (optional)
      * @param  \DateTime|null $end_date Inclusive end of the calendar window. Defaults to today + 90 days. (optional)
+     * @param  string|null $type &#x60;recommendations&#x60; (default): the pricing recommendations below. &#x60;seasonal_rules&#x60;: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — &#x60;{ listingId, type, pricingModel, account, data }&#x60; with Airbnb&#39;s timeline in &#x60;data&#x60;. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups (optional, default to 'recommendations')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPricing'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ListingPricingResponse|\Repull\Model\Error|null
+     * @return \Repull\Model\GetListingPricing200Response|\Repull\Model\Error|null
      */
     public function getListingPricing(
         int $id,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
+        ?string $type = 'recommendations',
         string $contentType = self::contentTypes['getListingPricing'][0]
-    ): \Repull\Model\ListingPricingResponse|\Repull\Model\Error|null
+    ): \Repull\Model\GetListingPricing200Response|\Repull\Model\Error|null
     {
-        list($response) = $this->getListingPricingWithHttpInfo($id, $start_date, $end_date, $contentType);
+        list($response) = $this->getListingPricingWithHttpInfo($id, $start_date, $end_date, $type, $contentType);
         return $response;
     }
 
@@ -1183,20 +2022,22 @@ class PricingApi
      * @param  int $id Listing ID (required)
      * @param  \DateTime|null $start_date Inclusive start of the calendar window. Defaults to today. (optional)
      * @param  \DateTime|null $end_date Inclusive end of the calendar window. Defaults to today + 90 days. (optional)
+     * @param  string|null $type &#x60;recommendations&#x60; (default): the pricing recommendations below. &#x60;seasonal_rules&#x60;: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — &#x60;{ listingId, type, pricingModel, account, data }&#x60; with Airbnb&#39;s timeline in &#x60;data&#x60;. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups (optional, default to 'recommendations')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPricing'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListingPricingResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetListingPricing200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getListingPricingWithHttpInfo(
         int $id,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
+        ?string $type = 'recommendations',
         string $contentType = self::contentTypes['getListingPricing'][0]
     ): array
     {
-        $request = $this->getListingPricingRequest($id, $start_date, $end_date, $contentType);
+        $request = $this->getListingPricingRequest($id, $start_date, $end_date, $type, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1223,7 +2064,7 @@ class PricingApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ListingPricingResponse',
+                        '\Repull\Model\GetListingPricing200Response',
                         $request,
                         $response,
                     );
@@ -1262,7 +2103,7 @@ class PricingApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\ListingPricingResponse',
+                '\Repull\Model\GetListingPricing200Response',
                 $request,
                 $response,
             );
@@ -1271,7 +2112,7 @@ class PricingApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ListingPricingResponse',
+                        '\Repull\Model\GetListingPricing200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1314,6 +2155,7 @@ class PricingApi
      * @param  int $id Listing ID (required)
      * @param  \DateTime|null $start_date Inclusive start of the calendar window. Defaults to today. (optional)
      * @param  \DateTime|null $end_date Inclusive end of the calendar window. Defaults to today + 90 days. (optional)
+     * @param  string|null $type &#x60;recommendations&#x60; (default): the pricing recommendations below. &#x60;seasonal_rules&#x60;: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — &#x60;{ listingId, type, pricingModel, account, data }&#x60; with Airbnb&#39;s timeline in &#x60;data&#x60;. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups (optional, default to 'recommendations')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPricing'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1323,10 +2165,11 @@ class PricingApi
         int $id,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
+        ?string $type = 'recommendations',
         string $contentType = self::contentTypes['getListingPricing'][0]
     ): PromiseInterface
     {
-        return $this->getListingPricingAsyncWithHttpInfo($id, $start_date, $end_date, $contentType)
+        return $this->getListingPricingAsyncWithHttpInfo($id, $start_date, $end_date, $type, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1342,6 +2185,7 @@ class PricingApi
      * @param  int $id Listing ID (required)
      * @param  \DateTime|null $start_date Inclusive start of the calendar window. Defaults to today. (optional)
      * @param  \DateTime|null $end_date Inclusive end of the calendar window. Defaults to today + 90 days. (optional)
+     * @param  string|null $type &#x60;recommendations&#x60; (default): the pricing recommendations below. &#x60;seasonal_rules&#x60;: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — &#x60;{ listingId, type, pricingModel, account, data }&#x60; with Airbnb&#39;s timeline in &#x60;data&#x60;. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups (optional, default to 'recommendations')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPricing'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1351,11 +2195,12 @@ class PricingApi
         int $id,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
+        ?string $type = 'recommendations',
         string $contentType = self::contentTypes['getListingPricing'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\ListingPricingResponse';
-        $request = $this->getListingPricingRequest($id, $start_date, $end_date, $contentType);
+        $returnType = '\Repull\Model\GetListingPricing200Response';
+        $request = $this->getListingPricingRequest($id, $start_date, $end_date, $type, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1399,6 +2244,7 @@ class PricingApi
      * @param  int $id Listing ID (required)
      * @param  \DateTime|null $start_date Inclusive start of the calendar window. Defaults to today. (optional)
      * @param  \DateTime|null $end_date Inclusive end of the calendar window. Defaults to today + 90 days. (optional)
+     * @param  string|null $type &#x60;recommendations&#x60; (default): the pricing recommendations below. &#x60;seasonal_rules&#x60;: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — &#x60;{ listingId, type, pricingModel, account, data }&#x60; with Airbnb&#39;s timeline in &#x60;data&#x60;. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups (optional, default to 'recommendations')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPricing'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1408,6 +2254,7 @@ class PricingApi
         int $id,
         ?\DateTime $start_date = null,
         ?\DateTime $end_date = null,
+        ?string $type = 'recommendations',
         string $contentType = self::contentTypes['getListingPricing'][0]
     ): Request
     {
@@ -1418,6 +2265,7 @@ class PricingApi
                 'Missing the required parameter $id when calling getListingPricing'
             );
         }
+
 
 
 
@@ -1448,6 +2296,16 @@ class PricingApi
             true, // explode
             false, // required
             'date' // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
         ) ?? []);
 
 
@@ -2330,6 +3188,1235 @@ class PricingApi
     }
 
     /**
+     * Operation getSeasonalRuleGroup
+     *
+     * Get a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+     */
+    public function getSeasonalRuleGroup(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['getSeasonalRuleGroup'][0]
+    ): \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+    {
+        list($response) = $this->getSeasonalRuleGroupWithHttpInfo($id, $account, $pricing_model, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSeasonalRuleGroupWithHttpInfo
+     *
+     * Get a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSeasonalRuleGroupWithHttpInfo(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['getSeasonalRuleGroup'][0]
+    ): array
+    {
+        $request = $this->getSeasonalRuleGroupRequest($id, $account, $pricing_model, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListSeasonalRuleGroups200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSeasonalRuleGroupAsync
+     *
+     * Get a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getSeasonalRuleGroupAsync(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['getSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        return $this->getSeasonalRuleGroupAsyncWithHttpInfo($id, $account, $pricing_model, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSeasonalRuleGroupAsyncWithHttpInfo
+     *
+     * Get a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getSeasonalRuleGroupAsyncWithHttpInfo(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['getSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListSeasonalRuleGroups200Response';
+        $request = $this->getSeasonalRuleGroupRequest($id, $account, $pricing_model, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSeasonalRuleGroup'
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSeasonalRuleGroupRequest(
+        string $id,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['getSeasonalRuleGroup'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getSeasonalRuleGroup'
+            );
+        }
+
+
+
+
+        $resourcePath = '/v1/pricing/seasonal-rule-groups/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account,
+            'account', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pricing_model,
+            'pricingModel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listSeasonalRuleGroups
+     *
+     * List seasonal rule groups
+     *
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSeasonalRuleGroups'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+     */
+    public function listSeasonalRuleGroups(
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['listSeasonalRuleGroups'][0]
+    ): \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+    {
+        list($response) = $this->listSeasonalRuleGroupsWithHttpInfo($account, $pricing_model, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listSeasonalRuleGroupsWithHttpInfo
+     *
+     * List seasonal rule groups
+     *
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSeasonalRuleGroups'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listSeasonalRuleGroupsWithHttpInfo(
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['listSeasonalRuleGroups'][0]
+    ): array
+    {
+        $request = $this->listSeasonalRuleGroupsRequest($account, $pricing_model, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListSeasonalRuleGroups200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listSeasonalRuleGroupsAsync
+     *
+     * List seasonal rule groups
+     *
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSeasonalRuleGroups'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listSeasonalRuleGroupsAsync(
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['listSeasonalRuleGroups'][0]
+    ): PromiseInterface
+    {
+        return $this->listSeasonalRuleGroupsAsyncWithHttpInfo($account, $pricing_model, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listSeasonalRuleGroupsAsyncWithHttpInfo
+     *
+     * List seasonal rule groups
+     *
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSeasonalRuleGroups'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listSeasonalRuleGroupsAsyncWithHttpInfo(
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['listSeasonalRuleGroups'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListSeasonalRuleGroups200Response';
+        $request = $this->listSeasonalRuleGroupsRequest($account, $pricing_model, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listSeasonalRuleGroups'
+     *
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSeasonalRuleGroups'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listSeasonalRuleGroupsRequest(
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['listSeasonalRuleGroups'][0]
+    ): Request
+    {
+
+
+
+
+        $resourcePath = '/v1/pricing/seasonal-rule-groups';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account,
+            'account', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pricing_model,
+            'pricingModel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation replaceSeasonalRuleGroup
+     *
+     * Replace a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replaceSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+     */
+    public function replaceSeasonalRuleGroup(
+        string $id,
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['replaceSeasonalRuleGroup'][0]
+    ): \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error
+    {
+        list($response) = $this->replaceSeasonalRuleGroupWithHttpInfo($id, $create_seasonal_rule_group_request, $account, $pricing_model, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation replaceSeasonalRuleGroupWithHttpInfo
+     *
+     * Replace a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replaceSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\ListSeasonalRuleGroups200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function replaceSeasonalRuleGroupWithHttpInfo(
+        string $id,
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['replaceSeasonalRuleGroup'][0]
+    ): array
+    {
+        $request = $this->replaceSeasonalRuleGroupRequest($id, $create_seasonal_rule_group_request, $account, $pricing_model, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\ListSeasonalRuleGroups200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ListSeasonalRuleGroups200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation replaceSeasonalRuleGroupAsync
+     *
+     * Replace a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replaceSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function replaceSeasonalRuleGroupAsync(
+        string $id,
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['replaceSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        return $this->replaceSeasonalRuleGroupAsyncWithHttpInfo($id, $create_seasonal_rule_group_request, $account, $pricing_model, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation replaceSeasonalRuleGroupAsyncWithHttpInfo
+     *
+     * Replace a seasonal rule group
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replaceSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function replaceSeasonalRuleGroupAsyncWithHttpInfo(
+        string $id,
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['replaceSeasonalRuleGroup'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\ListSeasonalRuleGroups200Response';
+        $request = $this->replaceSeasonalRuleGroupRequest($id, $create_seasonal_rule_group_request, $account, $pricing_model, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'replaceSeasonalRuleGroup'
+     *
+     * @param  string $id Airbnb&#39;s rule group id. (required)
+     * @param  \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request (required)
+     * @param  string|null $account The Airbnb account (&#x60;airbnb:&lt;host id&gt;&#x60;, the &#x60;externalAccountId&#x60; of &#x60;GET /v1/connect/airbnb&#x60;). Rule groups belong to an Airbnb account, not a listing. Optional when the workspace has one connected Airbnb account. (optional)
+     * @param  string|null $pricing_model Airbnb keeps separate groups for listings on Standard pricing (&#x60;standard&#x60;) and on LOS records (&#x60;los&#x60;). (optional, default to 'standard')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['replaceSeasonalRuleGroup'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function replaceSeasonalRuleGroupRequest(
+        string $id,
+        \Repull\Model\CreateSeasonalRuleGroupRequest $create_seasonal_rule_group_request,
+        ?string $account = null,
+        ?string $pricing_model = 'standard',
+        string $contentType = self::contentTypes['replaceSeasonalRuleGroup'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling replaceSeasonalRuleGroup'
+            );
+        }
+
+        // verify the required parameter 'create_seasonal_rule_group_request' is set
+        if ($create_seasonal_rule_group_request === null || (is_array($create_seasonal_rule_group_request) && count($create_seasonal_rule_group_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $create_seasonal_rule_group_request when calling replaceSeasonalRuleGroup'
+            );
+        }
+
+
+
+
+        $resourcePath = '/v1/pricing/seasonal-rule-groups/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $account,
+            'account', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $pricing_model,
+            'pricingModel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($create_seasonal_rule_group_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_seasonal_rule_group_request));
+            } else {
+                $httpBody = $create_seasonal_rule_group_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation setLengthOfStayDiscounts
      *
      * Set length-of-stay discounts
@@ -2992,6 +5079,398 @@ class PricingApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($set_length_of_stay_prices_request));
             } else {
                 $httpBody = $set_length_of_stay_prices_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateListingPricing
+     *
+     * Apply or remove seasonal rule groups on a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request update_listing_pricing_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPricing'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\GetListingPricing200ResponseOneOf|\Repull\Model\Error
+     */
+    public function updateListingPricing(
+        int $id,
+        \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request,
+        string $contentType = self::contentTypes['updateListingPricing'][0]
+    ): \Repull\Model\GetListingPricing200ResponseOneOf|\Repull\Model\Error
+    {
+        list($response) = $this->updateListingPricingWithHttpInfo($id, $update_listing_pricing_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateListingPricingWithHttpInfo
+     *
+     * Apply or remove seasonal rule groups on a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPricing'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\GetListingPricing200ResponseOneOf|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateListingPricingWithHttpInfo(
+        int $id,
+        \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request,
+        string $contentType = self::contentTypes['updateListingPricing'][0]
+    ): array
+    {
+        $request = $this->updateListingPricingRequest($id, $update_listing_pricing_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\GetListingPricing200ResponseOneOf',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\GetListingPricing200ResponseOneOf',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\GetListingPricing200ResponseOneOf',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateListingPricingAsync
+     *
+     * Apply or remove seasonal rule groups on a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPricing'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateListingPricingAsync(
+        int $id,
+        \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request,
+        string $contentType = self::contentTypes['updateListingPricing'][0]
+    ): PromiseInterface
+    {
+        return $this->updateListingPricingAsyncWithHttpInfo($id, $update_listing_pricing_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateListingPricingAsyncWithHttpInfo
+     *
+     * Apply or remove seasonal rule groups on a listing
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPricing'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateListingPricingAsyncWithHttpInfo(
+        int $id,
+        \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request,
+        string $contentType = self::contentTypes['updateListingPricing'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\GetListingPricing200ResponseOneOf';
+        $request = $this->updateListingPricingRequest($id, $update_listing_pricing_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateListingPricing'
+     *
+     * @param  int $id Listing ID (required)
+     * @param  \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPricing'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateListingPricingRequest(
+        int $id,
+        \Repull\Model\UpdateListingPricingRequest $update_listing_pricing_request,
+        string $contentType = self::contentTypes['updateListingPricing'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateListingPricing'
+            );
+        }
+
+        // verify the required parameter 'update_listing_pricing_request' is set
+        if ($update_listing_pricing_request === null || (is_array($update_listing_pricing_request) && count($update_listing_pricing_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $update_listing_pricing_request when calling updateListingPricing'
+            );
+        }
+
+
+        $resourcePath = '/v1/listings/{id}/pricing';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_listing_pricing_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_listing_pricing_request));
+            } else {
+                $httpBody = $update_listing_pricing_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

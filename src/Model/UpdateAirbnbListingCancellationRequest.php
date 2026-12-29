@@ -222,9 +222,17 @@ class UpdateAirbnbListingCancellationRequest implements ModelInterface, ArrayAcc
 
     public const SHORT_STAY_POLICY_FLEXIBLE = 'flexible';
     public const SHORT_STAY_POLICY_MODERATE = 'moderate';
+    public const SHORT_STAY_POLICY_LIMITED = 'limited';
     public const SHORT_STAY_POLICY_FIRM = 'firm';
     public const SHORT_STAY_POLICY_STRICT = 'strict';
     public const SHORT_STAY_POLICY_SUPER_STRICT = 'super_strict';
+    public const SHORT_STAY_POLICY_CANCEL_FLEXIBLE = 'CANCEL_FLEXIBLE';
+    public const SHORT_STAY_POLICY_CANCEL_MODERATE = 'CANCEL_MODERATE';
+    public const SHORT_STAY_POLICY_CANCEL_FIRM_14 = 'CANCEL_FIRM_14';
+    public const SHORT_STAY_POLICY_CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD = 'CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD';
+    public const SHORT_STAY_POLICY_CANCEL_STRICT_14_WITH_GRACE_PERIOD = 'CANCEL_STRICT_14_WITH_GRACE_PERIOD';
+    public const SHORT_STAY_POLICY_CANCEL_SUPER_STRICT_30 = 'CANCEL_SUPER_STRICT_30';
+    public const SHORT_STAY_POLICY_CANCEL_SUPER_STRICT_60 = 'CANCEL_SUPER_STRICT_60';
 
     /**
      * Gets allowable values of the enum
@@ -236,9 +244,17 @@ class UpdateAirbnbListingCancellationRequest implements ModelInterface, ArrayAcc
         return [
             self::SHORT_STAY_POLICY_FLEXIBLE,
             self::SHORT_STAY_POLICY_MODERATE,
+            self::SHORT_STAY_POLICY_LIMITED,
             self::SHORT_STAY_POLICY_FIRM,
             self::SHORT_STAY_POLICY_STRICT,
             self::SHORT_STAY_POLICY_SUPER_STRICT,
+            self::SHORT_STAY_POLICY_CANCEL_FLEXIBLE,
+            self::SHORT_STAY_POLICY_CANCEL_MODERATE,
+            self::SHORT_STAY_POLICY_CANCEL_FIRM_14,
+            self::SHORT_STAY_POLICY_CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD,
+            self::SHORT_STAY_POLICY_CANCEL_STRICT_14_WITH_GRACE_PERIOD,
+            self::SHORT_STAY_POLICY_CANCEL_SUPER_STRICT_30,
+            self::SHORT_STAY_POLICY_CANCEL_SUPER_STRICT_60,
         ];
     }
 
@@ -320,7 +336,7 @@ class UpdateAirbnbListingCancellationRequest implements ModelInterface, ArrayAcc
     /**
      * Sets short_stay_policy
      *
-     * @param string|null $short_stay_policy short_stay_policy
+     * @param string|null $short_stay_policy A short name or Airbnb's id: `limited` = CANCEL_FIRM_14, `firm` = CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD. Only a policy in the listing's `cancellation.eligiblePolicies` is accepted; any other is `422 invalid_params` with `valid_values` and nothing is written. Ids are accepted in any case.
      *
      * @return $this
      */
@@ -355,7 +371,7 @@ class UpdateAirbnbListingCancellationRequest implements ModelInterface, ArrayAcc
     /**
      * Sets long_stay_policy
      *
-     * @param string|null $long_stay_policy long_stay_policy
+     * @param string|null $long_stay_policy Airbnb's long-stay (28+ nights) policy id: CANCEL_LONG_TERM_FAIR or CANCEL_LONG_TERM_WITH_GRACE_PERIOD.
      *
      * @return $this
      */

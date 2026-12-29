@@ -60,6 +60,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $openAPITypes = [
         'action' => 'string',
+        'sync_category' => 'string',
         'airbnb_connection_id' => 'string',
         'host_id' => 'string',
         'force' => 'bool'
@@ -72,6 +73,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $openAPIFormats = [
         'action' => null,
+        'sync_category' => null,
         'airbnb_connection_id' => null,
         'host_id' => null,
         'force' => null
@@ -84,6 +86,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $openAPINullables = [
         'action' => false,
+        'sync_category' => false,
         'airbnb_connection_id' => false,
         'host_id' => false,
         'force' => false
@@ -166,6 +169,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $attributeMap = [
         'action' => 'action',
+        'sync_category' => 'syncCategory',
         'airbnb_connection_id' => 'airbnbConnectionId',
         'host_id' => 'hostId',
         'force' => 'force'
@@ -178,6 +182,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $setters = [
         'action' => 'setAction',
+        'sync_category' => 'setSyncCategory',
         'airbnb_connection_id' => 'setAirbnbConnectionId',
         'host_id' => 'setHostId',
         'force' => 'setForce'
@@ -190,6 +195,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $getters = [
         'action' => 'getAction',
+        'sync_category' => 'getSyncCategory',
         'airbnb_connection_id' => 'getAirbnbConnectionId',
         'host_id' => 'getHostId',
         'force' => 'getForce'
@@ -232,6 +238,9 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
     public const ACTION_PUBLISH = 'publish';
     public const ACTION_UNLIST = 'unlist';
     public const ACTION_RELIST = 'relist';
+    public const ACTION_SET_SYNC_CATEGORY = 'set_sync_category';
+    public const SYNC_CATEGORY_SYNC_ALL = 'sync_all';
+    public const SYNC_CATEGORY_SYNC_RATES_AND_AVAILABILITY = 'sync_rates_and_availability';
 
     /**
      * Gets allowable values of the enum
@@ -246,6 +255,20 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
             self::ACTION_PUBLISH,
             self::ACTION_UNLIST,
             self::ACTION_RELIST,
+            self::ACTION_SET_SYNC_CATEGORY,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getSyncCategoryAllowableValues()
+    {
+        return [
+            self::SYNC_CATEGORY_SYNC_ALL,
+            self::SYNC_CATEGORY_SYNC_RATES_AND_AVAILABILITY,
         ];
     }
 
@@ -264,6 +287,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('action', $data ?? [], null);
+        $this->setIfExists('sync_category', $data ?? [], null);
         $this->setIfExists('airbnb_connection_id', $data ?? [], null);
         $this->setIfExists('host_id', $data ?? [], null);
         $this->setIfExists('force', $data ?? [], false);
@@ -306,6 +330,15 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
             );
         }
 
+        $allowedValues = self::getSyncCategoryAllowableValues();
+        if (!is_null($this->container['sync_category']) && !in_array($this->container['sync_category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'sync_category', must be one of '%s'",
+                $this->container['sync_category'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -331,7 +364,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets action
      *
-     * @param string $action `delete` deactivates the REPULL RECORD — billing and API visibility — and never calls Airbnb. `push`/`publish` push content to Airbnb. `unlist` takes the LIVE AIRBNB LISTING down so it stops taking bookings; `relist` puts it back up. Deactivating and unlisting are different operations with different blast radii and are deliberately different action names.
+     * @param string $action `delete` deactivates the REPULL RECORD — billing and API visibility — and never calls Airbnb. `push`/`publish` push content to Airbnb. `unlist` takes the LIVE AIRBNB LISTING down so it stops taking bookings; `relist` puts it back up. Deactivating and unlisting are different operations with different blast radii and are deliberately different action names. `set_sync_category` switches what Airbnb lets Repull manage on the listing (`syncCategory`).
      *
      * @return $this
      */
@@ -342,6 +375,34 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['action'] = $action;
+
+        return $this;
+    }
+
+    /**
+     * Gets sync_category
+     *
+     * @return string|null
+     */
+    public function getSyncCategory(): ?string
+    {
+        return $this->container['sync_category'];
+    }
+
+    /**
+     * Sets sync_category
+     *
+     * @param string|null $sync_category REQUIRED for `set_sync_category`. `sync_all`: Repull manages content, rates and availability. `sync_rates_and_availability`: Repull would manage rates and availability only, with the host editing content on Airbnb. **Airbnb may refuse it**: on a tested listing Airbnb answered `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and the listing kept its category. `sync_all` is the switch that works. `none` is not offered: it would stop API management of the listing (Airbnb then refuses every API write).
+     *
+     * @return $this
+     */
+    public function setSyncCategory(?string $sync_category): static
+    {
+        if (is_null($sync_category)) {
+            throw new InvalidArgumentException('non-nullable sync_category cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['sync_category'] = $sync_category;
 
         return $this;
     }
@@ -359,7 +420,7 @@ class AirbnbListingActionRequest implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets airbnb_connection_id
      *
-     * @param string|null $airbnb_connection_id For `push`/`publish`: the Airbnb connection to update (from `GET /v1/channels/airbnb/listings/{id}`). Pass this OR `hostId`. REQUIRED for `unlist`/`relist`: a listing can be connected to more than one Airbnb listing and the wrong one cannot be un-taken-down through this API.
+     * @param string|null $airbnb_connection_id For `push`/`publish`: the Airbnb connection to update (from `GET /v1/channels/airbnb/listings/{id}`). Pass this OR `hostId`. REQUIRED for `unlist`/`relist`: a listing can be connected to more than one Airbnb listing and the wrong one cannot be un-taken-down through this API. Optional for `set_sync_category`: defaults to the listing's primary connection.
      *
      * @return $this
      */

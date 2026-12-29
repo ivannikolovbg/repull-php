@@ -1,6 +1,6 @@
 <?php
 /**
- * GetAirbnbListingTaxes200ResponseDataInner
+ * DeclineAirbnbAlteration200Response
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * GetAirbnbListingTaxes200ResponseDataInner Class Doc Comment
+ * DeclineAirbnbAlteration200Response Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, ArrayAccess, JsonSerializable
+class DeclineAirbnbAlteration200Response implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'get_airbnb_listing_taxes_200_response_data_inner';
+    protected static string $openAPIModelName = 'decline_airbnb_alteration_200_response';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,7 +58,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'source' => 'string'
+        'alteration_id' => 'string',
+        'status' => 'string',
+        'reservation_id' => 'string'
     ];
 
     /**
@@ -67,7 +69,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'source' => null
+        'alteration_id' => null,
+        'status' => null,
+        'reservation_id' => null
     ];
 
     /**
@@ -76,7 +80,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'source' => false
+        'alteration_id' => false,
+        'status' => false,
+        'reservation_id' => true
     ];
 
     /**
@@ -155,7 +161,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'source' => 'source'
+        'alteration_id' => 'alterationId',
+        'status' => 'status',
+        'reservation_id' => 'reservationId'
     ];
 
     /**
@@ -164,7 +172,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      * @var array<string, string>
      */
     protected static array $setters = [
-        'source' => 'setSource'
+        'alteration_id' => 'setAlterationId',
+        'status' => 'setStatus',
+        'reservation_id' => 'setReservationId'
     ];
 
     /**
@@ -173,7 +183,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      * @var array<string, string>
      */
     protected static array $getters = [
-        'source' => 'getSource'
+        'alteration_id' => 'getAlterationId',
+        'status' => 'getStatus',
+        'reservation_id' => 'getReservationId'
     ];
 
     /**
@@ -208,19 +220,21 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
         return self::$openAPIModelName;
     }
 
-    public const SOURCE_PASS_THROUGH = 'pass_through';
-    public const SOURCE_AIRBNB_COLLECTED = 'airbnb_collected';
+    public const STATUS_ACCEPTED = 'accepted';
+    public const STATUS_DECLINED = 'declined';
+    public const STATUS_CANCELED = 'canceled';
 
     /**
      * Gets allowable values of the enum
      *
      * @return string[]
      */
-    public static function getSourceAllowableValues()
+    public static function getStatusAllowableValues()
     {
         return [
-            self::SOURCE_PASS_THROUGH,
-            self::SOURCE_AIRBNB_COLLECTED,
+            self::STATUS_ACCEPTED,
+            self::STATUS_DECLINED,
+            self::STATUS_CANCELED,
         ];
     }
 
@@ -238,7 +252,9 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('source', $data ?? [], null);
+        $this->setIfExists('alteration_id', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('reservation_id', $data ?? [], null);
     }
 
     /**
@@ -266,15 +282,24 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
     {
         $invalidProperties = [];
 
-        $allowedValues = self::getSourceAllowableValues();
-        if (!is_null($this->container['source']) && !in_array($this->container['source'], $allowedValues, true)) {
+        if ($this->container['alteration_id'] === null) {
+            $invalidProperties[] = "'alteration_id' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        $allowedValues = self::getStatusAllowableValues();
+        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'source', must be one of '%s'",
-                $this->container['source'],
+                "invalid value '%s' for 'status', must be one of '%s'",
+                $this->container['status'],
                 implode("', '", $allowedValues)
             );
         }
 
+        if ($this->container['reservation_id'] === null && !$this->isNullableSetToNull('reservation_id')) {
+            $invalidProperties[] = "'reservation_id' is required";
+        }
         return $invalidProperties;
     }
 
@@ -288,29 +313,90 @@ class GetAirbnbListingTaxes200ResponseDataInner implements ModelInterface, Array
 
 
     /**
-     * Gets source
+     * Gets alteration_id
      *
-     * @return string|null
+     * @return string
      */
-    public function getSource(): ?string
+    public function getAlterationId(): string
     {
-        return $this->container['source'];
+        return $this->container['alteration_id'];
     }
 
     /**
-     * Sets source
+     * Sets alteration_id
      *
-     * @param string|null $source source
+     * @param string $alteration_id Airbnb alteration id (the `{id}` you sent).
      *
      * @return $this
      */
-    public function setSource(?string $source): static
+    public function setAlterationId(string $alteration_id): static
     {
-        if (is_null($source)) {
-            throw new InvalidArgumentException('non-nullable source cannot be null');
+        if (is_null($alteration_id)) {
+            throw new InvalidArgumentException('non-nullable alteration_id cannot be null');
+        }
+        $this->container['alteration_id'] = $alteration_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return string
+     */
+    public function getStatus(): string
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param string $status The alteration's status after the answer.
+     *
+     * @return $this
+     */
+    public function setStatus(string $status): static
+    {
+        if (is_null($status)) {
+            throw new InvalidArgumentException('non-nullable status cannot be null');
         }
         // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['source'] = $source;
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets reservation_id
+     *
+     * @return string|null
+     */
+    public function getReservationId(): ?string
+    {
+        return $this->container['reservation_id'];
+    }
+
+    /**
+     * Sets reservation_id
+     *
+     * @param string|null $reservation_id Repull reservation id the alteration belongs to.
+     *
+     * @return $this
+     */
+    public function setReservationId(?string $reservation_id): static
+    {
+        if (is_null($reservation_id)) {
+            array_push($this->openAPINullablesSetToNull, 'reservation_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reservation_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reservation_id'] = $reservation_id;
 
         return $this;
     }

@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * UpdateListingSettingsRequestChannelsAirbnbCheckOut Class Doc Comment
  *
- * @description Airbnb only: the check-out time, an hour of the day (0-23).
+ * @description Airbnb and Expedia: the check-out time, an hour of the day (0-23). On Expedia it is the property&#39;s check-out time, shared by every unit.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

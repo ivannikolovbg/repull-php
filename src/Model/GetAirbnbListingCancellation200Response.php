@@ -58,7 +58,7 @@ class GetAirbnbListingCancellation200Response implements ModelInterface, ArrayAc
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\Repull\Model\GetAirbnbListingCancellation200ResponseData',
+        'data' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation',
         'data_freshness' => '\Repull\Model\AirbnbDataFreshness',
         'import_notice' => '\Repull\Model\ImportNotice'
     ];
@@ -286,9 +286,9 @@ class GetAirbnbListingCancellation200Response implements ModelInterface, ArrayAc
     /**
      * Gets data
      *
-     * @return \Repull\Model\GetAirbnbListingCancellation200ResponseData
+     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation
      */
-    public function getData(): \Repull\Model\GetAirbnbListingCancellation200ResponseData
+    public function getData(): \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation
     {
         return $this->container['data'];
     }
@@ -296,11 +296,11 @@ class GetAirbnbListingCancellation200Response implements ModelInterface, ArrayAc
     /**
      * Sets data
      *
-     * @param \Repull\Model\GetAirbnbListingCancellation200ResponseData $data data
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation $data data
      *
      * @return $this
      */
-    public function setData(\Repull\Model\GetAirbnbListingCancellation200ResponseData $data): static
+    public function setData(\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');

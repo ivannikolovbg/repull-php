@@ -240,6 +240,7 @@ class GetAirbnbProperty200ResponseAttributesCancellation implements ModelInterfa
 
     public const SHORT_STAY_POLICY_FLEXIBLE = 'flexible';
     public const SHORT_STAY_POLICY_MODERATE = 'moderate';
+    public const SHORT_STAY_POLICY_LIMITED = 'limited';
     public const SHORT_STAY_POLICY_FIRM = 'firm';
     public const SHORT_STAY_POLICY_STRICT = 'strict';
     public const SHORT_STAY_POLICY_SUPER_STRICT = 'super_strict';
@@ -254,6 +255,7 @@ class GetAirbnbProperty200ResponseAttributesCancellation implements ModelInterfa
         return [
             self::SHORT_STAY_POLICY_FLEXIBLE,
             self::SHORT_STAY_POLICY_MODERATE,
+            self::SHORT_STAY_POLICY_LIMITED,
             self::SHORT_STAY_POLICY_FIRM,
             self::SHORT_STAY_POLICY_STRICT,
             self::SHORT_STAY_POLICY_SUPER_STRICT,
@@ -341,7 +343,7 @@ class GetAirbnbProperty200ResponseAttributesCancellation implements ModelInterfa
     /**
      * Sets short_stay_policy
      *
-     * @param string|null $short_stay_policy short_stay_policy
+     * @param string|null $short_stay_policy `limited` is CANCEL_FIRM_14 (Airbnb's Limited), `firm` CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD (Airbnb's Firm).
      *
      * @return $this
      */
@@ -376,7 +378,7 @@ class GetAirbnbProperty200ResponseAttributesCancellation implements ModelInterfa
     /**
      * Sets short_stay_policy_id
      *
-     * @param string|null $short_stay_policy_id Airbnb's own id, e.g. `CANCEL_FIRM_14`.
+     * @param string|null $short_stay_policy_id Airbnb's own id, e.g. `CANCEL_FIRM_14` (Limited).
      *
      * @return $this
      */

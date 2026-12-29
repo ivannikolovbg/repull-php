@@ -1,6 +1,6 @@
 <?php
 /**
- * GetAirbnbListingCancellation200ResponseDataNonRefundable
+ * GetAirbnbListingPricing200ResponseData
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * GetAirbnbListingCancellation200ResponseDataNonRefundable Class Doc Comment
+ * GetAirbnbListingPricing200ResponseData Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelInterface, ArrayAccess, JsonSerializable
+class GetAirbnbListingPricing200ResponseData implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'get_airbnb_listing_cancellation_200_response_data_nonRefundable';
+    protected static string $openAPIModelName = 'get_airbnb_listing_pricing_200_response_data';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,9 +58,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'enabled' => 'bool',
-        'discount_percent' => 'int',
-        'price_factor' => 'float'
+        'model' => '\Repull\Model\GetAirbnbListingPricing200ResponseDataModel',
+        'pricing' => '\Repull\Model\GetAirbnbListingPricing200ResponseDataPricing',
+        'fees' => '\Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[]',
+        'taxes' => '\Repull\Model\GetAirbnbListingPricing200ResponseDataTaxesInner[]'
     ];
 
     /**
@@ -69,9 +70,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'enabled' => null,
-        'discount_percent' => null,
-        'price_factor' => null
+        'model' => null,
+        'pricing' => null,
+        'fees' => null,
+        'taxes' => null
     ];
 
     /**
@@ -80,9 +82,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'enabled' => true,
-        'discount_percent' => true,
-        'price_factor' => true
+        'model' => true,
+        'pricing' => true,
+        'fees' => false,
+        'taxes' => false
     ];
 
     /**
@@ -161,9 +164,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'enabled' => 'enabled',
-        'discount_percent' => 'discountPercent',
-        'price_factor' => 'priceFactor'
+        'model' => 'model',
+        'pricing' => 'pricing',
+        'fees' => 'fees',
+        'taxes' => 'taxes'
     ];
 
     /**
@@ -172,9 +176,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      * @var array<string, string>
      */
     protected static array $setters = [
-        'enabled' => 'setEnabled',
-        'discount_percent' => 'setDiscountPercent',
-        'price_factor' => 'setPriceFactor'
+        'model' => 'setModel',
+        'pricing' => 'setPricing',
+        'fees' => 'setFees',
+        'taxes' => 'setTaxes'
     ];
 
     /**
@@ -183,9 +188,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      * @var array<string, string>
      */
     protected static array $getters = [
-        'enabled' => 'getEnabled',
-        'discount_percent' => 'getDiscountPercent',
-        'price_factor' => 'getPriceFactor'
+        'model' => 'getModel',
+        'pricing' => 'getPricing',
+        'fees' => 'getFees',
+        'taxes' => 'getTaxes'
     ];
 
     /**
@@ -235,9 +241,10 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('enabled', $data ?? [], null);
-        $this->setIfExists('discount_percent', $data ?? [], null);
-        $this->setIfExists('price_factor', $data ?? [], null);
+        $this->setIfExists('model', $data ?? [], null);
+        $this->setIfExists('pricing', $data ?? [], null);
+        $this->setIfExists('fees', $data ?? [], null);
+        $this->setIfExists('taxes', $data ?? [], null);
     }
 
     /**
@@ -265,14 +272,18 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['discount_percent']) && ($this->container['discount_percent'] > 30)) {
-            $invalidProperties[] = "invalid value for 'discount_percent', must be smaller than or equal to 30.";
+        if ($this->container['model'] === null && !$this->isNullableSetToNull('model')) {
+            $invalidProperties[] = "'model' is required";
         }
-
-        if (!is_null($this->container['discount_percent']) && ($this->container['discount_percent'] < 0)) {
-            $invalidProperties[] = "invalid value for 'discount_percent', must be bigger than or equal to 0.";
+        if ($this->container['pricing'] === null && !$this->isNullableSetToNull('pricing')) {
+            $invalidProperties[] = "'pricing' is required";
         }
-
+        if ($this->container['fees'] === null) {
+            $invalidProperties[] = "'fees' can't be null";
+        }
+        if ($this->container['taxes'] === null) {
+            $invalidProperties[] = "'taxes' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -286,111 +297,123 @@ class GetAirbnbListingCancellation200ResponseDataNonRefundable implements ModelI
 
 
     /**
-     * Gets enabled
+     * Gets model
      *
-     * @return bool|null
+     * @return \Repull\Model\GetAirbnbListingPricing200ResponseDataModel|null
      */
-    public function getEnabled(): ?bool
+    public function getModel(): ?\Repull\Model\GetAirbnbListingPricing200ResponseDataModel
     {
-        return $this->container['enabled'];
+        return $this->container['model'];
     }
 
     /**
-     * Sets enabled
+     * Sets model
      *
-     * @param bool|null $enabled enabled
+     * @param \Repull\Model\GetAirbnbListingPricing200ResponseDataModel|null $model model
      *
      * @return $this
      */
-    public function setEnabled(?bool $enabled): static
+    public function setModel(?\Repull\Model\GetAirbnbListingPricing200ResponseDataModel $model): static
     {
-        if (is_null($enabled)) {
-            array_push($this->openAPINullablesSetToNull, 'enabled');
+        if (is_null($model)) {
+            array_push($this->openAPINullablesSetToNull, 'model');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('enabled', $nullablesSetToNull);
+            $index = array_search('model', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['enabled'] = $enabled;
+        $this->container['model'] = $model;
 
         return $this;
     }
 
     /**
-     * Gets discount_percent
+     * Gets pricing
      *
-     * @return int|null
+     * @return \Repull\Model\GetAirbnbListingPricing200ResponseDataPricing|null
      */
-    public function getDiscountPercent(): ?int
+    public function getPricing(): ?\Repull\Model\GetAirbnbListingPricing200ResponseDataPricing
     {
-        return $this->container['discount_percent'];
+        return $this->container['pricing'];
     }
 
     /**
-     * Sets discount_percent
+     * Sets pricing
      *
-     * @param int|null $discount_percent discount_percent
+     * @param \Repull\Model\GetAirbnbListingPricing200ResponseDataPricing|null $pricing pricing
      *
      * @return $this
      */
-    public function setDiscountPercent(?int $discount_percent): static
+    public function setPricing(?\Repull\Model\GetAirbnbListingPricing200ResponseDataPricing $pricing): static
     {
-        if (is_null($discount_percent)) {
-            array_push($this->openAPINullablesSetToNull, 'discount_percent');
+        if (is_null($pricing)) {
+            array_push($this->openAPINullablesSetToNull, 'pricing');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('discount_percent', $nullablesSetToNull);
+            $index = array_search('pricing', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-
-        if (!is_null($discount_percent) && ($discount_percent > 30)) {
-            throw new InvalidArgumentException('invalid value for $discount_percent when calling GetAirbnbListingCancellation200ResponseDataNonRefundable., must be smaller than or equal to 30.');
-        }
-        if (!is_null($discount_percent) && ($discount_percent < 0)) {
-            throw new InvalidArgumentException('invalid value for $discount_percent when calling GetAirbnbListingCancellation200ResponseDataNonRefundable., must be bigger than or equal to 0.');
-        }
-
-        $this->container['discount_percent'] = $discount_percent;
+        $this->container['pricing'] = $pricing;
 
         return $this;
     }
 
     /**
-     * Gets price_factor
+     * Gets fees
      *
-     * @return float|null
+     * @return \Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[]
      */
-    public function getPriceFactor(): ?float
+    public function getFees(): array
     {
-        return $this->container['price_factor'];
+        return $this->container['fees'];
     }
 
     /**
-     * Sets price_factor
+     * Sets fees
      *
-     * @param float|null $price_factor price_factor
+     * @param \Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[] $fees fees
      *
      * @return $this
      */
-    public function setPriceFactor(?float $price_factor): static
+    public function setFees(array $fees): static
     {
-        if (is_null($price_factor)) {
-            array_push($this->openAPINullablesSetToNull, 'price_factor');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('price_factor', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($fees)) {
+            throw new InvalidArgumentException('non-nullable fees cannot be null');
         }
-        $this->container['price_factor'] = $price_factor;
+        $this->container['fees'] = $fees;
+
+        return $this;
+    }
+
+    /**
+     * Gets taxes
+     *
+     * @return \Repull\Model\GetAirbnbListingPricing200ResponseDataTaxesInner[]
+     */
+    public function getTaxes(): array
+    {
+        return $this->container['taxes'];
+    }
+
+    /**
+     * Sets taxes
+     *
+     * @param \Repull\Model\GetAirbnbListingPricing200ResponseDataTaxesInner[] $taxes taxes
+     *
+     * @return $this
+     */
+    public function setTaxes(array $taxes): static
+    {
+        if (is_null($taxes)) {
+            throw new InvalidArgumentException('non-nullable taxes cannot be null');
+        }
+        $this->container['taxes'] = $taxes;
 
         return $this;
     }

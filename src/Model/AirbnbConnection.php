@@ -72,6 +72,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'sync_category' => 'string',
         'writable' => 'bool',
         'airbnb_property_id' => 'string',
+        'airbnb_standing' => '\Repull\Model\AirbnbListingStanding',
         'created_at' => '\DateTime',
         'locked_fields' => 'string[]',
         'amenities' => '\Repull\Model\AirbnbConnectionAmenitiesInner[]',
@@ -97,6 +98,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'sync_category' => null,
         'writable' => null,
         'airbnb_property_id' => null,
+        'airbnb_standing' => null,
         'created_at' => 'date-time',
         'locked_fields' => null,
         'amenities' => null,
@@ -122,6 +124,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'sync_category' => true,
         'writable' => false,
         'airbnb_property_id' => true,
+        'airbnb_standing' => true,
         'created_at' => false,
         'locked_fields' => false,
         'amenities' => true,
@@ -217,6 +220,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'sync_category' => 'syncCategory',
         'writable' => 'writable',
         'airbnb_property_id' => 'airbnbPropertyId',
+        'airbnb_standing' => 'airbnbStanding',
         'created_at' => 'createdAt',
         'locked_fields' => 'lockedFields',
         'amenities' => 'amenities',
@@ -242,6 +246,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'sync_category' => 'setSyncCategory',
         'writable' => 'setWritable',
         'airbnb_property_id' => 'setAirbnbPropertyId',
+        'airbnb_standing' => 'setAirbnbStanding',
         'created_at' => 'setCreatedAt',
         'locked_fields' => 'setLockedFields',
         'amenities' => 'setAmenities',
@@ -267,6 +272,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         'sync_category' => 'getSyncCategory',
         'writable' => 'getWritable',
         'airbnb_property_id' => 'getAirbnbPropertyId',
+        'airbnb_standing' => 'getAirbnbStanding',
         'created_at' => 'getCreatedAt',
         'locked_fields' => 'getLockedFields',
         'amenities' => 'getAmenities',
@@ -350,6 +356,7 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('sync_category', $data ?? [], null);
         $this->setIfExists('writable', $data ?? [], null);
         $this->setIfExists('airbnb_property_id', $data ?? [], null);
+        $this->setIfExists('airbnb_standing', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('locked_fields', $data ?? [], null);
         $this->setIfExists('amenities', $data ?? [], null);
@@ -799,6 +806,40 @@ class AirbnbConnection implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['airbnb_property_id'] = $airbnb_property_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets airbnb_standing
+     *
+     * @return \Repull\Model\AirbnbListingStanding|null
+     */
+    public function getAirbnbStanding(): ?\Repull\Model\AirbnbListingStanding
+    {
+        return $this->container['airbnb_standing'];
+    }
+
+    /**
+     * Sets airbnb_standing
+     *
+     * @param \Repull\Model\AirbnbListingStanding|null $airbnb_standing This Airbnb listing's Guest Favorite badge, quality score and Superhost flag. `null` when the listing has not synced yet.
+     *
+     * @return $this
+     */
+    public function setAirbnbStanding(?\Repull\Model\AirbnbListingStanding $airbnb_standing): static
+    {
+        if (is_null($airbnb_standing)) {
+            array_push($this->openAPINullablesSetToNull, 'airbnb_standing');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('airbnb_standing', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['airbnb_standing'] = $airbnb_standing;
 
         return $this;
     }

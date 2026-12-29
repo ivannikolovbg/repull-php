@@ -59,7 +59,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
      */
     protected static array $openAPITypes = [
         'reason' => 'string',
-        'message' => 'string'
+        'message' => 'string',
+        'message_to_airbnb' => 'string'
     ];
 
     /**
@@ -69,7 +70,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
      */
     protected static array $openAPIFormats = [
         'reason' => null,
-        'message' => null
+        'message' => null,
+        'message_to_airbnb' => null
     ];
 
     /**
@@ -79,7 +81,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
      */
     protected static array $openAPINullables = [
         'reason' => false,
-        'message' => false
+        'message' => false,
+        'message_to_airbnb' => false
     ];
 
     /**
@@ -159,7 +162,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
      */
     protected static array $attributeMap = [
         'reason' => 'reason',
-        'message' => 'message'
+        'message' => 'message',
+        'message_to_airbnb' => 'messageToAirbnb'
     ];
 
     /**
@@ -169,7 +173,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
      */
     protected static array $setters = [
         'reason' => 'setReason',
-        'message' => 'setMessage'
+        'message' => 'setMessage',
+        'message_to_airbnb' => 'setMessageToAirbnb'
     ];
 
     /**
@@ -179,7 +184,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
      */
     protected static array $getters = [
         'reason' => 'getReason',
-        'message' => 'getMessage'
+        'message' => 'getMessage',
+        'message_to_airbnb' => 'getMessageToAirbnb'
     ];
 
     /**
@@ -215,6 +221,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
     }
 
     public const REASON_DATES_NOT_AVAILABLE = 'dates_not_available';
+    public const REASON_NOT_A_GOOD_FIT = 'not_a_good_fit';
+    public const REASON_WAITING_FOR_BETTER_RESERVATION = 'waiting_for_better_reservation';
     public const REASON_NOT_COMFORTABLE = 'not_comfortable';
     public const REASON_LISTING_NOT_READY = 'listing_not_ready';
     public const REASON_DIFFERENT_DATES_NEEDED = 'different_dates_needed';
@@ -230,6 +238,8 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
     {
         return [
             self::REASON_DATES_NOT_AVAILABLE,
+            self::REASON_NOT_A_GOOD_FIT,
+            self::REASON_WAITING_FOR_BETTER_RESERVATION,
             self::REASON_NOT_COMFORTABLE,
             self::REASON_LISTING_NOT_READY,
             self::REASON_DIFFERENT_DATES_NEEDED,
@@ -254,6 +264,7 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
     {
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('message_to_airbnb', $data ?? [], null);
     }
 
     /**
@@ -304,6 +315,14 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
             $invalidProperties[] = "invalid value for 'message', the character length must be bigger than or equal to 1.";
         }
 
+        if (!is_null($this->container['message_to_airbnb']) && (mb_strlen($this->container['message_to_airbnb']) > 500)) {
+            $invalidProperties[] = "invalid value for 'message_to_airbnb', the character length must be smaller than or equal to 500.";
+        }
+
+        if (!is_null($this->container['message_to_airbnb']) && (mb_strlen($this->container['message_to_airbnb']) < 1)) {
+            $invalidProperties[] = "invalid value for 'message_to_airbnb', the character length must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -329,7 +348,7 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
     /**
      * Sets reason
      *
-     * @param string $reason Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).  On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.
+     * @param string $reason Why you decline. Airbnb’s own reasons: `dates_not_available` — the dates are taken; `not_a_good_fit` — the booking is not a good fit; `waiting_for_better_reservation` — you are holding the dates for a better booking; `not_comfortable` — you are not comfortable with the booking.  Older values, still accepted: on Airbnb each is sent as the nearest of Airbnb’s reasons — `listing_not_ready` and `different_dates_needed` → `dates_not_available`; `spam` → `not_comfortable`; `other` → `not_a_good_fit`.  On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`, `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.  On Vrbo only `dates_not_available` has a counterpart (Vrbo’s “dates unavailable”).
      *
      * @return $this
      */
@@ -374,6 +393,40 @@ class DeclineReservationRequestRequest implements ModelInterface, ArrayAccess, J
         }
 
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets message_to_airbnb
+     *
+     * @return string|null
+     */
+    public function getMessageToAirbnb(): ?string
+    {
+        return $this->container['message_to_airbnb'];
+    }
+
+    /**
+     * Sets message_to_airbnb
+     *
+     * @param string|null $message_to_airbnb Airbnb only, optional: a private note to Airbnb with the decline (Airbnb’s `decline_message_to_airbnb`). The guest never sees it. Refused with `422 invalid_params` on other channels.
+     *
+     * @return $this
+     */
+    public function setMessageToAirbnb(?string $message_to_airbnb): static
+    {
+        if (is_null($message_to_airbnb)) {
+            throw new InvalidArgumentException('non-nullable message_to_airbnb cannot be null');
+        }
+        if ((mb_strlen($message_to_airbnb) > 500)) {
+            throw new InvalidArgumentException('invalid length for $message_to_airbnb when calling DeclineReservationRequestRequest., must be smaller than or equal to 500.');
+        }
+        if ((mb_strlen($message_to_airbnb) < 1)) {
+            throw new InvalidArgumentException('invalid length for $message_to_airbnb when calling DeclineReservationRequestRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['message_to_airbnb'] = $message_to_airbnb;
 
         return $this;
     }

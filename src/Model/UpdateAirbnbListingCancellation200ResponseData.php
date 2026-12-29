@@ -61,7 +61,7 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
         'applied' => 'string[]',
         'applied_to' => '\Repull\Model\UpdateAirbnbListingCancellation200ResponseDataAppliedTo',
         'airbnb_property_id' => 'string',
-        'cancellation' => '\Repull\Model\GetAirbnbListingCancellation200ResponseData'
+        'cancellation' => '\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation'
     ];
 
     /**
@@ -375,9 +375,9 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
     /**
      * Gets cancellation
      *
-     * @return \Repull\Model\GetAirbnbListingCancellation200ResponseData|null
+     * @return \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation|null
      */
-    public function getCancellation(): ?\Repull\Model\GetAirbnbListingCancellation200ResponseData
+    public function getCancellation(): ?\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation
     {
         return $this->container['cancellation'];
     }
@@ -385,11 +385,11 @@ class UpdateAirbnbListingCancellation200ResponseData implements ModelInterface, 
     /**
      * Sets cancellation
      *
-     * @param \Repull\Model\GetAirbnbListingCancellation200ResponseData|null $cancellation cancellation
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation|null $cancellation cancellation
      *
      * @return $this
      */
-    public function setCancellation(?\Repull\Model\GetAirbnbListingCancellation200ResponseData $cancellation): static
+    public function setCancellation(?\Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellation $cancellation): static
     {
         if (is_null($cancellation)) {
             throw new InvalidArgumentException('non-nullable cancellation cannot be null');

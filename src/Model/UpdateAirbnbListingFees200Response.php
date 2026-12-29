@@ -58,7 +58,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => 'array<string,mixed>'
+        'listing_id' => 'string',
+        'fees' => '\Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[]'
     ];
 
     /**
@@ -67,7 +68,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'data' => null
+        'listing_id' => null,
+        'fees' => null
     ];
 
     /**
@@ -76,7 +78,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'data' => false
+        'listing_id' => false,
+        'fees' => false
     ];
 
     /**
@@ -155,7 +158,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'data' => 'data'
+        'listing_id' => 'listingId',
+        'fees' => 'fees'
     ];
 
     /**
@@ -164,7 +168,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $setters = [
-        'data' => 'setData'
+        'listing_id' => 'setListingId',
+        'fees' => 'setFees'
     ];
 
     /**
@@ -173,7 +178,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $getters = [
-        'data' => 'getData'
+        'listing_id' => 'getListingId',
+        'fees' => 'getFees'
     ];
 
     /**
@@ -223,7 +229,8 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('data', $data ?? [], null);
+        $this->setIfExists('listing_id', $data ?? [], null);
+        $this->setIfExists('fees', $data ?? [], null);
     }
 
     /**
@@ -251,6 +258,12 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
     {
         $invalidProperties = [];
 
+        if ($this->container['listing_id'] === null) {
+            $invalidProperties[] = "'listing_id' can't be null";
+        }
+        if ($this->container['fees'] === null) {
+            $invalidProperties[] = "'fees' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -264,28 +277,55 @@ class UpdateAirbnbListingFees200Response implements ModelInterface, ArrayAccess,
 
 
     /**
-     * Gets data
+     * Gets listing_id
      *
-     * @return array<string,mixed>|null
+     * @return string
      */
-    public function getData(): ?array
+    public function getListingId(): string
     {
-        return $this->container['data'];
+        return $this->container['listing_id'];
     }
 
     /**
-     * Sets data
+     * Sets listing_id
      *
-     * @param array<string,mixed>|null $data Airbnb's pricing settings after the write.
+     * @param string $listing_id listing_id
      *
      * @return $this
      */
-    public function setData(?array $data): static
+    public function setListingId(string $listing_id): static
     {
-        if (is_null($data)) {
-            throw new InvalidArgumentException('non-nullable data cannot be null');
+        if (is_null($listing_id)) {
+            throw new InvalidArgumentException('non-nullable listing_id cannot be null');
         }
-        $this->container['data'] = $data;
+        $this->container['listing_id'] = $listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets fees
+     *
+     * @return \Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[]
+     */
+    public function getFees(): array
+    {
+        return $this->container['fees'];
+    }
+
+    /**
+     * Sets fees
+     *
+     * @param \Repull\Model\GetAirbnbListingPricing200ResponseDataPricingStandardFeesInner[] $fees The listing's fees as Airbnb holds them after the write (read back from Airbnb).
+     *
+     * @return $this
+     */
+    public function setFees(array $fees): static
+    {
+        if (is_null($fees)) {
+            throw new InvalidArgumentException('non-nullable fees cannot be null');
+        }
+        $this->container['fees'] = $fees;
 
         return $this;
     }

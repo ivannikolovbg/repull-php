@@ -60,7 +60,8 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPITypes = [
         'id' => 'string',
-        'first_name' => 'string'
+        'first_name' => 'string',
+        'reputation' => '\Repull\Model\GuestReputation'
     ];
 
     /**
@@ -70,7 +71,8 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPIFormats = [
         'id' => null,
-        'first_name' => null
+        'first_name' => null,
+        'reputation' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPINullables = [
         'id' => true,
-        'first_name' => true
+        'first_name' => true,
+        'reputation' => true
     ];
 
     /**
@@ -160,7 +163,8 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $attributeMap = [
         'id' => 'id',
-        'first_name' => 'firstName'
+        'first_name' => 'firstName',
+        'reputation' => 'reputation'
     ];
 
     /**
@@ -170,7 +174,8 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $setters = [
         'id' => 'setId',
-        'first_name' => 'setFirstName'
+        'first_name' => 'setFirstName',
+        'reputation' => 'setReputation'
     ];
 
     /**
@@ -180,7 +185,8 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $getters = [
         'id' => 'getId',
-        'first_name' => 'getFirstName'
+        'first_name' => 'getFirstName',
+        'reputation' => 'getReputation'
     ];
 
     /**
@@ -232,6 +238,7 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('first_name', $data ?? [], null);
+        $this->setIfExists('reputation', $data ?? [], null);
     }
 
     /**
@@ -335,6 +342,40 @@ class InquiryWebhookObjectGuest implements ModelInterface, ArrayAccess, JsonSeri
             }
         }
         $this->container['first_name'] = $first_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets reputation
+     *
+     * @return \Repull\Model\GuestReputation|null
+     */
+    public function getReputation(): ?\Repull\Model\GuestReputation
+    {
+        return $this->container['reputation'];
+    }
+
+    /**
+     * Sets reputation
+     *
+     * @param \Repull\Model\GuestReputation|null $reputation Airbnb inquiries only: the guest's Airbnb reputation. Airbnb gives it on a guest's reservations, not on inquiries, so it is known only for a guest who has booked (or requested to book) one of your listings before; otherwise `null`. Absent on other channels.
+     *
+     * @return $this
+     */
+    public function setReputation(?\Repull\Model\GuestReputation $reputation): static
+    {
+        if (is_null($reputation)) {
+            array_push($this->openAPINullablesSetToNull, 'reputation');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reputation', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reputation'] = $reputation;
 
         return $this;
     }
