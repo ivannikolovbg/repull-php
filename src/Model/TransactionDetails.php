@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * TransactionDetails Class Doc Comment
  *
- * @description The channel&#39;s own fields for this row: exactly one block is set — the row&#39;s &#x60;platform&#x60; — and the others are &#x60;null&#x60;. Always present.
+ * @description The channel&#39;s own fields for this row: at most one block is set — the row&#39;s &#x60;platform&#x60; — and the others are &#x60;null&#x60;. A row with no channel fields of its own (some Expedia rows) has all four &#x60;null&#x60;. Always present.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

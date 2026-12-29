@@ -66,6 +66,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         'last_minute' => '\Repull\Model\PromotionRulesLastMinute',
         'early_booker_days' => 'int',
         'min_nights' => 'int',
+        'max_nights' => 'int',
+        'member_tiers' => '\Repull\Model\PromotionRulesMemberTiers',
         'non_refundable' => 'bool',
         'blackout_dates' => '\DateTime[]',
         'blackout_dates_quota' => '\Repull\Model\PromotionRulesBlackoutDatesQuota'
@@ -84,6 +86,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         'last_minute' => null,
         'early_booker_days' => null,
         'min_nights' => null,
+        'max_nights' => null,
+        'member_tiers' => null,
         'non_refundable' => null,
         'blackout_dates' => 'date',
         'blackout_dates_quota' => null
@@ -102,6 +106,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         'last_minute' => false,
         'early_booker_days' => false,
         'min_nights' => false,
+        'max_nights' => false,
+        'member_tiers' => false,
         'non_refundable' => false,
         'blackout_dates' => false,
         'blackout_dates_quota' => false
@@ -190,6 +196,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         'last_minute' => 'lastMinute',
         'early_booker_days' => 'earlyBookerDays',
         'min_nights' => 'minNights',
+        'max_nights' => 'maxNights',
+        'member_tiers' => 'memberTiers',
         'non_refundable' => 'nonRefundable',
         'blackout_dates' => 'blackoutDates',
         'blackout_dates_quota' => 'blackoutDatesQuota'
@@ -208,6 +216,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         'last_minute' => 'setLastMinute',
         'early_booker_days' => 'setEarlyBookerDays',
         'min_nights' => 'setMinNights',
+        'max_nights' => 'setMaxNights',
+        'member_tiers' => 'setMemberTiers',
         'non_refundable' => 'setNonRefundable',
         'blackout_dates' => 'setBlackoutDates',
         'blackout_dates_quota' => 'setBlackoutDatesQuota'
@@ -226,6 +236,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         'last_minute' => 'getLastMinute',
         'early_booker_days' => 'getEarlyBookerDays',
         'min_nights' => 'getMinNights',
+        'max_nights' => 'getMaxNights',
+        'member_tiers' => 'getMemberTiers',
         'non_refundable' => 'getNonRefundable',
         'blackout_dates' => 'getBlackoutDates',
         'blackout_dates_quota' => 'getBlackoutDatesQuota'
@@ -285,6 +297,8 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('last_minute', $data ?? [], null);
         $this->setIfExists('early_booker_days', $data ?? [], null);
         $this->setIfExists('min_nights', $data ?? [], null);
+        $this->setIfExists('max_nights', $data ?? [], null);
+        $this->setIfExists('member_tiers', $data ?? [], null);
         $this->setIfExists('non_refundable', $data ?? [], null);
         $this->setIfExists('blackout_dates', $data ?? [], null);
         $this->setIfExists('blackout_dates_quota', $data ?? [], null);
@@ -329,6 +343,14 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
 
         if (!is_null($this->container['min_nights']) && ($this->container['min_nights'] < 0)) {
             $invalidProperties[] = "invalid value for 'min_nights', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['max_nights']) && ($this->container['max_nights'] > 28)) {
+            $invalidProperties[] = "invalid value for 'max_nights', must be smaller than or equal to 28.";
+        }
+
+        if (!is_null($this->container['max_nights']) && ($this->container['max_nights'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_nights', must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -383,7 +405,7 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets audience
      *
-     * @param string|null $audience `public`, `subscribers` (members only, at least 10%), `app`, `all` (app and mobile web), or a country id from the catalog (e.g. `united_kingdom_pos`).
+     * @param string|null $audience `public`, `subscribers` (members only, at least 10%; on Expedia a `deal` with it is the member-only deal), `app`, `all` (app and mobile web), `packages` (Expedia: travellers booking the stay in a package with a flight or car), or a country id from the catalog (e.g. `united_kingdom_pos`).
      *
      * @return $this
      */
@@ -491,7 +513,7 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets early_booker_days
      *
-     * @param int|null $early_booker_days early_booker_days
+     * @param int|null $early_booker_days Bookings made at least this many days before arrival. Expedia: 31–500 (1–30 is a `last_minute` deal).
      *
      * @return $this
      */
@@ -526,7 +548,7 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets min_nights
      *
-     * @param int|null $min_nights min_nights
+     * @param int|null $min_nights Minimum nights. Expedia: 1–28.
      *
      * @return $this
      */
@@ -544,6 +566,68 @@ class PromotionRules implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
         $this->container['min_nights'] = $min_nights;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_nights
+     *
+     * @return int|null
+     */
+    public function getMaxNights(): ?int
+    {
+        return $this->container['max_nights'];
+    }
+
+    /**
+     * Sets max_nights
+     *
+     * @param int|null $max_nights Expedia only: maximum nights (1–28). Absent when the promotion has no maximum.
+     *
+     * @return $this
+     */
+    public function setMaxNights(?int $max_nights): static
+    {
+        if (is_null($max_nights)) {
+            throw new InvalidArgumentException('non-nullable max_nights cannot be null');
+        }
+
+        if (($max_nights > 28)) {
+            throw new InvalidArgumentException('invalid value for $max_nights when calling PromotionRules., must be smaller than or equal to 28.');
+        }
+        if (($max_nights < 1)) {
+            throw new InvalidArgumentException('invalid value for $max_nights when calling PromotionRules., must be bigger than or equal to 1.');
+        }
+
+        $this->container['max_nights'] = $max_nights;
+
+        return $this;
+    }
+
+    /**
+     * Gets member_tiers
+     *
+     * @return \Repull\Model\PromotionRulesMemberTiers|null
+     */
+    public function getMemberTiers(): ?\Repull\Model\PromotionRulesMemberTiers
+    {
+        return $this->container['member_tiers'];
+    }
+
+    /**
+     * Sets member_tiers
+     *
+     * @param \Repull\Model\PromotionRulesMemberTiers|null $member_tiers member_tiers
+     *
+     * @return $this
+     */
+    public function setMemberTiers(?\Repull\Model\PromotionRulesMemberTiers $member_tiers): static
+    {
+        if (is_null($member_tiers)) {
+            throw new InvalidArgumentException('non-nullable member_tiers cannot be null');
+        }
+        $this->container['member_tiers'] = $member_tiers;
 
         return $this;
     }

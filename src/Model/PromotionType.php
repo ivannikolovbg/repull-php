@@ -30,7 +30,7 @@ namespace Repull\Model;
 /**
  * PromotionType Class Doc Comment
  *
- * @description The same idea on both channels shares a type: &#x60;mobile&#x60; is Airbnb’s mobile-only discount or Booking.com’s mobile rate; &#x60;new_listing&#x60; is Airbnb’s new listing promotion or Booking.com’s new property deal. &#x60;top_rated_guests&#x60; is Airbnb only; the deal, last-minute, early-booker, country and campaign types are Booking.com only; &#x60;custom&#x60; (Airbnb Custom promotion) is read-only.
+ * @description The same idea on every channel shares a type: &#x60;mobile&#x60; is Airbnb’s mobile-only discount, Booking.com’s mobile rate or Expedia’s mobile deal; &#x60;new_listing&#x60; is Airbnb’s new listing promotion or Booking.com’s new property deal. &#x60;top_rated_guests&#x60; is Airbnb only; &#x60;campaign&#x60; is Booking.com only; &#x60;deal&#x60;, &#x60;last_minute&#x60; and &#x60;early_booker&#x60; are Booking.com’s basic / last-minute / early booker deals and Expedia’s basic, last-minute (days) or same-day (hours), and early booking deals — on Expedia a &#x60;deal&#x60; with &#x60;rules.audience: subscribers&#x60; is its member-only deal and with &#x60;packages&#x60; its package deal. &#x60;country&#x60; is Booking.com’s country rate, or an Expedia international deal (read-only). &#x60;custom&#x60; (Airbnb Custom promotion) is read-only.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

@@ -270,6 +270,7 @@ class PromotionCatalogEntry implements ModelInterface, ArrayAccess, JsonSerializ
 
     public const CHANNEL_AIRBNB = 'airbnb';
     public const CHANNEL_BOOKING = 'booking';
+    public const CHANNEL_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -281,6 +282,7 @@ class PromotionCatalogEntry implements ModelInterface, ArrayAccess, JsonSerializ
         return [
             self::CHANNEL_AIRBNB,
             self::CHANNEL_BOOKING,
+            self::CHANNEL_EXPEDIA,
         ];
     }
 

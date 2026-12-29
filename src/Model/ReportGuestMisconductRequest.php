@@ -36,6 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ReportGuestMisconductRequest Class Doc Comment
  *
+ * @description Booking.com and Expedia take different reports: send the body of the booking&#39;s channel.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -63,7 +64,7 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
         'details' => 'string',
         'escalate' => 'bool',
         'allow_rebooking' => 'bool',
-        'damage' => '\Repull\Model\ReportGuestMisconductRequestDamage'
+        'damage' => '\Repull\Model\BookingGuestMisconductReportDamage'
     ];
 
     /**
@@ -238,6 +239,27 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
         return self::$openAPIModelName;
     }
 
+    public const CATEGORY_ID_VIOLATED_POLICIES = 'violated_policies';
+    public const CATEGORY_ID_DRUG_ACTIVITY = 'drug_activity';
+    public const CATEGORY_ID_AGGRESSIVE_BEHAVIOR = 'aggressive_behavior';
+    public const CATEGORY_ID_DAMAGED_PROPERTY = 'damaged_property';
+    public const CATEGORY_ID_FRAUD = 'fraud';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getCategoryIdAllowableValues()
+    {
+        return [
+            self::CATEGORY_ID_VIOLATED_POLICIES,
+            self::CATEGORY_ID_DRUG_ACTIVITY,
+            self::CATEGORY_ID_AGGRESSIVE_BEHAVIOR,
+            self::CATEGORY_ID_DAMAGED_PROPERTY,
+            self::CATEGORY_ID_FRAUD,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -289,11 +311,20 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
         if ($this->container['category_id'] === null) {
             $invalidProperties[] = "'category_id' can't be null";
         }
+        $allowedValues = self::getCategoryIdAllowableValues();
+        if (!is_null($this->container['category_id']) && !in_array($this->container['category_id'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'category_id', must be one of '%s'",
+                $this->container['category_id'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['details'] === null) {
             $invalidProperties[] = "'details' can't be null";
         }
-        if ((mb_strlen($this->container['details']) > 240)) {
-            $invalidProperties[] = "invalid value for 'details', the character length must be smaller than or equal to 240.";
+        if ((mb_strlen($this->container['details']) > 1000)) {
+            $invalidProperties[] = "invalid value for 'details', the character length must be smaller than or equal to 1000.";
         }
 
         if ((mb_strlen($this->container['details']) < 1)) {
@@ -331,7 +362,7 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets category_id
      *
-     * @param string $category_id A category `id` from `GET /v1/reservations/guest-misconduct-categories`.
+     * @param string $category_id One of `GET /v1/reservations/guest-misconduct-categories?channel=expedia`.
      *
      * @return $this
      */
@@ -340,6 +371,7 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
         if (is_null($category_id)) {
             throw new InvalidArgumentException('non-nullable category_id cannot be null');
         }
+        // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['category_id'] = $category_id;
 
         return $this;
@@ -392,7 +424,7 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets details
      *
-     * @param string $details What happened, in your words (Booking.com's limit: 240 characters).
+     * @param string $details What happened, in your words (Expedia's limit: 1000 characters).
      *
      * @return $this
      */
@@ -401,8 +433,8 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
         if (is_null($details)) {
             throw new InvalidArgumentException('non-nullable details cannot be null');
         }
-        if ((mb_strlen($details) > 240)) {
-            throw new InvalidArgumentException('invalid length for $details when calling ReportGuestMisconductRequest., must be smaller than or equal to 240.');
+        if ((mb_strlen($details) > 1000)) {
+            throw new InvalidArgumentException('invalid length for $details when calling ReportGuestMisconductRequest., must be smaller than or equal to 1000.');
         }
         if ((mb_strlen($details) < 1)) {
             throw new InvalidArgumentException('invalid length for $details when calling ReportGuestMisconductRequest., must be bigger than or equal to 1.');
@@ -470,9 +502,9 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets damage
      *
-     * @return \Repull\Model\ReportGuestMisconductRequestDamage|null
+     * @return \Repull\Model\BookingGuestMisconductReportDamage|null
      */
-    public function getDamage(): ?\Repull\Model\ReportGuestMisconductRequestDamage
+    public function getDamage(): ?\Repull\Model\BookingGuestMisconductReportDamage
     {
         return $this->container['damage'];
     }
@@ -480,11 +512,11 @@ class ReportGuestMisconductRequest implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets damage
      *
-     * @param \Repull\Model\ReportGuestMisconductRequestDamage|null $damage damage
+     * @param \Repull\Model\BookingGuestMisconductReportDamage|null $damage damage
      *
      * @return $this
      */
-    public function setDamage(?\Repull\Model\ReportGuestMisconductRequestDamage $damage): static
+    public function setDamage(?\Repull\Model\BookingGuestMisconductReportDamage $damage): static
     {
         if (is_null($damage)) {
             throw new InvalidArgumentException('non-nullable damage cannot be null');

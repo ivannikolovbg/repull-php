@@ -61,6 +61,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         'listing_id' => 'string',
         'ok' => 'bool',
         'promotion' => '\Repull\Model\Promotion',
+        'promotions' => '\Repull\Model\Promotion[]',
         'error' => '\Repull\Model\PromotionBulkResponseDataInnerError'
     ];
 
@@ -73,6 +74,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         'listing_id' => null,
         'ok' => null,
         'promotion' => null,
+        'promotions' => null,
         'error' => null
     ];
 
@@ -85,6 +87,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         'listing_id' => false,
         'ok' => false,
         'promotion' => false,
+        'promotions' => false,
         'error' => false
     ];
 
@@ -167,6 +170,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         'listing_id' => 'listingId',
         'ok' => 'ok',
         'promotion' => 'promotion',
+        'promotions' => 'promotions',
         'error' => 'error'
     ];
 
@@ -179,6 +183,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         'listing_id' => 'setListingId',
         'ok' => 'setOk',
         'promotion' => 'setPromotion',
+        'promotions' => 'setPromotions',
         'error' => 'setError'
     ];
 
@@ -191,6 +196,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         'listing_id' => 'getListingId',
         'ok' => 'getOk',
         'promotion' => 'getPromotion',
+        'promotions' => 'getPromotions',
         'error' => 'getError'
     ];
 
@@ -244,6 +250,7 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
         $this->setIfExists('listing_id', $data ?? [], null);
         $this->setIfExists('ok', $data ?? [], null);
         $this->setIfExists('promotion', $data ?? [], null);
+        $this->setIfExists('promotions', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
     }
 
@@ -361,6 +368,33 @@ class PromotionBulkResponseDataInner implements ModelInterface, ArrayAccess, Jso
             throw new InvalidArgumentException('non-nullable promotion cannot be null');
         }
         $this->container['promotion'] = $promotion;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotions
+     *
+     * @return \Repull\Model\Promotion[]|null
+     */
+    public function getPromotions(): ?array
+    {
+        return $this->container['promotions'];
+    }
+
+    /**
+     * Sets promotions
+     *
+     * @param \Repull\Model\Promotion[]|null $promotions Expedia `remove`: every promotion paused on the listing’s property, when it was more than one (`promotion` is the first).
+     *
+     * @return $this
+     */
+    public function setPromotions(?array $promotions): static
+    {
+        if (is_null($promotions)) {
+            throw new InvalidArgumentException('non-nullable promotions cannot be null');
+        }
+        $this->container['promotions'] = $promotions;
 
         return $this;
     }

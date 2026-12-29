@@ -3558,6 +3558,7 @@ class ReservationsApi
      *
      * List guest misconduct categories
      *
+     * @param  string|null $channel Whose categories: &#x60;booking&#x60; (default) or &#x60;expedia&#x60;. (optional, default to 'booking')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listGuestMisconductCategories'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -3565,10 +3566,11 @@ class ReservationsApi
      * @return \Repull\Model\ListGuestMisconductCategories200Response|\Repull\Model\Error
      */
     public function listGuestMisconductCategories(
+        ?string $channel = 'booking',
         string $contentType = self::contentTypes['listGuestMisconductCategories'][0]
     ): \Repull\Model\ListGuestMisconductCategories200Response|\Repull\Model\Error
     {
-        list($response) = $this->listGuestMisconductCategoriesWithHttpInfo($contentType);
+        list($response) = $this->listGuestMisconductCategoriesWithHttpInfo($channel, $contentType);
         return $response;
     }
 
@@ -3577,17 +3579,19 @@ class ReservationsApi
      *
      * List guest misconduct categories
      *
+     * @param  string|null $channel Whose categories: &#x60;booking&#x60; (default) or &#x60;expedia&#x60;. (optional, default to 'booking')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listGuestMisconductCategories'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ListGuestMisconductCategories200Response|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ListGuestMisconductCategories200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listGuestMisconductCategoriesWithHttpInfo(
+        ?string $channel = 'booking',
         string $contentType = self::contentTypes['listGuestMisconductCategories'][0]
     ): array
     {
-        $request = $this->listGuestMisconductCategoriesRequest($contentType);
+        $request = $this->listGuestMisconductCategoriesRequest($channel, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3619,6 +3623,12 @@ class ReservationsApi
                         $response,
                     );
                 case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\Error',
                         $request,
@@ -3669,6 +3679,14 @@ class ReservationsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -3688,16 +3706,18 @@ class ReservationsApi
      *
      * List guest misconduct categories
      *
+     * @param  string|null $channel Whose categories: &#x60;booking&#x60; (default) or &#x60;expedia&#x60;. (optional, default to 'booking')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listGuestMisconductCategories'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function listGuestMisconductCategoriesAsync(
+        ?string $channel = 'booking',
         string $contentType = self::contentTypes['listGuestMisconductCategories'][0]
     ): PromiseInterface
     {
-        return $this->listGuestMisconductCategoriesAsyncWithHttpInfo($contentType)
+        return $this->listGuestMisconductCategoriesAsyncWithHttpInfo($channel, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3710,17 +3730,19 @@ class ReservationsApi
      *
      * List guest misconduct categories
      *
+     * @param  string|null $channel Whose categories: &#x60;booking&#x60; (default) or &#x60;expedia&#x60;. (optional, default to 'booking')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listGuestMisconductCategories'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function listGuestMisconductCategoriesAsyncWithHttpInfo(
+        ?string $channel = 'booking',
         string $contentType = self::contentTypes['listGuestMisconductCategories'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\ListGuestMisconductCategories200Response';
-        $request = $this->listGuestMisconductCategoriesRequest($contentType);
+        $request = $this->listGuestMisconductCategoriesRequest($channel, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3761,15 +3783,18 @@ class ReservationsApi
     /**
      * Create request for operation 'listGuestMisconductCategories'
      *
+     * @param  string|null $channel Whose categories: &#x60;booking&#x60; (default) or &#x60;expedia&#x60;. (optional, default to 'booking')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listGuestMisconductCategories'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
     public function listGuestMisconductCategoriesRequest(
+        ?string $channel = 'booking',
         string $contentType = self::contentTypes['listGuestMisconductCategories'][0]
     ): Request
     {
+
 
 
         $resourcePath = '/v1/reservations/guest-misconduct-categories';
@@ -3779,6 +3804,16 @@ class ReservationsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
 
 
@@ -5091,7 +5126,7 @@ class ReservationsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\Error
+     * @return \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error
      */
     public function reportGuestMisconduct(
         int $id,
@@ -5099,7 +5134,7 @@ class ReservationsApi
         ?string $idempotency_key = null,
         ?string $x_account_id = null,
         string $contentType = self::contentTypes['reportGuestMisconduct'][0]
-    ): \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\Error
+    ): \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error
     {
         list($response) = $this->reportGuestMisconductWithHttpInfo($id, $report_guest_misconduct_request, $idempotency_key, $x_account_id, $contentType);
         return $response;
@@ -5118,7 +5153,7 @@ class ReservationsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reportGuestMisconductWithHttpInfo(
         int $id,
@@ -5156,6 +5191,12 @@ class ReservationsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\ReportGuestMisconduct200Response',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ReportGuestMisconduct202Response',
                         $request,
                         $response,
                     );
@@ -5234,6 +5275,14 @@ class ReservationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\ReportGuestMisconduct200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ReportGuestMisconduct202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5544,7 +5593,7 @@ class ReservationsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\Error
+     * @return \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error
      */
     public function reportInvalidCard(
         int $id,
@@ -5552,7 +5601,7 @@ class ReservationsApi
         ?string $x_account_id = null,
         ?\Repull\Model\ReportInvalidCardRequest $report_invalid_card_request = null,
         string $contentType = self::contentTypes['reportInvalidCard'][0]
-    ): \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\Error
+    ): \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error
     {
         list($response) = $this->reportInvalidCardWithHttpInfo($id, $idempotency_key, $x_account_id, $report_invalid_card_request, $contentType);
         return $response;
@@ -5571,7 +5620,7 @@ class ReservationsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reportInvalidCardWithHttpInfo(
         int $id,
@@ -5609,6 +5658,12 @@ class ReservationsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\ReportGuestMisconduct200Response',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\ReportGuestMisconduct202Response',
                         $request,
                         $response,
                     );
@@ -5687,6 +5742,14 @@ class ReservationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\ReportGuestMisconduct200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\ReportGuestMisconduct202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5991,7 +6054,7 @@ class ReservationsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportNoShow202Response|\Repull\Model\Error
+     * @return \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error
      */
     public function reportNoShow(
         int $id,
@@ -5999,7 +6062,7 @@ class ReservationsApi
         ?string $x_account_id = null,
         ?\Repull\Model\ReportNoShowRequest $report_no_show_request = null,
         string $contentType = self::contentTypes['reportNoShow'][0]
-    ): \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportNoShow202Response|\Repull\Model\Error
+    ): \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error
     {
         list($response) = $this->reportNoShowWithHttpInfo($id, $idempotency_key, $x_account_id, $report_no_show_request, $contentType);
         return $response;
@@ -6018,7 +6081,7 @@ class ReservationsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportNoShow202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\ReportGuestMisconduct200Response|\Repull\Model\ReportGuestMisconduct202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function reportNoShowWithHttpInfo(
         int $id,
@@ -6061,7 +6124,7 @@ class ReservationsApi
                     );
                 case 202:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\ReportNoShow202Response',
+                        '\Repull\Model\ReportGuestMisconduct202Response',
                         $request,
                         $response,
                     );
@@ -6147,7 +6210,7 @@ class ReservationsApi
                 case 202:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\ReportNoShow202Response',
+                        '\Repull\Model\ReportGuestMisconduct202Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

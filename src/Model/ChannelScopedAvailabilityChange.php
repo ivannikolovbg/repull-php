@@ -1,6 +1,6 @@
 <?php
 /**
- * ReportNoShow202Response
+ * ChannelScopedAvailabilityChange
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * ReportNoShow202Response Class Doc Comment
+ * ChannelScopedAvailabilityChange Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerializable
+class ChannelScopedAvailabilityChange implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'report_no_show_202_response';
+    protected static string $openAPIModelName = 'ChannelScopedAvailabilityChange';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'status' => 'string',
-        'job_id' => 'string',
-        'poll' => 'string',
-        'message' => 'string'
+        'dates' => 'string[]',
+        'start_date' => '\DateTime',
+        'end_date' => '\DateTime',
+        'available' => 'bool',
+        'price' => 'float',
+        'min_nights' => 'int',
+        'max_nights' => 'int',
+        'closed_to_arrival' => 'bool',
+        'closed_to_departure' => 'bool',
+        'busy_subtype' => 'string',
+        'notes' => 'string',
+        'available_units' => 'int'
     ];
 
     /**
@@ -70,10 +78,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'status' => null,
-        'job_id' => null,
-        'poll' => null,
-        'message' => null
+        'dates' => null,
+        'start_date' => 'date',
+        'end_date' => 'date',
+        'available' => null,
+        'price' => null,
+        'min_nights' => null,
+        'max_nights' => null,
+        'closed_to_arrival' => null,
+        'closed_to_departure' => null,
+        'busy_subtype' => null,
+        'notes' => null,
+        'available_units' => null
     ];
 
     /**
@@ -82,10 +98,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'status' => false,
-        'job_id' => false,
-        'poll' => false,
-        'message' => false
+        'dates' => false,
+        'start_date' => false,
+        'end_date' => false,
+        'available' => false,
+        'price' => false,
+        'min_nights' => false,
+        'max_nights' => false,
+        'closed_to_arrival' => false,
+        'closed_to_departure' => false,
+        'busy_subtype' => false,
+        'notes' => false,
+        'available_units' => false
     ];
 
     /**
@@ -164,10 +188,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'status' => 'status',
-        'job_id' => 'jobId',
-        'poll' => 'poll',
-        'message' => 'message'
+        'dates' => 'dates',
+        'start_date' => 'startDate',
+        'end_date' => 'endDate',
+        'available' => 'available',
+        'price' => 'price',
+        'min_nights' => 'minNights',
+        'max_nights' => 'maxNights',
+        'closed_to_arrival' => 'closedToArrival',
+        'closed_to_departure' => 'closedToDeparture',
+        'busy_subtype' => 'busySubtype',
+        'notes' => 'notes',
+        'available_units' => 'availableUnits'
     ];
 
     /**
@@ -176,10 +208,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $setters = [
-        'status' => 'setStatus',
-        'job_id' => 'setJobId',
-        'poll' => 'setPoll',
-        'message' => 'setMessage'
+        'dates' => 'setDates',
+        'start_date' => 'setStartDate',
+        'end_date' => 'setEndDate',
+        'available' => 'setAvailable',
+        'price' => 'setPrice',
+        'min_nights' => 'setMinNights',
+        'max_nights' => 'setMaxNights',
+        'closed_to_arrival' => 'setClosedToArrival',
+        'closed_to_departure' => 'setClosedToDeparture',
+        'busy_subtype' => 'setBusySubtype',
+        'notes' => 'setNotes',
+        'available_units' => 'setAvailableUnits'
     ];
 
     /**
@@ -188,10 +228,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $getters = [
-        'status' => 'getStatus',
-        'job_id' => 'getJobId',
-        'poll' => 'getPoll',
-        'message' => 'getMessage'
+        'dates' => 'getDates',
+        'start_date' => 'getStartDate',
+        'end_date' => 'getEndDate',
+        'available' => 'getAvailable',
+        'price' => 'getPrice',
+        'min_nights' => 'getMinNights',
+        'max_nights' => 'getMaxNights',
+        'closed_to_arrival' => 'getClosedToArrival',
+        'closed_to_departure' => 'getClosedToDeparture',
+        'busy_subtype' => 'getBusySubtype',
+        'notes' => 'getNotes',
+        'available_units' => 'getAvailableUnits'
     ];
 
     /**
@@ -226,17 +274,19 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
         return self::$openAPIModelName;
     }
 
-    public const STATUS_RUNNING = 'running';
+    public const BUSY_SUBTYPE_BLOCKED_BY_HOST = 'BLOCKED_BY_HOST';
+    public const BUSY_SUBTYPE_OUTSIDE_RESERVATION = 'OUTSIDE_RESERVATION';
 
     /**
      * Gets allowable values of the enum
      *
      * @return string[]
      */
-    public static function getStatusAllowableValues()
+    public static function getBusySubtypeAllowableValues()
     {
         return [
-            self::STATUS_RUNNING,
+            self::BUSY_SUBTYPE_BLOCKED_BY_HOST,
+            self::BUSY_SUBTYPE_OUTSIDE_RESERVATION,
         ];
     }
 
@@ -254,10 +304,18 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('status', $data ?? [], null);
-        $this->setIfExists('job_id', $data ?? [], null);
-        $this->setIfExists('poll', $data ?? [], null);
-        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('dates', $data ?? [], null);
+        $this->setIfExists('start_date', $data ?? [], null);
+        $this->setIfExists('end_date', $data ?? [], null);
+        $this->setIfExists('available', $data ?? [], null);
+        $this->setIfExists('price', $data ?? [], null);
+        $this->setIfExists('min_nights', $data ?? [], null);
+        $this->setIfExists('max_nights', $data ?? [], null);
+        $this->setIfExists('closed_to_arrival', $data ?? [], null);
+        $this->setIfExists('closed_to_departure', $data ?? [], null);
+        $this->setIfExists('busy_subtype', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], null);
+        $this->setIfExists('available_units', $data ?? [], null);
     }
 
     /**
@@ -285,13 +343,21 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
-        $allowedValues = self::getStatusAllowableValues();
-        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
+        if (!is_null($this->container['price']) && ($this->container['price'] < 0)) {
+            $invalidProperties[] = "invalid value for 'price', must be bigger than or equal to 0.";
+        }
+
+        $allowedValues = self::getBusySubtypeAllowableValues();
+        if (!is_null($this->container['busy_subtype']) && !in_array($this->container['busy_subtype'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'status', must be one of '%s'",
-                $this->container['status'],
+                "invalid value '%s' for 'busy_subtype', must be one of '%s'",
+                $this->container['busy_subtype'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['available_units']) && ($this->container['available_units'] < 0)) {
+            $invalidProperties[] = "invalid value for 'available_units', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -307,110 +373,336 @@ class ReportNoShow202Response implements ModelInterface, ArrayAccess, JsonSerial
 
 
     /**
-     * Gets status
+     * Gets dates
      *
-     * @return string|null
+     * @return string[]|null
      */
-    public function getStatus(): ?string
+    public function getDates(): ?array
     {
-        return $this->container['status'];
+        return $this->container['dates'];
     }
 
     /**
-     * Sets status
+     * Sets dates
      *
-     * @param string|null $status status
+     * @param string[]|null $dates ISO dates, or inclusive ranges `YYYY-MM-DD:YYYY-MM-DD`.
      *
      * @return $this
      */
-    public function setStatus(?string $status): static
+    public function setDates(?array $dates): static
     {
-        if (is_null($status)) {
-            throw new InvalidArgumentException('non-nullable status cannot be null');
+        if (is_null($dates)) {
+            throw new InvalidArgumentException('non-nullable dates cannot be null');
+        }
+        $this->container['dates'] = $dates;
+
+        return $this;
+    }
+
+    /**
+     * Gets start_date
+     *
+     * @return \DateTime|null
+     */
+    public function getStartDate(): ?\DateTime
+    {
+        return $this->container['start_date'];
+    }
+
+    /**
+     * Sets start_date
+     *
+     * @param \DateTime|null $start_date start_date
+     *
+     * @return $this
+     */
+    public function setStartDate(?\DateTime $start_date): static
+    {
+        if (is_null($start_date)) {
+            throw new InvalidArgumentException('non-nullable start_date cannot be null');
+        }
+        $this->container['start_date'] = $start_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets end_date
+     *
+     * @return \DateTime|null
+     */
+    public function getEndDate(): ?\DateTime
+    {
+        return $this->container['end_date'];
+    }
+
+    /**
+     * Sets end_date
+     *
+     * @param \DateTime|null $end_date Inclusive.
+     *
+     * @return $this
+     */
+    public function setEndDate(?\DateTime $end_date): static
+    {
+        if (is_null($end_date)) {
+            throw new InvalidArgumentException('non-nullable end_date cannot be null');
+        }
+        $this->container['end_date'] = $end_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets available
+     *
+     * @return bool|null
+     */
+    public function getAvailable(): ?bool
+    {
+        return $this->container['available'];
+    }
+
+    /**
+     * Sets available
+     *
+     * @param bool|null $available available
+     *
+     * @return $this
+     */
+    public function setAvailable(?bool $available): static
+    {
+        if (is_null($available)) {
+            throw new InvalidArgumentException('non-nullable available cannot be null');
+        }
+        $this->container['available'] = $available;
+
+        return $this;
+    }
+
+    /**
+     * Gets price
+     *
+     * @return float|null
+     */
+    public function getPrice(): ?float
+    {
+        return $this->container['price'];
+    }
+
+    /**
+     * Sets price
+     *
+     * @param float|null $price price
+     *
+     * @return $this
+     */
+    public function setPrice(?float $price): static
+    {
+        if (is_null($price)) {
+            throw new InvalidArgumentException('non-nullable price cannot be null');
+        }
+
+        if (($price < 0)) {
+            throw new InvalidArgumentException('invalid value for $price when calling ChannelScopedAvailabilityChange., must be bigger than or equal to 0.');
+        }
+
+        $this->container['price'] = $price;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_nights
+     *
+     * @return int|null
+     */
+    public function getMinNights(): ?int
+    {
+        return $this->container['min_nights'];
+    }
+
+    /**
+     * Sets min_nights
+     *
+     * @param int|null $min_nights 1-1125; -1 (the listing default) with `channels: [\"airbnb\"]` only.
+     *
+     * @return $this
+     */
+    public function setMinNights(?int $min_nights): static
+    {
+        if (is_null($min_nights)) {
+            throw new InvalidArgumentException('non-nullable min_nights cannot be null');
+        }
+        $this->container['min_nights'] = $min_nights;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_nights
+     *
+     * @return int|null
+     */
+    public function getMaxNights(): ?int
+    {
+        return $this->container['max_nights'];
+    }
+
+    /**
+     * Sets max_nights
+     *
+     * @param int|null $max_nights 1-1125; -1 (the listing default) with `channels: [\"airbnb\"]` only.
+     *
+     * @return $this
+     */
+    public function setMaxNights(?int $max_nights): static
+    {
+        if (is_null($max_nights)) {
+            throw new InvalidArgumentException('non-nullable max_nights cannot be null');
+        }
+        $this->container['max_nights'] = $max_nights;
+
+        return $this;
+    }
+
+    /**
+     * Gets closed_to_arrival
+     *
+     * @return bool|null
+     */
+    public function getClosedToArrival(): ?bool
+    {
+        return $this->container['closed_to_arrival'];
+    }
+
+    /**
+     * Sets closed_to_arrival
+     *
+     * @param bool|null $closed_to_arrival closed_to_arrival
+     *
+     * @return $this
+     */
+    public function setClosedToArrival(?bool $closed_to_arrival): static
+    {
+        if (is_null($closed_to_arrival)) {
+            throw new InvalidArgumentException('non-nullable closed_to_arrival cannot be null');
+        }
+        $this->container['closed_to_arrival'] = $closed_to_arrival;
+
+        return $this;
+    }
+
+    /**
+     * Gets closed_to_departure
+     *
+     * @return bool|null
+     */
+    public function getClosedToDeparture(): ?bool
+    {
+        return $this->container['closed_to_departure'];
+    }
+
+    /**
+     * Sets closed_to_departure
+     *
+     * @param bool|null $closed_to_departure closed_to_departure
+     *
+     * @return $this
+     */
+    public function setClosedToDeparture(?bool $closed_to_departure): static
+    {
+        if (is_null($closed_to_departure)) {
+            throw new InvalidArgumentException('non-nullable closed_to_departure cannot be null');
+        }
+        $this->container['closed_to_departure'] = $closed_to_departure;
+
+        return $this;
+    }
+
+    /**
+     * Gets busy_subtype
+     *
+     * @return string|null
+     */
+    public function getBusySubtype(): ?string
+    {
+        return $this->container['busy_subtype'];
+    }
+
+    /**
+     * Sets busy_subtype
+     *
+     * @param string|null $busy_subtype Airbnb: why a blocked night is blocked.
+     *
+     * @return $this
+     */
+    public function setBusySubtype(?string $busy_subtype): static
+    {
+        if (is_null($busy_subtype)) {
+            throw new InvalidArgumentException('non-nullable busy_subtype cannot be null');
         }
         // (relax-enums.php) accept unknown enum values for forward compat
-        $this->container['status'] = $status;
+        $this->container['busy_subtype'] = $busy_subtype;
 
         return $this;
     }
 
     /**
-     * Gets job_id
+     * Gets notes
      *
      * @return string|null
      */
-    public function getJobId(): ?string
+    public function getNotes(): ?string
     {
-        return $this->container['job_id'];
+        return $this->container['notes'];
     }
 
     /**
-     * Sets job_id
+     * Sets notes
      *
-     * @param string|null $job_id job_id
+     * @param string|null $notes Airbnb: the night's note.
      *
      * @return $this
      */
-    public function setJobId(?string $job_id): static
+    public function setNotes(?string $notes): static
     {
-        if (is_null($job_id)) {
-            throw new InvalidArgumentException('non-nullable job_id cannot be null');
+        if (is_null($notes)) {
+            throw new InvalidArgumentException('non-nullable notes cannot be null');
         }
-        $this->container['job_id'] = $job_id;
+        $this->container['notes'] = $notes;
 
         return $this;
     }
 
     /**
-     * Gets poll
+     * Gets available_units
      *
-     * @return string|null
+     * @return int|null
      */
-    public function getPoll(): ?string
+    public function getAvailableUnits(): ?int
     {
-        return $this->container['poll'];
+        return $this->container['available_units'];
     }
 
     /**
-     * Sets poll
+     * Sets available_units
      *
-     * @param string|null $poll poll
+     * @param int|null $available_units available_units
      *
      * @return $this
      */
-    public function setPoll(?string $poll): static
+    public function setAvailableUnits(?int $available_units): static
     {
-        if (is_null($poll)) {
-            throw new InvalidArgumentException('non-nullable poll cannot be null');
+        if (is_null($available_units)) {
+            throw new InvalidArgumentException('non-nullable available_units cannot be null');
         }
-        $this->container['poll'] = $poll;
 
-        return $this;
-    }
-
-    /**
-     * Gets message
-     *
-     * @return string|null
-     */
-    public function getMessage(): ?string
-    {
-        return $this->container['message'];
-    }
-
-    /**
-     * Sets message
-     *
-     * @param string|null $message message
-     *
-     * @return $this
-     */
-    public function setMessage(?string $message): static
-    {
-        if (is_null($message)) {
-            throw new InvalidArgumentException('non-nullable message cannot be null');
+        if (($available_units < 0)) {
+            throw new InvalidArgumentException('invalid value for $available_units when calling ChannelScopedAvailabilityChange., must be bigger than or equal to 0.');
         }
-        $this->container['message'] = $message;
+
+        $this->container['available_units'] = $available_units;
 
         return $this;
     }

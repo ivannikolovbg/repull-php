@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * VrboOnlyAvailabilityWrite Class Doc Comment
  *
- * @description Vrbo only. Either &#x60;operations[]&#x60;, or one change at the top level.
+ * @description The push goes to Vrbo only (a &#x60;ChannelScopedAvailabilityWrite&#x60; naming Vrbo, answered with the Vrbo calendar job). Either &#x60;operations[]&#x60;, or one change at the top level.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

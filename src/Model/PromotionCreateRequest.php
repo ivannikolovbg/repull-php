@@ -63,6 +63,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'string',
         'discount_percent' => 'int',
         'rules' => '\Repull\Model\PromotionRules',
+        'rate_plan_ids' => 'string[]',
         'hotel_id' => 'string'
     ];
 
@@ -77,6 +78,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => null,
         'discount_percent' => null,
         'rules' => null,
+        'rate_plan_ids' => null,
         'hotel_id' => null
     ];
 
@@ -91,6 +93,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => false,
         'discount_percent' => false,
         'rules' => false,
+        'rate_plan_ids' => false,
         'hotel_id' => false
     ];
 
@@ -175,6 +178,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'name',
         'discount_percent' => 'discountPercent',
         'rules' => 'rules',
+        'rate_plan_ids' => 'ratePlanIds',
         'hotel_id' => 'hotelId'
     ];
 
@@ -189,6 +193,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'setName',
         'discount_percent' => 'setDiscountPercent',
         'rules' => 'setRules',
+        'rate_plan_ids' => 'setRatePlanIds',
         'hotel_id' => 'setHotelId'
     ];
 
@@ -203,6 +208,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'name' => 'getName',
         'discount_percent' => 'getDiscountPercent',
         'rules' => 'getRules',
+        'rate_plan_ids' => 'getRatePlanIds',
         'hotel_id' => 'getHotelId'
     ];
 
@@ -240,6 +246,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
 
     public const CHANNEL_AIRBNB = 'airbnb';
     public const CHANNEL_BOOKING = 'booking';
+    public const CHANNEL_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -251,6 +258,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         return [
             self::CHANNEL_AIRBNB,
             self::CHANNEL_BOOKING,
+            self::CHANNEL_EXPEDIA,
         ];
     }
 
@@ -273,6 +281,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('discount_percent', $data ?? [], null);
         $this->setIfExists('rules', $data ?? [], null);
+        $this->setIfExists('rate_plan_ids', $data ?? [], null);
         $this->setIfExists('hotel_id', $data ?? [], null);
     }
 
@@ -396,7 +405,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets name
      *
-     * @param string|null $name Booking.com only; only you see it.
+     * @param string|null $name Booking.com and Expedia (required there; no \"_\"); only you see it.
      *
      * @return $this
      */
@@ -423,7 +432,7 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets discount_percent
      *
-     * @param int|null $discount_percent Booking.com only — Airbnb sets its own rates. Limits per type are in the catalog.
+     * @param int|null $discount_percent Booking.com and Expedia (1–75) — Airbnb sets its own rates. Limits per type are in the catalog. On an Expedia member-only deal it is the Blue tier (`rules.memberTiers`).
      *
      * @return $this
      */
@@ -460,6 +469,33 @@ class PromotionCreateRequest implements ModelInterface, ArrayAccess, JsonSeriali
             throw new InvalidArgumentException('non-nullable rules cannot be null');
         }
         $this->container['rules'] = $rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan_ids
+     *
+     * @return string[]|null
+     */
+    public function getRatePlanIds(): ?array
+    {
+        return $this->container['rate_plan_ids'];
+    }
+
+    /**
+     * Sets rate_plan_ids
+     *
+     * @param string[]|null $rate_plan_ids Expedia only: the rate plans the promotion covers (`GET /v1/listings/{id}/rate-plans`). Omitted: every rate plan of the property.
+     *
+     * @return $this
+     */
+    public function setRatePlanIds(?array $rate_plan_ids): static
+    {
+        if (is_null($rate_plan_ids)) {
+            throw new InvalidArgumentException('non-nullable rate_plan_ids cannot be null');
+        }
+        $this->container['rate_plan_ids'] = $rate_plan_ids;
 
         return $this;
     }

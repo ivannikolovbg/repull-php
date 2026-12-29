@@ -1,6 +1,6 @@
 <?php
 /**
- * ReportGuestMisconductRequestDamage
+ * ExpediaInvalidCardReport
  *
  * PHP version 8.1
  *
@@ -34,15 +34,15 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * ReportGuestMisconductRequestDamage Class Doc Comment
+ * ExpediaInvalidCardReport Class Doc Comment
  *
- * @description For the property-damage category: the damage, as the category&#39;s &#x60;additionalFields&#x60; describe it.
+ * @description An Expedia booking: Expedia asks the guest for a new card. &#x60;cancel&#x60; is refused.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess, JsonSerializable
+class ExpediaInvalidCardReport implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -51,7 +51,7 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'report_guest_misconduct_request_damage';
+    protected static string $openAPIModelName = 'ExpediaInvalidCardReport';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -59,9 +59,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'type_id' => 'int',
-        'cost' => 'float',
-        'unavailable' => 'bool'
+        'reason' => 'string',
+        'message' => 'string'
     ];
 
     /**
@@ -70,9 +69,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'type_id' => null,
-        'cost' => null,
-        'unavailable' => null
+        'reason' => null,
+        'message' => null
     ];
 
     /**
@@ -81,9 +79,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'type_id' => false,
-        'cost' => false,
-        'unavailable' => false
+        'reason' => false,
+        'message' => false
     ];
 
     /**
@@ -162,9 +159,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'type_id' => 'typeId',
-        'cost' => 'cost',
-        'unavailable' => 'unavailable'
+        'reason' => 'reason',
+        'message' => 'message'
     ];
 
     /**
@@ -173,9 +169,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $setters = [
-        'type_id' => 'setTypeId',
-        'cost' => 'setCost',
-        'unavailable' => 'setUnavailable'
+        'reason' => 'setReason',
+        'message' => 'setMessage'
     ];
 
     /**
@@ -184,9 +179,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $getters = [
-        'type_id' => 'getTypeId',
-        'cost' => 'getCost',
-        'unavailable' => 'getUnavailable'
+        'reason' => 'getReason',
+        'message' => 'getMessage'
     ];
 
     /**
@@ -221,6 +215,29 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
         return self::$openAPIModelName;
     }
 
+    public const REASON_INVALID_CARD_NUMBER = 'invalid_card_number';
+    public const REASON_INVALID_EXPIRATION_DATE = 'invalid_expiration_date';
+    public const REASON_INVALID_SECURITY_CODE = 'invalid_security_code';
+    public const REASON_INSUFFICIENT_FUNDS = 'insufficient_funds';
+    public const REASON_INVALID_ACCOUNT = 'invalid_account';
+    public const REASON_OTHER = 'other';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getReasonAllowableValues()
+    {
+        return [
+            self::REASON_INVALID_CARD_NUMBER,
+            self::REASON_INVALID_EXPIRATION_DATE,
+            self::REASON_INVALID_SECURITY_CODE,
+            self::REASON_INSUFFICIENT_FUNDS,
+            self::REASON_INVALID_ACCOUNT,
+            self::REASON_OTHER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -236,9 +253,8 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('type_id', $data ?? [], null);
-        $this->setIfExists('cost', $data ?? [], null);
-        $this->setIfExists('unavailable', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], null);
     }
 
     /**
@@ -266,18 +282,20 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
     {
         $invalidProperties = [];
 
-        if ($this->container['type_id'] === null) {
-            $invalidProperties[] = "'type_id' can't be null";
+        if ($this->container['reason'] === null) {
+            $invalidProperties[] = "'reason' can't be null";
         }
-        if (($this->container['type_id'] < 1)) {
-            $invalidProperties[] = "invalid value for 'type_id', must be bigger than or equal to 1.";
+        $allowedValues = self::getReasonAllowableValues();
+        if (!is_null($this->container['reason']) && !in_array($this->container['reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'reason', must be one of '%s'",
+                $this->container['reason'],
+                implode("', '", $allowedValues)
+            );
         }
 
-        if ($this->container['cost'] === null) {
-            $invalidProperties[] = "'cost' can't be null";
-        }
-        if (($this->container['cost'] < 0)) {
-            $invalidProperties[] = "invalid value for 'cost', must be bigger than or equal to 0.";
+        if (!is_null($this->container['message']) && (mb_strlen($this->container['message']) > 500)) {
+            $invalidProperties[] = "invalid value for 'message', the character length must be smaller than or equal to 500.";
         }
 
         return $invalidProperties;
@@ -293,92 +311,60 @@ class ReportGuestMisconductRequestDamage implements ModelInterface, ArrayAccess,
 
 
     /**
-     * Gets type_id
+     * Gets reason
      *
-     * @return int
+     * @return string
      */
-    public function getTypeId(): int
+    public function getReason(): string
     {
-        return $this->container['type_id'];
+        return $this->container['reason'];
     }
 
     /**
-     * Sets type_id
+     * Sets reason
      *
-     * @param int $type_id The damage type, a value from the category's `additionalFields`.
+     * @param string $reason Why the card is invalid (Partner Central's reasons).
      *
      * @return $this
      */
-    public function setTypeId(int $type_id): static
+    public function setReason(string $reason): static
     {
-        if (is_null($type_id)) {
-            throw new InvalidArgumentException('non-nullable type_id cannot be null');
+        if (is_null($reason)) {
+            throw new InvalidArgumentException('non-nullable reason cannot be null');
         }
-
-        if (($type_id < 1)) {
-            throw new InvalidArgumentException('invalid value for $type_id when calling ReportGuestMisconductRequestDamage., must be bigger than or equal to 1.');
-        }
-
-        $this->container['type_id'] = $type_id;
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['reason'] = $reason;
 
         return $this;
     }
 
     /**
-     * Gets cost
+     * Gets message
      *
-     * @return float
+     * @return string|null
      */
-    public function getCost(): float
+    public function getMessage(): ?string
     {
-        return $this->container['cost'];
+        return $this->container['message'];
     }
 
     /**
-     * Sets cost
+     * Sets message
      *
-     * @param float $cost The cost of the damage, in the property's currency.
+     * @param string|null $message Optional: a note Expedia passes to the guest with the request for a new card.
      *
      * @return $this
      */
-    public function setCost(float $cost): static
+    public function setMessage(?string $message): static
     {
-        if (is_null($cost)) {
-            throw new InvalidArgumentException('non-nullable cost cannot be null');
+        if (is_null($message)) {
+            throw new InvalidArgumentException('non-nullable message cannot be null');
+        }
+        if ((mb_strlen($message) > 500)) {
+            throw new InvalidArgumentException('invalid length for $message when calling ExpediaInvalidCardReport., must be smaller than or equal to 500.');
         }
 
-        if (($cost < 0)) {
-            throw new InvalidArgumentException('invalid value for $cost when calling ReportGuestMisconductRequestDamage., must be bigger than or equal to 0.');
-        }
-
-        $this->container['cost'] = $cost;
-
-        return $this;
-    }
-
-    /**
-     * Gets unavailable
-     *
-     * @return bool|null
-     */
-    public function getUnavailable(): ?bool
-    {
-        return $this->container['unavailable'];
-    }
-
-    /**
-     * Sets unavailable
-     *
-     * @param bool|null $unavailable `true` when the damage made the property unavailable to the next guests.
-     *
-     * @return $this
-     */
-    public function setUnavailable(?bool $unavailable): static
-    {
-        if (is_null($unavailable)) {
-            throw new InvalidArgumentException('non-nullable unavailable cannot be null');
-        }
-        $this->container['unavailable'] = $unavailable;
+        $this->container['message'] = $message;
 
         return $this;
     }

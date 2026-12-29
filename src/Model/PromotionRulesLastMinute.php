@@ -36,6 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * PromotionRulesLastMinute Class Doc Comment
  *
+ * @description Bookings made at most &#x60;value&#x60; days or hours before arrival. Expedia: &#x60;{\&quot;unit\&quot;: \&quot;day\&quot;, \&quot;value\&quot;: 1–30}&#x60; is its last-minute deal, &#x60;{\&quot;unit\&quot;: \&quot;hour\&quot;, \&quot;value\&quot;: 24}&#x60; its same-day deal.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

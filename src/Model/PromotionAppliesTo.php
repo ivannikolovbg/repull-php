@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * PromotionAppliesTo Class Doc Comment
  *
- * @description Booking.com only. An empty &#x60;rooms&#x60; list means every room on the property.
+ * @description Booking.com: the rooms (an empty &#x60;rooms&#x60; list means every room on the property). Expedia: the rate plans in &#x60;ratePlans&#x60;.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -311,7 +311,7 @@ class PromotionAppliesTo implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets rate_plans
      *
-     * @param string[]|null $rate_plans rate_plans
+     * @param string[]|null $rate_plans Expedia: the rate plan ids the promotion covers (`GET /v1/listings/{id}/rate-plans`).
      *
      * @return $this
      */

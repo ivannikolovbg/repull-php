@@ -66,7 +66,13 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         'closed_to_departure' => 'bool',
         'available_units' => 'int',
         'dates' => '\DateTime[]',
-        'property_ids' => 'int[]'
+        'property_ids' => 'int[]',
+        'channels' => 'string[]',
+        'operations' => '\Repull\Model\ChannelScopedAvailabilityChange[]',
+        'start_date' => '\DateTime',
+        'end_date' => '\DateTime',
+        'busy_subtype' => 'string',
+        'notes' => 'string'
     ];
 
     /**
@@ -83,7 +89,13 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         'closed_to_departure' => null,
         'available_units' => null,
         'dates' => 'date',
-        'property_ids' => null
+        'property_ids' => null,
+        'channels' => null,
+        'operations' => null,
+        'start_date' => 'date',
+        'end_date' => 'date',
+        'busy_subtype' => null,
+        'notes' => null
     ];
 
     /**
@@ -100,7 +112,13 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         'closed_to_departure' => false,
         'available_units' => false,
         'dates' => false,
-        'property_ids' => false
+        'property_ids' => false,
+        'channels' => false,
+        'operations' => false,
+        'start_date' => false,
+        'end_date' => false,
+        'busy_subtype' => false,
+        'notes' => false
     ];
 
     /**
@@ -187,7 +205,13 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         'closed_to_departure' => 'closedToDeparture',
         'available_units' => 'availableUnits',
         'dates' => 'dates',
-        'property_ids' => 'propertyIds'
+        'property_ids' => 'propertyIds',
+        'channels' => 'channels',
+        'operations' => 'operations',
+        'start_date' => 'startDate',
+        'end_date' => 'endDate',
+        'busy_subtype' => 'busySubtype',
+        'notes' => 'notes'
     ];
 
     /**
@@ -204,7 +228,13 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         'closed_to_departure' => 'setClosedToDeparture',
         'available_units' => 'setAvailableUnits',
         'dates' => 'setDates',
-        'property_ids' => 'setPropertyIds'
+        'property_ids' => 'setPropertyIds',
+        'channels' => 'setChannels',
+        'operations' => 'setOperations',
+        'start_date' => 'setStartDate',
+        'end_date' => 'setEndDate',
+        'busy_subtype' => 'setBusySubtype',
+        'notes' => 'setNotes'
     ];
 
     /**
@@ -221,7 +251,13 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         'closed_to_departure' => 'getClosedToDeparture',
         'available_units' => 'getAvailableUnits',
         'dates' => 'getDates',
-        'property_ids' => 'getPropertyIds'
+        'property_ids' => 'getPropertyIds',
+        'channels' => 'getChannels',
+        'operations' => 'getOperations',
+        'start_date' => 'getStartDate',
+        'end_date' => 'getEndDate',
+        'busy_subtype' => 'getBusySubtype',
+        'notes' => 'getNotes'
     ];
 
     /**
@@ -256,6 +292,42 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         return self::$openAPIModelName;
     }
 
+    public const CHANNELS_AIRBNB = 'airbnb';
+    public const CHANNELS_BOOKING = 'booking';
+    public const CHANNELS_VRBO = 'vrbo';
+    public const CHANNELS_EXPEDIA = 'expedia';
+    public const CHANNELS_TIKET = 'tiket';
+    public const BUSY_SUBTYPE_BLOCKED_BY_HOST = 'BLOCKED_BY_HOST';
+    public const BUSY_SUBTYPE_OUTSIDE_RESERVATION = 'OUTSIDE_RESERVATION';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getChannelsAllowableValues()
+    {
+        return [
+            self::CHANNELS_AIRBNB,
+            self::CHANNELS_BOOKING,
+            self::CHANNELS_VRBO,
+            self::CHANNELS_EXPEDIA,
+            self::CHANNELS_TIKET,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getBusySubtypeAllowableValues()
+    {
+        return [
+            self::BUSY_SUBTYPE_BLOCKED_BY_HOST,
+            self::BUSY_SUBTYPE_OUTSIDE_RESERVATION,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -280,6 +352,12 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('available_units', $data ?? [], null);
         $this->setIfExists('dates', $data ?? [], null);
         $this->setIfExists('property_ids', $data ?? [], null);
+        $this->setIfExists('channels', $data ?? [], null);
+        $this->setIfExists('operations', $data ?? [], null);
+        $this->setIfExists('start_date', $data ?? [], null);
+        $this->setIfExists('end_date', $data ?? [], null);
+        $this->setIfExists('busy_subtype', $data ?? [], null);
+        $this->setIfExists('notes', $data ?? [], null);
     }
 
     /**
@@ -331,6 +409,15 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
         }
         if ((count($this->container['property_ids']) > 500)) {
             $invalidProperties[] = "invalid value for 'property_ids', number of items must be less than or equal to 500.";
+        }
+
+        $allowedValues = self::getBusySubtypeAllowableValues();
+        if (!is_null($this->container['busy_subtype']) && !in_array($this->container['busy_subtype'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'busy_subtype', must be one of '%s'",
+                $this->container['busy_subtype'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -607,6 +694,178 @@ class AvailabilityBatchWriteRequest implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('invalid value for $property_ids when calling AvailabilityBatchWriteRequest., number of items must be less than or equal to 500.');
         }
         $this->container['property_ids'] = $property_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets channels
+     *
+     * @return string[]|null
+     */
+    public function getChannels(): ?array
+    {
+        return $this->container['channels'];
+    }
+
+    /**
+     * Sets channels
+     *
+     * @param string[]|null $channels Send the change to these channels only; the calendars are written either way. A `price` with `channels` is the price those channels show.
+     *
+     * @return $this
+     */
+    public function setChannels(?array $channels): static
+    {
+        if (is_null($channels)) {
+            throw new InvalidArgumentException('non-nullable channels cannot be null');
+        }
+        $allowedValues = self::getChannelsAllowableValues();
+        if (array_diff($channels, $allowedValues)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'channels', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['channels'] = $channels;
+
+        return $this;
+    }
+
+    /**
+     * Gets operations
+     *
+     * @return \Repull\Model\ChannelScopedAvailabilityChange[]|null
+     */
+    public function getOperations(): ?array
+    {
+        return $this->container['operations'];
+    }
+
+    /**
+     * Sets operations
+     *
+     * @param \Repull\Model\ChannelScopedAvailabilityChange[]|null $operations Several changes in one write, each with its own nights, applied to every property. Instead of `dates` + values.
+     *
+     * @return $this
+     */
+    public function setOperations(?array $operations): static
+    {
+        if (is_null($operations)) {
+            throw new InvalidArgumentException('non-nullable operations cannot be null');
+        }
+        $this->container['operations'] = $operations;
+
+        return $this;
+    }
+
+    /**
+     * Gets start_date
+     *
+     * @return \DateTime|null
+     */
+    public function getStartDate(): ?\DateTime
+    {
+        return $this->container['start_date'];
+    }
+
+    /**
+     * Sets start_date
+     *
+     * @param \DateTime|null $start_date With `endDate`, instead of `dates` (inclusive).
+     *
+     * @return $this
+     */
+    public function setStartDate(?\DateTime $start_date): static
+    {
+        if (is_null($start_date)) {
+            throw new InvalidArgumentException('non-nullable start_date cannot be null');
+        }
+        $this->container['start_date'] = $start_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets end_date
+     *
+     * @return \DateTime|null
+     */
+    public function getEndDate(): ?\DateTime
+    {
+        return $this->container['end_date'];
+    }
+
+    /**
+     * Sets end_date
+     *
+     * @param \DateTime|null $end_date end_date
+     *
+     * @return $this
+     */
+    public function setEndDate(?\DateTime $end_date): static
+    {
+        if (is_null($end_date)) {
+            throw new InvalidArgumentException('non-nullable end_date cannot be null');
+        }
+        $this->container['end_date'] = $end_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets busy_subtype
+     *
+     * @return string|null
+     */
+    public function getBusySubtype(): ?string
+    {
+        return $this->container['busy_subtype'];
+    }
+
+    /**
+     * Sets busy_subtype
+     *
+     * @param string|null $busy_subtype Airbnb: why blocked nights are blocked.
+     *
+     * @return $this
+     */
+    public function setBusySubtype(?string $busy_subtype): static
+    {
+        if (is_null($busy_subtype)) {
+            throw new InvalidArgumentException('non-nullable busy_subtype cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['busy_subtype'] = $busy_subtype;
+
+        return $this;
+    }
+
+    /**
+     * Gets notes
+     *
+     * @return string|null
+     */
+    public function getNotes(): ?string
+    {
+        return $this->container['notes'];
+    }
+
+    /**
+     * Sets notes
+     *
+     * @param string|null $notes Airbnb: the nights' note.
+     *
+     * @return $this
+     */
+    public function setNotes(?string $notes): static
+    {
+        if (is_null($notes)) {
+            throw new InvalidArgumentException('non-nullable notes cannot be null');
+        }
+        $this->container['notes'] = $notes;
 
         return $this;
     }

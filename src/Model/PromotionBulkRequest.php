@@ -374,7 +374,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets action
      *
-     * @param string $action `update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only).
+     * @param string $action `update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only). Expedia: `add` creates the promotion once per Expedia property (it belongs to the property) and answers it for each of that property’s listings; `remove` pauses the property’s running promotions of that type and audience.
      *
      * @return $this
      */

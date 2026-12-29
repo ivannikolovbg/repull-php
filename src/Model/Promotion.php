@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * Promotion Class Doc Comment
  *
- * @description One promotion on one listing. Airbnb sets the discount for its promotions (&#x60;discount.setBy: channel&#x60;); Booking.com promotions belong to the property and list the rooms they cover in &#x60;appliesTo&#x60;.
+ * @description One promotion on one listing. Airbnb sets the discount for its promotions (&#x60;discount.setBy: channel&#x60;); Booking.com promotions belong to the property and list the rooms they cover in &#x60;appliesTo&#x60;. Expedia promotions belong to the Expedia property the listing is a unit of and list the rate plans they cover in &#x60;appliesTo.ratePlans&#x60;; their &#x60;id&#x60; is Expedia’s promotion id (a UUID for a member-only deal with tiers).
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -331,6 +331,7 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
 
     public const CHANNEL_AIRBNB = 'airbnb';
     public const CHANNEL_BOOKING = 'booking';
+    public const CHANNEL_EXPEDIA = 'expedia';
     public const STATUS_ACTIVE = 'active';
     public const STATUS_SCHEDULED = 'scheduled';
     public const STATUS_ELIGIBLE = 'eligible';
@@ -351,6 +352,7 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
         return [
             self::CHANNEL_AIRBNB,
             self::CHANNEL_BOOKING,
+            self::CHANNEL_EXPEDIA,
         ];
     }
 
@@ -628,7 +630,7 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets channel_type
      *
-     * @param string|null $channel_type The channel’s own name, e.g. `HIGH_RATED_GUEST_DISCOUNT`, `basic`, `campaign_getaway`.
+     * @param string|null $channel_type The channel’s own name, e.g. `HIGH_RATED_GUEST_DISCOUNT`, `basic`, `campaign_getaway`. Expedia: `basic`, `early_booking`, `last_minute`, `same_day`, `mobile`, `members_only`, `package`, `international`.
      *
      * @return $this
      */
@@ -682,7 +684,7 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets channel_property_id
      *
-     * @param string|null $channel_property_id Airbnb listing id, or the Booking.com property (hotel id) the promotion belongs to.
+     * @param string|null $channel_property_id Airbnb listing id, or the Booking.com property (hotel id) / Expedia property id the promotion belongs to.
      *
      * @return $this
      */
@@ -743,7 +745,7 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param string|null $status `eligible`: the listing qualifies but is not enrolled (Airbnb new listing promotion). `inactive`: switched off; Booking.com keeps deactivated promotions.
+     * @param string|null $status `eligible`: the listing qualifies but is not enrolled (Airbnb new listing promotion). `inactive`: switched off; Booking.com keeps deactivated promotions, and an Expedia promotion is paused (Expedia has no delete).
      *
      * @return $this
      */
@@ -771,7 +773,7 @@ class Promotion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets managed_by
      *
-     * @param string|null $managed_by `channel`: created in the channel’s own tools and read-only here (Airbnb Custom promotions).
+     * @param string|null $managed_by `channel`: created in the channel’s own tools and read-only here (Airbnb Custom promotions, Expedia contracted deals).
      *
      * @return $this
      */

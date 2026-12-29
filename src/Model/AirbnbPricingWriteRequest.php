@@ -502,7 +502,7 @@ class AirbnbPricingWriteRequest implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets settings
      *
-     * @param array<string,mixed>|null $settings Required for `type: \"standard\" | \"rate-plan\"` — the pricing-settings object to PUT. With `type: \"fees\"` it is the raw alternative to `fees`: `{\"standard_fees\": [...]}` **replaces every fee** on the listing (Airbnb does not merge), so send the complete list. Prefer `fees`.
+     * @param array<string,mixed>|null $settings Required for `type: \"standard\" | \"rate-plan\"`. With `type: \"standard\"`, only the fields you send are changed (e.g. `{\"guests_included\": 2, \"price_per_extra_person\": 10}`); `default_pricing_rules` and `pass_through_taxes` are sent as the whole list. With `type: \"rate-plan\"`, the whole rate-plan settings object. With `type: \"fees\"` it is the raw alternative to `fees`: `{\"standard_fees\": [...]}` **replaces every fee** on the listing (Airbnb does not merge), so send the complete list. Prefer `fees`.
      *
      * @return $this
      */

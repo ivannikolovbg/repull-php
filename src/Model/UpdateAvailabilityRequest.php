@@ -66,8 +66,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'closed_to_departure' => 'bool',
         'available_units' => 'int',
         'dates' => 'string[]',
-        'rate_plan_id' => 'string',
+        'operations' => '\Repull\Model\AirbnbOnlyAvailabilityWriteOperationsInner[]',
         'channels' => 'string[]',
+        'rate_plan_id' => 'string',
         'occupancy_prices' => '\Repull\Model\OccupancyPrice[]',
         'currency' => 'string',
         'min_nights_arrival' => 'int',
@@ -76,7 +77,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'max_advance_res' => 'string',
         'closed' => 'bool',
         'verify' => 'bool',
-        'operations' => '\Repull\Model\AirbnbOnlyAvailabilityWriteOperationsInner[]',
         'start_date' => '\DateTime',
         'end_date' => '\DateTime',
         'busy_subtype' => 'string',
@@ -97,8 +97,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'closed_to_departure' => null,
         'available_units' => null,
         'dates' => null,
-        'rate_plan_id' => null,
+        'operations' => null,
         'channels' => null,
+        'rate_plan_id' => null,
         'occupancy_prices' => null,
         'currency' => null,
         'min_nights_arrival' => null,
@@ -107,7 +108,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'max_advance_res' => null,
         'closed' => null,
         'verify' => null,
-        'operations' => null,
         'start_date' => 'date',
         'end_date' => 'date',
         'busy_subtype' => null,
@@ -128,8 +128,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'closed_to_departure' => false,
         'available_units' => false,
         'dates' => false,
-        'rate_plan_id' => false,
+        'operations' => false,
         'channels' => false,
+        'rate_plan_id' => false,
         'occupancy_prices' => false,
         'currency' => false,
         'min_nights_arrival' => false,
@@ -138,7 +139,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'max_advance_res' => false,
         'closed' => false,
         'verify' => false,
-        'operations' => false,
         'start_date' => false,
         'end_date' => false,
         'busy_subtype' => false,
@@ -229,8 +229,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'closed_to_departure' => 'closedToDeparture',
         'available_units' => 'availableUnits',
         'dates' => 'dates',
-        'rate_plan_id' => 'ratePlanId',
+        'operations' => 'operations',
         'channels' => 'channels',
+        'rate_plan_id' => 'ratePlanId',
         'occupancy_prices' => 'occupancyPrices',
         'currency' => 'currency',
         'min_nights_arrival' => 'minNightsArrival',
@@ -239,7 +240,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'max_advance_res' => 'maxAdvanceRes',
         'closed' => 'closed',
         'verify' => 'verify',
-        'operations' => 'operations',
         'start_date' => 'startDate',
         'end_date' => 'endDate',
         'busy_subtype' => 'busySubtype',
@@ -260,8 +260,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'closed_to_departure' => 'setClosedToDeparture',
         'available_units' => 'setAvailableUnits',
         'dates' => 'setDates',
-        'rate_plan_id' => 'setRatePlanId',
+        'operations' => 'setOperations',
         'channels' => 'setChannels',
+        'rate_plan_id' => 'setRatePlanId',
         'occupancy_prices' => 'setOccupancyPrices',
         'currency' => 'setCurrency',
         'min_nights_arrival' => 'setMinNightsArrival',
@@ -270,7 +271,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'max_advance_res' => 'setMaxAdvanceRes',
         'closed' => 'setClosed',
         'verify' => 'setVerify',
-        'operations' => 'setOperations',
         'start_date' => 'setStartDate',
         'end_date' => 'setEndDate',
         'busy_subtype' => 'setBusySubtype',
@@ -291,8 +291,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'closed_to_departure' => 'getClosedToDeparture',
         'available_units' => 'getAvailableUnits',
         'dates' => 'getDates',
-        'rate_plan_id' => 'getRatePlanId',
+        'operations' => 'getOperations',
         'channels' => 'getChannels',
+        'rate_plan_id' => 'getRatePlanId',
         'occupancy_prices' => 'getOccupancyPrices',
         'currency' => 'getCurrency',
         'min_nights_arrival' => 'getMinNightsArrival',
@@ -301,7 +302,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         'max_advance_res' => 'getMaxAdvanceRes',
         'closed' => 'getClosed',
         'verify' => 'getVerify',
-        'operations' => 'getOperations',
         'start_date' => 'getStartDate',
         'end_date' => 'getEndDate',
         'busy_subtype' => 'getBusySubtype',
@@ -391,8 +391,9 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('closed_to_departure', $data ?? [], null);
         $this->setIfExists('available_units', $data ?? [], null);
         $this->setIfExists('dates', $data ?? [], null);
-        $this->setIfExists('rate_plan_id', $data ?? [], null);
+        $this->setIfExists('operations', $data ?? [], null);
         $this->setIfExists('channels', $data ?? [], null);
+        $this->setIfExists('rate_plan_id', $data ?? [], null);
         $this->setIfExists('occupancy_prices', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('min_nights_arrival', $data ?? [], null);
@@ -401,7 +402,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('max_advance_res', $data ?? [], null);
         $this->setIfExists('closed', $data ?? [], null);
         $this->setIfExists('verify', $data ?? [], true);
-        $this->setIfExists('operations', $data ?? [], null);
         $this->setIfExists('start_date', $data ?? [], null);
         $this->setIfExists('end_date', $data ?? [], null);
         $this->setIfExists('busy_subtype', $data ?? [], null);
@@ -444,11 +444,14 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
         if ($this->container['dates'] === null) {
             $invalidProperties[] = "'dates' can't be null";
         }
-        if ($this->container['rate_plan_id'] === null) {
-            $invalidProperties[] = "'rate_plan_id' can't be null";
+        if ($this->container['operations'] === null) {
+            $invalidProperties[] = "'operations' can't be null";
         }
         if ($this->container['channels'] === null) {
             $invalidProperties[] = "'channels' can't be null";
+        }
+        if ($this->container['rate_plan_id'] === null) {
+            $invalidProperties[] = "'rate_plan_id' can't be null";
         }
         if (!is_null($this->container['min_nights_arrival']) && ($this->container['min_nights_arrival'] < 0)) {
             $invalidProperties[] = "invalid value for 'min_nights_arrival', must be bigger than or equal to 0.";
@@ -706,28 +709,28 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
     }
 
     /**
-     * Gets rate_plan_id
+     * Gets operations
      *
-     * @return string
+     * @return \Repull\Model\AirbnbOnlyAvailabilityWriteOperationsInner[]
      */
-    public function getRatePlanId(): string
+    public function getOperations(): array
     {
-        return $this->container['rate_plan_id'];
+        return $this->container['operations'];
     }
 
     /**
-     * Sets rate_plan_id
+     * Sets operations
      *
-     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id): a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or from `GET /v1/listings/{id}/rate-plans`.
+     * @param \Repull\Model\AirbnbOnlyAvailabilityWriteOperationsInner[] $operations Several changes in one call, each with its own dates.
      *
      * @return $this
      */
-    public function setRatePlanId(string $rate_plan_id): static
+    public function setOperations(array $operations): static
     {
-        if (is_null($rate_plan_id)) {
-            throw new InvalidArgumentException('non-nullable rate_plan_id cannot be null');
+        if (is_null($operations)) {
+            throw new InvalidArgumentException('non-nullable operations cannot be null');
         }
-        $this->container['rate_plan_id'] = $rate_plan_id;
+        $this->container['operations'] = $operations;
 
         return $this;
     }
@@ -764,6 +767,33 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
             );
         }
         $this->container['channels'] = $channels;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan_id
+     *
+     * @return string
+     */
+    public function getRatePlanId(): string
+    {
+        return $this->container['rate_plan_id'];
+    }
+
+    /**
+     * Sets rate_plan_id
+     *
+     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id): a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or from `GET /v1/listings/{id}/rate-plans`.
+     *
+     * @return $this
+     */
+    public function setRatePlanId(string $rate_plan_id): static
+    {
+        if (is_null($rate_plan_id)) {
+            throw new InvalidArgumentException('non-nullable rate_plan_id cannot be null');
+        }
+        $this->container['rate_plan_id'] = $rate_plan_id;
 
         return $this;
     }
@@ -990,33 +1020,6 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable verify cannot be null');
         }
         $this->container['verify'] = $verify;
-
-        return $this;
-    }
-
-    /**
-     * Gets operations
-     *
-     * @return \Repull\Model\AirbnbOnlyAvailabilityWriteOperationsInner[]|null
-     */
-    public function getOperations(): ?array
-    {
-        return $this->container['operations'];
-    }
-
-    /**
-     * Sets operations
-     *
-     * @param \Repull\Model\AirbnbOnlyAvailabilityWriteOperationsInner[]|null $operations Several changes in one call, each with its own dates.
-     *
-     * @return $this
-     */
-    public function setOperations(?array $operations): static
-    {
-        if (is_null($operations)) {
-            throw new InvalidArgumentException('non-nullable operations cannot be null');
-        }
-        $this->container['operations'] = $operations;
 
         return $this;
     }

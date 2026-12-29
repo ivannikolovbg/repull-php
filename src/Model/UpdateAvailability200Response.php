@@ -60,6 +60,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     protected static array $openAPITypes = [
         'listing_ids' => 'string[]',
         'dates' => 'int',
+        'operations' => 'int',
         'synced' => '\Repull\Model\AvailabilityWriteResultSynced',
         'kept_closed' => '\Repull\Model\KeptClosedNight[]',
         'warning' => 'string',
@@ -83,6 +84,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     protected static array $openAPIFormats = [
         'listing_ids' => null,
         'dates' => null,
+        'operations' => null,
         'synced' => null,
         'kept_closed' => null,
         'warning' => null,
@@ -106,6 +108,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     protected static array $openAPINullables = [
         'listing_ids' => false,
         'dates' => false,
+        'operations' => false,
         'synced' => false,
         'kept_closed' => false,
         'warning' => false,
@@ -199,6 +202,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     protected static array $attributeMap = [
         'listing_ids' => 'listingIds',
         'dates' => 'dates',
+        'operations' => 'operations',
         'synced' => 'synced',
         'kept_closed' => 'keptClosed',
         'warning' => 'warning',
@@ -222,6 +226,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     protected static array $setters = [
         'listing_ids' => 'setListingIds',
         'dates' => 'setDates',
+        'operations' => 'setOperations',
         'synced' => 'setSynced',
         'kept_closed' => 'setKeptClosed',
         'warning' => 'setWarning',
@@ -245,6 +250,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     protected static array $getters = [
         'listing_ids' => 'getListingIds',
         'dates' => 'getDates',
+        'operations' => 'getOperations',
         'synced' => 'getSynced',
         'kept_closed' => 'getKeptClosed',
         'warning' => 'getWarning',
@@ -358,6 +364,7 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     {
         $this->setIfExists('listing_ids', $data ?? [], null);
         $this->setIfExists('dates', $data ?? [], null);
+        $this->setIfExists('operations', $data ?? [], null);
         $this->setIfExists('synced', $data ?? [], null);
         $this->setIfExists('kept_closed', $data ?? [], null);
         $this->setIfExists('warning', $data ?? [], null);
@@ -487,6 +494,33 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('non-nullable dates cannot be null');
         }
         $this->container['dates'] = $dates;
+
+        return $this;
+    }
+
+    /**
+     * Gets operations
+     *
+     * @return int|null
+     */
+    public function getOperations(): ?int
+    {
+        return $this->container['operations'];
+    }
+
+    /**
+     * Sets operations
+     *
+     * @param int|null $operations How many operations were applied: the length of `operations[]`, or 1 for a write with one value set.
+     *
+     * @return $this
+     */
+    public function setOperations(?int $operations): static
+    {
+        if (is_null($operations)) {
+            throw new InvalidArgumentException('non-nullable operations cannot be null');
+        }
+        $this->container['operations'] = $operations;
 
         return $this;
     }

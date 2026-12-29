@@ -71,8 +71,8 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
         'fees' => '\Repull\Model\TransactionFees',
         'payout' => '\Repull\Model\TransactionPayout',
         'confirmation_code' => 'string',
-        'reservation_id' => 'int',
-        'listing_id' => 'int',
+        'reservation_id' => 'string',
+        'listing_id' => 'string',
         'on_inactive_listing' => 'bool',
         'collapsed_line_count' => 'int',
         'synced_at' => '\DateTime',
@@ -802,9 +802,9 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets reservation_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getReservationId(): ?int
+    public function getReservationId(): ?string
     {
         return $this->container['reservation_id'];
     }
@@ -812,11 +812,11 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets reservation_id
      *
-     * @param int|null $reservation_id reservation_id
+     * @param string|null $reservation_id The Repull reservation id, when the reservation is in the workspace. A string, like every id in API responses.
      *
      * @return $this
      */
-    public function setReservationId(?int $reservation_id): static
+    public function setReservationId(?string $reservation_id): static
     {
         if (is_null($reservation_id)) {
             array_push($this->openAPINullablesSetToNull, 'reservation_id');
@@ -836,9 +836,9 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets listing_id
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getListingId(): ?int
+    public function getListingId(): ?string
     {
         return $this->container['listing_id'];
     }
@@ -846,11 +846,11 @@ class Transaction implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets listing_id
      *
-     * @param int|null $listing_id listing_id
+     * @param string|null $listing_id The Repull listing id. A string, like every id in API responses. The channel's own listing id is in `details` (e.g. `details.airbnb.airbnbListingId`).
      *
      * @return $this
      */
-    public function setListingId(?int $listing_id): static
+    public function setListingId(?string $listing_id): static
     {
         if (is_null($listing_id)) {
             array_push($this->openAPINullablesSetToNull, 'listing_id');

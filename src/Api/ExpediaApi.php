@@ -212,6 +212,9 @@ class ExpediaApi
         'listExpediaTransactions' => [
             'application/json',
         ],
+        'patchExpediaListingConnectivity' => [
+            'application/json',
+        ],
         'refreshExpediaProperty' => [
             'application/json',
         ],
@@ -264,6 +267,9 @@ class ExpediaApi
             'application/json',
         ],
         'updateExpediaListingCheckinGuide' => [
+            'application/json',
+        ],
+        'updateExpediaListingConnectivity' => [
             'application/json',
         ],
         'updateExpediaListingDescriptions' => [
@@ -1910,6 +1916,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     * @deprecated
      */
     public function bulkUpdateExpediaListingRates(
         int $id,
@@ -1935,6 +1942,7 @@ class ExpediaApi
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array of \Repull\Model\CreateExpediaAlteration201Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function bulkUpdateExpediaListingRatesWithHttpInfo(
         int $id,
@@ -2107,6 +2115,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function bulkUpdateExpediaListingRatesAsync(
         int $id,
@@ -2135,6 +2144,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function bulkUpdateExpediaListingRatesAsyncWithHttpInfo(
         int $id,
@@ -2192,6 +2202,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function bulkUpdateExpediaListingRatesRequest(
         int $id,
@@ -8820,13 +8831,13 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
+     * @return \Repull\Model\GetExpediaListingConnectivity200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
      */
     public function getExpediaListingConnectivity(
         int $id,
         ?bool $wait = null,
         string $contentType = self::contentTypes['getExpediaListingConnectivity'][0]
-    ): \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
+    ): \Repull\Model\GetExpediaListingConnectivity200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error
     {
         list($response) = $this->getExpediaListingConnectivityWithHttpInfo($id, $wait, $contentType);
         return $response;
@@ -8843,7 +8854,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\GetExpediaListingAmenities200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\GetExpediaListingConnectivity200Response|\Repull\Model\GetExpediaListingAmenities202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getExpediaListingConnectivityWithHttpInfo(
         int $id,
@@ -8878,7 +8889,7 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\GetExpediaListingAmenities200Response',
+                        '\Repull\Model\GetExpediaListingConnectivity200Response',
                         $request,
                         $response,
                     );
@@ -8935,7 +8946,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\GetExpediaListingAmenities200Response',
+                '\Repull\Model\GetExpediaListingConnectivity200Response',
                 $request,
                 $response,
             );
@@ -8944,7 +8955,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\GetExpediaListingAmenities200Response',
+                        '\Repull\Model\GetExpediaListingConnectivity200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9047,7 +9058,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['getExpediaListingConnectivity'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\GetExpediaListingAmenities200Response';
+        $returnType = '\Repull\Model\GetExpediaListingConnectivity200Response';
         $request = $this->getExpediaListingConnectivityRequest($id, $wait, $contentType);
 
         return $this->client
@@ -18041,6 +18052,419 @@ class ExpediaApi
     }
 
     /**
+     * Operation patchExpediaListingConnectivity
+     *
+     * Turn Rate Auto-Renewal off or on (PATCH)
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\UpdateExpediaListingConnectivity200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     */
+    public function patchExpediaListingConnectivity(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['patchExpediaListingConnectivity'][0]
+    ): \Repull\Model\UpdateExpediaListingConnectivity200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    {
+        list($response) = $this->patchExpediaListingConnectivityWithHttpInfo($id, $update_expedia_listing_connectivity_request, $wait, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation patchExpediaListingConnectivityWithHttpInfo
+     *
+     * Turn Rate Auto-Renewal off or on (PATCH)
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\UpdateExpediaListingConnectivity200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function patchExpediaListingConnectivityWithHttpInfo(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['patchExpediaListingConnectivity'][0]
+    ): array
+    {
+        $request = $this->patchExpediaListingConnectivityRequest($id, $update_expedia_listing_connectivity_request, $wait, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\UpdateExpediaListingConnectivity200Response',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\UpdateExpediaListingConnectivity200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\UpdateExpediaListingConnectivity200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation patchExpediaListingConnectivityAsync
+     *
+     * Turn Rate Auto-Renewal off or on (PATCH)
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function patchExpediaListingConnectivityAsync(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['patchExpediaListingConnectivity'][0]
+    ): PromiseInterface
+    {
+        return $this->patchExpediaListingConnectivityAsyncWithHttpInfo($id, $update_expedia_listing_connectivity_request, $wait, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation patchExpediaListingConnectivityAsyncWithHttpInfo
+     *
+     * Turn Rate Auto-Renewal off or on (PATCH)
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function patchExpediaListingConnectivityAsyncWithHttpInfo(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['patchExpediaListingConnectivity'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\UpdateExpediaListingConnectivity200Response';
+        $request = $this->patchExpediaListingConnectivityRequest($id, $update_expedia_listing_connectivity_request, $wait, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'patchExpediaListingConnectivity'
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function patchExpediaListingConnectivityRequest(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['patchExpediaListingConnectivity'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling patchExpediaListingConnectivity'
+            );
+        }
+
+        // verify the required parameter 'update_expedia_listing_connectivity_request' is set
+        if ($update_expedia_listing_connectivity_request === null || (is_array($update_expedia_listing_connectivity_request) && count($update_expedia_listing_connectivity_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $update_expedia_listing_connectivity_request when calling patchExpediaListingConnectivity'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/expedia/listings/{id}/connectivity';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $wait,
+            'wait', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_expedia_listing_connectivity_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_expedia_listing_connectivity_request));
+            } else {
+                $httpBody = $update_expedia_listing_connectivity_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation refreshExpediaProperty
      *
      * Re-read an Expedia property
@@ -23481,14 +23905,14 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array<string,mixed>|\Repull\Model\Error
+     * @return \Repull\Model\UpdateExpediaListingAvailability200Response|\Repull\Model\Error
      * @deprecated
      */
     public function updateExpediaListingAvailability(
         int $id,
         \Repull\Model\UpdateExpediaListingAvailabilityRequest $update_expedia_listing_availability_request,
         string $contentType = self::contentTypes['updateExpediaListingAvailability'][0]
-    ): array|\Repull\Model\Error
+    ): \Repull\Model\UpdateExpediaListingAvailability200Response|\Repull\Model\Error
     {
         list($response) = $this->updateExpediaListingAvailabilityWithHttpInfo($id, $update_expedia_listing_availability_request, $contentType);
         return $response;
@@ -23505,7 +23929,7 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of array<string,mixed>|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\UpdateExpediaListingAvailability200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function updateExpediaListingAvailabilityWithHttpInfo(
@@ -23541,7 +23965,7 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'array<string,mixed>',
+                        '\Repull\Model\UpdateExpediaListingAvailability200Response',
                         $request,
                         $response,
                     );
@@ -23586,7 +24010,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                'array<string,mixed>',
+                '\Repull\Model\UpdateExpediaListingAvailability200Response',
                 $request,
                 $response,
             );
@@ -23595,7 +24019,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'array<string,mixed>',
+                        '\Repull\Model\UpdateExpediaListingAvailability200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -23684,7 +24108,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['updateExpediaListingAvailability'][0]
     ): PromiseInterface
     {
-        $returnType = 'array<string,mixed>';
+        $returnType = '\Repull\Model\UpdateExpediaListingAvailability200Response';
         $request = $this->updateExpediaListingAvailabilityRequest($id, $update_expedia_listing_availability_request, $contentType);
 
         return $this->client
@@ -25027,6 +25451,419 @@ class ExpediaApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_expedia_listing_checkin_guide_request));
             } else {
                 $httpBody = $update_expedia_listing_checkin_guide_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateExpediaListingConnectivity
+     *
+     * Turn Rate Auto-Renewal off or on
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Repull\Model\UpdateExpediaListingConnectivity200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+     */
+    public function updateExpediaListingConnectivity(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['updateExpediaListingConnectivity'][0]
+    ): \Repull\Model\UpdateExpediaListingConnectivity200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error
+    {
+        list($response) = $this->updateExpediaListingConnectivityWithHttpInfo($id, $update_expedia_listing_connectivity_request, $wait, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateExpediaListingConnectivityWithHttpInfo
+     *
+     * Turn Rate Auto-Renewal off or on
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Repull\Model\UpdateExpediaListingConnectivity200Response|\Repull\Model\CreateExpediaAlteration202Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateExpediaListingConnectivityWithHttpInfo(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['updateExpediaListingConnectivity'][0]
+    ): array
+    {
+        $request = $this->updateExpediaListingConnectivityRequest($id, $update_expedia_listing_connectivity_request, $wait, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\UpdateExpediaListingConnectivity200Response',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Repull\Model\UpdateExpediaListingConnectivity200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\UpdateExpediaListingConnectivity200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\CreateExpediaAlteration202Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateExpediaListingConnectivityAsync
+     *
+     * Turn Rate Auto-Renewal off or on
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateExpediaListingConnectivityAsync(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['updateExpediaListingConnectivity'][0]
+    ): PromiseInterface
+    {
+        return $this->updateExpediaListingConnectivityAsyncWithHttpInfo($id, $update_expedia_listing_connectivity_request, $wait, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateExpediaListingConnectivityAsyncWithHttpInfo
+     *
+     * Turn Rate Auto-Renewal off or on
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function updateExpediaListingConnectivityAsyncWithHttpInfo(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['updateExpediaListingConnectivity'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Repull\Model\UpdateExpediaListingConnectivity200Response';
+        $request = $this->updateExpediaListingConnectivityRequest($id, $update_expedia_listing_connectivity_request, $wait, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateExpediaListingConnectivity'
+     *
+     * @param  int $id Repull listing id, mapped as a unit of an Expedia room type. (required)
+     * @param  \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request (required)
+     * @param  bool|null $wait &#x60;false&#x60;: queue the Partner Central job and answer 202 at once. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateExpediaListingConnectivity'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateExpediaListingConnectivityRequest(
+        int $id,
+        \Repull\Model\UpdateExpediaListingConnectivityRequest $update_expedia_listing_connectivity_request,
+        ?bool $wait = null,
+        string $contentType = self::contentTypes['updateExpediaListingConnectivity'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling updateExpediaListingConnectivity'
+            );
+        }
+
+        // verify the required parameter 'update_expedia_listing_connectivity_request' is set
+        if ($update_expedia_listing_connectivity_request === null || (is_array($update_expedia_listing_connectivity_request) && count($update_expedia_listing_connectivity_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $update_expedia_listing_connectivity_request when calling updateExpediaListingConnectivity'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/channels/expedia/listings/{id}/connectivity';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $wait,
+            'wait', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($update_expedia_listing_connectivity_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_expedia_listing_connectivity_request));
+            } else {
+                $httpBody = $update_expedia_listing_connectivity_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -27935,13 +28772,14 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array<string,mixed>|\Repull\Model\Error
+     * @return \Repull\Model\UpdateExpediaListingAvailability200Response|\Repull\Model\Error
+     * @deprecated
      */
     public function updateExpediaListingPricing(
         int $id,
         \Repull\Model\UpdateExpediaListingPricingRequest $update_expedia_listing_pricing_request,
         string $contentType = self::contentTypes['updateExpediaListingPricing'][0]
-    ): array|\Repull\Model\Error
+    ): \Repull\Model\UpdateExpediaListingAvailability200Response|\Repull\Model\Error
     {
         list($response) = $this->updateExpediaListingPricingWithHttpInfo($id, $update_expedia_listing_pricing_request, $contentType);
         return $response;
@@ -27958,7 +28796,8 @@ class ExpediaApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of array<string,mixed>|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\UpdateExpediaListingAvailability200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateExpediaListingPricingWithHttpInfo(
         int $id,
@@ -27993,7 +28832,7 @@ class ExpediaApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'array<string,mixed>',
+                        '\Repull\Model\UpdateExpediaListingAvailability200Response',
                         $request,
                         $response,
                     );
@@ -28038,7 +28877,7 @@ class ExpediaApi
             }
 
             return $this->handleResponseWithDataType(
-                'array<string,mixed>',
+                '\Repull\Model\UpdateExpediaListingAvailability200Response',
                 $request,
                 $response,
             );
@@ -28047,7 +28886,7 @@ class ExpediaApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'array<string,mixed>',
+                        '\Repull\Model\UpdateExpediaListingAvailability200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -28101,6 +28940,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateExpediaListingPricingAsync(
         int $id,
@@ -28127,6 +28967,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
+     * @deprecated
      */
     public function updateExpediaListingPricingAsyncWithHttpInfo(
         int $id,
@@ -28134,7 +28975,7 @@ class ExpediaApi
         string $contentType = self::contentTypes['updateExpediaListingPricing'][0]
     ): PromiseInterface
     {
-        $returnType = 'array<string,mixed>';
+        $returnType = '\Repull\Model\UpdateExpediaListingAvailability200Response';
         $request = $this->updateExpediaListingPricingRequest($id, $update_expedia_listing_pricing_request, $contentType);
 
         return $this->client
@@ -28182,6 +29023,7 @@ class ExpediaApi
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateExpediaListingPricingRequest(
         int $id,

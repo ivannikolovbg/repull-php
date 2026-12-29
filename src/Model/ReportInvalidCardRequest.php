@@ -36,6 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ReportInvalidCardRequest Class Doc Comment
  *
+ * @description Booking.com and Expedia take different reports: send the body of the booking&#39;s channel.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +59,9 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'cancel' => 'bool'
+        'cancel' => 'bool',
+        'reason' => 'string',
+        'message' => 'string'
     ];
 
     /**
@@ -67,7 +70,9 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'cancel' => null
+        'cancel' => null,
+        'reason' => null,
+        'message' => null
     ];
 
     /**
@@ -76,7 +81,9 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'cancel' => false
+        'cancel' => false,
+        'reason' => false,
+        'message' => false
     ];
 
     /**
@@ -155,7 +162,9 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'cancel' => 'cancel'
+        'cancel' => 'cancel',
+        'reason' => 'reason',
+        'message' => 'message'
     ];
 
     /**
@@ -164,7 +173,9 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $setters = [
-        'cancel' => 'setCancel'
+        'cancel' => 'setCancel',
+        'reason' => 'setReason',
+        'message' => 'setMessage'
     ];
 
     /**
@@ -173,7 +184,9 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $getters = [
-        'cancel' => 'getCancel'
+        'cancel' => 'getCancel',
+        'reason' => 'getReason',
+        'message' => 'getMessage'
     ];
 
     /**
@@ -208,6 +221,29 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
         return self::$openAPIModelName;
     }
 
+    public const REASON_INVALID_CARD_NUMBER = 'invalid_card_number';
+    public const REASON_INVALID_EXPIRATION_DATE = 'invalid_expiration_date';
+    public const REASON_INVALID_SECURITY_CODE = 'invalid_security_code';
+    public const REASON_INSUFFICIENT_FUNDS = 'insufficient_funds';
+    public const REASON_INVALID_ACCOUNT = 'invalid_account';
+    public const REASON_OTHER = 'other';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getReasonAllowableValues()
+    {
+        return [
+            self::REASON_INVALID_CARD_NUMBER,
+            self::REASON_INVALID_EXPIRATION_DATE,
+            self::REASON_INVALID_SECURITY_CODE,
+            self::REASON_INSUFFICIENT_FUNDS,
+            self::REASON_INVALID_ACCOUNT,
+            self::REASON_OTHER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -224,6 +260,8 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('cancel', $data ?? [], false);
+        $this->setIfExists('reason', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], null);
     }
 
     /**
@@ -250,6 +288,22 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        if ($this->container['reason'] === null) {
+            $invalidProperties[] = "'reason' can't be null";
+        }
+        $allowedValues = self::getReasonAllowableValues();
+        if (!is_null($this->container['reason']) && !in_array($this->container['reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'reason', must be one of '%s'",
+                $this->container['reason'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['message']) && (mb_strlen($this->container['message']) > 500)) {
+            $invalidProperties[] = "invalid value for 'message', the character length must be smaller than or equal to 500.";
+        }
 
         return $invalidProperties;
     }
@@ -286,6 +340,65 @@ class ReportInvalidCardRequest implements ModelInterface, ArrayAccess, JsonSeria
             throw new InvalidArgumentException('non-nullable cancel cannot be null');
         }
         $this->container['cancel'] = $cancel;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string
+     */
+    public function getReason(): string
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string $reason Why the card is invalid (Partner Central's reasons).
+     *
+     * @return $this
+     */
+    public function setReason(string $reason): static
+    {
+        if (is_null($reason)) {
+            throw new InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['reason'] = $reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets message
+     *
+     * @return string|null
+     */
+    public function getMessage(): ?string
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string|null $message Optional: a note Expedia passes to the guest with the request for a new card.
+     *
+     * @return $this
+     */
+    public function setMessage(?string $message): static
+    {
+        if (is_null($message)) {
+            throw new InvalidArgumentException('non-nullable message cannot be null');
+        }
+        if ((mb_strlen($message) > 500)) {
+            throw new InvalidArgumentException('invalid length for $message when calling ReportInvalidCardRequest., must be smaller than or equal to 500.');
+        }
+
+        $this->container['message'] = $message;
 
         return $this;
     }

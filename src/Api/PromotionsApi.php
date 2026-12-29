@@ -869,7 +869,8 @@ class PromotionsApi
      * Remove a promotion from a listing
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteListingPromotion'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -878,11 +879,12 @@ class PromotionsApi
      */
     public function deleteListingPromotion(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['deleteListingPromotion'][0]
     ): \Repull\Model\PromotionDeleteResponse|\Repull\Model\Error|null
     {
-        list($response) = $this->deleteListingPromotionWithHttpInfo($id, $promotion_id, $contentType);
+        list($response) = $this->deleteListingPromotionWithHttpInfo($id, $promotion_id, $channel, $contentType);
         return $response;
     }
 
@@ -892,7 +894,8 @@ class PromotionsApi
      * Remove a promotion from a listing
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteListingPromotion'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -901,11 +904,12 @@ class PromotionsApi
      */
     public function deleteListingPromotionWithHttpInfo(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['deleteListingPromotion'][0]
     ): array
     {
-        $request = $this->deleteListingPromotionRequest($id, $promotion_id, $contentType);
+        $request = $this->deleteListingPromotionRequest($id, $promotion_id, $channel, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1063,7 +1067,8 @@ class PromotionsApi
      * Remove a promotion from a listing
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1071,11 +1076,12 @@ class PromotionsApi
      */
     public function deleteListingPromotionAsync(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['deleteListingPromotion'][0]
     ): PromiseInterface
     {
-        return $this->deleteListingPromotionAsyncWithHttpInfo($id, $promotion_id, $contentType)
+        return $this->deleteListingPromotionAsyncWithHttpInfo($id, $promotion_id, $channel, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1089,7 +1095,8 @@ class PromotionsApi
      * Remove a promotion from a listing
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1097,12 +1104,13 @@ class PromotionsApi
      */
     public function deleteListingPromotionAsyncWithHttpInfo(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['deleteListingPromotion'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\PromotionDeleteResponse';
-        $request = $this->deleteListingPromotionRequest($id, $promotion_id, $contentType);
+        $request = $this->deleteListingPromotionRequest($id, $promotion_id, $channel, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1144,7 +1152,8 @@ class PromotionsApi
      * Create request for operation 'deleteListingPromotion'
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1152,7 +1161,8 @@ class PromotionsApi
      */
     public function deleteListingPromotionRequest(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['deleteListingPromotion'][0]
     ): Request
     {
@@ -1172,6 +1182,7 @@ class PromotionsApi
         }
 
 
+
         $resourcePath = '/v1/listings/{id}/promotions/{promotionId}';
         $formParams = [];
         $queryParams = [];
@@ -1179,6 +1190,16 @@ class PromotionsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
 
         // path params
@@ -1262,7 +1283,8 @@ class PromotionsApi
      * Get one promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPromotion'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1271,11 +1293,12 @@ class PromotionsApi
      */
     public function getListingPromotion(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['getListingPromotion'][0]
     ): \Repull\Model\PromotionResponse|\Repull\Model\Error
     {
-        list($response) = $this->getListingPromotionWithHttpInfo($id, $promotion_id, $contentType);
+        list($response) = $this->getListingPromotionWithHttpInfo($id, $promotion_id, $channel, $contentType);
         return $response;
     }
 
@@ -1285,7 +1308,8 @@ class PromotionsApi
      * Get one promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPromotion'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1294,11 +1318,12 @@ class PromotionsApi
      */
     public function getListingPromotionWithHttpInfo(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['getListingPromotion'][0]
     ): array
     {
-        $request = $this->getListingPromotionRequest($id, $promotion_id, $contentType);
+        $request = $this->getListingPromotionRequest($id, $promotion_id, $channel, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1428,7 +1453,8 @@ class PromotionsApi
      * Get one promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1436,11 +1462,12 @@ class PromotionsApi
      */
     public function getListingPromotionAsync(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['getListingPromotion'][0]
     ): PromiseInterface
     {
-        return $this->getListingPromotionAsyncWithHttpInfo($id, $promotion_id, $contentType)
+        return $this->getListingPromotionAsyncWithHttpInfo($id, $promotion_id, $channel, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1454,7 +1481,8 @@ class PromotionsApi
      * Get one promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1462,12 +1490,13 @@ class PromotionsApi
      */
     public function getListingPromotionAsyncWithHttpInfo(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['getListingPromotion'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\PromotionResponse';
-        $request = $this->getListingPromotionRequest($id, $promotion_id, $contentType);
+        $request = $this->getListingPromotionRequest($id, $promotion_id, $channel, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1509,7 +1538,8 @@ class PromotionsApi
      * Create request for operation 'getListingPromotion'
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1517,7 +1547,8 @@ class PromotionsApi
      */
     public function getListingPromotionRequest(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
+        ?string $channel = null,
         string $contentType = self::contentTypes['getListingPromotion'][0]
     ): Request
     {
@@ -1537,6 +1568,7 @@ class PromotionsApi
         }
 
 
+
         $resourcePath = '/v1/listings/{id}/promotions/{promotionId}';
         $formParams = [];
         $queryParams = [];
@@ -1544,6 +1576,16 @@ class PromotionsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
 
         // path params
@@ -1967,7 +2009,7 @@ class PromotionsApi
      * List a listing&#39;s promotions
      *
      * @param  int $id Listing ID (required)
-     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering (Expedia is always read live). (optional)
      * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
@@ -1992,7 +2034,7 @@ class PromotionsApi
      * List a listing&#39;s promotions
      *
      * @param  int $id Listing ID (required)
-     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering (Expedia is always read live). (optional)
      * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
@@ -2137,7 +2179,7 @@ class PromotionsApi
      * List a listing&#39;s promotions
      *
      * @param  int $id Listing ID (required)
-     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering (Expedia is always read live). (optional)
      * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
@@ -2165,7 +2207,7 @@ class PromotionsApi
      * List a listing&#39;s promotions
      *
      * @param  int $id Listing ID (required)
-     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering (Expedia is always read live). (optional)
      * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
@@ -2222,7 +2264,7 @@ class PromotionsApi
      * Create request for operation 'listListingPromotions'
      *
      * @param  int $id Listing ID (required)
-     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering. (optional)
+     * @param  bool|null $refresh Re-read Airbnb and Booking.com before answering (Expedia is always read live). (optional)
      * @param  string|null $status &#x60;enabled&#x60; (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with &#x60;status: inactive&#x60;). &#x60;disabled&#x60;: only the switched-off ones — Airbnb promotions a &#x60;DELETE&#x60; disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. &#x60;all&#x60;: both. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listListingPromotions'] to see the possible values for this operation
      *
@@ -2689,8 +2731,9 @@ class PromotionsApi
      * Change a promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
      * @param  \Repull\Model\PromotionUpdateRequest $promotion_update_request promotion_update_request (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPromotion'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2699,12 +2742,13 @@ class PromotionsApi
      */
     public function updateListingPromotion(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
         \Repull\Model\PromotionUpdateRequest $promotion_update_request,
+        ?string $channel = null,
         string $contentType = self::contentTypes['updateListingPromotion'][0]
     ): \Repull\Model\PromotionResponse|\Repull\Model\Error|null
     {
-        list($response) = $this->updateListingPromotionWithHttpInfo($id, $promotion_id, $promotion_update_request, $contentType);
+        list($response) = $this->updateListingPromotionWithHttpInfo($id, $promotion_id, $promotion_update_request, $channel, $contentType);
         return $response;
     }
 
@@ -2714,8 +2758,9 @@ class PromotionsApi
      * Change a promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
      * @param  \Repull\Model\PromotionUpdateRequest $promotion_update_request (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPromotion'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2724,12 +2769,13 @@ class PromotionsApi
      */
     public function updateListingPromotionWithHttpInfo(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
         \Repull\Model\PromotionUpdateRequest $promotion_update_request,
+        ?string $channel = null,
         string $contentType = self::contentTypes['updateListingPromotion'][0]
     ): array
     {
-        $request = $this->updateListingPromotionRequest($id, $promotion_id, $promotion_update_request, $contentType);
+        $request = $this->updateListingPromotionRequest($id, $promotion_id, $promotion_update_request, $channel, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2887,8 +2933,9 @@ class PromotionsApi
      * Change a promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
      * @param  \Repull\Model\PromotionUpdateRequest $promotion_update_request (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2896,12 +2943,13 @@ class PromotionsApi
      */
     public function updateListingPromotionAsync(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
         \Repull\Model\PromotionUpdateRequest $promotion_update_request,
+        ?string $channel = null,
         string $contentType = self::contentTypes['updateListingPromotion'][0]
     ): PromiseInterface
     {
-        return $this->updateListingPromotionAsyncWithHttpInfo($id, $promotion_id, $promotion_update_request, $contentType)
+        return $this->updateListingPromotionAsyncWithHttpInfo($id, $promotion_id, $promotion_update_request, $channel, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2915,8 +2963,9 @@ class PromotionsApi
      * Change a promotion
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
      * @param  \Repull\Model\PromotionUpdateRequest $promotion_update_request (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2924,13 +2973,14 @@ class PromotionsApi
      */
     public function updateListingPromotionAsyncWithHttpInfo(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
         \Repull\Model\PromotionUpdateRequest $promotion_update_request,
+        ?string $channel = null,
         string $contentType = self::contentTypes['updateListingPromotion'][0]
     ): PromiseInterface
     {
         $returnType = '\Repull\Model\PromotionResponse';
-        $request = $this->updateListingPromotionRequest($id, $promotion_id, $promotion_update_request, $contentType);
+        $request = $this->updateListingPromotionRequest($id, $promotion_id, $promotion_update_request, $channel, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2972,8 +3022,9 @@ class PromotionsApi
      * Create request for operation 'updateListingPromotion'
      *
      * @param  int $id Listing ID (required)
-     * @param  int $promotion_id Promotion ID (from the list) (required)
+     * @param  string $promotion_id Promotion ID (from the list). A string: Expedia member-only deals with tiers have UUID ids. (required)
      * @param  \Repull\Model\PromotionUpdateRequest $promotion_update_request (required)
+     * @param  string|null $channel &#x60;expedia&#x60;: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingPromotion'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2981,8 +3032,9 @@ class PromotionsApi
      */
     public function updateListingPromotionRequest(
         int $id,
-        int $promotion_id,
+        string $promotion_id,
         \Repull\Model\PromotionUpdateRequest $promotion_update_request,
+        ?string $channel = null,
         string $contentType = self::contentTypes['updateListingPromotion'][0]
     ): Request
     {
@@ -3009,6 +3061,7 @@ class PromotionsApi
         }
 
 
+
         $resourcePath = '/v1/listings/{id}/promotions/{promotionId}';
         $formParams = [];
         $queryParams = [];
@@ -3016,6 +3069,16 @@ class PromotionsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $channel,
+            'channel', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            null // openApiFormat
+        ) ?? []);
 
 
         // path params

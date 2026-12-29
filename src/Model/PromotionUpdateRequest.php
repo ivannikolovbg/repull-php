@@ -62,6 +62,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'discount_percent' => 'int',
         'rules' => '\Repull\Model\PromotionRules',
         'confirm_shared' => 'bool',
+        'rate_plan_ids' => 'string[]',
+        'active' => 'bool',
         'blackout_dates' => '\Repull\Model\PromotionBlackoutDatesChange'
     ];
 
@@ -75,6 +77,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'discount_percent' => null,
         'rules' => null,
         'confirm_shared' => null,
+        'rate_plan_ids' => null,
+        'active' => null,
         'blackout_dates' => null
     ];
 
@@ -88,6 +92,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'discount_percent' => false,
         'rules' => false,
         'confirm_shared' => false,
+        'rate_plan_ids' => false,
+        'active' => false,
         'blackout_dates' => false
     ];
 
@@ -171,6 +177,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'discount_percent' => 'discountPercent',
         'rules' => 'rules',
         'confirm_shared' => 'confirmShared',
+        'rate_plan_ids' => 'ratePlanIds',
+        'active' => 'active',
         'blackout_dates' => 'blackoutDates'
     ];
 
@@ -184,6 +192,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'discount_percent' => 'setDiscountPercent',
         'rules' => 'setRules',
         'confirm_shared' => 'setConfirmShared',
+        'rate_plan_ids' => 'setRatePlanIds',
+        'active' => 'setActive',
         'blackout_dates' => 'setBlackoutDates'
     ];
 
@@ -197,6 +207,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         'discount_percent' => 'getDiscountPercent',
         'rules' => 'getRules',
         'confirm_shared' => 'getConfirmShared',
+        'rate_plan_ids' => 'getRatePlanIds',
+        'active' => 'getActive',
         'blackout_dates' => 'getBlackoutDates'
     ];
 
@@ -251,6 +263,8 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('discount_percent', $data ?? [], null);
         $this->setIfExists('rules', $data ?? [], null);
         $this->setIfExists('confirm_shared', $data ?? [], null);
+        $this->setIfExists('rate_plan_ids', $data ?? [], null);
+        $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('blackout_dates', $data ?? [], null);
     }
 
@@ -395,6 +409,60 @@ class PromotionUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
             throw new InvalidArgumentException('non-nullable confirm_shared cannot be null');
         }
         $this->container['confirm_shared'] = $confirm_shared;
+
+        return $this;
+    }
+
+    /**
+     * Gets rate_plan_ids
+     *
+     * @return string[]|null
+     */
+    public function getRatePlanIds(): ?array
+    {
+        return $this->container['rate_plan_ids'];
+    }
+
+    /**
+     * Sets rate_plan_ids
+     *
+     * @param string[]|null $rate_plan_ids Expedia only: the rate plans the promotion covers.
+     *
+     * @return $this
+     */
+    public function setRatePlanIds(?array $rate_plan_ids): static
+    {
+        if (is_null($rate_plan_ids)) {
+            throw new InvalidArgumentException('non-nullable rate_plan_ids cannot be null');
+        }
+        $this->container['rate_plan_ids'] = $rate_plan_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets active
+     *
+     * @return bool|null
+     */
+    public function getActive(): ?bool
+    {
+        return $this->container['active'];
+    }
+
+    /**
+     * Sets active
+     *
+     * @param bool|null $active Expedia only: `false` pauses the promotion (how Expedia ends one), `true` resumes it. Can be sent alone, or with the changes.
+     *
+     * @return $this
+     */
+    public function setActive(?bool $active): static
+    {
+        if (is_null($active)) {
+            throw new InvalidArgumentException('non-nullable active cannot be null');
+        }
+        $this->container['active'] = $active;
 
         return $this;
     }

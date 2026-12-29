@@ -234,6 +234,7 @@ class PromotionCatalogChannelsInner implements ModelInterface, ArrayAccess, Json
 
     public const CHANNEL_AIRBNB = 'airbnb';
     public const CHANNEL_BOOKING = 'booking';
+    public const CHANNEL_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -245,6 +246,7 @@ class PromotionCatalogChannelsInner implements ModelInterface, ArrayAccess, Json
         return [
             self::CHANNEL_AIRBNB,
             self::CHANNEL_BOOKING,
+            self::CHANNEL_EXPEDIA,
         ];
     }
 
@@ -410,7 +412,7 @@ class PromotionCatalogChannelsInner implements ModelInterface, ArrayAccess, Json
     /**
      * Sets properties
      *
-     * @param string[]|null $properties Booking.com properties the listing has a room on.
+     * @param string[]|null $properties Booking.com properties the listing has a room on, or the Expedia property it is a unit of.
      *
      * @return $this
      */
