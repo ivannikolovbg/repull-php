@@ -59,7 +59,7 @@ class UpdateBookingChargesRequestCharges implements ModelInterface, ArrayAccess,
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'property_charges' => 'array<string,mixed>[]',
+        'property_charges' => '\Repull\Model\UpdateBookingChargesRequestChargesPropertyChargesInner[]',
         'room_charges' => 'array<string,mixed>[]'
     ];
 
@@ -274,7 +274,7 @@ class UpdateBookingChargesRequestCharges implements ModelInterface, ArrayAccess,
     /**
      * Gets property_charges
      *
-     * @return array<string,mixed>[]|null
+     * @return \Repull\Model\UpdateBookingChargesRequestChargesPropertyChargesInner[]|null
      */
     public function getPropertyCharges(): ?array
     {
@@ -284,7 +284,7 @@ class UpdateBookingChargesRequestCharges implements ModelInterface, ArrayAccess,
     /**
      * Sets property_charges
      *
-     * @param array<string,mixed>[]|null $property_charges Property-level charges: `{ charge_key: { type, guest_origin, travel_purpose }, charge_periods: [{ applicable: { from }, configuration: { amount: { value, mode, base }, excluded } | null }] }`.
+     * @param \Repull\Model\UpdateBookingChargesRequestChargesPropertyChargesInner[]|null $property_charges Property-level charges: `{ charge_key: { type, guest_origin, travel_purpose }, charge_periods: [{ applicable: { from }, configuration: { amount: { value, mode, base }, excluded } | null }] }`.
      *
      * @return $this
      */

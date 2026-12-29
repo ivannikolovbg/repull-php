@@ -924,7 +924,7 @@ class BookingSetupRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets leid
      *
-     * @param int|null $leid Legal entity id — required for `check-legal-status`, which always answers 404.
+     * @param int|null $leid Legal entity id — required for `check-legal-status`. Only this workspace's own legal entities answer; any other id is `404`.
      *
      * @return $this
      */

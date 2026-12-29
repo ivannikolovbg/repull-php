@@ -61,6 +61,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'listing_ids' => 'int[]',
         'action' => 'string',
         'promotion' => '\Repull\Model\PromotionInput',
+        'changes' => '\Repull\Model\PromotionUpdateRequest',
         'blackout_dates' => '\Repull\Model\PromotionBlackoutDatesChange'
     ];
 
@@ -73,6 +74,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'listing_ids' => null,
         'action' => null,
         'promotion' => null,
+        'changes' => null,
         'blackout_dates' => null
     ];
 
@@ -85,6 +87,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'listing_ids' => false,
         'action' => false,
         'promotion' => false,
+        'changes' => false,
         'blackout_dates' => false
     ];
 
@@ -167,6 +170,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'listing_ids' => 'listingIds',
         'action' => 'action',
         'promotion' => 'promotion',
+        'changes' => 'changes',
         'blackout_dates' => 'blackoutDates'
     ];
 
@@ -179,6 +183,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'listing_ids' => 'setListingIds',
         'action' => 'setAction',
         'promotion' => 'setPromotion',
+        'changes' => 'setChanges',
         'blackout_dates' => 'setBlackoutDates'
     ];
 
@@ -191,6 +196,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'listing_ids' => 'getListingIds',
         'action' => 'getAction',
         'promotion' => 'getPromotion',
+        'changes' => 'getChanges',
         'blackout_dates' => 'getBlackoutDates'
     ];
 
@@ -261,6 +267,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('listing_ids', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('promotion', $data ?? [], null);
+        $this->setIfExists('changes', $data ?? [], null);
         $this->setIfExists('blackout_dates', $data ?? [], null);
     }
 
@@ -374,7 +381,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets action
      *
-     * @param string $action `update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only). Expedia: `add` creates the promotion once per Expedia property (it belongs to the property) and answers it for each of that property’s listings; `remove` pauses the property’s running promotions of that type and audience.
+     * @param string $action `update`: change each listing’s running promotion of that channel and type — with `changes` (the fields of `PATCH /v1/listings/{id}/promotions/{promotionId}`, e.g. a Booking.com deal’s `discountPercent` or `rules`), or with `blackoutDates` (Airbnb top-rated guests or mobile-only). Expedia: `add` creates the promotion once per Expedia property (it belongs to the property) and answers it for each of that property’s listings; `remove` pauses the property’s running promotions of that type and audience.
      *
      * @return $this
      */
@@ -412,6 +419,33 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
             throw new InvalidArgumentException('non-nullable promotion cannot be null');
         }
         $this->container['promotion'] = $promotion;
+
+        return $this;
+    }
+
+    /**
+     * Gets changes
+     *
+     * @return \Repull\Model\PromotionUpdateRequest|null
+     */
+    public function getChanges(): ?\Repull\Model\PromotionUpdateRequest
+    {
+        return $this->container['changes'];
+    }
+
+    /**
+     * Sets changes
+     *
+     * @param \Repull\Model\PromotionUpdateRequest|null $changes `update` only: the same fields as updating one promotion, applied to each listing’s promotion of `promotion.channel` and `promotion.type` (narrowed by `promotion.name` when the listing has several). `rules`, when sent, replace the old rules whole. A Booking.com promotion that also covers other listings’ rooms needs `confirmShared: true`, and is changed once even when several of those listings are in `listingIds`.
+     *
+     * @return $this
+     */
+    public function setChanges(?\Repull\Model\PromotionUpdateRequest $changes): static
+    {
+        if (is_null($changes)) {
+            throw new InvalidArgumentException('non-nullable changes cannot be null');
+        }
+        $this->container['changes'] = $changes;
 
         return $this;
     }

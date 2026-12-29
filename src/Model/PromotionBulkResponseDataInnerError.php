@@ -60,7 +60,8 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     protected static array $openAPITypes = [
         'message' => 'string',
         'code' => 'string',
-        'field' => 'string'
+        'field' => 'string',
+        'promotion_ids' => 'string[]'
     ];
 
     /**
@@ -71,7 +72,8 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     protected static array $openAPIFormats = [
         'message' => null,
         'code' => null,
-        'field' => null
+        'field' => null,
+        'promotion_ids' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     protected static array $openAPINullables = [
         'message' => false,
         'code' => false,
-        'field' => false
+        'field' => false,
+        'promotion_ids' => false
     ];
 
     /**
@@ -163,7 +166,8 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     protected static array $attributeMap = [
         'message' => 'message',
         'code' => 'code',
-        'field' => 'field'
+        'field' => 'field',
+        'promotion_ids' => 'promotionIds'
     ];
 
     /**
@@ -174,7 +178,8 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     protected static array $setters = [
         'message' => 'setMessage',
         'code' => 'setCode',
-        'field' => 'setField'
+        'field' => 'setField',
+        'promotion_ids' => 'setPromotionIds'
     ];
 
     /**
@@ -185,7 +190,8 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     protected static array $getters = [
         'message' => 'getMessage',
         'code' => 'getCode',
-        'field' => 'getField'
+        'field' => 'getField',
+        'promotion_ids' => 'getPromotionIds'
     ];
 
     /**
@@ -238,6 +244,7 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('field', $data ?? [], null);
+        $this->setIfExists('promotion_ids', $data ?? [], null);
     }
 
     /**
@@ -317,7 +324,7 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
     /**
      * Sets code
      *
-     * @param string|null $code code
+     * @param string|null $code E.g. `not_found` (no running promotion of that type), `shared_promotion` (send `confirmShared: true`), `ambiguous_promotion` (several of that type — name one with `promotion.name`), or the channel’s refusal.
      *
      * @return $this
      */
@@ -354,6 +361,33 @@ class PromotionBulkResponseDataInnerError implements ModelInterface, ArrayAccess
             throw new InvalidArgumentException('non-nullable field cannot be null');
         }
         $this->container['field'] = $field;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotion_ids
+     *
+     * @return string[]|null
+     */
+    public function getPromotionIds(): ?array
+    {
+        return $this->container['promotion_ids'];
+    }
+
+    /**
+     * Sets promotion_ids
+     *
+     * @param string[]|null $promotion_ids `ambiguous_promotion`: the promotions it could be.
+     *
+     * @return $this
+     */
+    public function setPromotionIds(?array $promotion_ids): static
+    {
+        if (is_null($promotion_ids)) {
+            throw new InvalidArgumentException('non-nullable promotion_ids cannot be null');
+        }
+        $this->container['promotion_ids'] = $promotion_ids;
 
         return $this;
     }

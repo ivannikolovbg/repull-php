@@ -418,7 +418,7 @@ class BookingVerifyHotelResponse implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets connection_id
      *
-     * @param string $connection_id Repull-side `pms_connections.id` for the linked Booking account.
+     * @param string $connection_id Repull id of the workspace's Booking.com connection.
      *
      * @return $this
      */

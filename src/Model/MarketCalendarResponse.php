@@ -59,7 +59,7 @@ class MarketCalendarResponse implements ModelInterface, ArrayAccess, JsonSeriali
      */
     protected static array $openAPITypes = [
         'city' => 'string',
-        'date_range' => '\Repull\Model\ListingPricingResponseDateRange',
+        'date_range' => '\Repull\Model\GetLengthOfStayPrices200ResponseDataSendsInnerRatesInnerCheckIn',
         'days' => '\Repull\Model\MarketCalendarDay[]',
         'events' => '\Repull\Model\MarketEvent[]'
     ];
@@ -314,9 +314,9 @@ class MarketCalendarResponse implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets date_range
      *
-     * @return \Repull\Model\ListingPricingResponseDateRange|null
+     * @return \Repull\Model\GetLengthOfStayPrices200ResponseDataSendsInnerRatesInnerCheckIn|null
      */
-    public function getDateRange(): ?\Repull\Model\ListingPricingResponseDateRange
+    public function getDateRange(): ?\Repull\Model\GetLengthOfStayPrices200ResponseDataSendsInnerRatesInnerCheckIn
     {
         return $this->container['date_range'];
     }
@@ -324,11 +324,11 @@ class MarketCalendarResponse implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets date_range
      *
-     * @param \Repull\Model\ListingPricingResponseDateRange|null $date_range date_range
+     * @param \Repull\Model\GetLengthOfStayPrices200ResponseDataSendsInnerRatesInnerCheckIn|null $date_range date_range
      *
      * @return $this
      */
-    public function setDateRange(?\Repull\Model\ListingPricingResponseDateRange $date_range): static
+    public function setDateRange(?\Repull\Model\GetLengthOfStayPrices200ResponseDataSendsInnerRatesInnerCheckIn $date_range): static
     {
         if (is_null($date_range)) {
             throw new InvalidArgumentException('non-nullable date_range cannot be null');

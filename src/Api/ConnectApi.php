@@ -14260,42 +14260,42 @@ class ConnectApi
     /**
      * Operation verifyBookingHotel
      *
-     * Verify a Booking.com hotel ID for a Connect session
+     * Verify Booking.com Hotel IDs: one in a Connect session, or many with an API key
      *
-     * @param  \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request booking_verify_hotel_request (required)
+     * @param  \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request verify_booking_hotel_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyBookingHotel'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Repull\Model\BookingVerifyHotelResponse|\Repull\Model\Error
+     * @return \Repull\Model\VerifyBookingHotel200Response|\Repull\Model\Error
      */
     public function verifyBookingHotel(
-        \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request,
+        \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request,
         string $contentType = self::contentTypes['verifyBookingHotel'][0]
-    ): \Repull\Model\BookingVerifyHotelResponse|\Repull\Model\Error
+    ): \Repull\Model\VerifyBookingHotel200Response|\Repull\Model\Error
     {
-        list($response) = $this->verifyBookingHotelWithHttpInfo($booking_verify_hotel_request, $contentType);
+        list($response) = $this->verifyBookingHotelWithHttpInfo($verify_booking_hotel_request, $contentType);
         return $response;
     }
 
     /**
      * Operation verifyBookingHotelWithHttpInfo
      *
-     * Verify a Booking.com hotel ID for a Connect session
+     * Verify Booking.com Hotel IDs: one in a Connect session, or many with an API key
      *
-     * @param  \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request (required)
+     * @param  \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyBookingHotel'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Repull\Model\BookingVerifyHotelResponse|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Repull\Model\VerifyBookingHotel200Response|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error|\Repull\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function verifyBookingHotelWithHttpInfo(
-        \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request,
+        \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request,
         string $contentType = self::contentTypes['verifyBookingHotel'][0]
     ): array
     {
-        $request = $this->verifyBookingHotelRequest($booking_verify_hotel_request, $contentType);
+        $request = $this->verifyBookingHotelRequest($verify_booking_hotel_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14322,11 +14322,17 @@ class ConnectApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Repull\Model\BookingVerifyHotelResponse',
+                        '\Repull\Model\VerifyBookingHotel200Response',
                         $request,
                         $response,
                     );
                 case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Repull\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
                     return $this->handleResponseWithDataType(
                         '\Repull\Model\Error',
                         $request,
@@ -14385,7 +14391,7 @@ class ConnectApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Repull\Model\BookingVerifyHotelResponse',
+                '\Repull\Model\VerifyBookingHotel200Response',
                 $request,
                 $response,
             );
@@ -14394,12 +14400,20 @@ class ConnectApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Repull\Model\BookingVerifyHotelResponse',
+                        '\Repull\Model\VerifyBookingHotel200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
                     throw $e;
                 case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Repull\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Repull\Model\Error',
@@ -14464,20 +14478,20 @@ class ConnectApi
     /**
      * Operation verifyBookingHotelAsync
      *
-     * Verify a Booking.com hotel ID for a Connect session
+     * Verify Booking.com Hotel IDs: one in a Connect session, or many with an API key
      *
-     * @param  \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request (required)
+     * @param  \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyBookingHotel'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function verifyBookingHotelAsync(
-        \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request,
+        \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request,
         string $contentType = self::contentTypes['verifyBookingHotel'][0]
     ): PromiseInterface
     {
-        return $this->verifyBookingHotelAsyncWithHttpInfo($booking_verify_hotel_request, $contentType)
+        return $this->verifyBookingHotelAsyncWithHttpInfo($verify_booking_hotel_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14488,21 +14502,21 @@ class ConnectApi
     /**
      * Operation verifyBookingHotelAsyncWithHttpInfo
      *
-     * Verify a Booking.com hotel ID for a Connect session
+     * Verify Booking.com Hotel IDs: one in a Connect session, or many with an API key
      *
-     * @param  \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request (required)
+     * @param  \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyBookingHotel'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function verifyBookingHotelAsyncWithHttpInfo(
-        \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request,
+        \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request,
         string $contentType = self::contentTypes['verifyBookingHotel'][0]
     ): PromiseInterface
     {
-        $returnType = '\Repull\Model\BookingVerifyHotelResponse';
-        $request = $this->verifyBookingHotelRequest($booking_verify_hotel_request, $contentType);
+        $returnType = '\Repull\Model\VerifyBookingHotel200Response';
+        $request = $this->verifyBookingHotelRequest($verify_booking_hotel_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14543,22 +14557,22 @@ class ConnectApi
     /**
      * Create request for operation 'verifyBookingHotel'
      *
-     * @param  \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request (required)
+     * @param  \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['verifyBookingHotel'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
     public function verifyBookingHotelRequest(
-        \Repull\Model\BookingVerifyHotelRequest $booking_verify_hotel_request,
+        \Repull\Model\VerifyBookingHotelRequest $verify_booking_hotel_request,
         string $contentType = self::contentTypes['verifyBookingHotel'][0]
     ): Request
     {
 
-        // verify the required parameter 'booking_verify_hotel_request' is set
-        if ($booking_verify_hotel_request === null || (is_array($booking_verify_hotel_request) && count($booking_verify_hotel_request) === 0)) {
+        // verify the required parameter 'verify_booking_hotel_request' is set
+        if ($verify_booking_hotel_request === null || (is_array($verify_booking_hotel_request) && count($verify_booking_hotel_request) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $booking_verify_hotel_request when calling verifyBookingHotel'
+                'Missing the required parameter $verify_booking_hotel_request when calling verifyBookingHotel'
             );
         }
 
@@ -14581,12 +14595,12 @@ class ConnectApi
         );
 
         // for model (json/xml)
-        if (isset($booking_verify_hotel_request)) {
+        if (isset($verify_booking_hotel_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($booking_verify_hotel_request));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($verify_booking_hotel_request));
             } else {
-                $httpBody = $booking_verify_hotel_request;
+                $httpBody = $verify_booking_hotel_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -14610,6 +14624,11 @@ class ConnectApi
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
             }
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
         }
 
         $defaultHeaders = [];

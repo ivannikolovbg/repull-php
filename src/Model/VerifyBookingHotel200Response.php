@@ -1,6 +1,6 @@
 <?php
 /**
- * ListingPricingResponseDateRange
+ * VerifyBookingHotel200Response
  *
  * PHP version 8.1
  *
@@ -34,14 +34,14 @@ use ReturnTypeWillChange;
 use Repull\ObjectSerializer;
 
 /**
- * ListingPricingResponseDateRange Class Doc Comment
+ * VerifyBookingHotel200Response Class Doc Comment
  *
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, JsonSerializable
+class VerifyBookingHotel200Response implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'ListingPricingResponse_dateRange';
+    protected static string $openAPIModelName = 'verifyBookingHotel_200_response';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +58,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'start' => '\DateTime',
-        'end' => '\DateTime'
+        'valid' => 'bool',
+        'session_id' => 'string',
+        'connection_id' => 'string',
+        'hotel_id' => 'string',
+        'hotel_name' => 'string',
+        'hotel_type' => 'string',
+        'country' => 'string',
+        'city' => 'string',
+        'missing_capabilities' => 'string[]',
+        'results' => '\Repull\Model\BookingBulkVerifyHotelResult[]',
+        'counts' => '\Repull\Model\BookingBulkVerifyHotelsResponseCounts'
     ];
 
     /**
@@ -68,8 +77,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'start' => 'date',
-        'end' => 'date'
+        'valid' => null,
+        'session_id' => null,
+        'connection_id' => null,
+        'hotel_id' => null,
+        'hotel_name' => null,
+        'hotel_type' => null,
+        'country' => null,
+        'city' => null,
+        'missing_capabilities' => null,
+        'results' => null,
+        'counts' => null
     ];
 
     /**
@@ -78,8 +96,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'start' => false,
-        'end' => false
+        'valid' => false,
+        'session_id' => false,
+        'connection_id' => false,
+        'hotel_id' => false,
+        'hotel_name' => true,
+        'hotel_type' => true,
+        'country' => true,
+        'city' => true,
+        'missing_capabilities' => false,
+        'results' => false,
+        'counts' => false
     ];
 
     /**
@@ -158,8 +185,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'start' => 'start',
-        'end' => 'end'
+        'valid' => 'valid',
+        'session_id' => 'sessionId',
+        'connection_id' => 'connectionId',
+        'hotel_id' => 'hotelId',
+        'hotel_name' => 'hotelName',
+        'hotel_type' => 'hotelType',
+        'country' => 'country',
+        'city' => 'city',
+        'missing_capabilities' => 'missingCapabilities',
+        'results' => 'results',
+        'counts' => 'counts'
     ];
 
     /**
@@ -168,8 +204,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $setters = [
-        'start' => 'setStart',
-        'end' => 'setEnd'
+        'valid' => 'setValid',
+        'session_id' => 'setSessionId',
+        'connection_id' => 'setConnectionId',
+        'hotel_id' => 'setHotelId',
+        'hotel_name' => 'setHotelName',
+        'hotel_type' => 'setHotelType',
+        'country' => 'setCountry',
+        'city' => 'setCity',
+        'missing_capabilities' => 'setMissingCapabilities',
+        'results' => 'setResults',
+        'counts' => 'setCounts'
     ];
 
     /**
@@ -178,8 +223,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      * @var array<string, string>
      */
     protected static array $getters = [
-        'start' => 'getStart',
-        'end' => 'getEnd'
+        'valid' => 'getValid',
+        'session_id' => 'getSessionId',
+        'connection_id' => 'getConnectionId',
+        'hotel_id' => 'getHotelId',
+        'hotel_name' => 'getHotelName',
+        'hotel_type' => 'getHotelType',
+        'country' => 'getCountry',
+        'city' => 'getCity',
+        'missing_capabilities' => 'getMissingCapabilities',
+        'results' => 'getResults',
+        'counts' => 'getCounts'
     ];
 
     /**
@@ -214,6 +268,25 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
         return self::$openAPIModelName;
     }
 
+    public const MISSING_CAPABILITIES_CONTENT = 'content';
+    public const MISSING_CAPABILITIES_RESERVATIONS = 'reservations';
+    public const MISSING_CAPABILITIES_RATES = 'rates';
+    public const MISSING_CAPABILITIES_MESSAGING = 'messaging';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getMissingCapabilitiesAllowableValues()
+    {
+        return [
+            self::MISSING_CAPABILITIES_CONTENT,
+            self::MISSING_CAPABILITIES_RESERVATIONS,
+            self::MISSING_CAPABILITIES_RATES,
+            self::MISSING_CAPABILITIES_MESSAGING,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -229,8 +302,17 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('start', $data ?? [], null);
-        $this->setIfExists('end', $data ?? [], null);
+        $this->setIfExists('valid', $data ?? [], null);
+        $this->setIfExists('session_id', $data ?? [], null);
+        $this->setIfExists('connection_id', $data ?? [], null);
+        $this->setIfExists('hotel_id', $data ?? [], null);
+        $this->setIfExists('hotel_name', $data ?? [], null);
+        $this->setIfExists('hotel_type', $data ?? [], null);
+        $this->setIfExists('country', $data ?? [], null);
+        $this->setIfExists('city', $data ?? [], null);
+        $this->setIfExists('missing_capabilities', $data ?? [], null);
+        $this->setIfExists('results', $data ?? [], null);
+        $this->setIfExists('counts', $data ?? [], null);
     }
 
     /**
@@ -258,6 +340,24 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
     {
         $invalidProperties = [];
 
+        if ($this->container['valid'] === null) {
+            $invalidProperties[] = "'valid' can't be null";
+        }
+        if ($this->container['session_id'] === null) {
+            $invalidProperties[] = "'session_id' can't be null";
+        }
+        if ($this->container['connection_id'] === null) {
+            $invalidProperties[] = "'connection_id' can't be null";
+        }
+        if ($this->container['hotel_id'] === null) {
+            $invalidProperties[] = "'hotel_id' can't be null";
+        }
+        if ($this->container['results'] === null) {
+            $invalidProperties[] = "'results' can't be null";
+        }
+        if ($this->container['counts'] === null) {
+            $invalidProperties[] = "'counts' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -271,55 +371,335 @@ class ListingPricingResponseDateRange implements ModelInterface, ArrayAccess, Js
 
 
     /**
-     * Gets start
+     * Gets valid
      *
-     * @return \DateTime|null
+     * @return bool
      */
-    public function getStart(): ?\DateTime
+    public function getValid(): bool
     {
-        return $this->container['start'];
+        return $this->container['valid'];
     }
 
     /**
-     * Sets start
+     * Sets valid
      *
-     * @param \DateTime|null $start start
+     * @param bool $valid valid
      *
      * @return $this
      */
-    public function setStart(?\DateTime $start): static
+    public function setValid(bool $valid): static
     {
-        if (is_null($start)) {
-            throw new InvalidArgumentException('non-nullable start cannot be null');
+        if (is_null($valid)) {
+            throw new InvalidArgumentException('non-nullable valid cannot be null');
         }
-        $this->container['start'] = $start;
+        $this->container['valid'] = $valid;
 
         return $this;
     }
 
     /**
-     * Gets end
+     * Gets session_id
      *
-     * @return \DateTime|null
+     * @return string
      */
-    public function getEnd(): ?\DateTime
+    public function getSessionId(): string
     {
-        return $this->container['end'];
+        return $this->container['session_id'];
     }
 
     /**
-     * Sets end
+     * Sets session_id
      *
-     * @param \DateTime|null $end end
+     * @param string $session_id session_id
      *
      * @return $this
      */
-    public function setEnd(?\DateTime $end): static
+    public function setSessionId(string $session_id): static
     {
-        if (is_null($end)) {
-            throw new InvalidArgumentException('non-nullable end cannot be null');
+        if (is_null($session_id)) {
+            throw new InvalidArgumentException('non-nullable session_id cannot be null');
         }
-        $this->container['end'] = $end;
+        $this->container['session_id'] = $session_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_id
+     *
+     * @return string
+     */
+    public function getConnectionId(): string
+    {
+        return $this->container['connection_id'];
+    }
+
+    /**
+     * Sets connection_id
+     *
+     * @param string $connection_id Repull id of the workspace's Booking.com connection.
+     *
+     * @return $this
+     */
+    public function setConnectionId(string $connection_id): static
+    {
+        if (is_null($connection_id)) {
+            throw new InvalidArgumentException('non-nullable connection_id cannot be null');
+        }
+        $this->container['connection_id'] = $connection_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets hotel_id
+     *
+     * @return string
+     */
+    public function getHotelId(): string
+    {
+        return $this->container['hotel_id'];
+    }
+
+    /**
+     * Sets hotel_id
+     *
+     * @param string $hotel_id hotel_id
+     *
+     * @return $this
+     */
+    public function setHotelId(string $hotel_id): static
+    {
+        if (is_null($hotel_id)) {
+            throw new InvalidArgumentException('non-nullable hotel_id cannot be null');
+        }
+        $this->container['hotel_id'] = $hotel_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets hotel_name
+     *
+     * @return string|null
+     */
+    public function getHotelName(): ?string
+    {
+        return $this->container['hotel_name'];
+    }
+
+    /**
+     * Sets hotel_name
+     *
+     * @param string|null $hotel_name hotel_name
+     *
+     * @return $this
+     */
+    public function setHotelName(?string $hotel_name): static
+    {
+        if (is_null($hotel_name)) {
+            array_push($this->openAPINullablesSetToNull, 'hotel_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('hotel_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['hotel_name'] = $hotel_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets hotel_type
+     *
+     * @return string|null
+     */
+    public function getHotelType(): ?string
+    {
+        return $this->container['hotel_type'];
+    }
+
+    /**
+     * Sets hotel_type
+     *
+     * @param string|null $hotel_type Booking.com hotel/property type code (e.g. `apartment`, `hotel`).
+     *
+     * @return $this
+     */
+    public function setHotelType(?string $hotel_type): static
+    {
+        if (is_null($hotel_type)) {
+            array_push($this->openAPINullablesSetToNull, 'hotel_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('hotel_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['hotel_type'] = $hotel_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets country
+     *
+     * @return string|null
+     */
+    public function getCountry(): ?string
+    {
+        return $this->container['country'];
+    }
+
+    /**
+     * Sets country
+     *
+     * @param string|null $country country
+     *
+     * @return $this
+     */
+    public function setCountry(?string $country): static
+    {
+        if (is_null($country)) {
+            array_push($this->openAPINullablesSetToNull, 'country');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('country', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['country'] = $country;
+
+        return $this;
+    }
+
+    /**
+     * Gets city
+     *
+     * @return string|null
+     */
+    public function getCity(): ?string
+    {
+        return $this->container['city'];
+    }
+
+    /**
+     * Sets city
+     *
+     * @param string|null $city city
+     *
+     * @return $this
+     */
+    public function setCity(?string $city): static
+    {
+        if (is_null($city)) {
+            array_push($this->openAPINullablesSetToNull, 'city');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('city', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['city'] = $city;
+
+        return $this;
+    }
+
+    /**
+     * Gets missing_capabilities
+     *
+     * @return string[]|null
+     */
+    public function getMissingCapabilities(): ?array
+    {
+        return $this->container['missing_capabilities'];
+    }
+
+    /**
+     * Sets missing_capabilities
+     *
+     * @param string[]|null $missing_capabilities Capabilities Booking.com explicitly refused for this property (HTTP 401/403), usually empty. `content` means the connection is live and syncs reservations, rates and messages normally, but the Content API was never granted, so the property name, rooms and photos cannot be read from Booking.com and are substituted. A capability whose probe failed for any other reason is omitted rather than listed here.
+     *
+     * @return $this
+     */
+    public function setMissingCapabilities(?array $missing_capabilities): static
+    {
+        if (is_null($missing_capabilities)) {
+            throw new InvalidArgumentException('non-nullable missing_capabilities cannot be null');
+        }
+        $allowedValues = self::getMissingCapabilitiesAllowableValues();
+        if (array_diff($missing_capabilities, $allowedValues)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'missing_capabilities', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['missing_capabilities'] = $missing_capabilities;
+
+        return $this;
+    }
+
+    /**
+     * Gets results
+     *
+     * @return \Repull\Model\BookingBulkVerifyHotelResult[]
+     */
+    public function getResults(): array
+    {
+        return $this->container['results'];
+    }
+
+    /**
+     * Sets results
+     *
+     * @param \Repull\Model\BookingBulkVerifyHotelResult[] $results results
+     *
+     * @return $this
+     */
+    public function setResults(array $results): static
+    {
+        if (is_null($results)) {
+            throw new InvalidArgumentException('non-nullable results cannot be null');
+        }
+        $this->container['results'] = $results;
+
+        return $this;
+    }
+
+    /**
+     * Gets counts
+     *
+     * @return \Repull\Model\BookingBulkVerifyHotelsResponseCounts
+     */
+    public function getCounts(): \Repull\Model\BookingBulkVerifyHotelsResponseCounts
+    {
+        return $this->container['counts'];
+    }
+
+    /**
+     * Sets counts
+     *
+     * @param \Repull\Model\BookingBulkVerifyHotelsResponseCounts $counts counts
+     *
+     * @return $this
+     */
+    public function setCounts(\Repull\Model\BookingBulkVerifyHotelsResponseCounts $counts): static
+    {
+        if (is_null($counts)) {
+            throw new InvalidArgumentException('non-nullable counts cannot be null');
+        }
+        $this->container['counts'] = $counts;
 
         return $this;
     }

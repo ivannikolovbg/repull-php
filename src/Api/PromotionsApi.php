@@ -149,7 +149,7 @@ class PromotionsApi
     /**
      * Operation bulkListingPromotions
      *
-     * Add or remove a promotion on many listings
+     * Add, update or remove a promotion on many listings
      *
      * @param  \Repull\Model\PromotionBulkRequest $promotion_bulk_request promotion_bulk_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkListingPromotions'] to see the possible values for this operation
@@ -170,7 +170,7 @@ class PromotionsApi
     /**
      * Operation bulkListingPromotionsWithHttpInfo
      *
-     * Add or remove a promotion on many listings
+     * Add, update or remove a promotion on many listings
      *
      * @param  \Repull\Model\PromotionBulkRequest $promotion_bulk_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkListingPromotions'] to see the possible values for this operation
@@ -297,7 +297,7 @@ class PromotionsApi
     /**
      * Operation bulkListingPromotionsAsync
      *
-     * Add or remove a promotion on many listings
+     * Add, update or remove a promotion on many listings
      *
      * @param  \Repull\Model\PromotionBulkRequest $promotion_bulk_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkListingPromotions'] to see the possible values for this operation
@@ -321,7 +321,7 @@ class PromotionsApi
     /**
      * Operation bulkListingPromotionsAsyncWithHttpInfo
      *
-     * Add or remove a promotion on many listings
+     * Add, update or remove a promotion on many listings
      *
      * @param  \Repull\Model\PromotionBulkRequest $promotion_bulk_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bulkListingPromotions'] to see the possible values for this operation

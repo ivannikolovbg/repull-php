@@ -67,6 +67,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         'room_amenities' => 'array<string,mixed>[]',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
+        'room_accessibility_features' => 'mixed[]',
         'beds' => '\Repull\Model\ListAirbnbListingRooms200ResponseDataInnerBedsInner[]'
     ];
 
@@ -85,6 +86,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         'room_amenities' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
+        'room_accessibility_features' => null,
         'beds' => null
     ];
 
@@ -103,6 +105,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         'room_amenities' => true,
         'created_at' => false,
         'updated_at' => false,
+        'room_accessibility_features' => true,
         'beds' => false
     ];
 
@@ -191,6 +194,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         'room_amenities' => 'roomAmenities',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
+        'room_accessibility_features' => 'roomAccessibilityFeatures',
         'beds' => 'beds'
     ];
 
@@ -209,6 +213,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         'room_amenities' => 'setRoomAmenities',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
+        'room_accessibility_features' => 'setRoomAccessibilityFeatures',
         'beds' => 'setBeds'
     ];
 
@@ -227,6 +232,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         'room_amenities' => 'getRoomAmenities',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
+        'room_accessibility_features' => 'getRoomAccessibilityFeatures',
         'beds' => 'getBeds'
     ];
 
@@ -286,6 +292,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         $this->setIfExists('room_amenities', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('room_accessibility_features', $data ?? [], null);
         $this->setIfExists('beds', $data ?? [], null);
     }
 
@@ -340,6 +347,9 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         }
         if ($this->container['updated_at'] === null) {
             $invalidProperties[] = "'updated_at' can't be null";
+        }
+        if ($this->container['room_accessibility_features'] === null && !$this->isNullableSetToNull('room_accessibility_features')) {
+            $invalidProperties[] = "'room_accessibility_features' is required";
         }
         if ($this->container['beds'] === null) {
             $invalidProperties[] = "'beds' can't be null";
@@ -545,7 +555,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
     /**
      * Sets room_amenities
      *
-     * @param array<string,mixed>[]|null $room_amenities The room's fixtures, exactly as Airbnb returns them. `null` until the listing is next synced after this field shipped (Dec 2026); `[]` when the room has none.
+     * @param array<string,mixed>[]|null $room_amenities The room's fixtures as last written through `POST`/`PUT …/rooms` (`room_amenities`). Airbnb accepts them on a write but does not return them when rooms are read, so Repull keeps what it wrote, and a sync does not erase it. `null` when no fixtures were written through Repull.
      *
      * @return $this
      */
@@ -616,6 +626,40 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
             throw new InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets room_accessibility_features
+     *
+     * @return mixed[]|null
+     */
+    public function getRoomAccessibilityFeatures(): ?array
+    {
+        return $this->container['room_accessibility_features'];
+    }
+
+    /**
+     * Sets room_accessibility_features
+     *
+     * @param mixed[]|null $room_accessibility_features The room's accessibility features, exactly as Airbnb returns them on its rooms read. `[]` when the room has none; `null` until the listing is next synced after this field shipped (Dec 2026).
+     *
+     * @return $this
+     */
+    public function setRoomAccessibilityFeatures(?array $room_accessibility_features): static
+    {
+        if (is_null($room_accessibility_features)) {
+            array_push($this->openAPINullablesSetToNull, 'room_accessibility_features');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('room_accessibility_features', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['room_accessibility_features'] = $room_accessibility_features;
 
         return $this;
     }
