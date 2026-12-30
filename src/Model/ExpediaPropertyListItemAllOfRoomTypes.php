@@ -360,7 +360,7 @@ class ExpediaPropertyListItemAllOfRoomTypes implements ModelInterface, ArrayAcce
     /**
      * Sets units
      *
-     * @param int|null $units units
+     * @param int|null $units Partner Central's count for the room type, else the listings mapped as its units. `null` only when neither is known.
      *
      * @return $this
      */

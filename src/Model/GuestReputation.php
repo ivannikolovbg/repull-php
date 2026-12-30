@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * GuestReputation Class Doc Comment
  *
- * @description A guest&#39;s Airbnb reputation, from Airbnb&#39;s reservation data (&#x60;guest_reputation&#x60;, &#x60;guest_joined_at&#x60;, &#x60;is_guest_verified&#x60;).
+ * @description What the channel says about the guest. &#x60;channel&#x60; says which fields apply. **Airbnb** (&#x60;channel: \&quot;airbnb\&quot;&#x60;): from Airbnb&#39;s reservation data (&#x60;guest_reputation&#x60;, &#x60;guest_joined_at&#x60;, &#x60;is_guest_verified&#x60;) — &#x60;verified&#x60;, &#x60;reviewScore&#x60;, &#x60;reviewCount&#x60;, &#x60;categoryRatings&#x60;. **Booking.com** (&#x60;channel: \&quot;booking\&quot;&#x60;): from the guest&#39;s Request to Book (&#x60;guestInfo&#x60;) — &#x60;emailVerified&#x60;, &#x60;phoneVerified&#x60;, &#x60;completedStays&#x60;, &#x60;hasNoShow&#x60;, &#x60;hasPastMisconduct&#x60;, &#x60;domestic&#x60;, &#x60;stayedWithHostBefore&#x60;; Booking.com sends no reviews. &#x60;joinedAt&#x60; and &#x60;observedAt&#x60; apply to both. A signal the channel did not give is &#x60;null&#x60;. Never contains the guest&#39;s email address or phone number.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -64,6 +64,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         'review_score' => 'float',
         'review_count' => 'int',
         'category_ratings' => '\Repull\Model\GuestReputationCategoryRatingsInner[]',
+        'email_verified' => 'bool',
+        'phone_verified' => 'bool',
+        'completed_stays' => 'string',
+        'has_no_show' => 'bool',
+        'has_past_misconduct' => 'bool',
+        'domestic' => 'bool',
+        'stayed_with_host_before' => 'bool',
         'joined_at' => 'string',
         'observed_at' => '\DateTime'
     ];
@@ -79,6 +86,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         'review_score' => null,
         'review_count' => null,
         'category_ratings' => null,
+        'email_verified' => null,
+        'phone_verified' => null,
+        'completed_stays' => null,
+        'has_no_show' => null,
+        'has_past_misconduct' => null,
+        'domestic' => null,
+        'stayed_with_host_before' => null,
         'joined_at' => null,
         'observed_at' => 'date-time'
     ];
@@ -94,6 +108,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         'review_score' => true,
         'review_count' => false,
         'category_ratings' => false,
+        'email_verified' => true,
+        'phone_verified' => true,
+        'completed_stays' => true,
+        'has_no_show' => true,
+        'has_past_misconduct' => true,
+        'domestic' => true,
+        'stayed_with_host_before' => true,
         'joined_at' => true,
         'observed_at' => true
     ];
@@ -179,6 +200,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         'review_score' => 'reviewScore',
         'review_count' => 'reviewCount',
         'category_ratings' => 'categoryRatings',
+        'email_verified' => 'emailVerified',
+        'phone_verified' => 'phoneVerified',
+        'completed_stays' => 'completedStays',
+        'has_no_show' => 'hasNoShow',
+        'has_past_misconduct' => 'hasPastMisconduct',
+        'domestic' => 'domestic',
+        'stayed_with_host_before' => 'stayedWithHostBefore',
         'joined_at' => 'joinedAt',
         'observed_at' => 'observedAt'
     ];
@@ -194,6 +222,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         'review_score' => 'setReviewScore',
         'review_count' => 'setReviewCount',
         'category_ratings' => 'setCategoryRatings',
+        'email_verified' => 'setEmailVerified',
+        'phone_verified' => 'setPhoneVerified',
+        'completed_stays' => 'setCompletedStays',
+        'has_no_show' => 'setHasNoShow',
+        'has_past_misconduct' => 'setHasPastMisconduct',
+        'domestic' => 'setDomestic',
+        'stayed_with_host_before' => 'setStayedWithHostBefore',
         'joined_at' => 'setJoinedAt',
         'observed_at' => 'setObservedAt'
     ];
@@ -209,6 +244,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         'review_score' => 'getReviewScore',
         'review_count' => 'getReviewCount',
         'category_ratings' => 'getCategoryRatings',
+        'email_verified' => 'getEmailVerified',
+        'phone_verified' => 'getPhoneVerified',
+        'completed_stays' => 'getCompletedStays',
+        'has_no_show' => 'getHasNoShow',
+        'has_past_misconduct' => 'getHasPastMisconduct',
+        'domestic' => 'getDomestic',
+        'stayed_with_host_before' => 'getStayedWithHostBefore',
         'joined_at' => 'getJoinedAt',
         'observed_at' => 'getObservedAt'
     ];
@@ -246,6 +288,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     }
 
     public const CHANNEL_AIRBNB = 'airbnb';
+    public const CHANNEL_BOOKING = 'booking';
 
     /**
      * Gets allowable values of the enum
@@ -256,6 +299,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     {
         return [
             self::CHANNEL_AIRBNB,
+            self::CHANNEL_BOOKING,
         ];
     }
 
@@ -278,6 +322,13 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('review_score', $data ?? [], null);
         $this->setIfExists('review_count', $data ?? [], null);
         $this->setIfExists('category_ratings', $data ?? [], null);
+        $this->setIfExists('email_verified', $data ?? [], null);
+        $this->setIfExists('phone_verified', $data ?? [], null);
+        $this->setIfExists('completed_stays', $data ?? [], null);
+        $this->setIfExists('has_no_show', $data ?? [], null);
+        $this->setIfExists('has_past_misconduct', $data ?? [], null);
+        $this->setIfExists('domestic', $data ?? [], null);
+        $this->setIfExists('stayed_with_host_before', $data ?? [], null);
         $this->setIfExists('joined_at', $data ?? [], null);
         $this->setIfExists('observed_at', $data ?? [], null);
     }
@@ -369,7 +420,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets verified
      *
-     * @param bool|null $verified Airbnb's `is_guest_verified`; `null` when Airbnb did not say.
+     * @param bool|null $verified Airbnb only: Airbnb's `is_guest_verified`; `null` when Airbnb did not say.
      *
      * @return $this
      */
@@ -403,7 +454,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets review_score
      *
-     * @param float|null $review_score Average of the category ratings (1–5). `null` when the guest has no ratings.
+     * @param float|null $review_score Airbnb only: average of the category ratings (1–5). `null` when the guest has no ratings.
      *
      * @return $this
      */
@@ -437,7 +488,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets review_count
      *
-     * @param int|null $review_count Reviews the guest received as the primary booker. `0` when Airbnb reports none.
+     * @param int|null $review_count Airbnb only: reviews the guest received as the primary booker. `0` when Airbnb reports none.
      *
      * @return $this
      */
@@ -464,7 +515,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets category_ratings
      *
-     * @param \Repull\Model\GuestReputationCategoryRatingsInner[]|null $category_ratings category_ratings
+     * @param \Repull\Model\GuestReputationCategoryRatingsInner[]|null $category_ratings Airbnb only.
      *
      * @return $this
      */
@@ -474,6 +525,244 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable category_ratings cannot be null');
         }
         $this->container['category_ratings'] = $category_ratings;
+
+        return $this;
+    }
+
+    /**
+     * Gets email_verified
+     *
+     * @return bool|null
+     */
+    public function getEmailVerified(): ?bool
+    {
+        return $this->container['email_verified'];
+    }
+
+    /**
+     * Sets email_verified
+     *
+     * @param bool|null $email_verified Booking.com only: the guest verified their email address with Booking.com.
+     *
+     * @return $this
+     */
+    public function setEmailVerified(?bool $email_verified): static
+    {
+        if (is_null($email_verified)) {
+            array_push($this->openAPINullablesSetToNull, 'email_verified');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('email_verified', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['email_verified'] = $email_verified;
+
+        return $this;
+    }
+
+    /**
+     * Gets phone_verified
+     *
+     * @return bool|null
+     */
+    public function getPhoneVerified(): ?bool
+    {
+        return $this->container['phone_verified'];
+    }
+
+    /**
+     * Sets phone_verified
+     *
+     * @param bool|null $phone_verified Booking.com only: the guest verified their phone number with Booking.com.
+     *
+     * @return $this
+     */
+    public function setPhoneVerified(?bool $phone_verified): static
+    {
+        if (is_null($phone_verified)) {
+            array_push($this->openAPINullablesSetToNull, 'phone_verified');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('phone_verified', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['phone_verified'] = $phone_verified;
+
+        return $this;
+    }
+
+    /**
+     * Gets completed_stays
+     *
+     * @return string|null
+     */
+    public function getCompletedStays(): ?string
+    {
+        return $this->container['completed_stays'];
+    }
+
+    /**
+     * Sets completed_stays
+     *
+     * @param string|null $completed_stays Booking.com only: completed stays on Booking.com, as Booking.com states it. `\"5+\"` means at least five; `null` when Booking.com gives no count.
+     *
+     * @return $this
+     */
+    public function setCompletedStays(?string $completed_stays): static
+    {
+        if (is_null($completed_stays)) {
+            array_push($this->openAPINullablesSetToNull, 'completed_stays');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('completed_stays', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['completed_stays'] = $completed_stays;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_no_show
+     *
+     * @return bool|null
+     */
+    public function getHasNoShow(): ?bool
+    {
+        return $this->container['has_no_show'];
+    }
+
+    /**
+     * Sets has_no_show
+     *
+     * @param bool|null $has_no_show Booking.com only: the guest has a no-show on record.
+     *
+     * @return $this
+     */
+    public function setHasNoShow(?bool $has_no_show): static
+    {
+        if (is_null($has_no_show)) {
+            array_push($this->openAPINullablesSetToNull, 'has_no_show');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('has_no_show', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['has_no_show'] = $has_no_show;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_past_misconduct
+     *
+     * @return bool|null
+     */
+    public function getHasPastMisconduct(): ?bool
+    {
+        return $this->container['has_past_misconduct'];
+    }
+
+    /**
+     * Sets has_past_misconduct
+     *
+     * @param bool|null $has_past_misconduct Booking.com only: the guest has past misconduct on record.
+     *
+     * @return $this
+     */
+    public function setHasPastMisconduct(?bool $has_past_misconduct): static
+    {
+        if (is_null($has_past_misconduct)) {
+            array_push($this->openAPINullablesSetToNull, 'has_past_misconduct');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('has_past_misconduct', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['has_past_misconduct'] = $has_past_misconduct;
+
+        return $this;
+    }
+
+    /**
+     * Gets domestic
+     *
+     * @return bool|null
+     */
+    public function getDomestic(): ?bool
+    {
+        return $this->container['domestic'];
+    }
+
+    /**
+     * Sets domestic
+     *
+     * @param bool|null $domestic Booking.com only: the guest lives in the property's country.
+     *
+     * @return $this
+     */
+    public function setDomestic(?bool $domestic): static
+    {
+        if (is_null($domestic)) {
+            array_push($this->openAPINullablesSetToNull, 'domestic');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('domestic', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['domestic'] = $domestic;
+
+        return $this;
+    }
+
+    /**
+     * Gets stayed_with_host_before
+     *
+     * @return bool|null
+     */
+    public function getStayedWithHostBefore(): ?bool
+    {
+        return $this->container['stayed_with_host_before'];
+    }
+
+    /**
+     * Sets stayed_with_host_before
+     *
+     * @param bool|null $stayed_with_host_before Booking.com only: the guest stayed with you before (Booking.com's `hasStayWithPartnerBefore`).
+     *
+     * @return $this
+     */
+    public function setStayedWithHostBefore(?bool $stayed_with_host_before): static
+    {
+        if (is_null($stayed_with_host_before)) {
+            array_push($this->openAPINullablesSetToNull, 'stayed_with_host_before');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('stayed_with_host_before', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['stayed_with_host_before'] = $stayed_with_host_before;
 
         return $this;
     }
@@ -491,7 +780,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets joined_at
      *
-     * @param string|null $joined_at Year and month the guest joined Airbnb.
+     * @param string|null $joined_at When the guest joined the channel: year and month on Airbnb (`2021-04`), the year on Booking.com (`2018`).
      *
      * @return $this
      */
@@ -525,7 +814,7 @@ class GuestReputation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets observed_at
      *
-     * @param \DateTime|null $observed_at When Repull read it from Airbnb.
+     * @param \DateTime|null $observed_at When Repull read it from Airbnb; on Booking.com, when Booking.com last updated the request.
      *
      * @return $this
      */

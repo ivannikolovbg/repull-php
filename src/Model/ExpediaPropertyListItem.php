@@ -712,7 +712,7 @@ class ExpediaPropertyListItem implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets units
      *
-     * @param int|null $units Units Expedia sells of the property: the sum of its room types' units. `null` while any room type's count has not been read from Partner Central yet.
+     * @param int|null $units Units Expedia sells of the property: the sum of its room types' units. `null` while any room type's count is unknown (no count from Partner Central and no listing mapped as its units).
      *
      * @return $this
      */

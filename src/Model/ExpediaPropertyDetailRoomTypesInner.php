@@ -386,7 +386,7 @@ class ExpediaPropertyDetailRoomTypesInner implements ModelInterface, ArrayAccess
     /**
      * Sets units
      *
-     * @param int|null $units How many units this room type sells, when known.
+     * @param int|null $units How many units this room type sells: Partner Central's count for it, or, when Partner Central gives none (a room type made in the onboarding wizard shows 0 of its own), the listings mapped as its units — what every rates & availability push sells it with. `null` only when neither is known.
      *
      * @return $this
      */

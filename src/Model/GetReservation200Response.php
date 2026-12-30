@@ -1108,7 +1108,7 @@ class GetReservation200Response implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets guest_notes
      *
-     * @param string|null $guest_notes What the guest wrote with the booking, as the channel sent it. Booking.com puts the estimated arrival time and special requests here. Free text, never parsed. `null` when the guest left none.
+     * @param string|null $guest_notes What the guest wrote with the booking, as the channel sent it. Booking.com puts the estimated arrival time and special requests here; on a Booking.com Request to Book (or inquiry) it is the message the guest asked with. Free text, never parsed. `null` when the guest left none.
      *
      * @return $this
      */

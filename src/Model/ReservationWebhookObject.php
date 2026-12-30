@@ -80,7 +80,8 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'promotions' => '\Repull\Model\ReservationPromotion[]',
         'extra_beds' => '\Repull\Model\ReservationExtraBeds',
         'special_requests' => 'string[]',
-        'payment_collection' => '\Repull\Model\ReservationPaymentCollection'
+        'payment_collection' => '\Repull\Model\ReservationPaymentCollection',
+        'primary_guest' => '\Repull\Model\ReservationWebhookObjectPrimaryGuest'
     ];
 
     /**
@@ -110,7 +111,8 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'promotions' => null,
         'extra_beds' => null,
         'special_requests' => null,
-        'payment_collection' => null
+        'payment_collection' => null,
+        'primary_guest' => null
     ];
 
     /**
@@ -140,7 +142,8 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'promotions' => false,
         'extra_beds' => true,
         'special_requests' => false,
-        'payment_collection' => true
+        'payment_collection' => true,
+        'primary_guest' => false
     ];
 
     /**
@@ -240,7 +243,8 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'promotions' => 'promotions',
         'extra_beds' => 'extraBeds',
         'special_requests' => 'specialRequests',
-        'payment_collection' => 'paymentCollection'
+        'payment_collection' => 'paymentCollection',
+        'primary_guest' => 'primaryGuest'
     ];
 
     /**
@@ -270,7 +274,8 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'promotions' => 'setPromotions',
         'extra_beds' => 'setExtraBeds',
         'special_requests' => 'setSpecialRequests',
-        'payment_collection' => 'setPaymentCollection'
+        'payment_collection' => 'setPaymentCollection',
+        'primary_guest' => 'setPrimaryGuest'
     ];
 
     /**
@@ -300,7 +305,8 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'promotions' => 'getPromotions',
         'extra_beds' => 'getExtraBeds',
         'special_requests' => 'getSpecialRequests',
-        'payment_collection' => 'getPaymentCollection'
+        'payment_collection' => 'getPaymentCollection',
+        'primary_guest' => 'getPrimaryGuest'
     ];
 
     /**
@@ -372,6 +378,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         $this->setIfExists('extra_beds', $data ?? [], null);
         $this->setIfExists('special_requests', $data ?? [], null);
         $this->setIfExists('payment_collection', $data ?? [], null);
+        $this->setIfExists('primary_guest', $data ?? [], null);
     }
 
     /**
@@ -793,7 +800,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets guest_notes
      *
-     * @param string|null $guest_notes What the guest wrote with the booking — on Booking.com, the estimated arrival time and special requests. Free text. `null` when there were none.
+     * @param string|null $guest_notes What the guest wrote with the booking — on Booking.com, the estimated arrival time and special requests, or on a Request to Book the message the guest asked with. Free text. `null` when there were none.
      *
      * @return $this
      */
@@ -1102,6 +1109,33 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
             }
         }
         $this->container['payment_collection'] = $payment_collection;
+
+        return $this;
+    }
+
+    /**
+     * Gets primary_guest
+     *
+     * @return \Repull\Model\ReservationWebhookObjectPrimaryGuest|null
+     */
+    public function getPrimaryGuest(): ?\Repull\Model\ReservationWebhookObjectPrimaryGuest
+    {
+        return $this->container['primary_guest'];
+    }
+
+    /**
+     * Sets primary_guest
+     *
+     * @param \Repull\Model\ReservationWebhookObjectPrimaryGuest|null $primary_guest primary_guest
+     *
+     * @return $this
+     */
+    public function setPrimaryGuest(?\Repull\Model\ReservationWebhookObjectPrimaryGuest $primary_guest): static
+    {
+        if (is_null($primary_guest)) {
+            throw new InvalidArgumentException('non-nullable primary_guest cannot be null');
+        }
+        $this->container['primary_guest'] = $primary_guest;
 
         return $this;
     }
