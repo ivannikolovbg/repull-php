@@ -214,7 +214,6 @@ class UpdateListingSettings200ResponseListing implements ModelInterface, ArrayAc
     public const UPDATED_PREPARATION_TIME = 'preparationTime';
     public const UPDATED_CHECK_IN = 'checkIn';
     public const UPDATED_CHECK_OUT = 'checkOut';
-    public const UPDATED_SAME_DAY_CUTOFF = 'sameDayCutoff';
 
     /**
      * Gets allowable values of the enum
@@ -230,7 +229,6 @@ class UpdateListingSettings200ResponseListing implements ModelInterface, ArrayAc
             self::UPDATED_PREPARATION_TIME,
             self::UPDATED_CHECK_IN,
             self::UPDATED_CHECK_OUT,
-            self::UPDATED_SAME_DAY_CUTOFF,
         ];
     }
 
@@ -301,7 +299,7 @@ class UpdateListingSettings200ResponseListing implements ModelInterface, ArrayAc
     /**
      * Sets updated
      *
-     * @param string[]|null $updated The listing's own values that changed.
+     * @param string[]|null $updated The listing's own values that changed. A `sameDayCutoff` that Airbnb or Booking.com took is listed as `advanceNotice`, the listing value it sets.
      *
      * @return $this
      */
