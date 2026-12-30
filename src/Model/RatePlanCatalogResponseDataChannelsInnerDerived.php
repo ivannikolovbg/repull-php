@@ -64,7 +64,9 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         'adjust_amount' => 'bool',
         'follows_restrictions' => 'bool',
         'follows_closed' => 'bool',
-        'shared_discount' => 'string'
+        'shared_discount' => 'string',
+        'available' => 'bool',
+        'reason' => 'string'
     ];
 
     /**
@@ -78,7 +80,9 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         'adjust_amount' => null,
         'follows_restrictions' => null,
         'follows_closed' => null,
-        'shared_discount' => null
+        'shared_discount' => null,
+        'available' => null,
+        'reason' => null
     ];
 
     /**
@@ -92,7 +96,9 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         'adjust_amount' => false,
         'follows_restrictions' => false,
         'follows_closed' => false,
-        'shared_discount' => false
+        'shared_discount' => false,
+        'available' => true,
+        'reason' => false
     ];
 
     /**
@@ -176,7 +182,9 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         'adjust_amount' => 'adjustAmount',
         'follows_restrictions' => 'followsRestrictions',
         'follows_closed' => 'followsClosed',
-        'shared_discount' => 'sharedDiscount'
+        'shared_discount' => 'sharedDiscount',
+        'available' => 'available',
+        'reason' => 'reason'
     ];
 
     /**
@@ -190,7 +198,9 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         'adjust_amount' => 'setAdjustAmount',
         'follows_restrictions' => 'setFollowsRestrictions',
         'follows_closed' => 'setFollowsClosed',
-        'shared_discount' => 'setSharedDiscount'
+        'shared_discount' => 'setSharedDiscount',
+        'available' => 'setAvailable',
+        'reason' => 'setReason'
     ];
 
     /**
@@ -204,7 +214,9 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         'adjust_amount' => 'getAdjustAmount',
         'follows_restrictions' => 'getFollowsRestrictions',
         'follows_closed' => 'getFollowsClosed',
-        'shared_discount' => 'getSharedDiscount'
+        'shared_discount' => 'getSharedDiscount',
+        'available' => 'getAvailable',
+        'reason' => 'getReason'
     ];
 
     /**
@@ -275,6 +287,8 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
         $this->setIfExists('follows_restrictions', $data ?? [], null);
         $this->setIfExists('follows_closed', $data ?? [], null);
         $this->setIfExists('shared_discount', $data ?? [], null);
+        $this->setIfExists('available', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
     }
 
     /**
@@ -481,6 +495,67 @@ class RatePlanCatalogResponseDataChannelsInnerDerived implements ModelInterface,
             throw new InvalidArgumentException('non-nullable shared_discount cannot be null');
         }
         $this->container['shared_discount'] = $shared_discount;
+
+        return $this;
+    }
+
+    /**
+     * Gets available
+     *
+     * @return bool|null
+     */
+    public function getAvailable(): ?bool
+    {
+        return $this->container['available'];
+    }
+
+    /**
+     * Sets available
+     *
+     * @param bool|null $available Whether Partner Central offers linked (derived) plans on this listing's room type right now; false on properties where it answers its sheet with an error (create is `422 derived_not_available`), null when it could not be checked.
+     *
+     * @return $this
+     */
+    public function setAvailable(?bool $available): static
+    {
+        if (is_null($available)) {
+            array_push($this->openAPINullablesSetToNull, 'available');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('available', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['available'] = $available;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string|null
+     */
+    public function getReason(): ?string
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string|null $reason Set when `available` is false or null.
+     *
+     * @return $this
+     */
+    public function setReason(?string $reason): static
+    {
+        if (is_null($reason)) {
+            throw new InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }
