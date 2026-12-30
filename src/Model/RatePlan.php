@@ -73,6 +73,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'meal_plan' => 'string',
         'rooms' => '\Repull\Model\RatePlanRoomsInner[]',
         'pricing_type' => 'string',
+        'pricing_model' => 'string',
+        'occupancy_rules' => '\Repull\Model\RatePlanOccupancyRules',
         'pricing_type_change' => '\Repull\Model\RatePlanPricingTypeChange',
         'is_calendar_plan' => 'bool',
         'managed_by' => 'string',
@@ -100,6 +102,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'meal_plan' => null,
         'rooms' => null,
         'pricing_type' => null,
+        'pricing_model' => null,
+        'occupancy_rules' => null,
         'pricing_type_change' => null,
         'is_calendar_plan' => null,
         'managed_by' => null,
@@ -127,6 +131,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'meal_plan' => true,
         'rooms' => false,
         'pricing_type' => true,
+        'pricing_model' => true,
+        'occupancy_rules' => false,
         'pricing_type_change' => false,
         'is_calendar_plan' => false,
         'managed_by' => false,
@@ -224,6 +230,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'meal_plan' => 'mealPlan',
         'rooms' => 'rooms',
         'pricing_type' => 'pricingType',
+        'pricing_model' => 'pricingModel',
+        'occupancy_rules' => 'occupancyRules',
         'pricing_type_change' => 'pricingTypeChange',
         'is_calendar_plan' => 'isCalendarPlan',
         'managed_by' => 'managedBy',
@@ -251,6 +259,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'meal_plan' => 'setMealPlan',
         'rooms' => 'setRooms',
         'pricing_type' => 'setPricingType',
+        'pricing_model' => 'setPricingModel',
+        'occupancy_rules' => 'setOccupancyRules',
         'pricing_type_change' => 'setPricingTypeChange',
         'is_calendar_plan' => 'setIsCalendarPlan',
         'managed_by' => 'setManagedBy',
@@ -278,6 +288,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'meal_plan' => 'getMealPlan',
         'rooms' => 'getRooms',
         'pricing_type' => 'getPricingType',
+        'pricing_model' => 'getPricingModel',
+        'occupancy_rules' => 'getOccupancyRules',
         'pricing_type_change' => 'getPricingTypeChange',
         'is_calendar_plan' => 'getIsCalendarPlan',
         'managed_by' => 'getManagedBy',
@@ -337,6 +349,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
     public const PRICING_TYPE_OBP = 'obp';
     public const PRICING_TYPE_LOS = 'los';
     public const PRICING_TYPE_MIXED = 'mixed';
+    public const PRICING_MODEL_PER_DAY = 'per_day';
+    public const PRICING_MODEL_OCCUPANCY_BASED = 'occupancy_based';
     public const MANAGED_BY_API = 'api';
     public const MANAGED_BY_CHANNEL = 'channel';
 
@@ -420,6 +434,19 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return string[]
      */
+    public static function getPricingModelAllowableValues()
+    {
+        return [
+            self::PRICING_MODEL_PER_DAY,
+            self::PRICING_MODEL_OCCUPANCY_BASED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
     public static function getManagedByAllowableValues()
     {
         return [
@@ -456,6 +483,8 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('meal_plan', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
         $this->setIfExists('pricing_type', $data ?? [], null);
+        $this->setIfExists('pricing_model', $data ?? [], null);
+        $this->setIfExists('occupancy_rules', $data ?? [], null);
         $this->setIfExists('pricing_type_change', $data ?? [], null);
         $this->setIfExists('is_calendar_plan', $data ?? [], null);
         $this->setIfExists('managed_by', $data ?? [], null);
@@ -529,6 +558,15 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'pricing_type', must be one of '%s'",
                 $this->container['pricing_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getPricingModelAllowableValues();
+        if (!is_null($this->container['pricing_model']) && !in_array($this->container['pricing_model'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_model', must be one of '%s'",
+                $this->container['pricing_model'],
                 implode("', '", $allowedValues)
             );
         }
@@ -968,6 +1006,68 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['pricing_type'] = $pricing_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_model
+     *
+     * @return string|null
+     */
+    public function getPricingModel(): ?string
+    {
+        return $this->container['pricing_model'];
+    }
+
+    /**
+     * Sets pricing_model
+     *
+     * @param string|null $pricing_model Expedia: how the property prices — `per_day` (one rate per night for the guests the plan includes) or `occupancy_based` (a rate per guest count: `occupancyPrices` on `PUT /v1/availability/{propertyId}`). Set per property in Partner Central. Null when Partner Central did not say.
+     *
+     * @return $this
+     */
+    public function setPricingModel(?string $pricing_model): static
+    {
+        if (is_null($pricing_model)) {
+            array_push($this->openAPINullablesSetToNull, 'pricing_model');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pricing_model', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_model'] = $pricing_model;
+
+        return $this;
+    }
+
+    /**
+     * Gets occupancy_rules
+     *
+     * @return \Repull\Model\RatePlanOccupancyRules|null
+     */
+    public function getOccupancyRules(): ?\Repull\Model\RatePlanOccupancyRules
+    {
+        return $this->container['occupancy_rules'];
+    }
+
+    /**
+     * Sets occupancy_rules
+     *
+     * @param \Repull\Model\RatePlanOccupancyRules|null $occupancy_rules occupancy_rules
+     *
+     * @return $this
+     */
+    public function setOccupancyRules(?\Repull\Model\RatePlanOccupancyRules $occupancy_rules): static
+    {
+        if (is_null($occupancy_rules)) {
+            throw new InvalidArgumentException('non-nullable occupancy_rules cannot be null');
+        }
+        $this->container['occupancy_rules'] = $occupancy_rules;
 
         return $this;
     }

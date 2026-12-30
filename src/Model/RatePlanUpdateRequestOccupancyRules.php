@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * RatePlanUpdateRequestOccupancyRules Class Doc Comment
  *
- * @description Booking.com only, sent on its own (with &#x60;verify&#x60; and &#x60;propertyId&#x60; at most): the rate plan&#39;s occupancy rules — prices for fewer guests derived from the full-occupancy price. The list REPLACES the rules the rate plan has; &#x60;[]&#x60; removes them. Read back unless &#x60;verify: false&#x60;.
+ * @description Sent on its own (with &#x60;verify&#x60; and &#x60;propertyId&#x60; at most). Booking.com: the rate plan&#39;s occupancy rules — prices for fewer guests derived from the full-occupancy price. The list REPLACES the rules the rate plan has; &#x60;[]&#x60; removes them. Read back unless &#x60;verify: false&#x60;. Expedia (property on &#x60;pricingModel: occupancy_based&#x60;; &#x60;per_day&#x60; is &#x60;422 pricing_model_not_supported&#x60;): &#x60;leadingOccupancy&#x60; is the guests the base rate covers and &#x60;occupancies&#x60; the guest counts above it with &#x60;additional&#x60; growing by one charge per extra guest (&#x60;[{persons: 3, additional: 15}, {persons: 4, additional: 30}]&#x60; &#x3D; 15 per extra guest; &#x60;[]&#x60; &#x3D; no charge); percentages and fewer guests than &#x60;leadingOccupancy&#x60; are refused. Read back from Partner Central.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

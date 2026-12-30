@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * RatePlanAvailabilityWriteRequest Class Doc Comment
  *
- * @description Write one Booking.com rate plan of this listing&#39;s room, on Booking.com only — the write &#x60;PUT /v1/channels/booking/availability&#x60; makes. Repull&#39;s stored calendar is not changed, so a later calendar push can set these nights again. Consecutive dates are sent as one range.
+ * @description Write one Booking.com or Expedia rate plan of this listing&#39;s room, on that channel only — for Booking.com the write &#x60;PUT /v1/channels/booking/availability&#x60; makes; for Expedia (&#x60;expedia:&lt;id&gt;&#x60;) Partner Central&#39;s bulk rates write, read back. Repull&#39;s stored calendar is not changed, so a later calendar push can set these nights again. Consecutive dates are sent as one range.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -312,6 +312,7 @@ class RatePlanAvailabilityWriteRequest implements ModelInterface, ArrayAccess, J
     }
 
     public const CHANNELS_BOOKING = 'booking';
+    public const CHANNELS_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -322,6 +323,7 @@ class RatePlanAvailabilityWriteRequest implements ModelInterface, ArrayAccess, J
     {
         return [
             self::CHANNELS_BOOKING,
+            self::CHANNELS_EXPEDIA,
         ];
     }
 
@@ -474,7 +476,7 @@ class RatePlanAvailabilityWriteRequest implements ModelInterface, ArrayAccess, J
     /**
      * Sets rate_plan_id
      *
-     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id): a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or from `GET /v1/listings/{id}/rate-plans`.
+     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
      *
      * @return $this
      */
@@ -501,7 +503,7 @@ class RatePlanAvailabilityWriteRequest implements ModelInterface, ArrayAccess, J
     /**
      * Sets channels
      *
-     * @param string[]|null $channels Optional. A rate-plan write reaches Booking.com only.
+     * @param string[]|null $channels Optional. A rate-plan write reaches the plan's channel only.
      *
      * @return $this
      */
@@ -537,7 +539,7 @@ class RatePlanAvailabilityWriteRequest implements ModelInterface, ArrayAccess, J
     /**
      * Sets price
      *
-     * @param float|null $price Nightly price. The guest count is the rate plan's own (read from Booking.com).
+     * @param float|null $price Nightly price. The guest count is the rate plan's own (read from Booking.com). Expedia: only on a property with `pricingModel: per_day`.
      *
      * @return $this
      */
@@ -569,7 +571,7 @@ class RatePlanAvailabilityWriteRequest implements ModelInterface, ArrayAccess, J
     /**
      * Sets occupancy_prices
      *
-     * @param \Repull\Model\OccupancyPrice[]|null $occupancy_prices Instead of `price`: the price for the rate plan's full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`). Prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`).
+     * @param \Repull\Model\OccupancyPrice[]|null $occupancy_prices Instead of `price`. Booking.com: the price for the rate plan's full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`); prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`). Expedia: a rate for each guest count you send (1 up to the room type's maximum), on a property with `pricingModel: occupancy_based` only — on a `per_day` property it is `422 pricing_model_not_supported`, naming the model and how to switch.
      *
      * @return $this
      */
