@@ -65,6 +65,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         'preparation_time' => '\Repull\Model\UpdateListingSettingsRequestPreparationTime',
         'check_in' => '\Repull\Model\UpdateListingSettingsRequestCheckIn',
         'check_out' => '\Repull\Model\UpdateListingSettingsRequestCheckOut',
+        'same_day_cutoff' => '\Repull\Model\UpdateListingSettingsRequestSameDayCutoff',
         'channels' => '\Repull\Model\UpdateListingSettingsRequestChannels'
     ];
 
@@ -80,6 +81,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         'preparation_time' => null,
         'check_in' => null,
         'check_out' => null,
+        'same_day_cutoff' => null,
         'channels' => null
     ];
 
@@ -95,6 +97,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         'preparation_time' => false,
         'check_in' => false,
         'check_out' => false,
+        'same_day_cutoff' => false,
         'channels' => false
     ];
 
@@ -180,6 +183,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         'preparation_time' => 'preparationTime',
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
+        'same_day_cutoff' => 'sameDayCutoff',
         'channels' => 'channels'
     ];
 
@@ -195,6 +199,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         'preparation_time' => 'setPreparationTime',
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
+        'same_day_cutoff' => 'setSameDayCutoff',
         'channels' => 'setChannels'
     ];
 
@@ -210,6 +215,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         'preparation_time' => 'getPreparationTime',
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
+        'same_day_cutoff' => 'getSameDayCutoff',
         'channels' => 'getChannels'
     ];
 
@@ -266,6 +272,7 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
         $this->setIfExists('preparation_time', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
+        $this->setIfExists('same_day_cutoff', $data ?? [], null);
         $this->setIfExists('channels', $data ?? [], null);
     }
 
@@ -464,6 +471,33 @@ class UpdateListingSettingsRequest implements ModelInterface, ArrayAccess, JsonS
             throw new InvalidArgumentException('non-nullable check_out cannot be null');
         }
         $this->container['check_out'] = $check_out;
+
+        return $this;
+    }
+
+    /**
+     * Gets same_day_cutoff
+     *
+     * @return \Repull\Model\UpdateListingSettingsRequestSameDayCutoff|null
+     */
+    public function getSameDayCutoff(): ?\Repull\Model\UpdateListingSettingsRequestSameDayCutoff
+    {
+        return $this->container['same_day_cutoff'];
+    }
+
+    /**
+     * Sets same_day_cutoff
+     *
+     * @param \Repull\Model\UpdateListingSettingsRequestSameDayCutoff|null $same_day_cutoff same_day_cutoff
+     *
+     * @return $this
+     */
+    public function setSameDayCutoff(?\Repull\Model\UpdateListingSettingsRequestSameDayCutoff $same_day_cutoff): static
+    {
+        if (is_null($same_day_cutoff)) {
+            throw new InvalidArgumentException('non-nullable same_day_cutoff cannot be null');
+        }
+        $this->container['same_day_cutoff'] = $same_day_cutoff;
 
         return $this;
     }

@@ -332,6 +332,7 @@ class UpdateExpediaListingBookingSettingsRequestCutoffTimes implements ModelInte
      * Gets booking_cutoff_time
      *
      * @return string|null
+     * @deprecated
      */
     public function getBookingCutoffTime(): ?string
     {
@@ -341,9 +342,10 @@ class UpdateExpediaListingBookingSettingsRequestCutoffTimes implements ModelInte
     /**
      * Sets booking_cutoff_time
      *
-     * @param string|null $booking_cutoff_time booking_cutoff_time
+     * @param string|null $booking_cutoff_time The same-day booking cut-off, \"HH:MM\". Deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com equivalents in one call. Still works.
      *
      * @return $this
+     * @deprecated
      */
     public function setBookingCutoffTime(?string $booking_cutoff_time): static
     {
@@ -359,6 +361,7 @@ class UpdateExpediaListingBookingSettingsRequestCutoffTimes implements ModelInte
      * Gets booking_cutoff_day
      *
      * @return string|null
+     * @deprecated
      */
     public function getBookingCutoffDay(): ?string
     {
@@ -368,9 +371,10 @@ class UpdateExpediaListingBookingSettingsRequestCutoffTimes implements ModelInte
     /**
      * Sets booking_cutoff_day
      *
-     * @param string|null $booking_cutoff_day booking_cutoff_day
+     * @param string|null $booking_cutoff_day `SameDay` (default) or `NextDay` (after midnight). Deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com equivalents in one call. Still works.
      *
      * @return $this
+     * @deprecated
      */
     public function setBookingCutoffDay(?string $booking_cutoff_day): static
     {
