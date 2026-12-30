@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ReservationFinancialsRatePlan Class Doc Comment
  *
- * @description The channel rate plan the booking was sold on. &#x60;null&#x60; when the channel did not state it. Filled for Booking.com Extranet reservations; &#x60;id&#x60; is the Booking.com rate id, or &#x60;null&#x60; when the rate plan no longer exists on the property.
+ * @description The rate plan the booking was sold on. &#x60;null&#x60; when the source did not state it. Filled for Booking.com Extranet and Expedia reservations, and for bookings through Cloudbeds; &#x60;id&#x60; is &#x60;null&#x60; when the rate plan no longer exists on the property.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -290,7 +290,7 @@ class ReservationFinancialsRatePlan implements ModelInterface, ArrayAccess, Json
     /**
      * Sets id
      *
-     * @param string|null $id Channel rate plan id (Booking.com rate id).
+     * @param string|null $id The rate plan id from the source the booking was read from: the channel's (the Booking.com rate id, the Expedia rate plan id), or the PMS's rate id for a booking through a PMS (Cloudbeds) — `pmsReservationId` is set on those.
      *
      * @return $this
      */
