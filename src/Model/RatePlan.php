@@ -68,6 +68,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'scope' => 'string',
         'property_id' => 'string',
         'derived' => '\Repull\Model\RatePlanDerived',
+        'also_changed' => 'string[]',
         'cancellation_policy' => '\Repull\Model\RatePlanCancellationPolicy',
         'meal_plan' => 'string',
         'rooms' => '\Repull\Model\RatePlanRoomsInner[]',
@@ -94,6 +95,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'scope' => null,
         'property_id' => null,
         'derived' => null,
+        'also_changed' => null,
         'cancellation_policy' => null,
         'meal_plan' => null,
         'rooms' => null,
@@ -120,6 +122,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'scope' => false,
         'property_id' => false,
         'derived' => true,
+        'also_changed' => false,
         'cancellation_policy' => true,
         'meal_plan' => true,
         'rooms' => false,
@@ -216,6 +219,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'scope' => 'scope',
         'property_id' => 'propertyId',
         'derived' => 'derived',
+        'also_changed' => 'alsoChanged',
         'cancellation_policy' => 'cancellationPolicy',
         'meal_plan' => 'mealPlan',
         'rooms' => 'rooms',
@@ -242,6 +246,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'scope' => 'setScope',
         'property_id' => 'setPropertyId',
         'derived' => 'setDerived',
+        'also_changed' => 'setAlsoChanged',
         'cancellation_policy' => 'setCancellationPolicy',
         'meal_plan' => 'setMealPlan',
         'rooms' => 'setRooms',
@@ -268,6 +273,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'scope' => 'getScope',
         'property_id' => 'getPropertyId',
         'derived' => 'getDerived',
+        'also_changed' => 'getAlsoChanged',
         'cancellation_policy' => 'getCancellationPolicy',
         'meal_plan' => 'getMealPlan',
         'rooms' => 'getRooms',
@@ -445,6 +451,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('scope', $data ?? [], null);
         $this->setIfExists('property_id', $data ?? [], null);
         $this->setIfExists('derived', $data ?? [], null);
+        $this->setIfExists('also_changed', $data ?? [], null);
         $this->setIfExists('cancellation_policy', $data ?? [], null);
         $this->setIfExists('meal_plan', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
@@ -803,6 +810,33 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['derived'] = $derived;
+
+        return $this;
+    }
+
+    /**
+     * Gets also_changed
+     *
+     * @return string[]|null
+     */
+    public function getAlsoChanged(): ?array
+    {
+        return $this->container['also_changed'];
+    }
+
+    /**
+     * Sets also_changed
+     *
+     * @param string[]|null $also_changed Expedia, only on the answer to a derived-plan write that changed the discount: the other plans of the same kind on the room type, which Partner Central moved to the same discount.
+     *
+     * @return $this
+     */
+    public function setAlsoChanged(?array $also_changed): static
+    {
+        if (is_null($also_changed)) {
+            throw new InvalidArgumentException('non-nullable also_changed cannot be null');
+        }
+        $this->container['also_changed'] = $also_changed;
 
         return $this;
     }

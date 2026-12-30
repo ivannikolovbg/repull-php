@@ -62,6 +62,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'name' => 'string',
         'type' => 'string',
         'derived' => '\Repull\Model\RatePlanCreateRequestDerived',
+        'confirm' => 'bool',
         'meal_plan' => 'string',
         'cancellation_policy' => 'string',
         'listing_ids' => 'int[]',
@@ -79,6 +80,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'name' => null,
         'type' => null,
         'derived' => null,
+        'confirm' => null,
         'meal_plan' => null,
         'cancellation_policy' => null,
         'listing_ids' => null,
@@ -96,6 +98,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'name' => false,
         'type' => false,
         'derived' => false,
+        'confirm' => false,
         'meal_plan' => false,
         'cancellation_policy' => false,
         'listing_ids' => false,
@@ -183,6 +186,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'name' => 'name',
         'type' => 'type',
         'derived' => 'derived',
+        'confirm' => 'confirm',
         'meal_plan' => 'mealPlan',
         'cancellation_policy' => 'cancellationPolicy',
         'listing_ids' => 'listingIds',
@@ -200,6 +204,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'name' => 'setName',
         'type' => 'setType',
         'derived' => 'setDerived',
+        'confirm' => 'setConfirm',
         'meal_plan' => 'setMealPlan',
         'cancellation_policy' => 'setCancellationPolicy',
         'listing_ids' => 'setListingIds',
@@ -217,6 +222,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'name' => 'getName',
         'type' => 'getType',
         'derived' => 'getDerived',
+        'confirm' => 'getConfirm',
         'meal_plan' => 'getMealPlan',
         'cancellation_policy' => 'getCancellationPolicy',
         'listing_ids' => 'getListingIds',
@@ -359,6 +365,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('derived', $data ?? [], null);
+        $this->setIfExists('confirm', $data ?? [], null);
         $this->setIfExists('meal_plan', $data ?? [], null);
         $this->setIfExists('cancellation_policy', $data ?? [], null);
         $this->setIfExists('listing_ids', $data ?? [], null);
@@ -529,7 +536,7 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets type
      *
-     * @param string|null $type Booking.com. Default: `derived` when `derived` is sent, else `standalone`.
+     * @param string|null $type Default: `derived` when `derived` is sent, else `standalone`.
      *
      * @return $this
      */
@@ -567,6 +574,33 @@ class RatePlanCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable derived cannot be null');
         }
         $this->container['derived'] = $derived;
+
+        return $this;
+    }
+
+    /**
+     * Gets confirm
+     *
+     * @return bool|null
+     */
+    public function getConfirm(): ?bool
+    {
+        return $this->container['confirm'];
+    }
+
+    /**
+     * Sets confirm
+     *
+     * @param bool|null $confirm Expedia derived plans: Partner Central keeps one discount per kind and room type, so a discount that differs from the one the room type's other plans of that kind use changes them too. Send `true` to go ahead; without it that write is `422 confirmation_required` and nothing is sent.
+     *
+     * @return $this
+     */
+    public function setConfirm(?bool $confirm): static
+    {
+        if (is_null($confirm)) {
+            throw new InvalidArgumentException('non-nullable confirm cannot be null');
+        }
+        $this->container['confirm'] = $confirm;
 
         return $this;
     }

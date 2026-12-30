@@ -66,6 +66,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         'limits' => '\Repull\Model\RatePlanCatalogResponseDataChannelsInnerLimits',
         'calendar_plan_id' => 'string',
         'fields' => 'string[]',
+        'derived' => '\Repull\Model\RatePlanCatalogResponseDataChannelsInnerDerived',
         'note' => 'string'
     ];
 
@@ -83,6 +84,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         'limits' => null,
         'calendar_plan_id' => null,
         'fields' => null,
+        'derived' => null,
         'note' => null
     ];
 
@@ -100,6 +102,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         'limits' => false,
         'calendar_plan_id' => true,
         'fields' => false,
+        'derived' => false,
         'note' => false
     ];
 
@@ -187,6 +190,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         'limits' => 'limits',
         'calendar_plan_id' => 'calendarPlanId',
         'fields' => 'fields',
+        'derived' => 'derived',
         'note' => 'note'
     ];
 
@@ -204,6 +208,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         'limits' => 'setLimits',
         'calendar_plan_id' => 'setCalendarPlanId',
         'fields' => 'setFields',
+        'derived' => 'setDerived',
         'note' => 'setNote'
     ];
 
@@ -221,6 +226,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         'limits' => 'getLimits',
         'calendar_plan_id' => 'getCalendarPlanId',
         'fields' => 'getFields',
+        'derived' => 'getDerived',
         'note' => 'getNote'
     ];
 
@@ -294,6 +300,7 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
         $this->setIfExists('limits', $data ?? [], null);
         $this->setIfExists('calendar_plan_id', $data ?? [], null);
         $this->setIfExists('fields', $data ?? [], null);
+        $this->setIfExists('derived', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
     }
 
@@ -563,6 +570,33 @@ class RatePlanCatalogResponseDataChannelsInner implements ModelInterface, ArrayA
             throw new InvalidArgumentException('non-nullable fields cannot be null');
         }
         $this->container['fields'] = $fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets derived
+     *
+     * @return \Repull\Model\RatePlanCatalogResponseDataChannelsInnerDerived|null
+     */
+    public function getDerived(): ?\Repull\Model\RatePlanCatalogResponseDataChannelsInnerDerived
+    {
+        return $this->container['derived'];
+    }
+
+    /**
+     * Sets derived
+     *
+     * @param \Repull\Model\RatePlanCatalogResponseDataChannelsInnerDerived|null $derived derived
+     *
+     * @return $this
+     */
+    public function setDerived(?\Repull\Model\RatePlanCatalogResponseDataChannelsInnerDerived $derived): static
+    {
+        if (is_null($derived)) {
+            throw new InvalidArgumentException('non-nullable derived cannot be null');
+        }
+        $this->container['derived'] = $derived;
 
         return $this;
     }

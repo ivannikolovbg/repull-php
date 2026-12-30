@@ -60,6 +60,7 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'parent_rate_plan_id' => 'string',
         'adjust_percent' => 'float',
+        'kind' => 'string',
         'follows_restrictions' => 'bool',
         'follows_closed' => 'bool',
         'follows_cancellation_policy' => 'bool'
@@ -73,6 +74,7 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPIFormats = [
         'parent_rate_plan_id' => null,
         'adjust_percent' => null,
+        'kind' => null,
         'follows_restrictions' => null,
         'follows_closed' => null,
         'follows_cancellation_policy' => null
@@ -86,9 +88,10 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPINullables = [
         'parent_rate_plan_id' => false,
         'adjust_percent' => true,
+        'kind' => true,
         'follows_restrictions' => false,
         'follows_closed' => false,
-        'follows_cancellation_policy' => false
+        'follows_cancellation_policy' => true
     ];
 
     /**
@@ -169,6 +172,7 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $attributeMap = [
         'parent_rate_plan_id' => 'parentRatePlanId',
         'adjust_percent' => 'adjustPercent',
+        'kind' => 'kind',
         'follows_restrictions' => 'followsRestrictions',
         'follows_closed' => 'followsClosed',
         'follows_cancellation_policy' => 'followsCancellationPolicy'
@@ -182,6 +186,7 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $setters = [
         'parent_rate_plan_id' => 'setParentRatePlanId',
         'adjust_percent' => 'setAdjustPercent',
+        'kind' => 'setKind',
         'follows_restrictions' => 'setFollowsRestrictions',
         'follows_closed' => 'setFollowsClosed',
         'follows_cancellation_policy' => 'setFollowsCancellationPolicy'
@@ -195,6 +200,7 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $getters = [
         'parent_rate_plan_id' => 'getParentRatePlanId',
         'adjust_percent' => 'getAdjustPercent',
+        'kind' => 'getKind',
         'follows_restrictions' => 'getFollowsRestrictions',
         'follows_closed' => 'getFollowsClosed',
         'follows_cancellation_policy' => 'getFollowsCancellationPolicy'
@@ -232,6 +238,21 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const KIND_NON_REFUNDABLE = 'non_refundable';
+    public const KIND_PACKAGE = 'package';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getKindAllowableValues()
+    {
+        return [
+            self::KIND_NON_REFUNDABLE,
+            self::KIND_PACKAGE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -249,6 +270,7 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $this->setIfExists('parent_rate_plan_id', $data ?? [], null);
         $this->setIfExists('adjust_percent', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('follows_restrictions', $data ?? [], null);
         $this->setIfExists('follows_closed', $data ?? [], null);
         $this->setIfExists('follows_cancellation_policy', $data ?? [], null);
@@ -278,6 +300,15 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     public function listInvalidProperties(): array
     {
         $invalidProperties = [];
+
+        $allowedValues = self::getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -348,6 +379,41 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['adjust_percent'] = $adjust_percent;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string|null
+     */
+    public function getKind(): ?string
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string|null $kind Expedia: which kind of derived plan Partner Central made — `non_refundable` (sold to every traveler, non-refundable) or `package` (sold only in Expedia packages). Null on Booking.com.
+     *
+     * @return $this
+     */
+    public function setKind(?string $kind): static
+    {
+        if (is_null($kind)) {
+            array_push($this->openAPINullablesSetToNull, 'kind');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('kind', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['kind'] = $kind;
 
         return $this;
     }
@@ -426,7 +492,14 @@ class RatePlanDerived implements ModelInterface, ArrayAccess, JsonSerializable
     public function setFollowsCancellationPolicy(?bool $follows_cancellation_policy): static
     {
         if (is_null($follows_cancellation_policy)) {
-            throw new InvalidArgumentException('non-nullable follows_cancellation_policy cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'follows_cancellation_policy');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('follows_cancellation_policy', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['follows_cancellation_policy'] = $follows_cancellation_policy;
 

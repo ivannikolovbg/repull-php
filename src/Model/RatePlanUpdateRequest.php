@@ -731,7 +731,7 @@ class RatePlanUpdateRequest implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets confirm
      *
-     * @param bool|null $confirm Required as `true` with a `pricingType` that changes a room-rate: you accept that Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing is sent.
+     * @param bool|null $confirm Required as `true` with a `pricingType` that changes a room-rate: you accept that Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing is sent. Expedia: required as `true` with a derived plan's new `adjustPercent` while other plans of the same kind on the room type use the old one (Partner Central moves them all).
      *
      * @return $this
      */
