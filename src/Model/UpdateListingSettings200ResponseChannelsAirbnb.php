@@ -241,6 +241,7 @@ class UpdateListingSettings200ResponseChannelsAirbnb implements ModelInterface, 
     public const APPLIED_PREPARATION_TIME = 'preparationTime';
     public const APPLIED_CHECK_IN = 'checkIn';
     public const APPLIED_CHECK_OUT = 'checkOut';
+    public const APPLIED_SAME_DAY_CUTOFF = 'sameDayCutoff';
 
     /**
      * Gets allowable values of the enum
@@ -270,6 +271,7 @@ class UpdateListingSettings200ResponseChannelsAirbnb implements ModelInterface, 
             self::APPLIED_PREPARATION_TIME,
             self::APPLIED_CHECK_IN,
             self::APPLIED_CHECK_OUT,
+            self::APPLIED_SAME_DAY_CUTOFF,
         ];
     }
 

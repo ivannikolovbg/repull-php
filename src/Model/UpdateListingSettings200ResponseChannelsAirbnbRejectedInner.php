@@ -232,6 +232,7 @@ class UpdateListingSettings200ResponseChannelsAirbnbRejectedInner implements Mod
     public const FIELD_PREPARATION_TIME = 'preparationTime';
     public const FIELD_CHECK_IN = 'checkIn';
     public const FIELD_CHECK_OUT = 'checkOut';
+    public const FIELD_SAME_DAY_CUTOFF = 'sameDayCutoff';
 
     /**
      * Gets allowable values of the enum
@@ -247,6 +248,7 @@ class UpdateListingSettings200ResponseChannelsAirbnbRejectedInner implements Mod
             self::FIELD_PREPARATION_TIME,
             self::FIELD_CHECK_IN,
             self::FIELD_CHECK_OUT,
+            self::FIELD_SAME_DAY_CUTOFF,
         ];
     }
 
@@ -369,7 +371,7 @@ class UpdateListingSettings200ResponseChannelsAirbnbRejectedInner implements Mod
     /**
      * Sets code
      *
-     * @param string $code `setting_not_supported` — the channel has no such setting. `value_not_supported` — it has the setting but not this value. `channel_not_supported` — this endpoint does not change that channel yet (`fix` names the one that does). `channel_not_connected` — the listing is not on that channel. `booking_push_failed` — saved for Booking.com but Booking.com did not take it. `expedia_pending` — Partner Central was still applying it when the answer was sent (`detail.jobId`). Otherwise the channel's own error code (for example `listing_not_api_connected`, `airbnb_rejected`).
+     * @param string $code `setting_not_supported` — the channel has no such setting. `value_not_supported` — it has the setting but not this value. `conflicting_settings` — `sameDayCutoff` and `advanceNotice` were both sent for Airbnb or Booking.com, where they are one setting (`advanceNotice` is applied). `not_sent` — Expedia: check-in/out and the cut-off are two Partner Central calls, and the check-in/out call before the cut-off failed, so the cut-off was not sent. `channel_not_supported` — this endpoint does not change that channel yet (`fix` names the one that does). `channel_not_connected` — the listing is not on that channel. `booking_push_failed` — saved for Booking.com but Booking.com did not take it. `expedia_pending` — Partner Central was still applying it when the answer was sent (`detail.jobId`). Otherwise the channel's own error code (for example `listing_not_api_connected`, `airbnb_rejected`).
      *
      * @return $this
      */
