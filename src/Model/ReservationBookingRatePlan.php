@@ -61,7 +61,8 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     protected static array $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
-        'benefits' => 'string[]'
+        'benefits' => 'string[]',
+        'meal_plan' => '\Repull\Model\ReservationMealPlan'
     ];
 
     /**
@@ -72,7 +73,8 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     protected static array $openAPIFormats = [
         'id' => null,
         'name' => null,
-        'benefits' => null
+        'benefits' => null,
+        'meal_plan' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     protected static array $openAPINullables = [
         'id' => true,
         'name' => true,
-        'benefits' => false
+        'benefits' => false,
+        'meal_plan' => true
     ];
 
     /**
@@ -164,7 +167,8 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     protected static array $attributeMap = [
         'id' => 'id',
         'name' => 'name',
-        'benefits' => 'benefits'
+        'benefits' => 'benefits',
+        'meal_plan' => 'mealPlan'
     ];
 
     /**
@@ -175,7 +179,8 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     protected static array $setters = [
         'id' => 'setId',
         'name' => 'setName',
-        'benefits' => 'setBenefits'
+        'benefits' => 'setBenefits',
+        'meal_plan' => 'setMealPlan'
     ];
 
     /**
@@ -186,7 +191,8 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     protected static array $getters = [
         'id' => 'getId',
         'name' => 'getName',
-        'benefits' => 'getBenefits'
+        'benefits' => 'getBenefits',
+        'meal_plan' => 'getMealPlan'
     ];
 
     /**
@@ -239,6 +245,7 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('benefits', $data ?? [], null);
+        $this->setIfExists('meal_plan', $data ?? [], null);
     }
 
     /**
@@ -275,6 +282,9 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
         if ($this->container['benefits'] === null) {
             $invalidProperties[] = "'benefits' can't be null";
         }
+        if ($this->container['meal_plan'] === null && !$this->isNullableSetToNull('meal_plan')) {
+            $invalidProperties[] = "'meal_plan' is required";
+        }
         return $invalidProperties;
     }
 
@@ -300,7 +310,7 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets id
      *
-     * @param string|null $id The channel's rate plan id.
+     * @param string|null $id The rate plan id from the source the booking was read from: the channel's own rate plan id for a booking read from the channel (Booking.com, Expedia), or the PMS's rate id for a booking that came through a PMS (Cloudbeds) — see the reservation's `pmsReservationId` to tell them apart.
      *
      * @return $this
      */
@@ -334,7 +344,7 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets name
      *
-     * @param string|null $name Rate plan name as the channel shows it.
+     * @param string|null $name Rate plan name as that source shows it (for a booking through Cloudbeds, the rate plan's public name in Cloudbeds).
      *
      * @return $this
      */
@@ -378,6 +388,40 @@ class ReservationBookingRatePlan implements ModelInterface, ArrayAccess, JsonSer
             throw new InvalidArgumentException('non-nullable benefits cannot be null');
         }
         $this->container['benefits'] = $benefits;
+
+        return $this;
+    }
+
+    /**
+     * Gets meal_plan
+     *
+     * @return \Repull\Model\ReservationMealPlan|null
+     */
+    public function getMealPlan(): ?\Repull\Model\ReservationMealPlan
+    {
+        return $this->container['meal_plan'];
+    }
+
+    /**
+     * Sets meal_plan
+     *
+     * @param \Repull\Model\ReservationMealPlan|null $meal_plan The meals the booking includes. `null` when the channel did not state them. Booking.com: the booked room's meal plan. Expedia: the booked rate plan's meal value-adds (a plan with none is `none`). Bookings through Cloudbeds: the reservation's meal plans.
+     *
+     * @return $this
+     */
+    public function setMealPlan(?\Repull\Model\ReservationMealPlan $meal_plan): static
+    {
+        if (is_null($meal_plan)) {
+            array_push($this->openAPINullablesSetToNull, 'meal_plan');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('meal_plan', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['meal_plan'] = $meal_plan;
 
         return $this;
     }
