@@ -1644,7 +1644,7 @@ class AirbnbReservationDetail implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets rate_plan_id
      *
-     * @param string|null $rate_plan_id The channel rate plan id the booking was sold on; null when not stated. Same as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.
+     * @param string|null $rate_plan_id The rate plan id the booking was sold on, from the source it was read from (the channel, or the PMS for a booking through a PMS); null when not stated. Same as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.
      *
      * @return $this
      */

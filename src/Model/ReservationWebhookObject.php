@@ -81,6 +81,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'extra_beds' => '\Repull\Model\ReservationExtraBeds',
         'special_requests' => 'string[]',
         'payment_collection' => '\Repull\Model\ReservationPaymentCollection',
+        'card' => '\Repull\Model\VaultCard',
         'primary_guest' => '\Repull\Model\ReservationWebhookObjectPrimaryGuest'
     ];
 
@@ -112,6 +113,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'extra_beds' => null,
         'special_requests' => null,
         'payment_collection' => null,
+        'card' => null,
         'primary_guest' => null
     ];
 
@@ -143,6 +145,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'extra_beds' => true,
         'special_requests' => false,
         'payment_collection' => true,
+        'card' => true,
         'primary_guest' => false
     ];
 
@@ -244,6 +247,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'extra_beds' => 'extraBeds',
         'special_requests' => 'specialRequests',
         'payment_collection' => 'paymentCollection',
+        'card' => 'card',
         'primary_guest' => 'primaryGuest'
     ];
 
@@ -275,6 +279,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'extra_beds' => 'setExtraBeds',
         'special_requests' => 'setSpecialRequests',
         'payment_collection' => 'setPaymentCollection',
+        'card' => 'setCard',
         'primary_guest' => 'setPrimaryGuest'
     ];
 
@@ -306,6 +311,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         'extra_beds' => 'getExtraBeds',
         'special_requests' => 'getSpecialRequests',
         'payment_collection' => 'getPaymentCollection',
+        'card' => 'getCard',
         'primary_guest' => 'getPrimaryGuest'
     ];
 
@@ -378,6 +384,7 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
         $this->setIfExists('extra_beds', $data ?? [], null);
         $this->setIfExists('special_requests', $data ?? [], null);
         $this->setIfExists('payment_collection', $data ?? [], null);
+        $this->setIfExists('card', $data ?? [], null);
         $this->setIfExists('primary_guest', $data ?? [], null);
     }
 
@@ -1109,6 +1116,40 @@ class ReservationWebhookObject implements ModelInterface, ArrayAccess, JsonSeria
             }
         }
         $this->container['payment_collection'] = $payment_collection;
+
+        return $this;
+    }
+
+    /**
+     * Gets card
+     *
+     * @return \Repull\Model\VaultCard|null
+     */
+    public function getCard(): ?\Repull\Model\VaultCard
+    {
+        return $this->container['card'];
+    }
+
+    /**
+     * Sets card
+     *
+     * @param \Repull\Model\VaultCard|null $card Same as `card` on `GET /v1/reservations/{id}`: only with the card vault on.
+     *
+     * @return $this
+     */
+    public function setCard(?\Repull\Model\VaultCard $card): static
+    {
+        if (is_null($card)) {
+            array_push($this->openAPINullablesSetToNull, 'card');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('card', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['card'] = $card;
 
         return $this;
     }

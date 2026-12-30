@@ -70,6 +70,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'derived' => '\Repull\Model\RatePlanDerived',
         'also_changed' => 'string[]',
         'also_created' => 'string[]',
+        'already_existed' => 'bool',
         'cancellation_policy' => '\Repull\Model\RatePlanCancellationPolicy',
         'meal_plan' => 'string',
         'rooms' => '\Repull\Model\RatePlanRoomsInner[]',
@@ -100,6 +101,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'derived' => null,
         'also_changed' => null,
         'also_created' => null,
+        'already_existed' => null,
         'cancellation_policy' => null,
         'meal_plan' => null,
         'rooms' => null,
@@ -130,6 +132,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'derived' => true,
         'also_changed' => false,
         'also_created' => false,
+        'already_existed' => false,
         'cancellation_policy' => true,
         'meal_plan' => true,
         'rooms' => false,
@@ -230,6 +233,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'derived' => 'derived',
         'also_changed' => 'alsoChanged',
         'also_created' => 'alsoCreated',
+        'already_existed' => 'alreadyExisted',
         'cancellation_policy' => 'cancellationPolicy',
         'meal_plan' => 'mealPlan',
         'rooms' => 'rooms',
@@ -260,6 +264,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'derived' => 'setDerived',
         'also_changed' => 'setAlsoChanged',
         'also_created' => 'setAlsoCreated',
+        'already_existed' => 'setAlreadyExisted',
         'cancellation_policy' => 'setCancellationPolicy',
         'meal_plan' => 'setMealPlan',
         'rooms' => 'setRooms',
@@ -290,6 +295,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         'derived' => 'getDerived',
         'also_changed' => 'getAlsoChanged',
         'also_created' => 'getAlsoCreated',
+        'already_existed' => 'getAlreadyExisted',
         'cancellation_policy' => 'getCancellationPolicy',
         'meal_plan' => 'getMealPlan',
         'rooms' => 'getRooms',
@@ -486,6 +492,7 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('derived', $data ?? [], null);
         $this->setIfExists('also_changed', $data ?? [], null);
         $this->setIfExists('also_created', $data ?? [], null);
+        $this->setIfExists('already_existed', $data ?? [], null);
         $this->setIfExists('cancellation_policy', $data ?? [], null);
         $this->setIfExists('meal_plan', $data ?? [], null);
         $this->setIfExists('rooms', $data ?? [], null);
@@ -909,6 +916,33 @@ class RatePlan implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable also_created cannot be null');
         }
         $this->container['also_created'] = $also_created;
+
+        return $this;
+    }
+
+    /**
+     * Gets already_existed
+     *
+     * @return bool|null
+     */
+    public function getAlreadyExisted(): ?bool
+    {
+        return $this->container['already_existed'];
+    }
+
+    /**
+     * Sets already_existed
+     *
+     * @param bool|null $already_existed Expedia, only on the answer to a derived-plan create that Partner Central already held at that discount (a retried request): the existing plan is returned with `200` and nothing was written.
+     *
+     * @return $this
+     */
+    public function setAlreadyExisted(?bool $already_existed): static
+    {
+        if (is_null($already_existed)) {
+            throw new InvalidArgumentException('non-nullable already_existed cannot be null');
+        }
+        $this->container['already_existed'] = $already_existed;
 
         return $this;
     }

@@ -102,6 +102,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'extra_beds' => '\Repull\Model\ReservationExtraBeds',
         'special_requests' => 'string[]',
         'payment_collection' => '\Repull\Model\ReservationPaymentCollection',
+        'card' => '\Repull\Model\VaultCard',
         'capabilities' => '\Repull\Model\ReservationActionCapabilities'
     ];
 
@@ -154,6 +155,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'extra_beds' => null,
         'special_requests' => null,
         'payment_collection' => null,
+        'card' => null,
         'capabilities' => null
     ];
 
@@ -206,6 +208,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'extra_beds' => true,
         'special_requests' => false,
         'payment_collection' => true,
+        'card' => true,
         'capabilities' => false
     ];
 
@@ -328,6 +331,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'extra_beds' => 'extraBeds',
         'special_requests' => 'specialRequests',
         'payment_collection' => 'paymentCollection',
+        'card' => 'card',
         'capabilities' => 'capabilities'
     ];
 
@@ -380,6 +384,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'extra_beds' => 'setExtraBeds',
         'special_requests' => 'setSpecialRequests',
         'payment_collection' => 'setPaymentCollection',
+        'card' => 'setCard',
         'capabilities' => 'setCapabilities'
     ];
 
@@ -432,6 +437,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         'extra_beds' => 'getExtraBeds',
         'special_requests' => 'getSpecialRequests',
         'payment_collection' => 'getPaymentCollection',
+        'card' => 'getCard',
         'capabilities' => 'getCapabilities'
     ];
 
@@ -646,6 +652,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('extra_beds', $data ?? [], null);
         $this->setIfExists('special_requests', $data ?? [], null);
         $this->setIfExists('payment_collection', $data ?? [], null);
+        $this->setIfExists('card', $data ?? [], null);
         $this->setIfExists('capabilities', $data ?? [], null);
     }
 
@@ -1894,7 +1901,7 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets rate_plan
      *
-     * @param \Repull\Model\ReservationBookingRatePlan|null $rate_plan The rate plan the booking was sold on, with what it includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate plan (`benefits` is then `[]`). `financials.ratePlan` keeps serving the id and name.
+     * @param \Repull\Model\ReservationBookingRatePlan|null $rate_plan The rate plan the booking was sold on, with what it includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate plan (`benefits` is then `[]`), and whenever the channel stated a meal plan (`mealPlan`: Booking.com, Expedia, bookings through Cloudbeds) — then `id` and `name` may be null. `financials.ratePlan` keeps serving the id and name.
      *
      * @return $this
      */
@@ -2067,6 +2074,40 @@ class Reservation implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['payment_collection'] = $payment_collection;
+
+        return $this;
+    }
+
+    /**
+     * Gets card
+     *
+     * @return \Repull\Model\VaultCard|null
+     */
+    public function getCard(): ?\Repull\Model\VaultCard
+    {
+        return $this->container['card'];
+    }
+
+    /**
+     * Sets card
+     *
+     * @param \Repull\Model\VaultCard|null $card Only for workspaces with the card vault on (`PATCH /v1/workspace/settings`); absent otherwise. The card stored on the reservation, masked, with its token: show it once with `POST /v1/cards/{token}/reveal`, wipe it with `DELETE /v1/cards/{token}`. Never the number or security code. `null` when the reservation has no stored card.
+     *
+     * @return $this
+     */
+    public function setCard(?\Repull\Model\VaultCard $card): static
+    {
+        if (is_null($card)) {
+            array_push($this->openAPINullablesSetToNull, 'card');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('card', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['card'] = $card;
 
         return $this;
     }

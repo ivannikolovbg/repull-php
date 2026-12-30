@@ -64,6 +64,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         'preparation_time' => '\Repull\Model\GetListingSettings200ResponseChannelsAirbnbPreparationTime',
         'check_in' => '\Repull\Model\GetListingSettings200ResponseChannelsAirbnbCheckIn',
         'check_out' => '\Repull\Model\GetListingSettings200ResponseChannelsAirbnbCheckOut',
+        'same_day_cutoff' => '\Repull\Model\GetListingSettings200ResponseChannelsAirbnbSameDayCutoff',
         'last_pushed_at' => '\DateTime',
         'last_push_error' => 'string'
     ];
@@ -80,6 +81,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         'preparation_time' => null,
         'check_in' => null,
         'check_out' => null,
+        'same_day_cutoff' => null,
         'last_pushed_at' => 'date-time',
         'last_push_error' => null
     ];
@@ -96,6 +98,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         'preparation_time' => false,
         'check_in' => false,
         'check_out' => false,
+        'same_day_cutoff' => false,
         'last_pushed_at' => true,
         'last_push_error' => true
     ];
@@ -182,6 +185,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         'preparation_time' => 'preparationTime',
         'check_in' => 'checkIn',
         'check_out' => 'checkOut',
+        'same_day_cutoff' => 'sameDayCutoff',
         'last_pushed_at' => 'lastPushedAt',
         'last_push_error' => 'lastPushError'
     ];
@@ -198,6 +202,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         'preparation_time' => 'setPreparationTime',
         'check_in' => 'setCheckIn',
         'check_out' => 'setCheckOut',
+        'same_day_cutoff' => 'setSameDayCutoff',
         'last_pushed_at' => 'setLastPushedAt',
         'last_push_error' => 'setLastPushError'
     ];
@@ -214,6 +219,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         'preparation_time' => 'getPreparationTime',
         'check_in' => 'getCheckIn',
         'check_out' => 'getCheckOut',
+        'same_day_cutoff' => 'getSameDayCutoff',
         'last_pushed_at' => 'getLastPushedAt',
         'last_push_error' => 'getLastPushError'
     ];
@@ -271,6 +277,7 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
         $this->setIfExists('preparation_time', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
+        $this->setIfExists('same_day_cutoff', $data ?? [], null);
         $this->setIfExists('last_pushed_at', $data ?? [], null);
         $this->setIfExists('last_push_error', $data ?? [], null);
     }
@@ -470,6 +477,33 @@ class GetListingSettings200ResponseChannelsAirbnb implements ModelInterface, Arr
             throw new InvalidArgumentException('non-nullable check_out cannot be null');
         }
         $this->container['check_out'] = $check_out;
+
+        return $this;
+    }
+
+    /**
+     * Gets same_day_cutoff
+     *
+     * @return \Repull\Model\GetListingSettings200ResponseChannelsAirbnbSameDayCutoff|null
+     */
+    public function getSameDayCutoff(): ?\Repull\Model\GetListingSettings200ResponseChannelsAirbnbSameDayCutoff
+    {
+        return $this->container['same_day_cutoff'];
+    }
+
+    /**
+     * Sets same_day_cutoff
+     *
+     * @param \Repull\Model\GetListingSettings200ResponseChannelsAirbnbSameDayCutoff|null $same_day_cutoff same_day_cutoff
+     *
+     * @return $this
+     */
+    public function setSameDayCutoff(?\Repull\Model\GetListingSettings200ResponseChannelsAirbnbSameDayCutoff $same_day_cutoff): static
+    {
+        if (is_null($same_day_cutoff)) {
+            throw new InvalidArgumentException('non-nullable same_day_cutoff cannot be null');
+        }
+        $this->container['same_day_cutoff'] = $same_day_cutoff;
 
         return $this;
     }

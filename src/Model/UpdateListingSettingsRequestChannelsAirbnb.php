@@ -64,7 +64,8 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         'instant_book' => '\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbInstantBook',
         'preparation_time' => '\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbPreparationTime',
         'check_in' => '\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbCheckIn',
-        'check_out' => '\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbCheckOut'
+        'check_out' => '\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbCheckOut',
+        'same_day_cutoff' => '\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbSameDayCutoff'
     ];
 
     /**
@@ -78,7 +79,8 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         'instant_book' => null,
         'preparation_time' => null,
         'check_in' => null,
-        'check_out' => null
+        'check_out' => null,
+        'same_day_cutoff' => null
     ];
 
     /**
@@ -92,7 +94,8 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         'instant_book' => true,
         'preparation_time' => true,
         'check_in' => true,
-        'check_out' => true
+        'check_out' => true,
+        'same_day_cutoff' => true
     ];
 
     /**
@@ -176,7 +179,8 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         'instant_book' => 'instantBook',
         'preparation_time' => 'preparationTime',
         'check_in' => 'checkIn',
-        'check_out' => 'checkOut'
+        'check_out' => 'checkOut',
+        'same_day_cutoff' => 'sameDayCutoff'
     ];
 
     /**
@@ -190,7 +194,8 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         'instant_book' => 'setInstantBook',
         'preparation_time' => 'setPreparationTime',
         'check_in' => 'setCheckIn',
-        'check_out' => 'setCheckOut'
+        'check_out' => 'setCheckOut',
+        'same_day_cutoff' => 'setSameDayCutoff'
     ];
 
     /**
@@ -204,7 +209,8 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         'instant_book' => 'getInstantBook',
         'preparation_time' => 'getPreparationTime',
         'check_in' => 'getCheckIn',
-        'check_out' => 'getCheckOut'
+        'check_out' => 'getCheckOut',
+        'same_day_cutoff' => 'getSameDayCutoff'
     ];
 
     /**
@@ -260,6 +266,7 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
         $this->setIfExists('preparation_time', $data ?? [], null);
         $this->setIfExists('check_in', $data ?? [], null);
         $this->setIfExists('check_out', $data ?? [], null);
+        $this->setIfExists('same_day_cutoff', $data ?? [], null);
     }
 
     /**
@@ -499,6 +506,40 @@ class UpdateListingSettingsRequestChannelsAirbnb implements ModelInterface, Arra
             }
         }
         $this->container['check_out'] = $check_out;
+
+        return $this;
+    }
+
+    /**
+     * Gets same_day_cutoff
+     *
+     * @return \Repull\Model\UpdateListingSettingsRequestChannelsAirbnbSameDayCutoff|null
+     */
+    public function getSameDayCutoff(): ?\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbSameDayCutoff
+    {
+        return $this->container['same_day_cutoff'];
+    }
+
+    /**
+     * Sets same_day_cutoff
+     *
+     * @param \Repull\Model\UpdateListingSettingsRequestChannelsAirbnbSameDayCutoff|null $same_day_cutoff same_day_cutoff
+     *
+     * @return $this
+     */
+    public function setSameDayCutoff(?\Repull\Model\UpdateListingSettingsRequestChannelsAirbnbSameDayCutoff $same_day_cutoff): static
+    {
+        if (is_null($same_day_cutoff)) {
+            array_push($this->openAPINullablesSetToNull, 'same_day_cutoff');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('same_day_cutoff', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['same_day_cutoff'] = $same_day_cutoff;
 
         return $this;
     }

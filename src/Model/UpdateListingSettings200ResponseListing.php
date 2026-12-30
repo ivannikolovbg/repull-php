@@ -299,7 +299,7 @@ class UpdateListingSettings200ResponseListing implements ModelInterface, ArrayAc
     /**
      * Sets updated
      *
-     * @param string[]|null $updated The listing's own values that changed.
+     * @param string[]|null $updated The listing's own values that changed. A `sameDayCutoff` that Airbnb or Booking.com took is listed as `advanceNotice`, the listing value it sets.
      *
      * @return $this
      */
