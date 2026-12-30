@@ -62,6 +62,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         'sync_error' => 'string',
         'link_errors' => '\Repull\Model\RatePlanListResponseLinkErrorsInner[]',
         'warnings' => 'string[]',
+        'capabilities' => '\Repull\Model\RatePlanListResponseCapabilities',
         'import_notice' => '\Repull\Model\ImportNotice'
     ];
 
@@ -75,6 +76,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         'sync_error' => null,
         'link_errors' => null,
         'warnings' => null,
+        'capabilities' => null,
         'import_notice' => null
     ];
 
@@ -88,6 +90,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         'sync_error' => true,
         'link_errors' => false,
         'warnings' => false,
+        'capabilities' => false,
         'import_notice' => false
     ];
 
@@ -171,6 +174,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         'sync_error' => 'syncError',
         'link_errors' => 'linkErrors',
         'warnings' => 'warnings',
+        'capabilities' => 'capabilities',
         'import_notice' => 'importNotice'
     ];
 
@@ -184,6 +188,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         'sync_error' => 'setSyncError',
         'link_errors' => 'setLinkErrors',
         'warnings' => 'setWarnings',
+        'capabilities' => 'setCapabilities',
         'import_notice' => 'setImportNotice'
     ];
 
@@ -197,6 +202,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         'sync_error' => 'getSyncError',
         'link_errors' => 'getLinkErrors',
         'warnings' => 'getWarnings',
+        'capabilities' => 'getCapabilities',
         'import_notice' => 'getImportNotice'
     ];
 
@@ -251,6 +257,7 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('sync_error', $data ?? [], null);
         $this->setIfExists('link_errors', $data ?? [], null);
         $this->setIfExists('warnings', $data ?? [], null);
+        $this->setIfExists('capabilities', $data ?? [], null);
         $this->setIfExists('import_notice', $data ?? [], null);
     }
 
@@ -402,6 +409,33 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
             throw new InvalidArgumentException('non-nullable warnings cannot be null');
         }
         $this->container['warnings'] = $warnings;
+
+        return $this;
+    }
+
+    /**
+     * Gets capabilities
+     *
+     * @return \Repull\Model\RatePlanListResponseCapabilities|null
+     */
+    public function getCapabilities(): ?\Repull\Model\RatePlanListResponseCapabilities
+    {
+        return $this->container['capabilities'];
+    }
+
+    /**
+     * Sets capabilities
+     *
+     * @param \Repull\Model\RatePlanListResponseCapabilities|null $capabilities capabilities
+     *
+     * @return $this
+     */
+    public function setCapabilities(?\Repull\Model\RatePlanListResponseCapabilities $capabilities): static
+    {
+        if (is_null($capabilities)) {
+            throw new InvalidArgumentException('non-nullable capabilities cannot be null');
+        }
+        $this->container['capabilities'] = $capabilities;
 
         return $this;
     }

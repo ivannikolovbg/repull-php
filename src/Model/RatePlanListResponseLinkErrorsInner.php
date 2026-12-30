@@ -61,6 +61,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         'channel' => 'string',
         'room_type_id' => 'string',
         'kind' => 'string',
+        'code' => 'string',
         'error' => 'string'
     ];
 
@@ -73,6 +74,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         'channel' => null,
         'room_type_id' => null,
         'kind' => null,
+        'code' => null,
         'error' => null
     ];
 
@@ -85,6 +87,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         'channel' => false,
         'room_type_id' => false,
         'kind' => false,
+        'code' => false,
         'error' => false
     ];
 
@@ -167,6 +170,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         'channel' => 'channel',
         'room_type_id' => 'roomTypeId',
         'kind' => 'kind',
+        'code' => 'code',
         'error' => 'error'
     ];
 
@@ -179,6 +183,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         'channel' => 'setChannel',
         'room_type_id' => 'setRoomTypeId',
         'kind' => 'setKind',
+        'code' => 'setCode',
         'error' => 'setError'
     ];
 
@@ -191,6 +196,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         'channel' => 'getChannel',
         'room_type_id' => 'getRoomTypeId',
         'kind' => 'getKind',
+        'code' => 'getCode',
         'error' => 'getError'
     ];
 
@@ -229,6 +235,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
     public const CHANNEL_EXPEDIA = 'expedia';
     public const KIND_NON_REFUNDABLE = 'non_refundable';
     public const KIND_PACKAGE = 'package';
+    public const CODE_DERIVED_NOT_AVAILABLE = 'derived_not_available';
 
     /**
      * Gets allowable values of the enum
@@ -256,6 +263,18 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getCodeAllowableValues()
+    {
+        return [
+            self::CODE_DERIVED_NOT_AVAILABLE,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var array
@@ -272,6 +291,7 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         $this->setIfExists('channel', $data ?? [], null);
         $this->setIfExists('room_type_id', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
     }
 
@@ -314,6 +334,15 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'kind', must be one of '%s'",
                 $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getCodeAllowableValues();
+        if (!is_null($this->container['code']) && !in_array($this->container['code'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'code', must be one of '%s'",
+                $this->container['code'],
                 implode("', '", $allowedValues)
             );
         }
@@ -409,6 +438,34 @@ class RatePlanListResponseLinkErrorsInner implements ModelInterface, ArrayAccess
         }
         // (relax-enums.php) accept unknown enum values for forward compat
         $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string|null
+     */
+    public function getCode(): ?string
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string|null $code Partner Central does not offer linked plans on the property right now.
+     *
+     * @return $this
+     */
+    public function setCode(?string $code): static
+    {
+        if (is_null($code)) {
+            throw new InvalidArgumentException('non-nullable code cannot be null');
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['code'] = $code;
 
         return $this;
     }
