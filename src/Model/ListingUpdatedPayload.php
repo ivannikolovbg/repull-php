@@ -36,7 +36,7 @@ use Repull\ObjectSerializer;
 /**
  * ListingUpdatedPayload Class Doc Comment
  *
- * @description Payload for &#x60;listing.updated&#x60;. Something about the listing changed on the channel — content, pricing, booking settings, house rules, availability, sync settings or promotions.
+ * @description Payload for &#x60;listing.updated&#x60;. Something about the listing changed on the channel — not only content: pricing, availability (open or closed nights), booking settings, house rules, sync settings, promotions or the listing&#39;s status on the channel. &#x60;area&#x60; says which.
  * @package  Repull
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -234,6 +234,7 @@ class ListingUpdatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
     public const AREA_AVAILABILITY = 'availability';
     public const AREA_SYNC_SETTINGS = 'sync_settings';
     public const AREA_PROMOTIONS = 'promotions';
+    public const AREA_STATUS = 'status';
 
     /**
      * Gets allowable values of the enum
@@ -250,6 +251,7 @@ class ListingUpdatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
             self::AREA_AVAILABILITY,
             self::AREA_SYNC_SETTINGS,
             self::AREA_PROMOTIONS,
+            self::AREA_STATUS,
         ];
     }
 
@@ -362,7 +364,7 @@ class ListingUpdatedPayload implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets area
      *
-     * @param string|null $area Which part moved. Airbnb sends one notification per area rather than a diff, so this is the signal for what to re-read. `promotions`: the listing’s Airbnb or Booking.com promotions changed — re-read `GET /v1/listings/{id}/promotions`.
+     * @param string|null $area Which part moved. Airbnb sends one notification per area rather than a diff, so this is the signal for what to re-read. `promotions`: the listing’s Airbnb or Booking.com promotions changed — re-read `GET /v1/listings/{id}/promotions`. `pricing` / `availability`: prices or open/closed nights changed — re-read the calendar. `status`: the listing's status on the channel changed (`channelStatus` names it).
      *
      * @return $this
      */
