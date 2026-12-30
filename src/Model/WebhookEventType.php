@@ -65,6 +65,10 @@ enum WebhookEventType: string
 
     case RESERVATION_CARD_STATUS_CHANGED = 'reservation.card.status_changed';
 
+    case RESERVATION_CARD_TOKENIZED = 'reservation.card.tokenized';
+
+    case RESERVATION_CARD_DELETED = 'reservation.card.deleted';
+
     case BOOKING_UNACKNOWLEDGED = 'booking.unacknowledged';
 
     case CHANNEL_SYNC_FAILED = 'channel.sync.failed';
@@ -120,6 +124,10 @@ enum WebhookEventType: string
     case ACCOUNT_CALENDAR_ACCESS_CHANGED = 'account.calendar_access_changed';
 
     case ACCOUNT_NOTIFICATIONS_MISSING = 'account.notifications_missing';
+
+    case ACCOUNT_CARD_VAULT_SUSPENDED = 'account.card_vault.suspended';
+
+    case ACCOUNT_CARD_VAULT_RESUMED = 'account.card_vault.resumed';
 
     case REVIEW_CREATED = 'review.created';
 
