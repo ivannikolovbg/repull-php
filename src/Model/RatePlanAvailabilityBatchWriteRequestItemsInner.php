@@ -407,6 +407,10 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
         if ($this->container['rate_plan_id'] === null) {
             $invalidProperties[] = "'rate_plan_id' can't be null";
         }
+        if (!preg_match("/^(booking:)?\\d+$/", $this->container['rate_plan_id'])) {
+            $invalidProperties[] = "invalid value for 'rate_plan_id', must be conform to the pattern /^(booking:)?\\d+$/.";
+        }
+
         if (!is_null($this->container['price']) && ($this->container['price'] < 0)) {
             $invalidProperties[] = "invalid value for 'price', must be bigger than or equal to 0.";
         }
@@ -490,7 +494,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     /**
      * Sets rate_plan_id
      *
-     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id): a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or from `GET /v1/listings/{id}/rate-plans`.
+     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id). Expedia plans are not taken in a batch.
      *
      * @return $this
      */
@@ -499,6 +503,11 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
         if (is_null($rate_plan_id)) {
             throw new InvalidArgumentException('non-nullable rate_plan_id cannot be null');
         }
+
+        if ((!preg_match("/^(booking:)?\\d+$/", ObjectSerializer::toString($rate_plan_id)))) {
+            throw new InvalidArgumentException("invalid value for \$rate_plan_id when calling RatePlanAvailabilityBatchWriteRequestItemsInner., must conform to the pattern /^(booking:)?\\d+$/.");
+        }
+
         $this->container['rate_plan_id'] = $rate_plan_id;
 
         return $this;
@@ -517,7 +526,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     /**
      * Sets channels
      *
-     * @param string[]|null $channels Optional. A rate-plan write reaches Booking.com only.
+     * @param string[]|null $channels channels
      *
      * @return $this
      */
@@ -553,7 +562,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     /**
      * Sets price
      *
-     * @param float|null $price Nightly price. The guest count is the rate plan's own (read from Booking.com).
+     * @param float|null $price Nightly price. The guest count is the rate plan's own (read from Booking.com). Expedia: only on a property with `pricingModel: per_day`.
      *
      * @return $this
      */
@@ -585,7 +594,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     /**
      * Sets occupancy_prices
      *
-     * @param \Repull\Model\OccupancyPrice[]|null $occupancy_prices Instead of `price`: the price for the rate plan's full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`). Prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`).
+     * @param \Repull\Model\OccupancyPrice[]|null $occupancy_prices Instead of `price`. Booking.com: the price for the rate plan's full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`); prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`). Expedia: a rate for each guest count you send (1 up to the room type's maximum), on a property with `pricingModel: occupancy_based` only — on a `per_day` property it is `422 pricing_model_not_supported`, naming the model and how to switch.
      *
      * @return $this
      */

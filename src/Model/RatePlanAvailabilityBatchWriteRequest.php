@@ -290,7 +290,7 @@ class RatePlanAvailabilityBatchWriteRequest implements ModelInterface, ArrayAcce
     /**
      * Sets items
      *
-     * @param \Repull\Model\RatePlanAvailabilityBatchWriteRequestItemsInner[] $items items
+     * @param \Repull\Model\RatePlanAvailabilityBatchWriteRequestItemsInner[] $items Booking.com rate plans only. An Expedia rate plan (`expedia:<id>`) is written one listing at a time with `PUT /v1/availability/{propertyId}`.
      *
      * @return $this
      */

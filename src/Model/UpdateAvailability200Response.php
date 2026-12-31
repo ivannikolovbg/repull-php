@@ -69,6 +69,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'hotel_id' => 'string',
         'room_id' => 'string',
         'rate_plan_id' => 'string',
+        'pricing_model' => 'string',
+        'ranges' => '\Repull\Model\RatePlanAvailabilityWriteResultRangesInner[]',
+        'mismatches' => '\Repull\Model\RatePlanAvailabilityWriteResultMismatchesInner[]',
         'applied' => 'string',
         'rates' => 'array<string,mixed>',
         'availability' => 'array<string,mixed>',
@@ -93,6 +96,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'hotel_id' => null,
         'room_id' => null,
         'rate_plan_id' => null,
+        'pricing_model' => null,
+        'ranges' => null,
+        'mismatches' => null,
         'applied' => null,
         'rates' => null,
         'availability' => null,
@@ -117,6 +123,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'hotel_id' => false,
         'room_id' => false,
         'rate_plan_id' => false,
+        'pricing_model' => true,
+        'ranges' => false,
+        'mismatches' => false,
         'applied' => false,
         'rates' => false,
         'availability' => false,
@@ -211,6 +220,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'hotel_id' => 'hotelId',
         'room_id' => 'roomId',
         'rate_plan_id' => 'ratePlanId',
+        'pricing_model' => 'pricingModel',
+        'ranges' => 'ranges',
+        'mismatches' => 'mismatches',
         'applied' => 'applied',
         'rates' => 'rates',
         'availability' => 'availability',
@@ -235,6 +247,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'hotel_id' => 'setHotelId',
         'room_id' => 'setRoomId',
         'rate_plan_id' => 'setRatePlanId',
+        'pricing_model' => 'setPricingModel',
+        'ranges' => 'setRanges',
+        'mismatches' => 'setMismatches',
         'applied' => 'setApplied',
         'rates' => 'setRates',
         'availability' => 'setAvailability',
@@ -259,6 +274,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         'hotel_id' => 'getHotelId',
         'room_id' => 'getRoomId',
         'rate_plan_id' => 'getRatePlanId',
+        'pricing_model' => 'getPricingModel',
+        'ranges' => 'getRanges',
+        'mismatches' => 'getMismatches',
         'applied' => 'getApplied',
         'rates' => 'getRates',
         'availability' => 'getAvailability',
@@ -299,6 +317,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     }
 
     public const CHANNEL_BOOKING = 'booking';
+    public const CHANNEL_EXPEDIA = 'expedia';
+    public const PRICING_MODEL_PER_DAY = 'per_day';
+    public const PRICING_MODEL_OCCUPANCY_BASED = 'occupancy_based';
     public const APPLIED_VERIFIED = 'verified';
     public const APPLIED_ACKNOWLEDGED = 'acknowledged';
     public const APPLIED_UNVERIFIED = 'unverified';
@@ -316,6 +337,20 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
     {
         return [
             self::CHANNEL_BOOKING,
+            self::CHANNEL_EXPEDIA,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getPricingModelAllowableValues()
+    {
+        return [
+            self::PRICING_MODEL_PER_DAY,
+            self::PRICING_MODEL_OCCUPANCY_BASED,
         ];
     }
 
@@ -373,6 +408,9 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
         $this->setIfExists('hotel_id', $data ?? [], null);
         $this->setIfExists('room_id', $data ?? [], null);
         $this->setIfExists('rate_plan_id', $data ?? [], null);
+        $this->setIfExists('pricing_model', $data ?? [], null);
+        $this->setIfExists('ranges', $data ?? [], null);
+        $this->setIfExists('mismatches', $data ?? [], null);
         $this->setIfExists('applied', $data ?? [], null);
         $this->setIfExists('rates', $data ?? [], null);
         $this->setIfExists('availability', $data ?? [], null);
@@ -410,6 +448,15 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'channel', must be one of '%s'",
                 $this->container['channel'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getPricingModelAllowableValues();
+        if (!is_null($this->container['pricing_model']) && !in_array($this->container['pricing_model'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'pricing_model', must be one of '%s'",
+                $this->container['pricing_model'],
                 implode("', '", $allowedValues)
             );
         }
@@ -738,6 +785,95 @@ class UpdateAvailability200Response implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('non-nullable rate_plan_id cannot be null');
         }
         $this->container['rate_plan_id'] = $rate_plan_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets pricing_model
+     *
+     * @return string|null
+     */
+    public function getPricingModel(): ?string
+    {
+        return $this->container['pricing_model'];
+    }
+
+    /**
+     * Sets pricing_model
+     *
+     * @param string|null $pricing_model Expedia: how the property prices.
+     *
+     * @return $this
+     */
+    public function setPricingModel(?string $pricing_model): static
+    {
+        if (is_null($pricing_model)) {
+            array_push($this->openAPINullablesSetToNull, 'pricing_model');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pricing_model', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // (relax-enums.php) accept unknown enum values for forward compat
+        $this->container['pricing_model'] = $pricing_model;
+
+        return $this;
+    }
+
+    /**
+     * Gets ranges
+     *
+     * @return \Repull\Model\RatePlanAvailabilityWriteResultRangesInner[]|null
+     */
+    public function getRanges(): ?array
+    {
+        return $this->container['ranges'];
+    }
+
+    /**
+     * Sets ranges
+     *
+     * @param \Repull\Model\RatePlanAvailabilityWriteResultRangesInner[]|null $ranges Expedia: each date range sent and whether Partner Central took it.
+     *
+     * @return $this
+     */
+    public function setRanges(?array $ranges): static
+    {
+        if (is_null($ranges)) {
+            throw new InvalidArgumentException('non-nullable ranges cannot be null');
+        }
+        $this->container['ranges'] = $ranges;
+
+        return $this;
+    }
+
+    /**
+     * Gets mismatches
+     *
+     * @return \Repull\Model\RatePlanAvailabilityWriteResultMismatchesInner[]|null
+     */
+    public function getMismatches(): ?array
+    {
+        return $this->container['mismatches'];
+    }
+
+    /**
+     * Sets mismatches
+     *
+     * @param \Repull\Model\RatePlanAvailabilityWriteResultMismatchesInner[]|null $mismatches Expedia: nights Partner Central reads back differently (`field` is `price`, `occupancyPrices.<guests>`, `minNights`, …; `got: null` = not in the read-back).
+     *
+     * @return $this
+     */
+    public function setMismatches(?array $mismatches): static
+    {
+        if (is_null($mismatches)) {
+            throw new InvalidArgumentException('non-nullable mismatches cannot be null');
+        }
+        $this->container['mismatches'] = $mismatches;
 
         return $this;
     }

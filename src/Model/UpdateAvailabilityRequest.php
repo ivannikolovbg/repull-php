@@ -784,7 +784,7 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets rate_plan_id
      *
-     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id): a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or from `GET /v1/listings/{id}/rate-plans`.
+     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
      *
      * @return $this
      */
@@ -811,7 +811,7 @@ class UpdateAvailabilityRequest implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets occupancy_prices
      *
-     * @param \Repull\Model\OccupancyPrice[]|null $occupancy_prices Instead of `price`: the price for the rate plan's full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`). Prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`).
+     * @param \Repull\Model\OccupancyPrice[]|null $occupancy_prices Instead of `price`. Booking.com: the price for the rate plan's full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`); prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`). Expedia: a rate for each guest count you send (1 up to the room type's maximum), on a property with `pricingModel: occupancy_based` only — on a `per_day` property it is `422 pricing_model_not_supported`, naming the model and how to switch.
      *
      * @return $this
      */
