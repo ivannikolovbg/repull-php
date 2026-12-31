@@ -323,6 +323,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     }
 
     public const CHANNELS_BOOKING = 'booking';
+    public const CHANNELS_EXPEDIA = 'expedia';
 
     /**
      * Gets allowable values of the enum
@@ -333,6 +334,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     {
         return [
             self::CHANNELS_BOOKING,
+            self::CHANNELS_EXPEDIA,
         ];
     }
 
@@ -407,10 +409,6 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
         if ($this->container['rate_plan_id'] === null) {
             $invalidProperties[] = "'rate_plan_id' can't be null";
         }
-        if (!preg_match("/^(booking:)?\\d+$/", $this->container['rate_plan_id'])) {
-            $invalidProperties[] = "invalid value for 'rate_plan_id', must be conform to the pattern /^(booking:)?\\d+$/.";
-        }
-
         if (!is_null($this->container['price']) && ($this->container['price'] < 0)) {
             $invalidProperties[] = "invalid value for 'price', must be bigger than or equal to 0.";
         }
@@ -494,7 +492,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     /**
      * Sets rate_plan_id
      *
-     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id). Expedia plans are not taken in a batch.
+     * @param string $rate_plan_id `booking:<id>` (or the bare Booking.com id) or `expedia:<id>`: a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.
      *
      * @return $this
      */
@@ -503,11 +501,6 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
         if (is_null($rate_plan_id)) {
             throw new InvalidArgumentException('non-nullable rate_plan_id cannot be null');
         }
-
-        if ((!preg_match("/^(booking:)?\\d+$/", ObjectSerializer::toString($rate_plan_id)))) {
-            throw new InvalidArgumentException("invalid value for \$rate_plan_id when calling RatePlanAvailabilityBatchWriteRequestItemsInner., must conform to the pattern /^(booking:)?\\d+$/.");
-        }
-
         $this->container['rate_plan_id'] = $rate_plan_id;
 
         return $this;
@@ -526,7 +519,7 @@ class RatePlanAvailabilityBatchWriteRequestItemsInner implements ModelInterface,
     /**
      * Sets channels
      *
-     * @param string[]|null $channels channels
+     * @param string[]|null $channels Optional. A rate-plan write reaches the plan's channel only.
      *
      * @return $this
      */

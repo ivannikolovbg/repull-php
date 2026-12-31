@@ -904,7 +904,7 @@ class BatchUpdateAvailabilityRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets items
      *
-     * @param \Repull\Model\RatePlanAvailabilityBatchWriteRequestItemsInner[] $items Booking.com rate plans only. An Expedia rate plan (`expedia:<id>`) is written one listing at a time with `PUT /v1/availability/{propertyId}`.
+     * @param \Repull\Model\RatePlanAvailabilityBatchWriteRequestItemsInner[] $items Booking.com rate plans only: `ratePlanId` is `booking:<id>` (or the bare Booking.com id) and `channels`, if sent, is `[\"booking\"]`. An Expedia rate plan (`expedia:<id>`) is written one listing at a time with `PUT /v1/availability/{propertyId}`.
      *
      * @return $this
      */
