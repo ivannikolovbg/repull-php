@@ -552,7 +552,7 @@ class RatePlansApi
      * Deactivate a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateListingRatePlan'] to see the possible values for this operation
      *
@@ -577,7 +577,7 @@ class RatePlansApi
      * Deactivate a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateListingRatePlan'] to see the possible values for this operation
      *
@@ -750,7 +750,7 @@ class RatePlansApi
      * Deactivate a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateListingRatePlan'] to see the possible values for this operation
      *
@@ -778,7 +778,7 @@ class RatePlansApi
      * Deactivate a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateListingRatePlan'] to see the possible values for this operation
      *
@@ -835,7 +835,7 @@ class RatePlansApi
      * Create request for operation 'deactivateListingRatePlan'
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateListingRatePlan'] to see the possible values for this operation
      *
@@ -966,7 +966,7 @@ class RatePlansApi
      * Get a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingRatePlan'] to see the possible values for this operation
      *
@@ -991,7 +991,7 @@ class RatePlansApi
      * Get a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingRatePlan'] to see the possible values for this operation
      *
@@ -1164,7 +1164,7 @@ class RatePlansApi
      * Get a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingRatePlan'] to see the possible values for this operation
      *
@@ -1192,7 +1192,7 @@ class RatePlansApi
      * Get a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingRatePlan'] to see the possible values for this operation
      *
@@ -1249,7 +1249,7 @@ class RatePlansApi
      * Create request for operation 'getListingRatePlan'
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getListingRatePlan'] to see the possible values for this operation
      *
@@ -2200,7 +2200,7 @@ class RatePlansApi
      * Update a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  \Repull\Model\RatePlanUpdateRequest $rate_plan_update_request rate_plan_update_request (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingRatePlan'] to see the possible values for this operation
@@ -2227,7 +2227,7 @@ class RatePlansApi
      * Update a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  \Repull\Model\RatePlanUpdateRequest $rate_plan_update_request (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingRatePlan'] to see the possible values for this operation
@@ -2402,7 +2402,7 @@ class RatePlansApi
      * Update a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  \Repull\Model\RatePlanUpdateRequest $rate_plan_update_request (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingRatePlan'] to see the possible values for this operation
@@ -2432,7 +2432,7 @@ class RatePlansApi
      * Update a rate plan
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  \Repull\Model\RatePlanUpdateRequest $rate_plan_update_request (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingRatePlan'] to see the possible values for this operation
@@ -2491,7 +2491,7 @@ class RatePlansApi
      * Create request for operation 'updateListingRatePlan'
      *
      * @param  int $id Listing ID (required)
-     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:70596571&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
+     * @param  string $rate_plan_id The plan&#39;s &#x60;id&#x60;, e.g. &#x60;booking:30000003&#x60; or &#x60;expedia:123&#x60;. A bare number works when the listing is on only one of the two channels. (required)
      * @param  \Repull\Model\RatePlanUpdateRequest $rate_plan_update_request (required)
      * @param  string|null $property_id Booking.com property (Hotel ID), when the listing is on several. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateListingRatePlan'] to see the possible values for this operation

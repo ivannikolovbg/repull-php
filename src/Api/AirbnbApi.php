@@ -1573,7 +1573,7 @@ class AirbnbApi
      *
      * Accept, decline or cancel an Airbnb reservation
      *
-     * @param  string $code Airbnb confirmation code, e.g. &#x60;HM9J2MFR3W&#x60;. (required)
+     * @param  string $code Airbnb confirmation code, e.g. &#x60;HMEXAMPLE2&#x60;. (required)
      * @param  \Repull\Model\AirbnbReservationActionRequest $airbnb_reservation_action_request airbnb_reservation_action_request (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbReservationAction'] to see the possible values for this operation
@@ -1598,7 +1598,7 @@ class AirbnbApi
      *
      * Accept, decline or cancel an Airbnb reservation
      *
-     * @param  string $code Airbnb confirmation code, e.g. &#x60;HM9J2MFR3W&#x60;. (required)
+     * @param  string $code Airbnb confirmation code, e.g. &#x60;HMEXAMPLE2&#x60;. (required)
      * @param  \Repull\Model\AirbnbReservationActionRequest $airbnb_reservation_action_request (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbReservationAction'] to see the possible values for this operation
@@ -1785,7 +1785,7 @@ class AirbnbApi
      *
      * Accept, decline or cancel an Airbnb reservation
      *
-     * @param  string $code Airbnb confirmation code, e.g. &#x60;HM9J2MFR3W&#x60;. (required)
+     * @param  string $code Airbnb confirmation code, e.g. &#x60;HMEXAMPLE2&#x60;. (required)
      * @param  \Repull\Model\AirbnbReservationActionRequest $airbnb_reservation_action_request (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbReservationAction'] to see the possible values for this operation
@@ -1813,7 +1813,7 @@ class AirbnbApi
      *
      * Accept, decline or cancel an Airbnb reservation
      *
-     * @param  string $code Airbnb confirmation code, e.g. &#x60;HM9J2MFR3W&#x60;. (required)
+     * @param  string $code Airbnb confirmation code, e.g. &#x60;HMEXAMPLE2&#x60;. (required)
      * @param  \Repull\Model\AirbnbReservationActionRequest $airbnb_reservation_action_request (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbReservationAction'] to see the possible values for this operation
@@ -1870,7 +1870,7 @@ class AirbnbApi
     /**
      * Create request for operation 'airbnbReservationAction'
      *
-     * @param  string $code Airbnb confirmation code, e.g. &#x60;HM9J2MFR3W&#x60;. (required)
+     * @param  string $code Airbnb confirmation code, e.g. &#x60;HMEXAMPLE2&#x60;. (required)
      * @param  \Repull\Model\AirbnbReservationActionRequest $airbnb_reservation_action_request (required)
      * @param  string|null $idempotency_key Makes a retry of this request safe. Send a unique string (a UUID generated at the point you build the request) and the response is stored for 24 hours: a repeat with the SAME key replays that stored response — tagged &#x60;Idempotency-Status: cached&#x60; — without running the operation again, so no duplicate reservation, guest or guest message is created.  - Same key while the first request is still in flight → &#x60;409 idempotency_key_in_use&#x60;. - Same key with a DIFFERENT payload → &#x60;422 idempotency_key_reused&#x60;. Generate a new key per distinct request; reuse one only when retrying that exact request. - Retryable outcomes are deliberately not stored, so a retry with the same key runs for real: any status &gt;&#x3D; 500, &#x60;408&#x60;, &#x60;425&#x60; and &#x60;429&#x60;, and the refusals that happen before anything is done and tell you to fix something outside the request first — &#x60;connection_reauth_required&#x60;, &#x60;listing_inactive&#x60;, and the rate/daily limits. Every other answer, including a final refusal such as &#x60;422 airbnb_rejected&#x60;, is stored and replayed. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['airbnbReservationAction'] to see the possible values for this operation

@@ -468,7 +468,7 @@ class BookingPropertyOpenResult implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets blockers
      *
-     * @param string[] $blockers Booking.com's own reasons it will not open the property, e.g. \"Room 1554900501 does not have kitchen or kitchenette\". Empty unless `outcome` is `refused`.
+     * @param string[] $blockers Booking.com's own reasons it will not open the property, e.g. \"Room 1234000701 does not have kitchen or kitchenette\". Empty unless `outcome` is `refused`.
      *
      * @return $this
      */
