@@ -60,6 +60,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPITypes = [
         'data' => '\Repull\Model\RatePlan[]',
         'sync_error' => 'string',
+        'link_errors' => '\Repull\Model\RatePlanListResponseLinkErrorsInner[]',
+        'warnings' => 'string[]',
+        'capabilities' => '\Repull\Model\RatePlanListResponseCapabilities',
         'import_notice' => '\Repull\Model\ImportNotice'
     ];
 
@@ -71,6 +74,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPIFormats = [
         'data' => null,
         'sync_error' => null,
+        'link_errors' => null,
+        'warnings' => null,
+        'capabilities' => null,
         'import_notice' => null
     ];
 
@@ -82,6 +88,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $openAPINullables = [
         'data' => false,
         'sync_error' => true,
+        'link_errors' => false,
+        'warnings' => false,
+        'capabilities' => false,
         'import_notice' => false
     ];
 
@@ -163,6 +172,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $attributeMap = [
         'data' => 'data',
         'sync_error' => 'syncError',
+        'link_errors' => 'linkErrors',
+        'warnings' => 'warnings',
+        'capabilities' => 'capabilities',
         'import_notice' => 'importNotice'
     ];
 
@@ -174,6 +186,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $setters = [
         'data' => 'setData',
         'sync_error' => 'setSyncError',
+        'link_errors' => 'setLinkErrors',
+        'warnings' => 'setWarnings',
+        'capabilities' => 'setCapabilities',
         'import_notice' => 'setImportNotice'
     ];
 
@@ -185,6 +200,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     protected static array $getters = [
         'data' => 'getData',
         'sync_error' => 'getSyncError',
+        'link_errors' => 'getLinkErrors',
+        'warnings' => 'getWarnings',
+        'capabilities' => 'getCapabilities',
         'import_notice' => 'getImportNotice'
     ];
 
@@ -237,6 +255,9 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $this->setIfExists('data', $data ?? [], null);
         $this->setIfExists('sync_error', $data ?? [], null);
+        $this->setIfExists('link_errors', $data ?? [], null);
+        $this->setIfExists('warnings', $data ?? [], null);
+        $this->setIfExists('capabilities', $data ?? [], null);
         $this->setIfExists('import_notice', $data ?? [], null);
     }
 
@@ -334,6 +355,87 @@ class RatePlanListResponse implements ModelInterface, ArrayAccess, JsonSerializa
             }
         }
         $this->container['sync_error'] = $sync_error;
+
+        return $this;
+    }
+
+    /**
+     * Gets link_errors
+     *
+     * @return \Repull\Model\RatePlanListResponseLinkErrorsInner[]|null
+     */
+    public function getLinkErrors(): ?array
+    {
+        return $this->container['link_errors'];
+    }
+
+    /**
+     * Sets link_errors
+     *
+     * @param \Repull\Model\RatePlanListResponseLinkErrorsInner[]|null $link_errors Expedia, only when Partner Central could not say which plans are derived from which (for example a room type with several standalone plans): the plans are listed, but derived plans may show as `type: standalone`.
+     *
+     * @return $this
+     */
+    public function setLinkErrors(?array $link_errors): static
+    {
+        if (is_null($link_errors)) {
+            throw new InvalidArgumentException('non-nullable link_errors cannot be null');
+        }
+        $this->container['link_errors'] = $link_errors;
+
+        return $this;
+    }
+
+    /**
+     * Gets warnings
+     *
+     * @return string[]|null
+     */
+    public function getWarnings(): ?array
+    {
+        return $this->container['warnings'];
+    }
+
+    /**
+     * Sets warnings
+     *
+     * @param string[]|null $warnings Set with `linkErrors`: what the caller should know about the list.
+     *
+     * @return $this
+     */
+    public function setWarnings(?array $warnings): static
+    {
+        if (is_null($warnings)) {
+            throw new InvalidArgumentException('non-nullable warnings cannot be null');
+        }
+        $this->container['warnings'] = $warnings;
+
+        return $this;
+    }
+
+    /**
+     * Gets capabilities
+     *
+     * @return \Repull\Model\RatePlanListResponseCapabilities|null
+     */
+    public function getCapabilities(): ?\Repull\Model\RatePlanListResponseCapabilities
+    {
+        return $this->container['capabilities'];
+    }
+
+    /**
+     * Sets capabilities
+     *
+     * @param \Repull\Model\RatePlanListResponseCapabilities|null $capabilities capabilities
+     *
+     * @return $this
+     */
+    public function setCapabilities(?\Repull\Model\RatePlanListResponseCapabilities $capabilities): static
+    {
+        if (is_null($capabilities)) {
+            throw new InvalidArgumentException('non-nullable capabilities cannot be null');
+        }
+        $this->container['capabilities'] = $capabilities;
 
         return $this;
     }
