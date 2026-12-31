@@ -347,7 +347,7 @@ class PromotionBulkRequest implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets listing_ids
      *
-     * @param int[] $listing_ids Repull listing ids. The ids as reads return them (strings such as `\"4118\"`) are accepted too.
+     * @param int[] $listing_ids Repull listing ids. The ids as reads return them (strings such as `\"12345\"`) are accepted too.
      *
      * @return $this
      */
