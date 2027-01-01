@@ -215,8 +215,7 @@ class GetAirbnbProperty200ResponseAttributesInstantBook implements ModelInterfac
     }
 
     public const GUEST_CATEGORY_EVERYONE = 'everyone';
-    public const GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY = 'experienced_guests_only';
-    public const GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY = 'recommended_guests_only';
+    public const GUEST_CATEGORY_WELL_REVIEWED_GUESTS = 'well_reviewed_guests';
     public const GUEST_CATEGORY_OFF = 'off';
 
     /**
@@ -228,8 +227,7 @@ class GetAirbnbProperty200ResponseAttributesInstantBook implements ModelInterfac
     {
         return [
             self::GUEST_CATEGORY_EVERYONE,
-            self::GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY,
-            self::GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY,
+            self::GUEST_CATEGORY_WELL_REVIEWED_GUESTS,
             self::GUEST_CATEGORY_OFF,
         ];
     }

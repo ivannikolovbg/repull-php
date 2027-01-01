@@ -221,6 +221,7 @@ class UpdateAirbnbPropertyRequestInstantBook implements ModelInterface, ArrayAcc
     }
 
     public const GUEST_CATEGORY_EVERYONE = 'everyone';
+    public const GUEST_CATEGORY_WELL_REVIEWED_GUESTS = 'well_reviewed_guests';
     public const GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY = 'experienced_guests_only';
     public const GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY = 'recommended_guests_only';
     public const GUEST_CATEGORY_OFF = 'off';
@@ -234,6 +235,7 @@ class UpdateAirbnbPropertyRequestInstantBook implements ModelInterface, ArrayAcc
     {
         return [
             self::GUEST_CATEGORY_EVERYONE,
+            self::GUEST_CATEGORY_WELL_REVIEWED_GUESTS,
             self::GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY,
             self::GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY,
             self::GUEST_CATEGORY_OFF,
@@ -345,7 +347,7 @@ class UpdateAirbnbPropertyRequestInstantBook implements ModelInterface, ArrayAcc
     /**
      * Sets guest_category
      *
-     * @param string|null $guest_category guest_category
+     * @param string|null $guest_category Airbnb's values: `everyone`, `well_reviewed_guests`, `off`. `experienced_guests_only` and `recommended_guests_only` are older names for `well_reviewed_guests`.
      *
      * @return $this
      */

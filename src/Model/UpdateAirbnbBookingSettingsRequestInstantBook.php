@@ -222,9 +222,10 @@ class UpdateAirbnbBookingSettingsRequestInstantBook implements ModelInterface, A
     }
 
     public const GUEST_CATEGORY_EVERYONE = 'everyone';
+    public const GUEST_CATEGORY_WELL_REVIEWED_GUESTS = 'well_reviewed_guests';
+    public const GUEST_CATEGORY_OFF = 'off';
     public const GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY = 'experienced_guests_only';
     public const GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY = 'recommended_guests_only';
-    public const GUEST_CATEGORY_OFF = 'off';
 
     /**
      * Gets allowable values of the enum
@@ -235,9 +236,10 @@ class UpdateAirbnbBookingSettingsRequestInstantBook implements ModelInterface, A
     {
         return [
             self::GUEST_CATEGORY_EVERYONE,
+            self::GUEST_CATEGORY_WELL_REVIEWED_GUESTS,
+            self::GUEST_CATEGORY_OFF,
             self::GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY,
             self::GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY,
-            self::GUEST_CATEGORY_OFF,
         ];
     }
 
@@ -353,7 +355,7 @@ class UpdateAirbnbBookingSettingsRequestInstantBook implements ModelInterface, A
     /**
      * Sets guest_category
      *
-     * @param string|null $guest_category guest_category
+     * @param string|null $guest_category Which guests may Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book). `experienced_guests_only` and `recommended_guests_only` are older names, still accepted, for `well_reviewed_guests`; a read returns `well_reviewed_guests`.
      *
      * @return $this
      */

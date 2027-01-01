@@ -222,8 +222,7 @@ class GetAirbnbBookingSettings200ResponseDataInstantBook implements ModelInterfa
     }
 
     public const GUEST_CATEGORY_EVERYONE = 'everyone';
-    public const GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY = 'experienced_guests_only';
-    public const GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY = 'recommended_guests_only';
+    public const GUEST_CATEGORY_WELL_REVIEWED_GUESTS = 'well_reviewed_guests';
     public const GUEST_CATEGORY_OFF = 'off';
 
     /**
@@ -235,8 +234,7 @@ class GetAirbnbBookingSettings200ResponseDataInstantBook implements ModelInterfa
     {
         return [
             self::GUEST_CATEGORY_EVERYONE,
-            self::GUEST_CATEGORY_EXPERIENCED_GUESTS_ONLY,
-            self::GUEST_CATEGORY_RECOMMENDED_GUESTS_ONLY,
+            self::GUEST_CATEGORY_WELL_REVIEWED_GUESTS,
             self::GUEST_CATEGORY_OFF,
         ];
     }
@@ -353,7 +351,7 @@ class GetAirbnbBookingSettings200ResponseDataInstantBook implements ModelInterfa
     /**
      * Sets guest_category
      *
-     * @param string|null $guest_category Which guests may Instant Book.
+     * @param string|null $guest_category Which guests may Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book). These are Airbnb's own values.
      *
      * @return $this
      */
@@ -388,7 +386,7 @@ class GetAirbnbBookingSettings200ResponseDataInstantBook implements ModelInterfa
     /**
      * Sets requires_good_track_record
      *
-     * @param bool|null $requires_good_track_record `true` for `experienced_guests_only` / `recommended_guests_only` — Airbnb calls this a good track record.
+     * @param bool|null $requires_good_track_record `true` for `well_reviewed_guests` — Airbnb calls this a good track record.
      *
      * @return $this
      */
