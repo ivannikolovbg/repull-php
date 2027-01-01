@@ -481,7 +481,7 @@ class GetAirbnbBookingSettings200ResponseDataCancellation implements ModelInterf
     /**
      * Sets eligible_policies
      *
-     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationEligiblePoliciesInner[]|null $eligible_policies The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb live.
+     * @param \Repull\Model\GetAirbnbBookingSettings200ResponseDataCancellationEligiblePoliciesInner[]|null $eligible_policies The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. The non-refundable option is not listed: Airbnb offers it on top of the short-stay policy, so it is set and read with `nonRefundable`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb live.
      *
      * @return $this
      */

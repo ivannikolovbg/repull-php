@@ -336,6 +336,10 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
         if ($this->container['room_number'] === null && !$this->isNullableSetToNull('room_number')) {
             $invalidProperties[] = "'room_number' is required";
         }
+        if (!is_null($this->container['room_number']) && ($this->container['room_number'] < 1)) {
+            $invalidProperties[] = "invalid value for 'room_number', must be bigger than or equal to 1.";
+        }
+
         if ($this->container['is_private'] === null && !$this->isNullableSetToNull('is_private')) {
             $invalidProperties[] = "'is_private' is required";
         }
@@ -487,7 +491,7 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
     /**
      * Sets room_number
      *
-     * @param int|null $room_number room_number
+     * @param int|null $room_number The room's position among the listing's rooms of the same type, from 1, in Airbnb's order — what Airbnb shows as \"Bedroom 2\". Airbnb does not return the number a room was created with, so this is worked out from Airbnb's order on every read.
      *
      * @return $this
      */
@@ -503,6 +507,11 @@ class ListAirbnbListingRooms200ResponseDataInner implements ModelInterface, Arra
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+
+        if (!is_null($room_number) && ($room_number < 1)) {
+            throw new InvalidArgumentException('invalid value for $room_number when calling ListAirbnbListingRooms200ResponseDataInner., must be bigger than or equal to 1.');
+        }
+
         $this->container['room_number'] = $room_number;
 
         return $this;

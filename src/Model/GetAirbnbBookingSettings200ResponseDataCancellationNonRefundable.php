@@ -306,7 +306,7 @@ class GetAirbnbBookingSettings200ResponseDataCancellationNonRefundable implement
     /**
      * Sets enabled
      *
-     * @param bool|null $enabled enabled
+     * @param bool|null $enabled Whether Airbnb offers the non-refundable rate on this listing (its CANCEL_TIERED_PRICING_NON_REFUNDABLE option), as Airbnb reports it after a write or a pull.
      *
      * @return $this
      */
