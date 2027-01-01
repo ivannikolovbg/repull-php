@@ -336,8 +336,36 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
             $invalidProperties[] = "invalid value for 'check_out_time', must be conform to the pattern /^(Flexible|([01]\\d|2[0-3]):(00|30))$/.";
         }
 
+        if (!is_null($this->container['max_guests']) && ($this->container['max_guests'] > 99)) {
+            $invalidProperties[] = "invalid value for 'max_guests', must be smaller than or equal to 99.";
+        }
+
         if (!is_null($this->container['max_guests']) && ($this->container['max_guests'] < 1)) {
             $invalidProperties[] = "invalid value for 'max_guests', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['max_adults']) && ($this->container['max_adults'] > 99)) {
+            $invalidProperties[] = "invalid value for 'max_adults', must be smaller than or equal to 99.";
+        }
+
+        if (!is_null($this->container['max_adults']) && ($this->container['max_adults'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_adults', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['occupancy_note']) && (mb_strlen($this->container['occupancy_note']) > 50)) {
+            $invalidProperties[] = "invalid value for 'occupancy_note', the character length must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['minimum_age']) && ($this->container['minimum_age'] > 100)) {
+            $invalidProperties[] = "invalid value for 'minimum_age', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['minimum_age']) && ($this->container['minimum_age'] < 0)) {
+            $invalidProperties[] = "invalid value for 'minimum_age', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['minimum_age_note']) && (mb_strlen($this->container['minimum_age_note']) > 50)) {
+            $invalidProperties[] = "invalid value for 'minimum_age_note', the character length must be smaller than or equal to 50.";
         }
 
         if (!is_null($this->container['custom_rules']) && (count($this->container['custom_rules']) > 3)) {
@@ -443,6 +471,9 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
             throw new InvalidArgumentException('non-nullable max_guests cannot be null');
         }
 
+        if (($max_guests > 99)) {
+            throw new InvalidArgumentException('invalid value for $max_guests when calling UpdateVrboListingHouseRulesRequest., must be smaller than or equal to 99.');
+        }
         if (($max_guests < 1)) {
             throw new InvalidArgumentException('invalid value for $max_guests when calling UpdateVrboListingHouseRulesRequest., must be bigger than or equal to 1.');
         }
@@ -481,6 +512,14 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+
+        if (!is_null($max_adults) && ($max_adults > 99)) {
+            throw new InvalidArgumentException('invalid value for $max_adults when calling UpdateVrboListingHouseRulesRequest., must be smaller than or equal to 99.');
+        }
+        if (!is_null($max_adults) && ($max_adults < 1)) {
+            throw new InvalidArgumentException('invalid value for $max_adults when calling UpdateVrboListingHouseRulesRequest., must be bigger than or equal to 1.');
+        }
+
         $this->container['max_adults'] = $max_adults;
 
         return $this;
@@ -515,6 +554,10 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($occupancy_note) && (mb_strlen($occupancy_note) > 50)) {
+            throw new InvalidArgumentException('invalid length for $occupancy_note when calling UpdateVrboListingHouseRulesRequest., must be smaller than or equal to 50.');
+        }
+
         $this->container['occupancy_note'] = $occupancy_note;
 
         return $this;
@@ -533,7 +576,7 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
     /**
      * Sets minimum_age
      *
-     * @param int|null $minimum_age minimum_age
+     * @param int|null $minimum_age `null` or `0` removes the minimum age.
      *
      * @return $this
      */
@@ -549,6 +592,14 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+
+        if (!is_null($minimum_age) && ($minimum_age > 100)) {
+            throw new InvalidArgumentException('invalid value for $minimum_age when calling UpdateVrboListingHouseRulesRequest., must be smaller than or equal to 100.');
+        }
+        if (!is_null($minimum_age) && ($minimum_age < 0)) {
+            throw new InvalidArgumentException('invalid value for $minimum_age when calling UpdateVrboListingHouseRulesRequest., must be bigger than or equal to 0.');
+        }
+
         $this->container['minimum_age'] = $minimum_age;
 
         return $this;
@@ -583,6 +634,10 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($minimum_age_note) && (mb_strlen($minimum_age_note) > 50)) {
+            throw new InvalidArgumentException('invalid length for $minimum_age_note when calling UpdateVrboListingHouseRulesRequest., must be smaller than or equal to 50.');
+        }
+
         $this->container['minimum_age_note'] = $minimum_age_note;
 
         return $this;
@@ -709,7 +764,7 @@ class UpdateVrboListingHouseRulesRequest implements ModelInterface, ArrayAccess,
     /**
      * Sets custom_rules
      *
-     * @param string[]|null $custom_rules custom_rules
+     * @param string[]|null $custom_rules Up to 3 rules of your own, at most 150 characters each. Replaces the current list.
      *
      * @return $this
      */

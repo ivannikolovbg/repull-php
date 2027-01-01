@@ -265,6 +265,10 @@ class UpdateVrboListingHouseRulesRequestChildren implements ModelInterface, Arra
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) > 50)) {
+            $invalidProperties[] = "invalid value for 'note', the character length must be smaller than or equal to 50.";
+        }
+
         return $invalidProperties;
     }
 
@@ -360,6 +364,10 @@ class UpdateVrboListingHouseRulesRequestChildren implements ModelInterface, Arra
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($note) && (mb_strlen($note) > 50)) {
+            throw new InvalidArgumentException('invalid length for $note when calling UpdateVrboListingHouseRulesRequestChildren., must be smaller than or equal to 50.');
+        }
+
         $this->container['note'] = $note;
 
         return $this;
