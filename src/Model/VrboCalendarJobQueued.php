@@ -58,8 +58,9 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\Repull\Model\UpdateVrboListingAvailability202ResponseData',
-        'vrbo_listing_number' => 'string'
+        'data' => '\Repull\Model\VrboCalendarJobQueuedData',
+        'vrbo_listing_number' => 'string',
+        'warning' => 'string'
     ];
 
     /**
@@ -69,7 +70,8 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $openAPIFormats = [
         'data' => null,
-        'vrbo_listing_number' => null
+        'vrbo_listing_number' => null,
+        'warning' => null
     ];
 
     /**
@@ -79,7 +81,8 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $openAPINullables = [
         'data' => false,
-        'vrbo_listing_number' => false
+        'vrbo_listing_number' => false,
+        'warning' => false
     ];
 
     /**
@@ -159,7 +162,8 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $attributeMap = [
         'data' => 'data',
-        'vrbo_listing_number' => 'vrboListingNumber'
+        'vrbo_listing_number' => 'vrboListingNumber',
+        'warning' => 'warning'
     ];
 
     /**
@@ -169,7 +173,8 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $setters = [
         'data' => 'setData',
-        'vrbo_listing_number' => 'setVrboListingNumber'
+        'vrbo_listing_number' => 'setVrboListingNumber',
+        'warning' => 'setWarning'
     ];
 
     /**
@@ -179,7 +184,8 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $getters = [
         'data' => 'getData',
-        'vrbo_listing_number' => 'getVrboListingNumber'
+        'vrbo_listing_number' => 'getVrboListingNumber',
+        'warning' => 'getWarning'
     ];
 
     /**
@@ -231,6 +237,7 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
     {
         $this->setIfExists('data', $data ?? [], null);
         $this->setIfExists('vrbo_listing_number', $data ?? [], null);
+        $this->setIfExists('warning', $data ?? [], null);
     }
 
     /**
@@ -273,9 +280,9 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets data
      *
-     * @return \Repull\Model\UpdateVrboListingAvailability202ResponseData|null
+     * @return \Repull\Model\VrboCalendarJobQueuedData|null
      */
-    public function getData(): ?\Repull\Model\UpdateVrboListingAvailability202ResponseData
+    public function getData(): ?\Repull\Model\VrboCalendarJobQueuedData
     {
         return $this->container['data'];
     }
@@ -283,11 +290,11 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets data
      *
-     * @param \Repull\Model\UpdateVrboListingAvailability202ResponseData|null $data data
+     * @param \Repull\Model\VrboCalendarJobQueuedData|null $data data
      *
      * @return $this
      */
-    public function setData(?\Repull\Model\UpdateVrboListingAvailability202ResponseData $data): static
+    public function setData(?\Repull\Model\VrboCalendarJobQueuedData $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');
@@ -320,6 +327,33 @@ class VrboCalendarJobQueued implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable vrbo_listing_number cannot be null');
         }
         $this->container['vrbo_listing_number'] = $vrbo_listing_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets warning
+     *
+     * @return string|null
+     */
+    public function getWarning(): ?string
+    {
+        return $this->container['warning'];
+    }
+
+    /**
+     * Sets warning
+     *
+     * @param string|null $warning Present when some nights were not written, e.g. nights after the end of the calendar (today + 1,095 days) — the same `warning` the other answers of this write carry.
+     *
+     * @return $this
+     */
+    public function setWarning(?string $warning): static
+    {
+        if (is_null($warning)) {
+            throw new InvalidArgumentException('non-nullable warning cannot be null');
+        }
+        $this->container['warning'] = $warning;
 
         return $this;
     }

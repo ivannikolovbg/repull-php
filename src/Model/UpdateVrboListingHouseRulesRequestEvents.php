@@ -272,6 +272,14 @@ class UpdateVrboListingHouseRulesRequestEvents implements ModelInterface, ArrayA
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['allowed_events_note']) && (mb_strlen($this->container['allowed_events_note']) > 50)) {
+            $invalidProperties[] = "invalid value for 'allowed_events_note', the character length must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) > 50)) {
+            $invalidProperties[] = "invalid value for 'note', the character length must be smaller than or equal to 50.";
+        }
+
         return $invalidProperties;
     }
 
@@ -374,6 +382,10 @@ class UpdateVrboListingHouseRulesRequestEvents implements ModelInterface, ArrayA
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($allowed_events_note) && (mb_strlen($allowed_events_note) > 50)) {
+            throw new InvalidArgumentException('invalid length for $allowed_events_note when calling UpdateVrboListingHouseRulesRequestEvents., must be smaller than or equal to 50.');
+        }
+
         $this->container['allowed_events_note'] = $allowed_events_note;
 
         return $this;
@@ -408,6 +420,10 @@ class UpdateVrboListingHouseRulesRequestEvents implements ModelInterface, ArrayA
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($note) && (mb_strlen($note) > 50)) {
+            throw new InvalidArgumentException('invalid length for $note when calling UpdateVrboListingHouseRulesRequestEvents., must be smaller than or equal to 50.');
+        }
+
         $this->container['note'] = $note;
 
         return $this;

@@ -538,7 +538,7 @@ class ListingContentUpdateRequestVrbo implements ModelInterface, ArrayAccess, Js
     /**
      * Sets custom_rules
      *
-     * @param string[]|null $custom_rules Vrbo's own house rules (at most 3, shown in Vrbo's house rules). The listing's full `policies.houseRules` text follows the Vrbo description under HOUSE RULES (Vrbo has no other free-text place for it), unless the description already contains it.
+     * @param string[]|null $custom_rules Vrbo's own house rules (at most 3, up to 150 characters each, shown in Vrbo's house rules). The listing's full `policies.houseRules` text follows the Vrbo description under HOUSE RULES (Vrbo has no other free-text place for it), unless the description already contains it.
      *
      * @return $this
      */
